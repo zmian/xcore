@@ -89,6 +89,12 @@ if ! rg -q 'EventsClientTests' "$EVENTS_CLIENT_DOC"; then
   exit 1
 fi
 
+EVENTS_CLIENT_TESTS="$ROOT/Tests/XcoreTests/Clients/EventsClientTests.swift"
+if [[ ! -f "$EVENTS_CLIENT_TESTS" ]]; then
+  echo "Missing EventsClientTests.swift (EVENTS_CLIENT.md SSOT)"
+  exit 1
+fi
+
 if [[ ! -f "$ADDRESS_SEARCH_DOC" ]]; then
   echo "Missing docs/architecture/ADDRESS_SEARCH_CLIENT.md"
   exit 1

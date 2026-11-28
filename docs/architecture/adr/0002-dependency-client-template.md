@@ -17,7 +17,7 @@ Xcore dependency clients should look identical across the module so agents and h
 - Host-wired subfolder clients (`AppMonitoring`, `AppStatus`): package ships `liveValue: .unimplemented`; apps override at launch (T-177)
 - Optional per-variant file split (`PushNotificationsClient` only): `+Noop.swift` / `+Unimplemented.swift` beside `+Live.swift` ([DEPENDENCY_LAYOUT.md](../DEPENDENCY_LAYOUT.md), T-185)
 - UI-adjacent storage (`Pond`): `Sources/Xcore/SwiftUI/Components/Pond/` (existing)
-- App hosts define app-specific clients in the app target using the same template (see `EventsClient` doc comment).
+- App hosts define app-specific clients in the app target using the same template (see [EVENTS_CLIENT.md](../EVENTS_CLIENT.md) and `EventsClient.swift` doc comment).
 
 ### Struct client template
 
@@ -74,6 +74,10 @@ extension DependencyValues {
 
 When `live` reads or writes through `Pond` (or similar), use a small dedicated file in the client folder (e.g. `SessionCounterPondStorage.swift`, T-170). Do **not** add `extension Pond` on `*+Live.swift`; enforced by `audit_module_placement.sh`.
 
+### `EventsClient` (pub/sub template)
+
+When many senders and subscribers share an event enum, use `EventsClient<Event>` (`send` + `receive` publisher) instead of a closure struct. The package registers **one** production key: `AppPhaseClient` = `EventsClient<AppPhase>` (`appPhase`). SSOT: [EVENTS_CLIENT.md](../EVENTS_CLIENT.md). Generic behavior: `EventsClientTests`; production key: `AppPhaseClientTests`.
+
 ### Protocol client (exceptional)
 
 Protocol-based dependency clients are not used in Xcore production keys (`AddressSearchClient` converged to struct — T-107).
@@ -92,5 +96,6 @@ Protocol-based dependency clients are not used in Xcore production keys (`Addres
 - Live placement is enforced by `audit_dependency_layout.sh` against [DEPENDENCY_LAYOUT.md](../DEPENDENCY_LAYOUT.md): subfolder `*+Live.swift`, four root inline-`live` clients (`ROOT_INLINE_LIVE`), and host-wired `AppMonitoring` / `AppStatus` (`HOST_WIRED`, T-174–T-177).
 - Per-key live categories: [DEPENDENCY_REGISTRY.md](../DEPENDENCY_REGISTRY.md) § Live wiring (`audit_dependency_registry.sh`, T-179).
 - Client shape / host-wired count: `audit_dependency_client_shapes.sh` + [ENTROPY_INVENTORY.md](../ENTROPY_INVENTORY.md) (T-178).
+- Event hub + per-key tests: [EVENTS_CLIENT.md](../EVENTS_CLIENT.md), [DEPENDENCY_CLIENT_TESTS.md](../DEPENDENCY_CLIENT_TESTS.md) (`audit_dependency_client_tests.sh`, T-198+).
 - Agent entry points: [GOVERNANCE_SUMMARY.md](../GOVERNANCE_SUMMARY.md), root `AGENTS.md` (T-181–T-182).
 - New clients that copy this template pass CI without additional checklist steps.

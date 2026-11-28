@@ -174,6 +174,16 @@ if ! rg -q 'DEPENDENCY_REGISTRY' "$ADR0002"; then
   exit 1
 fi
 
+if ! rg -q 'EVENTS_CLIENT' "$ADR0002"; then
+  echo "ADR 0002 must link EVENTS_CLIENT.md (T-211)"
+  exit 1
+fi
+
+if ! rg -q 'DEPENDENCY_CLIENT_TESTS' "$ADR0002"; then
+  echo "ADR 0002 must link DEPENDENCY_CLIENT_TESTS.md (T-211)"
+  exit 1
+fi
+
 for needle in 'SPACING_SCALE.md' 'TEST_CI_POLICY' '0005-metadata-and-theme-globals' 'GOVERNANCE_METRICS.md'; do
   if ! rg -q "$needle" "$AGENTS"; then
     echo "AGENTS.md must reference $needle (layout spacing SSOT; T-145)"
