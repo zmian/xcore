@@ -4,6 +4,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 POLICY="$ROOT/docs/architecture/TEST_CI_POLICY.md"
+ENTROPY="$ROOT/docs/architecture/ENTROPY_INVENTORY.md"
 LIVE_ADDRESS_TESTS="$ROOT/Tests/XcoreTests/Clients/LiveAddressSearchClientTests.swift"
 
 live_runtime="$(
@@ -129,5 +130,12 @@ while IFS= read -r suite_file; do
     exit 1
   fi
 done < <(rg -l '@Suite\(\.serialized\)' "$ROOT/Tests" --glob '*.swift' 2>/dev/null | sort)
+
+if rg -q 'formatted_relative_until_era' "$POLICY"; then
+  if ! rg -q 'formatted_relative_until_era' "$ENTROPY"; then
+    echo "ENTROPY_INVENTORY.md must document DateTests CI skips when listed in TEST_CI_POLICY (T-195)"
+    exit 1
+  fi
+fi
 
 echo "CI test policy audit passed ($doc_compile compile-excluded, $doc_runtime runtime skips, $doc_serialized serialized suites, Theme reset documented)."

@@ -951,6 +951,10 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Docs:** `AGENTS.md` (5 runtime skips), `ENTROPY_INVENTORY.md` DateTests row.
 - **Enforce:** `audit_registry_catalog.sh` AGENTS headline guard.
 
+### Round 172 — ENTROPY ↔ CI policy Date skip link (T-195)
+
+- **Enforce:** `audit_ci_test_policy.sh` requires ENTROPY row when policy lists `formatted_relative_until_era`.
+
 ### Round 150 — SessionCounterPondStorage tests (T-173)
 
 - **Test:** `SessionCounterPondStorageTests` on in-memory `Pond`.
