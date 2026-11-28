@@ -800,6 +800,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Document:** `ADDRESS_SEARCH_CLIENT` enforcement chain (shapes + CI compile exclusion).
 - **Enforce:** `audit_product_gates.sh` guards for resolved P-001.
+- **CI:** green `b04a418c` ([run 46172256271](https://github.com/zmian/xcore/actions/runs/46172256271)).
+
+### Round 146 — ADR 0008 + client shapes audit parity (T-169)
+
+- **ADR 0008:** gate SSOT enforcement sections (T-167–T-168).
+- **Enforce:** `audit_dependency_client_shapes` + `audit_registry_catalog` guards.
 
 ### Round 80 — Regex/MapKit LockIsolated capture (T-099)
 

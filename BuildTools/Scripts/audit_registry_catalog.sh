@@ -135,4 +135,10 @@ if ! rg -q 'T-161' "$ADR0005"; then
   exit 1
 fi
 
+ADR0008="$ROOT/docs/architecture/adr/0008-product-gates-index.md"
+if ! rg -q 'T-167' "$ADR0008"; then
+  echo "ADR 0008 must document gate SSOT enforcement audits (T-167–T-168)"
+  exit 1
+fi
+
 echo "Registry catalog inventory budgets passed (#warning $entropy_catalog, concurrency $concurrency_catalog, unchecked $unchecked_catalog)."

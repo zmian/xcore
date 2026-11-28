@@ -12,8 +12,9 @@ Some architectural cleanups need product confirmation (breaking API, test defaul
 
 1. **`PRODUCT_GATES.md`** is the canonical index of pending and recently resolved product gates (P-00x IDs).
 2. Each gate links to a **topic SSOT** (`ADDRESS_SEARCH_CLIENT.md`, `DATE_LEGACY_FORMAT.md`, `APP_PHASE_CLIENT.md`, …).
-3. **`audit_product_gates.sh`** enforces index ↔ SSOT parity in `make audit-architecture`.
-4. Closing a gate requires updating the index, the topic SSOT, and any allowlists (e.g. `audit_dependency_keys.sh` for P-003).
+3. **`audit_product_gates.sh`** enforces index ↔ SSOT parity and that each gate doc’s **Enforcement** section cites the audits that guard it (T-167–T-168).
+4. Topic SSOT docs: `ADDRESS_SEARCH_CLIENT.md` (P-001 resolved), `DATE_LEGACY_FORMAT.md` (P-002), `APP_PHASE_CLIENT.md` (P-003).
+5. Closing a gate requires updating the index, the topic SSOT, and any allowlists (e.g. `audit_dependency_keys.sh` for P-003).
 
 ## Consequences
 

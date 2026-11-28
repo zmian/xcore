@@ -64,6 +64,16 @@ if [[ ! -f "$ADDRESS_SEARCH_DOC" ]]; then
   exit 1
 fi
 
+if ! rg -q 'audit_dependency_client_shapes' "$ADDRESS_SEARCH_DOC"; then
+  echo "ADDRESS_SEARCH_CLIENT.md must reference audit_dependency_client_shapes.sh"
+  exit 1
+fi
+
+if ! rg -q 'P-001' "$ADDRESS_SEARCH_DOC"; then
+  echo "ADDRESS_SEARCH_CLIENT.md must document P-001"
+  exit 1
+fi
+
 if ! rg -q 'public struct AddressSearchClient: Sendable' "$DEPS/AddressSearch/Client/AddressSearchClient.swift"; then
   echo "AddressSearchClient must be a public struct client (ADR 0002)"
   exit 1

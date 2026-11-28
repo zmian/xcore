@@ -179,3 +179,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Independent 
 | T-166 | P-003 vs AppPhase `@unchecked` documentation |
 | T-167 | Product gate docs link enforcement audits |
 | T-168 | P-001 `ADDRESS_SEARCH_CLIENT` enforcement SSOT |
+| T-169 | ADR 0008 + dependency client shapes cross-audit |
