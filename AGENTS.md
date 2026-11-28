@@ -46,7 +46,10 @@ and uses `Xcore.xcworkspace` + the `Example` scheme. That is the supported path.
 Ongoing entropy reduction is tracked under `docs/architecture/` — start with
 `docs/architecture/GOVERNANCE_SUMMARY.md` and `docs/architecture/REGISTRY_CATALOG.md`.
 Registries: `DEPENDENCY_REGISTRY.md`, `COMPONENT_INDEX.md`, `SWIFTUI_COMPONENT_INDEX.md`.
-Before adding a `@Dependency` client, read `docs/architecture/adr/0002-dependency-client-template.md`.
+Before adding a `@Dependency` client, read `docs/architecture/adr/0002-dependency-client-template.md`,
+then place it per `docs/architecture/DEPENDENCY_LAYOUT.md` (subfolder `*+Live.swift`, root inline `live`,
+or host-wired `liveValue: .unimplemented` — see live wiring table in `DEPENDENCY_REGISTRY.md`;
+`audit_dependency_layout.sh`).
 Concurrency: no `nonisolated(unsafe)` in `Sources/Xcore`; associated keys use `AssociatedObjectKey` (`adr/0006-concurrency-and-associated-keys.md`). New `@unchecked Sendable` requires `UNCHECKED_SENDABLE_INVENTORY.md` (`adr/0007-unchecked-sendable-inventory.md`). Do not re-apply macOS-failed reductions listed in `UNCHECKED_SENDABLE_CI_EVIDENCE.md` (`adr/0009-unchecked-sendable-ci-holds.md`).
 Layout spacing: `SPACING_SCALE.md` (`Theme.init` defaults `.s5`/`.s3`; parallel CI resets in `TEST_CI_POLICY.md`; `adr/0005-metadata-and-theme-globals.md`).
 CI tests: `TEST_CI_POLICY.md` (runtime skips, `#if !CI` live suites, `@Suite(.serialized)` catalog; headline counts in `GOVERNANCE_METRICS.md`).

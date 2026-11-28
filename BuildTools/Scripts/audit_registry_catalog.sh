@@ -135,6 +135,16 @@ for needle in 'SPACING_SCALE.md' 'TEST_CI_POLICY' '0005-metadata-and-theme-globa
   fi
 done
 
+if ! rg -q 'DEPENDENCY_LAYOUT' "$AGENTS"; then
+  echo "AGENTS.md must reference DEPENDENCY_LAYOUT.md (dependency live placement; T-182)"
+  exit 1
+fi
+
+if ! rg -q 'audit_dependency_layout' "$AGENTS"; then
+  echo "AGENTS.md must reference audit_dependency_layout.sh (T-182)"
+  exit 1
+fi
+
 if ! rg -q '@Suite\(\.serialized\)' "$AGENTS"; then
   echo "AGENTS.md must reference @Suite(.serialized) (CI test policy; T-158)"
   exit 1

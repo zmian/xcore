@@ -872,6 +872,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Docs:** `REGISTRY_CATALOG.md`, `GOVERNANCE_SUMMARY` rules table, `ARCHITECTURE_MAP` DI row.
 - **Enforce:** `audit_registry_catalog.sh` guards summary + catalog copy.
+- **CI:** green `c21026c5` ([run 46186474148](https://github.com/zmian/xcore/actions/runs/46186474148)).
+
+### Round 159 — AGENTS dependency placement pointer (T-182)
+
+- **Docs:** `AGENTS.md` architecture § (`DEPENDENCY_LAYOUT`, live wiring, `audit_dependency_layout`).
+- **Enforce:** `audit_registry_catalog.sh` AGENTS guards.
 
 ### Round 150 — SessionCounterPondStorage tests (T-173)
 
