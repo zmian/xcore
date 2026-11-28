@@ -7,7 +7,7 @@ Headline budgets agents should not regress without updating source inventories a
 | --- | --- |
 | Architecture audit scripts | 33 |
 | `#if !CI` compile-excluded test suites | 1 |
-| Runtime CI test skips (`TestEnvironment.isCI`) | 4 |
+| Runtime CI test skips (`TestEnvironment.isCI`) | 5 |
 | Serialized Swift Testing suites (`@Suite(.serialized)`) | 4 |
 | Production dependency keys | 14 |
 | nonisolated(unsafe) in Sources/Xcore | 0 |

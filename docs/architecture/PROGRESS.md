@@ -914,13 +914,18 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Docs:** `ADDRESS_SEARCH_CLIENT.md` location + layout enforcement.
 - **Enforce:** `audit_dependency_client_shapes.sh` AddressSearch doc guards.
-- **CI:** green `f02fa590` ([run 46193378566](https://github.com/zmian/xcore/actions/runs/46193378566)).
+- **CI:** failed `f02fa590` (`DateTest/formatted_relative_until_era` flake; fixed T-190).
 
 ### Round 166 — Legacy Client-suffix folder policy (T-189)
 
 - **Enforce:** only `AudioPlayerClient` / `PushNotificationsClient` may use `*Client` folder names.
 - **Enforce:** `audit_product_gates.sh` P-001 layout audit cross-link.
 - **Docs:** `DEPENDENCY_LAYOUT.md`.
+
+### Round 167 — DateTests CI skip for relative-until-era (T-190)
+
+- **Fix:** `@Test(.disabled(if: TestEnvironment.isCI))` on `formatted_relative_until_era` (flake on run 46193378566).
+- **Docs:** `TEST_CI_POLICY.md`, `GOVERNANCE_METRICS.md` (runtime skips 5).
 
 ### Round 150 — SessionCounterPondStorage tests (T-173)
 

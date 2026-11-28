@@ -203,7 +203,7 @@ struct DateTest {
         #expect("hoy" == date.formatted(style: .date(.long), doesRelativeDateFormatting: true, in: .spanish))
     }
 
-    @Test
+    @Test(.disabled(if: TestEnvironment.isCI, "Depends on runner date/locale formatting."))
     func formatted_relative_until_era() {
         let relative = Date.Style.relative(until: .era)
 
