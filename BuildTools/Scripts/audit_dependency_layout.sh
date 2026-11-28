@@ -11,6 +11,7 @@ live_subfolders="$(find "$DEPS" -mindepth 1 -maxdepth 1 -type d | wc -l | tr -d 
 live_root="$(find "$DEPS" -maxdepth 1 -name '*Client.swift' ! -name 'EventsClient.swift' | wc -l | tr -d ' ')"
 doc_subfolders="$(rg -o 'Total subfolders: [0-9]+' "$LAYOUT" | head -1 | rg -o '[0-9]+' || true)"
 doc_root="$(rg -o 'Total production root clients: [0-9]+' "$LAYOUT" | head -1 | rg -o '[0-9]+' || true)"
+doc_variant_splits="$(rg -o 'Total clients using split variant files: [0-9]+' "$LAYOUT" | head -1 | rg -o '[0-9]+' || true)"
 
 if [[ -z "$doc_subfolders" || -z "$doc_root" ]]; then
   echo "Could not read totals from DEPENDENCY_LAYOUT.md"
@@ -39,6 +40,45 @@ fi
 
 if [[ "$live_root" != "$doc_root" ]]; then
   echo "Dependency layout root clients: $live_root on disk, doc says $doc_root"
+  exit 1
+fi
+
+if [[ -z "$doc_variant_splits" ]]; then
+  echo "Could not read split variant file total from DEPENDENCY_LAYOUT.md"
+  exit 1
+fi
+
+live_variant_splits=0
+while IFS= read -r variant_dir; do
+  [[ -z "$variant_dir" ]] && continue
+  if compgen -G "$variant_dir/*+Noop.swift" >/dev/null && compgen -G "$variant_dir/*+Unimplemented.swift" >/dev/null; then
+    live_variant_splits=$((live_variant_splits + 1))
+  fi
+done < <(find "$DEPS" -mindepth 1 -maxdepth 1 -type d)
+
+if [[ "$live_variant_splits" != "$doc_variant_splits" ]]; then
+  echo "Dependency variant split clients: $live_variant_splits on disk, doc says $doc_variant_splits"
+  exit 1
+fi
+
+VARIANT_SPLIT_CLIENTS=(
+  PushNotificationsClient
+)
+
+for folder in "${VARIANT_SPLIT_CLIENTS[@]}"; do
+  dir="$DEPS/$folder"
+  if [[ ! -d "$dir" ]]; then
+    echo "Missing variant-split client folder $dir"
+    exit 1
+  fi
+  if ! compgen -G "$dir/*+Noop.swift" >/dev/null || ! compgen -G "$dir/*+Unimplemented.swift" >/dev/null; then
+    echo "$folder must keep +Noop and +Unimplemented variant files (T-185)"
+    exit 1
+  fi
+done
+
+if ((${#VARIANT_SPLIT_CLIENTS[@]} != doc_variant_splits)); then
+  echo "VARIANT_SPLIT_CLIENTS (${#VARIANT_SPLIT_CLIENTS[@]}) must match DEPENDENCY_LAYOUT total $doc_variant_splits"
   exit 1
 fi
 

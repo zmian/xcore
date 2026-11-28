@@ -30,6 +30,12 @@ Small, single-file clients live next to `EventsClient.swift`. They define `stati
 | `PasteboardClient.swift` | `pasteboard` |
 | `QRCodeClient.swift` | `qrCode` |
 
+## Optional per-variant file split
+
+**Total clients using split variant files: 1** (`audit_dependency_layout.sh`).
+
+`PushNotificationsClient/` keeps `live` in `+Live.swift` and additionally splits `noop` / `unimplemented` into `+Noop.swift` and `+Unimplemented.swift` (large surface). Do not add a second client folder with both `*+Noop.swift` and `*+Unimplemented.swift` without updating this total and `VARIANT_SPLIT_CLIENTS` in the audit script (T-185).
+
 ## Host-wired subfolders (no package `+Live`)
 
 These keys ship **unimplemented** `liveValue` defaults in Xcore; the host app (or Example) registers production behavior. Do not add `*+Live.swift` under these folders without updating this section and `audit_dependency_layout.sh` (`HOST_WIRED`, T-177).

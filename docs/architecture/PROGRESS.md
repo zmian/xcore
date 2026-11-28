@@ -890,6 +890,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Docs:** `AUDIT_INDEX` `audit_dependency_layout` row (+Live, `ROOT_INLINE_LIVE`, `HOST_WIRED`).
 - **Enforce:** `audit_registry_catalog.sh` index guard.
+- **CI:** green `c3e74d79` ([run 46189464957](https://github.com/zmian/xcore/actions/runs/46189464957)).
+
+### Round 162 — PushNotifications variant file split (T-185)
+
+- **Enforce:** `VARIANT_SPLIT_CLIENTS` + on-disk count of `+Noop`/`+Unimplemented` folders.
+- **Docs:** `DEPENDENCY_LAYOUT.md`, `ENTROPY_INVENTORY.md`.
 
 ### Round 150 — SessionCounterPondStorage tests (T-173)
 
