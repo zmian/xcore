@@ -982,6 +982,10 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Test:** `AudioPlayerClientTests` `play` injection; `audioPlayer` SSOT row.
 
+### Round 179 — PushNotificationsClient tests (T-202)
+
+- **Test:** `PushNotificationsClientTests`; all registry keys now have paths or Exempt.
+
 ### Round 150 — SessionCounterPondStorage tests (T-173)
 
 - **Test:** `SessionCounterPondStorageTests` on in-memory `Pond`.

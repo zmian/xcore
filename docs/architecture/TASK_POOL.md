@@ -214,3 +214,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Independent 
 | T-199 | `QRCodeClientTests`; clear `qrCode` backlog row |
 | T-200 | `ImageColorClientTests`; clear `imageColor` backlog row |
 | T-201 | `AudioPlayerClientTests`; clear `audioPlayer` backlog row |
+| T-202 | `PushNotificationsClientTests`; clear last client test backlog row |

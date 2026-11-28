@@ -17,7 +17,7 @@ Maps each production `DependencyValues` key in [DEPENDENCY_REGISTRY.md](./DEPEND
 | `openURL` | `Tests/XcoreTests/Clients/OpenURLClientTests.swift` | |
 | `pasteboard` | `Tests/XcoreTests/Clients/PasteboardClientTests.swift` | |
 | `pond` | `Tests/XcoreTests/PondTests.swift` | `DependencyValues.pond` via Pond component tests |
-| `pushNotifications` | — | **Backlog:** `UNUserNotificationCenter` live |
+| `pushNotifications` | `Tests/XcoreTests/Clients/PushNotificationsClientTests.swift` | UserNotifications-gated injection |
 | `qrCode` | `Tests/XcoreTests/Clients/QRCodeClientTests.swift` | UIKit-gated (`#if canImport(UIKit)`) |
 | `requestReview` | `Tests/XcoreTests/Clients/RequestReviewClientTests.swift` | |
 | `sessionCounter` | `Tests/XcoreTests/Clients/SessionCounterPondStorageTests.swift`; `Tests/XcoreTests/DependencyKeyDefaultsTests.swift` | Storage + inert `testValue` |
