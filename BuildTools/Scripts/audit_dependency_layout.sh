@@ -84,6 +84,34 @@ ROOT_INLINE_LIVE=(
   QRCodeClient
 )
 
+# Host-wired subfolders: live implementation belongs in the app target (T-177).
+HOST_WIRED=(
+  "AppMonitoring/AppMonitoring.swift:AppMonitoring = .unimplemented"
+  "AppStatus/AppStatusClient.swift:AppStatusClient = .unimplemented"
+)
+
+for entry in "${HOST_WIRED[@]}"; do
+  relative="${entry%%:*}"
+  live_pattern="${entry#*:}"
+  swift_path="$DEPS/$relative"
+  host_dir="$(dirname "$swift_path")"
+
+  if [[ ! -f "$swift_path" ]]; then
+    echo "Missing host-wired dependency client $swift_path"
+    exit 1
+  fi
+
+  if ! rg -q "static let liveValue: $live_pattern" "$swift_path"; then
+    echo "$swift_path must keep liveValue: $live_pattern (host-wired client)"
+    exit 1
+  fi
+
+  if compgen -G "$host_dir/*+Live.swift" >/dev/null; then
+    echo "Host-wired folder $(basename "$host_dir") must not define *+Live.swift in the package"
+    exit 1
+  fi
+done
+
 for client_name in "${ROOT_INLINE_LIVE[@]}"; do
   client_swift="$DEPS/${client_name}.swift"
   if [[ ! -f "$client_swift" ]]; then

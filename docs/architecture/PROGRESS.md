@@ -842,6 +842,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Enforce:** `ROOT_INLINE_LIVE` in `audit_dependency_layout.sh` (four root clients, no `+Live` split).
 - **Migrate:** `OpenURLClient.system` → `.live` (matches other root clients).
 - **Docs:** `DEPENDENCY_LAYOUT.md`, ADR 0002 placement note.
+- **CI:** green `3099a90e` ([run 46181900798](https://github.com/zmian/xcore/actions/runs/46181900798)) — T-174–T-176.
+
+### Round 154 — Host-wired dependency subfolders (T-177)
+
+- **Enforce:** `AppMonitoring` / `AppStatus` keep `liveValue: .unimplemented`; ban package `+Live` in those folders.
+- **Docs:** `DEPENDENCY_LAYOUT.md`, ADR 0002.
 
 ### Round 150 — SessionCounterPondStorage tests (T-173)
 

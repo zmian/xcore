@@ -45,6 +45,7 @@ Resolved (Round 13): removed stale Device macOS `#warning`s; `osName` / `family`
 | Struct + closures | Majority | `OpenURLClient`, `QRCodeClient` |
 | Protocol + conformers | 0 | — (resolved P-001 / T-107) |
 | Typealias over `EventsClient` | 1 | `AppPhaseClient` |
+| Host-wired (`liveValue: .unimplemented` in package) | 2 | `AppMonitoring`, `AppStatus` (T-177) |
 
 ## Enforcement coverage
 
