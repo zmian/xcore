@@ -31,6 +31,7 @@ Resolved (Round 13): removed stale Device macOS `#warning`s; `osName` / `family`
 | Storage | `Pond` vs future Shared | Pond until migration | See tracked debt below |
 | Session count in Pond | `SessionCounterPondStorage` (`sessionCount` key) | Same | `audit_module_placement.sh` |
 | Push notification variant files | `+Noop` / `+Unimplemented` split (only `PushNotificationsClient`) | Documented in `DEPENDENCY_LAYOUT.md` | `audit_dependency_layout.sh` (T-185) |
+| Date relative formatting on CI | `formatted_relative_until_era` / `until_month` | `@Test(.disabled(if: TestEnvironment.isCI))` | `TEST_CI_POLICY.md`, `audit_ci_test_policy.sh` (T-190–T-191) |
 
 ## Tracked product debt (no `#warning`)
 

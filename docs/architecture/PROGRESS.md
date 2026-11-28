@@ -944,6 +944,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Docs:** `GOVERNANCE_SUMMARY.md`, `ARCHITECTURE_MAP.md`.
 - **Enforce:** `audit_registry_catalog.sh` runtime skip parity.
+- **CI:** green `8b7137e9` ([run 46197710210](https://github.com/zmian/xcore/actions/runs/46197710210)).
+
+### Round 171 — AGENTS + ENTROPY CI test flake SSOT (T-194)
+
+- **Docs:** `AGENTS.md` (5 runtime skips), `ENTROPY_INVENTORY.md` DateTests row.
+- **Enforce:** `audit_registry_catalog.sh` AGENTS headline guard.
 
 ### Round 150 — SessionCounterPondStorage tests (T-173)
 

@@ -204,3 +204,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Independent 
 | T-191 | `audit_ci_test_policy` DateTests relative-format CI guards |
 | T-192 | `REGISTRY_CATALOG` runtime skip count sync (T-190) |
 | T-193 | Governance summary + architecture map CI skip headline sync |
+| T-194 | `AGENTS.md` runtime skip headline + ENTROPY DateTests CI row |
