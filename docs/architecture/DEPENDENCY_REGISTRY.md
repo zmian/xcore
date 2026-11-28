@@ -28,6 +28,19 @@ Authoritative list of dependency keys shipped in the **Xcore** package (app-defi
 - **Typealias client:** `appPhase` over `EventsClient` (ADR 0004).
 - **Template:** `EventsClient<Event>` — host apps register their own keys (documented in source).
 
+## Live wiring
+
+Folder vs root placement and where `live` is defined: [DEPENDENCY_LAYOUT.md](./DEPENDENCY_LAYOUT.md) (`audit_dependency_layout.sh`).
+
+| Key | Package `liveValue` | Layout category |
+| --- | --- | --- |
+| `appMonitoring` | `.unimplemented` | Host-wired (app registers analytics) |
+| `appStatus` | `.unimplemented` | Host-wired (app registers session/status) |
+| `appPhase` | `.live` | `EventsClient<AppPhase>` (see P-003 below) |
+| `addressSearch`, `audioPlayer`, `hapticFeedback`, `pushNotifications`, `requestReview`, `sessionCounter` | `.live` | Subfolder `*+Live.swift` (or `HapticFeedback+Live.swift`) |
+| `imageColor`, `openURL`, `pasteboard`, `qrCode` | `.live` | Root `*Client.swift` (inline `live`) |
+| `pond` | `.live` | `SwiftUI/Components/Pond/` (ADR 0003) |
+
 ## Key default exceptions
 
 | Key | `testValue` | `previewValue` | Notes |

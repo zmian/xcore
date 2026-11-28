@@ -854,6 +854,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Enforce:** `audit_dependency_client_shapes.sh` syncs host-wired count with `ENTROPY_INVENTORY` + `DEPENDENCY_LAYOUT` / `HOST_WIRED` cross-links.
 - **Docs:** `AUDIT_INDEX.md`, `ENTROPY_INVENTORY` enforcement table.
+- **CI:** green `a69a9c14` ([run 46183637802](https://github.com/zmian/xcore/actions/runs/46183637802)).
+
+### Round 156 — Dependency registry live wiring SSOT (T-179)
+
+- **Document:** `DEPENDENCY_REGISTRY.md` live wiring table (host-wired / +Live / root inline / pond).
+- **Enforce:** `audit_dependency_registry.sh` guards layout link and host-wired rows.
 
 ### Round 150 — SessionCounterPondStorage tests (T-173)
 

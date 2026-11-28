@@ -59,4 +59,21 @@ if ! rg -q 'SessionCounterPondStorage' "$REGISTRY"; then
   exit 1
 fi
 
+if ! rg -q 'DEPENDENCY_LAYOUT' "$REGISTRY"; then
+  echo "DEPENDENCY_REGISTRY.md must link DEPENDENCY_LAYOUT.md for live wiring (T-179)"
+  exit 1
+fi
+
+if ! rg -q 'Host-wired' "$REGISTRY"; then
+  echo "DEPENDENCY_REGISTRY.md must document host-wired keys (T-179)"
+  exit 1
+fi
+
+for key in appMonitoring appStatus; do
+  if ! rg -q "\`${key}\`.*\.unimplemented" "$REGISTRY"; then
+    echo "DEPENDENCY_REGISTRY live wiring table must mark \`${key}\` as .unimplemented host-wired"
+    exit 1
+  fi
+done
+
 echo "Dependency registry audit passed ($live_count production keys)."
