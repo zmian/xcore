@@ -13,7 +13,7 @@
 ## Single source of truth
 
 Production dependency keys: [DEPENDENCY_REGISTRY.md](./DEPENDENCY_REGISTRY.md) (14 keys; live wiring table + [DEPENDENCY_LAYOUT.md](./DEPENDENCY_LAYOUT.md) folder rules).  
-Per-key tests: [DEPENDENCY_CLIENT_TESTS.md](./DEPENDENCY_CLIENT_TESTS.md) (14 paths; `audit_dependency_client_tests.sh`). Event hub: [EVENTS_CLIENT.md](./EVENTS_CLIENT.md). Root inline clients: [ROOT_DEPENDENCY_CLIENTS.md](./ROOT_DEPENDENCY_CLIENTS.md).  
+Per-key tests: [DEPENDENCY_CLIENT_TESTS.md](./DEPENDENCY_CLIENT_TESTS.md) (14 paths; `audit_dependency_client_tests.sh`). Event hub: [EVENTS_CLIENT.md](./EVENTS_CLIENT.md). Root inline clients: [ROOT_DEPENDENCY_CLIENTS.md](./ROOT_DEPENDENCY_CLIENTS.md). Host-wired: [HOST_WIRED_DEPENDENCY_CLIENTS.md](./HOST_WIRED_DEPENDENCY_CLIENTS.md).  
 Product gates index: [PRODUCT_GATES.md](./PRODUCT_GATES.md) (P-002, P-003; P-001 resolved).  
 Domain components: [COMPONENT_INDEX.md](./COMPONENT_INDEX.md) (14 Swift), [SWIFTUI_COMPONENT_INDEX.md](./SWIFTUI_COMPONENT_INDEX.md) (21 SwiftUI), [COCOA_COMPONENT_INDEX.md](./COCOA_COMPONENT_INDEX.md) (3 Cocoa).  
 Extensions: [EXTENSIONS_INDEX.md](./EXTENSIONS_INDEX.md) (4 folders, 24 root files); [COCOA_EXTENSIONS_INDEX.md](./COCOA_EXTENSIONS_INDEX.md); [SWIFTUI_EXTENSIONS_INDEX.md](./SWIFTUI_EXTENSIONS_INDEX.md); [COCOA_SUPPORTING_INDEX.md](./COCOA_SUPPORTING_INDEX.md); [SWIFT_PROTOCOLS_INDEX.md](./SWIFT_PROTOCOLS_INDEX.md); [SWIFT_PROPERTY_WRAPPERS_INDEX.md](./SWIFT_PROPERTY_WRAPPERS_INDEX.md). CI tests: [TEST_CI_POLICY.md](./TEST_CI_POLICY.md) (5 runtime skips; headline counts in [GOVERNANCE_METRICS.md](./GOVERNANCE_METRICS.md)).

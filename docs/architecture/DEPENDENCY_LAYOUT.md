@@ -40,7 +40,7 @@ Small, single-file clients live next to `EventsClient.swift`. They define `stati
 
 ## Host-wired subfolders (no package `+Live`)
 
-These keys ship **unimplemented** `liveValue` defaults in Xcore; the host app (or Example) registers production behavior. Do not add `*+Live.swift` under these folders without updating this section and `audit_dependency_layout.sh` (`HOST_WIRED`, T-177).
+These keys ship **unimplemented** `liveValue` defaults in Xcore; the host app (or Example) registers production behavior. SSOT: [HOST_WIRED_DEPENDENCY_CLIENTS.md](./HOST_WIRED_DEPENDENCY_CLIENTS.md). Do not add `*+Live.swift` under these folders without updating that doc, this section, and `audit_dependency_layout.sh` (`HOST_WIRED`, T-177).
 
 | Folder | liveValue | Notes |
 | --- | --- | --- |

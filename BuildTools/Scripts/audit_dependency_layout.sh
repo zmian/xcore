@@ -208,9 +208,25 @@ HOST_WIRED=(
   "AppStatus/AppStatusClient.swift:AppStatusClient = .unimplemented"
 )
 
+HOST_WIRED_DOC="$ROOT/docs/architecture/HOST_WIRED_DEPENDENCY_CLIENTS.md"
+if [[ ! -f "$HOST_WIRED_DOC" ]]; then
+  echo "Missing docs/architecture/HOST_WIRED_DEPENDENCY_CLIENTS.md"
+  exit 1
+fi
+
+if ! rg -q 'audit_dependency_layout' "$HOST_WIRED_DOC"; then
+  echo "HOST_WIRED_DEPENDENCY_CLIENTS.md must reference audit_dependency_layout.sh"
+  exit 1
+fi
+
 for entry in "${HOST_WIRED[@]}"; do
   relative="${entry%%:*}"
   live_pattern="${entry#*:}"
+  key_folder="$(dirname "$relative")"
+  if ! rg -q "$key_folder" "$HOST_WIRED_DOC"; then
+    echo "HOST_WIRED_DEPENDENCY_CLIENTS.md must document $key_folder"
+    exit 1
+  fi
   swift_path="$DEPS/$relative"
   host_dir="$(dirname "$swift_path")"
 

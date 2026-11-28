@@ -105,6 +105,11 @@ if ! rg -q 'ROOT_DEPENDENCY_CLIENTS' "$CATALOG"; then
   exit 1
 fi
 
+if ! rg -q 'HOST_WIRED_DEPENDENCY_CLIENTS' "$CATALOG"; then
+  echo "REGISTRY_CATALOG.md must document HOST_WIRED_DEPENDENCY_CLIENTS.md (T-213)"
+  exit 1
+fi
+
 if ! rg -q 'audit_dependency_client_tests' "$ENTROPY"; then
   echo "ENTROPY_INVENTORY.md must list dependency client tests audit (T-206)"
   exit 1
