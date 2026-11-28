@@ -1,0 +1,20 @@
+# Session counter Pond storage
+
+SSOT for persisting `sessionCounter` through `Pond` without `extension Pond` on `*+Live.swift` (ADR 0002, T-170).
+
+| Artifact | Role |
+| --- | --- |
+| `SessionCounter/SessionCounterPondStorage.swift` | Canonical `sessionCount` Pond key + `increment` / `count` APIs |
+| `SessionCounter/SessionCounterClient+Live.swift` | Calls `SessionCounterPondStorage`; no `extension Pond` |
+| `Tests/.../SessionCounterPondStorageTests.swift` | Storage behavior ([DEPENDENCY_CLIENT_TESTS.md](./DEPENDENCY_CLIENT_TESTS.md)) |
+
+## Rules for new Pond-backed clients
+
+1. Add a dedicated `*PondStorage.swift` (or similarly named helper) in the client folder.
+2. Keep Pond key strings and read/write logic there — not in `+Live` via `extension Pond`.
+3. Enforced by `audit_module_placement.sh`.
+
+## Related
+
+- [DEPENDENCY_LAYOUT.md](./DEPENDENCY_LAYOUT.md) — `SessionCounter/` row
+- [adr/0002-dependency-client-template.md](./adr/0002-dependency-client-template.md)

@@ -64,6 +64,15 @@ for path in "${UNIMPLEMENTED_STYLE_PATHS[@]}"; do
   fi
 done
 
+POND_STORAGE_DOC="$ROOT/docs/architecture/SESSION_COUNTER_POND_STORAGE.md"
+if [[ ! -f "$POND_STORAGE_DOC" ]]; then
+  failures+=("Missing docs/architecture/SESSION_COUNTER_POND_STORAGE.md")
+elif ! rg -q 'SessionCounterPondStorage' "$POND_STORAGE_DOC"; then
+  failures+=("SESSION_COUNTER_POND_STORAGE.md must document SessionCounterPondStorage")
+elif ! rg -q 'audit_module_placement' "$POND_STORAGE_DOC"; then
+  failures+=("SESSION_COUNTER_POND_STORAGE.md must reference audit_module_placement.sh")
+fi
+
 SESSION_COUNTER_LIVE="$ROOT/Sources/Xcore/Swift/Dependencies/SessionCounter/SessionCounterClient+Live.swift"
 SESSION_COUNTER_STORAGE="$ROOT/Sources/Xcore/Swift/Dependencies/SessionCounter/SessionCounterPondStorage.swift"
 if [[ ! -f "$SESSION_COUNTER_STORAGE" ]]; then

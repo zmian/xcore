@@ -1055,11 +1055,16 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Docs:** `LEGACY_DEPENDENCY_FOLDER_SUFFIX.md`; registry layout hub rows.
 
+### Round 197 — Session counter Pond storage SSOT (T-220)
+
+- **Docs:** `SESSION_COUNTER_POND_STORAGE.md`; `audit_module_placement` doc guard.
+
 ### macOS CI (client test batch)
 
 - **CI:** green `f619f129` ([run 46200780707](https://github.com/zmian/xcore/actions/runs/46200780707)) — build, test, lint, **34** architecture audits (T-197–T-203).
 - **CI:** green `7d9a0e76` ([run 46201917627](https://github.com/zmian/xcore/actions/runs/46201917627)) — T-207–T-209.
 - **CI:** green `f22d0f4f` ([run 46202868386](https://github.com/zmian/xcore/actions/runs/46202868386)) — T-210–T-215 (`EventsClientTests`, layout SSOT docs, 34 audits).
+- **Pending:** green on `47b95ae7`+ (T-216–T-220; **35** audits).
 
 ### Round 150 — SessionCounterPondStorage tests (T-173)
 

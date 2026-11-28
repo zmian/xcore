@@ -6,7 +6,7 @@ Tasks are independent unless marked **blocked by**. Status: `ready` | `in-progre
 
 Dependency **live layout** enforcement is complete (**T-174–T-195**): subfolder `+Live`, root inline `live`, host-wired clients, PushNotifications variant split, AddressSearch `Client/` nesting, registry/catalog/AGENTS SSOT (`DEPENDENCY_LAYOUT.md`, `DEPENDENCY_REGISTRY.md` § Live wiring).
 
-Dependency **client test SSOT** is enforced (**T-198–T-208**): all **14** registry keys map to on-disk tests; `audit_dependency_client_tests.sh` bans **Backlog**, **Exempt**, and empty paths. Layout pattern docs (**T-209–T-215**): `EVENTS_CLIENT`, `ROOT_DEPENDENCY_CLIENTS`, `HOST_WIRED_DEPENDENCY_CLIENTS`, registry hub.
+Dependency **client test SSOT** is enforced (**T-198–T-208**): all **14** registry keys map to on-disk tests. **Pattern docs** (**T-209–T-220**): see `DEPENDENCY_REGISTRY.md` § layout sub-SSOT (events, root, host-wired, variant split, legacy suffix, Pond storage, supplemental tests).
 
 Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Independent code work is gated by **P-002–P-003** unless expanding audits/docs, `@unchecked` reduction, or module-boundary refactors.
 
@@ -234,3 +234,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Independent 
 | T-217 | `VARIANT_SPLIT_CLIENTS.md` + layout/registry guards |
 | T-218 | `AGENTS` supplemental + variant links; ENTROPY supplemental audit guard |
 | T-219 | `LEGACY_DEPENDENCY_FOLDER_SUFFIX.md` + layout/registry guards |
+| T-220 | `SESSION_COUNTER_POND_STORAGE.md` + module placement doc guard |
