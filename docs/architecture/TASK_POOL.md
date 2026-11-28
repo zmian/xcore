@@ -223,3 +223,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Independent 
 | T-206 | `REGISTRY_CATALOG` + `ENTROPY_INVENTORY` client-test rows |
 | T-207 | `AppMonitoringTests`; host-wired injection coverage |
 | T-208 | Ban **Exempt** and empty paths in client-test audit |
+| T-209 | `EVENTS_CLIENT.md` SSOT + catalog/shapes/registry guards |

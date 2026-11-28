@@ -95,6 +95,11 @@ if ! rg -q 'DEPENDENCY_CLIENT_TESTS' "$CATALOG"; then
   exit 1
 fi
 
+if ! rg -q 'EVENTS_CLIENT' "$CATALOG"; then
+  echo "REGISTRY_CATALOG.md must document EVENTS_CLIENT.md (T-209)"
+  exit 1
+fi
+
 if ! rg -q 'audit_dependency_client_tests' "$ENTROPY"; then
   echo "ENTROPY_INVENTORY.md must list dependency client tests audit (T-206)"
   exit 1

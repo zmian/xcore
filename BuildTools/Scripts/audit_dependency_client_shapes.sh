@@ -6,6 +6,7 @@ ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 INVENTORY="$ROOT/docs/architecture/ENTROPY_INVENTORY.md"
 DEPS="$ROOT/Sources/Xcore/Swift/Dependencies"
 ADDRESS_SEARCH_DOC="$ROOT/docs/architecture/ADDRESS_SEARCH_CLIENT.md"
+EVENTS_CLIENT_DOC="$ROOT/docs/architecture/EVENTS_CLIENT.md"
 ADDRESS_SEARCH_DIR="$DEPS/AddressSearch"
 
 expected_protocol=0
@@ -65,6 +66,21 @@ done < <(rg --no-heading 'typealias \w+Client = EventsClient' "$DEPS" --glob '*.
 
 if ! rg -q 'typealias AppPhaseClient = EventsClient' "$DEPS/AppPhase/AppPhaseClient.swift"; then
   echo "AppPhaseClient must remain the EventsClient typealias client"
+  exit 1
+fi
+
+if [[ ! -f "$EVENTS_CLIENT_DOC" ]]; then
+  echo "Missing docs/architecture/EVENTS_CLIENT.md"
+  exit 1
+fi
+
+if ! rg -q 'audit_dependency_client_shapes' "$EVENTS_CLIENT_DOC"; then
+  echo "EVENTS_CLIENT.md must reference audit_dependency_client_shapes.sh"
+  exit 1
+fi
+
+if ! rg -q 'AppPhaseClient' "$EVENTS_CLIENT_DOC"; then
+  echo "EVENTS_CLIENT.md must document AppPhaseClient as sole in-package typealias"
   exit 1
 fi
 

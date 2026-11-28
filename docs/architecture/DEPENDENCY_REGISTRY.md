@@ -29,7 +29,7 @@ Per-key behavioral tests (including backlog/exempt): [DEPENDENCY_CLIENT_TESTS.md
 ## Patterns
 
 - **Struct clients:** all production keys use closure struct shape (ADR 0002), including `addressSearch`.
-- **Typealias client:** `appPhase` over `EventsClient` (ADR 0004).
+- **Typealias client:** `appPhase` over `EventsClient` ([EVENTS_CLIENT.md](./EVENTS_CLIENT.md), ADR 0004).
 - **Template:** `EventsClient<Event>` — host apps register their own keys (documented in source).
 
 ## Live wiring
