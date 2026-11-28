@@ -115,8 +115,18 @@ if ! rg -q 'HOST_WIRED_DEPENDENCY_CLIENTS' "$CATALOG"; then
   exit 1
 fi
 
+if ! rg -q 'VARIANT_SPLIT_CLIENTS' "$CATALOG"; then
+  echo "REGISTRY_CATALOG.md must document VARIANT_SPLIT_CLIENTS.md (T-217)"
+  exit 1
+fi
+
 if ! rg -q 'audit_dependency_client_tests' "$ENTROPY"; then
   echo "ENTROPY_INVENTORY.md must list dependency client tests audit (T-206)"
+  exit 1
+fi
+
+if ! rg -q 'audit_dependency_supplemental_tests' "$ENTROPY"; then
+  echo "ENTROPY_INVENTORY.md must list supplemental dependency tests audit (T-216)"
   exit 1
 fi
 
