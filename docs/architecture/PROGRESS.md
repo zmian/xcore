@@ -1043,6 +1043,14 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Docs:** `DEPENDENCY_SUPPLEMENTAL_TESTS.md`; `audit_dependency_supplemental_tests.sh` (**35** audits).
 
+### Round 194 — Variant split client SSOT (T-217)
+
+- **Docs:** `VARIANT_SPLIT_CLIENTS.md` (PushNotifications only); registry layout table row.
+
+### Round 195 — Agent catalog sync (T-218)
+
+- **Docs:** `AGENTS` supplemental + variant links; `ENTROPY` / catalog audit guards.
+
 ### macOS CI (client test batch)
 
 - **CI:** green `f619f129` ([run 46200780707](https://github.com/zmian/xcore/actions/runs/46200780707)) — build, test, lint, **34** architecture audits (T-197–T-203).

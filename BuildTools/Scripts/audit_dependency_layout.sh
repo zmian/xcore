@@ -87,6 +87,25 @@ if ((${#VARIANT_SPLIT_CLIENTS[@]} != doc_variant_splits)); then
   exit 1
 fi
 
+VARIANT_SPLIT_DOC="$ROOT/docs/architecture/VARIANT_SPLIT_CLIENTS.md"
+if [[ ! -f "$VARIANT_SPLIT_DOC" ]]; then
+  echo "Missing docs/architecture/VARIANT_SPLIT_CLIENTS.md"
+  exit 1
+fi
+
+variant_doc_total="$(rg -o 'Total: [0-9]+' "$VARIANT_SPLIT_DOC" | head -1 | rg -o '[0-9]+' || true)"
+if [[ -z "$variant_doc_total" || "$variant_doc_total" != "$doc_variant_splits" ]]; then
+  echo "VARIANT_SPLIT_CLIENTS.md total $variant_doc_total must match DEPENDENCY_LAYOUT $doc_variant_splits"
+  exit 1
+fi
+
+for folder in "${VARIANT_SPLIT_CLIENTS[@]}"; do
+  if ! rg -q "$folder" "$VARIANT_SPLIT_DOC"; then
+    echo "VARIANT_SPLIT_CLIENTS.md must document $folder"
+    exit 1
+  fi
+done
+
 subfolder_rows="$(awk '/^## Subfolders/,/^## Root-level/' "$LAYOUT" | rg '^\| `[^`]+/` \|' | wc -l | tr -d ' ')"
 root_rows="$(awk '/^## Root-level/,/^## Templates/' "$LAYOUT" | rg '^\| `[^`]+` \|' | wc -l | tr -d ' ')"
 

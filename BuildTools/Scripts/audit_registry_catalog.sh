@@ -246,6 +246,16 @@ if ! rg -q 'HOST_WIRED_DEPENDENCY_CLIENTS' "$AGENTS"; then
   exit 1
 fi
 
+if ! rg -q 'DEPENDENCY_SUPPLEMENTAL_TESTS' "$AGENTS"; then
+  echo "AGENTS.md must reference DEPENDENCY_SUPPLEMENTAL_TESTS.md (T-218)"
+  exit 1
+fi
+
+if ! rg -q 'VARIANT_SPLIT_CLIENTS' "$AGENTS"; then
+  echo "AGENTS.md must reference VARIANT_SPLIT_CLIENTS.md (T-217)"
+  exit 1
+fi
+
 if ! rg -q '@Suite\(\.serialized\)' "$AGENTS"; then
   echo "AGENTS.md must reference @Suite(.serialized) (CI test policy; T-158)"
   exit 1

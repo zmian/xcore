@@ -34,6 +34,7 @@ Per-key behavioral tests: [DEPENDENCY_CLIENT_TESTS.md](./DEPENDENCY_CLIENT_TESTS
 | `EventsClient` template | [EVENTS_CLIENT.md](./EVENTS_CLIENT.md) |
 | Four root inline `live` files | [ROOT_DEPENDENCY_CLIENTS.md](./ROOT_DEPENDENCY_CLIENTS.md) |
 | Host `liveValue: .unimplemented` | [HOST_WIRED_DEPENDENCY_CLIENTS.md](./HOST_WIRED_DEPENDENCY_CLIENTS.md) |
+| `+Noop` / `+Unimplemented` file split | [VARIANT_SPLIT_CLIENTS.md](./VARIANT_SPLIT_CLIENTS.md) |
 
 ## Patterns
 

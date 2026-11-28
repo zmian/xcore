@@ -52,6 +52,7 @@ or host-wired `liveValue: .unimplemented` — see live wiring table in `DEPENDEN
 `audit_dependency_layout.sh`). Event hub: `docs/architecture/EVENTS_CLIENT.md`. Root inline clients:
 `docs/architecture/ROOT_DEPENDENCY_CLIENTS.md`. Host-wired: `docs/architecture/HOST_WIRED_DEPENDENCY_CLIENTS.md`.
 Dependency test map: `docs/architecture/DEPENDENCY_CLIENT_TESTS.md` (`audit_dependency_client_tests.sh`).
+Supplemental tests: `docs/architecture/DEPENDENCY_SUPPLEMENTAL_TESTS.md`. Variant split: `docs/architecture/VARIANT_SPLIT_CLIENTS.md`.
 Concurrency: no `nonisolated(unsafe)` in `Sources/Xcore`; associated keys use `AssociatedObjectKey` (`adr/0006-concurrency-and-associated-keys.md`). New `@unchecked Sendable` requires `UNCHECKED_SENDABLE_INVENTORY.md` (`adr/0007-unchecked-sendable-inventory.md`). Do not re-apply macOS-failed reductions listed in `UNCHECKED_SENDABLE_CI_EVIDENCE.md` (`adr/0009-unchecked-sendable-ci-holds.md`).
 Layout spacing: `SPACING_SCALE.md` (`Theme.init` defaults `.s5`/`.s3`; parallel CI resets in `TEST_CI_POLICY.md`; `adr/0005-metadata-and-theme-globals.md`).
 CI tests: `TEST_CI_POLICY.md` (5 runtime skips incl. Date relative formatting, `#if !CI` live suites, `@Suite(.serialized)` catalog; headline counts in `GOVERNANCE_METRICS.md`).

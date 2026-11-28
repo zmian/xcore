@@ -231,3 +231,5 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Independent 
 | T-214 | Registry layout sub-SSOT + `ARCHITECTURE_MAP` / `AGENTS` links |
 | T-215 | ADR 0002 + `GOVERNANCE_SUMMARY` root/host-wired rule rows |
 | T-216 | `DEPENDENCY_SUPPLEMENTAL_TESTS` + audit (**35** audits) |
+| T-217 | `VARIANT_SPLIT_CLIENTS.md` + layout/registry guards |
+| T-218 | `AGENTS` supplemental + variant links; ENTROPY supplemental audit guard |

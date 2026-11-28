@@ -69,6 +69,11 @@ if ! rg -q 'HOST_WIRED_DEPENDENCY_CLIENTS' "$REGISTRY"; then
   exit 1
 fi
 
+if ! rg -q 'VARIANT_SPLIT_CLIENTS' "$REGISTRY"; then
+  echo "DEPENDENCY_REGISTRY.md must link VARIANT_SPLIT_CLIENTS.md (T-217)"
+  exit 1
+fi
+
 if ! rg -q 'DEPENDENCY_LAYOUT' "$REGISTRY"; then
   echo "DEPENDENCY_REGISTRY.md must link DEPENDENCY_LAYOUT.md for live wiring (T-179)"
   exit 1
