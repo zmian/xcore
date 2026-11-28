@@ -21,6 +21,7 @@ Extensions: [EXTENSIONS_INDEX.md](./EXTENSIONS_INDEX.md) (4 folders, 24 root fil
 
 | Rule | ADR |
 | --- | --- |
+| Dependency live layout: subfolder `+Live`, root inline `live`, host-wired `liveValue: .unimplemented` | 0002 + `audit_dependency_layout.sh` + `DEPENDENCY_REGISTRY.md` § Live wiring |
 | Dependency keys: `live` + `test` + `preview` when `noop` exists | 0001, 0002 |
 | Keys live under `Swift/Dependencies/` (except `Pond`) | 0003 |
 | `reportIssue` for unimplemented; no `IssueReporting` | 0003 |

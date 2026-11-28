@@ -866,6 +866,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Enforce:** bidirectional `DEPENDENCY_REGISTRY` / `DEPENDENCY_LAYOUT` links in `audit_dependency_layout.sh`.
 - **Docs:** `GOVERNANCE_SUMMARY.md`, layout header anchor to registry live wiring.
+- **CI:** green `ff4de7db` ([run 46185360651](https://github.com/zmian/xcore/actions/runs/46185360651)).
+
+### Round 158 — Governance catalog live layout SSOT (T-181)
+
+- **Docs:** `REGISTRY_CATALOG.md`, `GOVERNANCE_SUMMARY` rules table, `ARCHITECTURE_MAP` DI row.
+- **Enforce:** `audit_registry_catalog.sh` guards summary + catalog copy.
 
 ### Round 150 — SessionCounterPondStorage tests (T-173)
 

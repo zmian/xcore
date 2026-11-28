@@ -191,3 +191,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Independent 
 | T-178 | `audit_dependency_client_shapes` host-wired count + layout cross-links |
 | T-179 | `DEPENDENCY_REGISTRY` live wiring table + registry audit guards |
 | T-180 | Registry ↔ layout live wiring doc + audit cross-links |
+| T-181 | Governance catalog + summary dependency live layout SSOT |

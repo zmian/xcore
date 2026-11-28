@@ -74,6 +74,21 @@ if ! rg -q 'audit_governance_metrics' "$SUMMARY"; then
   exit 1
 fi
 
+if ! rg -q 'audit_dependency_layout' "$SUMMARY"; then
+  echo "GOVERNANCE_SUMMARY.md must reference audit_dependency_layout.sh (dependency live layout)"
+  exit 1
+fi
+
+if ! rg -q 'live wiring|Live wiring' "$SUMMARY"; then
+  echo "GOVERNANCE_SUMMARY.md must mention dependency live wiring SSOT (T-181)"
+  exit 1
+fi
+
+if ! rg -q 'live wiring|host-wired|\+Live' "$CATALOG"; then
+  echo "REGISTRY_CATALOG.md must document dependency live wiring on registry/layout rows (T-181)"
+  exit 1
+fi
+
 if ! rg -q 'serialized suites' "$CATALOG"; then
   echo "REGISTRY_CATALOG.md must document serialized suites on TEST_CI_POLICY row"
   exit 1
