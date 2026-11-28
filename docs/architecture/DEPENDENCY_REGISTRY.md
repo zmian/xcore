@@ -37,7 +37,8 @@ Folder vs root placement and where `live` is defined: [DEPENDENCY_LAYOUT.md](./D
 | `appMonitoring` | `.unimplemented` | Host-wired (app registers analytics) |
 | `appStatus` | `.unimplemented` | Host-wired (app registers session/status) |
 | `appPhase` | `.live` | `EventsClient<AppPhase>` (see P-003 below) |
-| `addressSearch`, `audioPlayer`, `hapticFeedback`, `pushNotifications`, `requestReview`, `sessionCounter` | `.live` | Subfolder `*+Live.swift` (or `HapticFeedback+Live.swift`) |
+| `addressSearch`, `audioPlayer`, `hapticFeedback`, `requestReview`, `sessionCounter` | `.live` | Subfolder `*+Live.swift` (or `HapticFeedback+Live.swift`) |
+| `pushNotifications` | `.live` | Subfolder `*+Live.swift` + optional `+Noop` / `+Unimplemented` split ([DEPENDENCY_LAYOUT](./DEPENDENCY_LAYOUT.md), T-185) |
 | `imageColor`, `openURL`, `pasteboard`, `qrCode` | `.live` | Root `*Client.swift` (inline `live`) |
 | `pond` | `.live` | `SwiftUI/Components/Pond/` (ADR 0003) |
 

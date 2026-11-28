@@ -76,4 +76,9 @@ for key in appMonitoring appStatus; do
   fi
 done
 
+if ! rg -q 'pushNotifications.*\+Noop|VARIANT_SPLIT|T-185' "$REGISTRY"; then
+  echo "DEPENDENCY_REGISTRY live wiring must document pushNotifications variant split (T-186)"
+  exit 1
+fi
+
 echo "Dependency registry audit passed ($live_count production keys)."

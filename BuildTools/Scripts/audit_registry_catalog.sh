@@ -188,4 +188,9 @@ if ! rg -q 'HOST_WIRED|ROOT_INLINE_LIVE' "$INDEX"; then
   exit 1
 fi
 
+if ! rg -q 'VARIANT_SPLIT' "$INDEX"; then
+  echo "AUDIT_INDEX.md must document VARIANT_SPLIT_CLIENTS (T-186)"
+  exit 1
+fi
+
 echo "Registry catalog inventory budgets passed (#warning $entropy_catalog, concurrency $concurrency_catalog, unchecked $unchecked_catalog)."

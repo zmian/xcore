@@ -896,6 +896,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Enforce:** `VARIANT_SPLIT_CLIENTS` + on-disk count of `+Noop`/`+Unimplemented` folders.
 - **Docs:** `DEPENDENCY_LAYOUT.md`, `ENTROPY_INVENTORY.md`.
+- **CI:** green `b8f036c2` ([run 46190584612](https://github.com/zmian/xcore/actions/runs/46190584612)).
+
+### Round 163 — Variant split SSOT cross-links (T-186)
+
+- **Docs:** `DEPENDENCY_REGISTRY` live wiring row, ADR 0002, `AUDIT_INDEX`.
+- **Enforce:** `audit_dependency_registry.sh` pushNotifications variant guard.
 
 ### Round 150 — SessionCounterPondStorage tests (T-173)
 

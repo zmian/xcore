@@ -196,3 +196,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Independent 
 | T-183 | ADR 0002 consequences live-layout audit chain |
 | T-184 | `AUDIT_INDEX` dependency layout enforcement description |
 | T-185 | PushNotifications per-variant file split policy + audit |
+| T-186 | Registry + ADR 0002 + AUDIT_INDEX variant-split cross-links |
