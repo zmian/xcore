@@ -209,3 +209,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Independent 
 | T-194 | `AGENTS.md` runtime skip headline + ENTROPY DateTests CI row |
 | T-195 | `audit_ci_test_policy` ENTROPY Date CI skip cross-link |
 | T-196 | Task pool + PROGRESS dependency layout milestone note |
+| T-197 | `RequestReviewClientTests` (T-174 layout) |

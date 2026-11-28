@@ -961,6 +961,10 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Docs:** `TASK_POOL.md` Ready + `PROGRESS.md` next-work pointer (T-174–T-195 complete).
 
+### Round 174 — RequestReviewClient tests (T-197)
+
+- **Test:** `RequestReviewClientTests` dependency override (post `+Live` split).
+
 ### Round 150 — SessionCounterPondStorage tests (T-173)
 
 - **Test:** `SessionCounterPondStorageTests` on in-memory `Pond`.
