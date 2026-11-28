@@ -188,3 +188,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Independent 
 | T-175 | `audit_dependency_layout` +Live split loop (all subfolder clients) |
 | T-176 | Root-level dependency clients inline-`live` policy + audit |
 | T-177 | Host-wired subfolder clients (`AppMonitoring`, `AppStatus`) policy + audit |
+| T-178 | `audit_dependency_client_shapes` host-wired count + layout cross-links |

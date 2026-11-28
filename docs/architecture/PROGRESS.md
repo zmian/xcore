@@ -847,7 +847,13 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 ### Round 154 — Host-wired dependency subfolders (T-177)
 
 - **Enforce:** `AppMonitoring` / `AppStatus` keep `liveValue: .unimplemented`; ban package `+Live` in those folders.
-- **Docs:** `DEPENDENCY_LAYOUT.md`, ADR 0002.
+- **Docs:** `DEPENDENCY_LAYOUT.md`, ADR 0002, `ENTROPY_INVENTORY.md`.
+- **CI:** green `f42dfebb` ([run 46182722704](https://github.com/zmian/xcore/actions/runs/46182722704)).
+
+### Round 155 — Host-wired shape audit parity (T-178)
+
+- **Enforce:** `audit_dependency_client_shapes.sh` syncs host-wired count with `ENTROPY_INVENTORY` + `DEPENDENCY_LAYOUT` / `HOST_WIRED` cross-links.
+- **Docs:** `AUDIT_INDEX.md`, `ENTROPY_INVENTORY` enforcement table.
 
 ### Round 150 — SessionCounterPondStorage tests (T-173)
 

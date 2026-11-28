@@ -10,6 +10,7 @@ ADDRESS_SEARCH_DIR="$DEPS/AddressSearch"
 
 expected_protocol=0
 expected_typealias=1
+expected_host_wired=2
 
 doc_protocol="$(
   awk -F'|' '/^\| Protocol \+ conformers \|/ { gsub(/^ +| +$/, "", $3); print $3; exit }' "$INVENTORY"
@@ -17,8 +18,11 @@ doc_protocol="$(
 doc_typealias="$(
   awk -F'|' '/^\| Typealias over `EventsClient` \|/ { gsub(/^ +| +$/, "", $3); print $3; exit }' "$INVENTORY"
 )"
+doc_host_wired="$(
+  awk -F'|' '/Host-wired/ { gsub(/^ +| +$/, "", $3); print $3; exit }' "$INVENTORY"
+)"
 
-if [[ -z "$doc_protocol" || -z "$doc_typealias" ]]; then
+if [[ -z "$doc_protocol" || -z "$doc_typealias" || -z "$doc_host_wired" ]]; then
   echo "Could not read dependency client shape counts from ENTROPY_INVENTORY.md"
   exit 1
 fi
@@ -30,6 +34,11 @@ fi
 
 [[ "$doc_typealias" == "$expected_typealias" ]] || {
   echo "ENTROPY_INVENTORY EventsClient typealias count must be $expected_typealias (got $doc_typealias)"
+  exit 1
+}
+
+[[ "$doc_host_wired" == "$expected_host_wired" ]] || {
+  echo "ENTROPY_INVENTORY host-wired client count must be $expected_host_wired (got $doc_host_wired)"
   exit 1
 }
 
@@ -84,4 +93,27 @@ if rg -q '(class|struct) \w+: AddressSearchClient' "$ADDRESS_SEARCH_DIR" --glob 
   exit 1
 fi
 
-echo "Dependency client shapes audit passed (protocol $live_protocol, EventsClient typealias $live_typealias, AddressSearchClient struct)."
+live_host_wired=0
+for relative in AppMonitoring/AppMonitoring.swift AppStatus/AppStatusClient.swift; do
+  if rg -q 'static let liveValue:.*= \.unimplemented' "$DEPS/$relative"; then
+    live_host_wired=$((live_host_wired + 1))
+  fi
+done
+
+[[ "$live_host_wired" == "$expected_host_wired" ]] || {
+  echo "Expected $expected_host_wired host-wired dependency client(s); found $live_host_wired"
+  exit 1
+}
+
+LAYOUT="$ROOT/docs/architecture/DEPENDENCY_LAYOUT.md"
+if ! rg -q 'Host-wired' "$LAYOUT"; then
+  echo "DEPENDENCY_LAYOUT.md must document host-wired clients (T-177)"
+  exit 1
+fi
+
+if ! rg -q 'HOST_WIRED' "$ROOT/BuildTools/Scripts/audit_dependency_layout.sh"; then
+  echo "audit_dependency_layout.sh must enforce HOST_WIRED (T-177)"
+  exit 1
+fi
+
+echo "Dependency client shapes audit passed (protocol $live_protocol, EventsClient typealias $live_typealias, host-wired $live_host_wired, AddressSearchClient struct)."
