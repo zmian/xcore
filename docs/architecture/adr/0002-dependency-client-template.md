@@ -88,4 +88,8 @@ Protocol-based dependency clients are not used in Xcore production keys (`Addres
 ## Consequences
 
 - Audits in `audit_dependency_keys.sh` enforce `testValue` and, when `noop`/`empty` exists nearby, `previewValue`.
+- Live placement is enforced by `audit_dependency_layout.sh` against [DEPENDENCY_LAYOUT.md](../DEPENDENCY_LAYOUT.md): subfolder `*+Live.swift`, four root inline-`live` clients (`ROOT_INLINE_LIVE`), and host-wired `AppMonitoring` / `AppStatus` (`HOST_WIRED`, T-174–T-177).
+- Per-key live categories: [DEPENDENCY_REGISTRY.md](../DEPENDENCY_REGISTRY.md) § Live wiring (`audit_dependency_registry.sh`, T-179).
+- Client shape / host-wired count: `audit_dependency_client_shapes.sh` + [ENTROPY_INVENTORY.md](../ENTROPY_INVENTORY.md) (T-178).
+- Agent entry points: [GOVERNANCE_SUMMARY.md](../GOVERNANCE_SUMMARY.md), root `AGENTS.md` (T-181–T-182).
 - New clients that copy this template pass CI without additional checklist steps.

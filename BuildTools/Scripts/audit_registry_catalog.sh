@@ -128,6 +128,16 @@ if ! rg -q 'SessionCounterPondStorage' "$ADR0002"; then
   exit 1
 fi
 
+if ! rg -q 'audit_dependency_layout' "$ADR0002"; then
+  echo "ADR 0002 must reference audit_dependency_layout.sh (live placement; T-183)"
+  exit 1
+fi
+
+if ! rg -q 'DEPENDENCY_REGISTRY' "$ADR0002"; then
+  echo "ADR 0002 must link DEPENDENCY_REGISTRY live wiring (T-183)"
+  exit 1
+fi
+
 for needle in 'SPACING_SCALE.md' 'TEST_CI_POLICY' '0005-metadata-and-theme-globals' 'GOVERNANCE_METRICS.md'; do
   if ! rg -q "$needle" "$AGENTS"; then
     echo "AGENTS.md must reference $needle (layout spacing SSOT; T-145)"

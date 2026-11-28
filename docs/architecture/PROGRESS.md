@@ -878,6 +878,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Docs:** `AGENTS.md` architecture § (`DEPENDENCY_LAYOUT`, live wiring, `audit_dependency_layout`).
 - **Enforce:** `audit_registry_catalog.sh` AGENTS guards.
+- **CI:** green `b8f0299d` ([run 46187485968](https://github.com/zmian/xcore/actions/runs/46187485968)).
+
+### Round 160 — ADR 0002 live layout consequence chain (T-183)
+
+- **Docs:** ADR 0002 consequences link layout, registry, shapes, governance entry points.
+- **Enforce:** `audit_registry_catalog.sh` ADR 0002 guards.
 
 ### Round 150 — SessionCounterPondStorage tests (T-173)
 
