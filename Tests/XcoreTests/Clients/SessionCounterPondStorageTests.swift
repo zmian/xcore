@@ -10,7 +10,7 @@ import Testing
 struct SessionCounterPondStorageTests {
     @Test
     func countAndIncrementOnInMemoryPond() {
-        let pond = Pond.inMemory
+        let pond: any Pond = InMemoryPond()
         #expect(SessionCounterPondStorage.count(in: pond) == 0)
         SessionCounterPondStorage.increment(in: pond)
         #expect(SessionCounterPondStorage.count(in: pond) == 1)

@@ -831,6 +831,7 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Test:** `SessionCounterPondStorageTests` on in-memory `Pond`.
 - **Enforce:** `audit_module_placement.sh` requires test file.
+- **Fix:** use `InMemoryPond()` (CI; `Pond.inMemory` is `where Self == InMemoryPond`).
 
 ### Round 80 — Regex/MapKit LockIsolated capture (T-099)
 
