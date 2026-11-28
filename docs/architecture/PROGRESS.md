@@ -884,6 +884,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Docs:** ADR 0002 consequences link layout, registry, shapes, governance entry points.
 - **Enforce:** `audit_registry_catalog.sh` ADR 0002 guards.
+- **CI:** green `a09f0ff2` ([run 46188438458](https://github.com/zmian/xcore/actions/runs/46188438458)).
+
+### Round 161 — AUDIT_INDEX layout enforcement copy (T-184)
+
+- **Docs:** `AUDIT_INDEX` `audit_dependency_layout` row (+Live, `ROOT_INLINE_LIVE`, `HOST_WIRED`).
+- **Enforce:** `audit_registry_catalog.sh` index guard.
 
 ### Round 150 — SessionCounterPondStorage tests (T-173)
 

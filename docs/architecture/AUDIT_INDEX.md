@@ -19,7 +19,7 @@ Run from repo root: **`make audit-architecture`** (no Xcode). Wired in `.github/
 | `BuildTools/Scripts/audit_swiftui_component_index.sh` | `SWIFTUI_COMPONENT_INDEX.md` matches `SwiftUI/Components/` folders. |
 | `BuildTools/Scripts/audit_swiftui_extensions_index.sh` | `SWIFTUI_EXTENSIONS_INDEX.md` matches `SwiftUI/Extensions/` layout. |
 | `BuildTools/Scripts/audit_dependency_registry.sh` | `DEPENDENCY_REGISTRY.md` total, key paths, live wiring table + host-wired rows (T-179). |
-| `BuildTools/Scripts/audit_dependency_layout.sh` | `DEPENDENCY_LAYOUT.md` matches `Swift/Dependencies/` subfolders and root clients. |
+| `BuildTools/Scripts/audit_dependency_layout.sh` | `DEPENDENCY_LAYOUT.md` totals; subfolder `+Live` split; `ROOT_INLINE_LIVE`; `HOST_WIRED` (T-174–T-177). |
 | `BuildTools/Scripts/audit_dependency_keys.sh` | Every `DependencyKey` has `testValue`; `previewValue` when `noop`/`empty` exists (see ADR 0001–0002). |
 | `BuildTools/Scripts/audit_dependency_client_shapes.sh` | `ENTROPY_INVENTORY` client shapes: zero protocol clients; struct `AddressSearchClient`; one `EventsClient` typealias; **2** host-wired clients (`AppMonitoring`, `AppStatus`). |
 | `BuildTools/Scripts/audit_concurrency_inventory.sh` | `nonisolated(unsafe)` count matches `CONCURRENCY_INVENTORY.md`. |

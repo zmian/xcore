@@ -8,6 +8,7 @@ METRICS="$ROOT/docs/architecture/GOVERNANCE_METRICS.md"
 ENTROPY="$ROOT/docs/architecture/ENTROPY_INVENTORY.md"
 CONCURRENCY="$ROOT/docs/architecture/CONCURRENCY_INVENTORY.md"
 UNCHECKED="$ROOT/docs/architecture/UNCHECKED_SENDABLE_INVENTORY.md"
+INDEX="$ROOT/docs/architecture/AUDIT_INDEX.md"
 
 metric_value() {
   awk -F'|' -v lbl="$1" 'index($2, lbl) > 0 {gsub(/^ +| +$/, "", $3); print $3; exit}' "$METRICS"
@@ -179,6 +180,11 @@ fi
 ADR0008="$ROOT/docs/architecture/adr/0008-product-gates-index.md"
 if ! rg -q 'T-167' "$ADR0008"; then
   echo "ADR 0008 must document gate SSOT enforcement audits (T-167–T-168)"
+  exit 1
+fi
+
+if ! rg -q 'HOST_WIRED|ROOT_INLINE_LIVE' "$INDEX"; then
+  echo "AUDIT_INDEX.md must document dependency layout enforcement (+Live, root, host-wired; T-184)"
   exit 1
 fi
 

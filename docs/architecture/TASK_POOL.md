@@ -194,3 +194,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Independent 
 | T-181 | Governance catalog + summary dependency live layout SSOT |
 | T-182 | `AGENTS.md` dependency placement + registry-catalog audit |
 | T-183 | ADR 0002 consequences live-layout audit chain |
+| T-184 | `AUDIT_INDEX` dependency layout enforcement description |
