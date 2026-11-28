@@ -9,7 +9,7 @@ Canonical key list: [DEPENDENCY_REGISTRY.md](./DEPENDENCY_REGISTRY.md) (per-key 
 
 | Folder | Keys |
 | --- | --- |
-| `AddressSearch/` | `addressSearch` |
+| `AddressSearch/` | `addressSearch` (nested `Client/` folder — **only** allowed nested client package, T-187) |
 | `AppMonitoring/` | `appMonitoring` |
 | `AppPhase/` | `appPhase` |
 | `AppStatus/` | `appStatus` |

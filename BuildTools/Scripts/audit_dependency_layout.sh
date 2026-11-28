@@ -105,6 +105,28 @@ if [[ ! -f "$DEPS/SessionCounter/SessionCounterPondStorage.swift" ]]; then
   exit 1
 fi
 
+# AddressSearch is the sole nested Client/ layout (do not add more without updating doc + audit).
+nested_client_dirs=0
+while IFS= read -r domain_dir; do
+  [[ -z "$domain_dir" ]] && continue
+  if [[ -d "$domain_dir/Client" ]] && compgen -G "$domain_dir/Client/*Client.swift" >/dev/null; then
+    nested_client_dirs=$((nested_client_dirs + 1))
+    if [[ "$(basename "$domain_dir")" != "AddressSearch" ]]; then
+      echo "Only AddressSearch/ may use a nested Client/ folder (found $(basename "$domain_dir"))"
+      exit 1
+    fi
+    if [[ ! -f "$domain_dir/Client/AddressSearchClient+Live.swift" ]]; then
+      echo "AddressSearch/Client must include AddressSearchClient+Live.swift"
+      exit 1
+    fi
+  fi
+done < <(find "$DEPS" -mindepth 1 -maxdepth 1 -type d)
+
+if [[ "$nested_client_dirs" != 1 ]]; then
+  echo "Expected exactly one nested Client/ dependency folder (AddressSearch); found $nested_client_dirs"
+  exit 1
+fi
+
 # Subfolder struct clients with a dedicated live file (ADR 0002, T-174+).
 while IFS= read -r client_swift; do
   client_dir="$(dirname "$client_swift")"

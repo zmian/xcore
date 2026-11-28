@@ -902,6 +902,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Docs:** `DEPENDENCY_REGISTRY` live wiring row, ADR 0002, `AUDIT_INDEX`.
 - **Enforce:** `audit_dependency_registry.sh` pushNotifications variant guard.
+- **CI:** green `bf4f9621` ([run 46191595401](https://github.com/zmian/xcore/actions/runs/46191595401)).
+
+### Round 164 — AddressSearch nested Client folder (T-187)
+
+- **Enforce:** only `AddressSearch/Client/` may nest client sources; must keep `+Live`.
+- **Docs:** `DEPENDENCY_LAYOUT.md`, `ENTROPY_INVENTORY.md`.
 
 ### Round 150 — SessionCounterPondStorage tests (T-173)
 
