@@ -29,6 +29,7 @@ Resolved (Round 13): removed stale Device macOS `#warning`s; `osName` / `family`
 | Date formatting | Modern `FormatStyle` vs `Date.LegacyFormatStyle` | Modern APIs | P-002 (`DATE_LEGACY_FORMAT.md`) |
 | App phase dependency defaults | `testValue` / `previewValue` `.live` vs `.unimplemented` | Documented exception | P-003 (`APP_PHASE_CLIENT.md`; `@unchecked` on `AppPhase` is separate) |
 | Storage | `Pond` vs future Shared | Pond until migration | See tracked debt below |
+| Session count in Pond | `SessionCounterPondStorage` (`sessionCount` key) | Same | `audit_module_placement.sh` |
 
 ## Tracked product debt (no `#warning`)
 

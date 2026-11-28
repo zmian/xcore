@@ -45,11 +45,11 @@ private final class LiveSessionCounterClient: @unchecked Sendable {
     }
 
     public var count: Int {
-        pond.sessionCount
+        SessionCounterPondStorage.count(in: pond)
     }
 
     public func increment() {
-        pond.incrementSessionCount()
+        SessionCounterPondStorage.increment(in: pond)
         requestReviewIfNeeded()
     }
 
@@ -65,22 +65,5 @@ private final class LiveSessionCounterClient: @unchecked Sendable {
         }
 
         requestReview()
-    }
-}
-
-// MARK: - Pond
-
-extension Pond {
-    fileprivate var sessionCount: Int {
-        `get`(sessionCountKey, default: 0)
-    }
-
-    fileprivate func incrementSessionCount() {
-        let currentValue = sessionCount
-        try? set(sessionCountKey, value: currentValue + 1)
-    }
-
-    private var sessionCountKey: PondKey {
-        .userDefaults(#function)
     }
 }

@@ -806,6 +806,13 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **ADR 0008:** gate SSOT enforcement sections (T-167–T-168).
 - **Enforce:** `audit_dependency_client_shapes` + `audit_registry_catalog` guards.
+- **CI:** green `0575e62f` ([run 46173812332](https://github.com/zmian/xcore/actions/runs/46173812332)).
+
+### Round 147 — Session counter Pond storage SSOT (T-170)
+
+- **Migrate:** `SessionCounterPondStorage` (canonical `sessionCount` Pond key).
+- **Delete:** `Pond` extension from `SessionCounterClient+Live.swift`.
+- **Enforce:** `audit_module_placement.sh` + `ENTROPY_INVENTORY` row.
 
 ### Round 80 — Regex/MapKit LockIsolated capture (T-099)
 

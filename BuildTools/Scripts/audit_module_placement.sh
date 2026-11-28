@@ -64,6 +64,16 @@ for path in "${UNIMPLEMENTED_STYLE_PATHS[@]}"; do
   fi
 done
 
+SESSION_COUNTER_LIVE="$ROOT/Sources/Xcore/Swift/Dependencies/SessionCounter/SessionCounterClient+Live.swift"
+SESSION_COUNTER_STORAGE="$ROOT/Sources/Xcore/Swift/Dependencies/SessionCounter/SessionCounterPondStorage.swift"
+if [[ ! -f "$SESSION_COUNTER_STORAGE" ]]; then
+  failures+=("Missing SessionCounterPondStorage.swift (canonical session count Pond key)")
+elif ! rg -q 'SessionCounterPondStorage' "$SESSION_COUNTER_LIVE"; then
+  failures+=("SessionCounterClient+Live must delegate Pond storage to SessionCounterPondStorage")
+elif rg -q 'extension Pond' "$SESSION_COUNTER_LIVE"; then
+  failures+=("SessionCounterClient+Live must not extend Pond (use SessionCounterPondStorage)")
+fi
+
 if ((${#failures[@]} > 0)); then
   echo "Module placement audit failed:"
   printf '  - %s\n' "${failures[@]}"
