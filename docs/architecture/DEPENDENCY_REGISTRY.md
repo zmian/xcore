@@ -22,6 +22,10 @@ Authoritative list of dependency keys shipped in the **Xcore** package (app-defi
 | `requestReview` | `RequestReviewClient` | `Swift/Dependencies/RequestReview/` |
 | `sessionCounter` | `SessionCounterClient` | `Swift/Dependencies/SessionCounter/` (`SessionCounterPondStorage` for Pond key) |
 
+## Test coverage
+
+Per-key behavioral tests (including backlog/exempt): [DEPENDENCY_CLIENT_TESTS.md](./DEPENDENCY_CLIENT_TESTS.md) (`audit_dependency_client_tests.sh`).
+
 ## Patterns
 
 - **Struct clients:** all production keys use closure struct shape (ADR 0002), including `addressSearch`.

@@ -1,0 +1,29 @@
+# Dependency client test coverage (SSOT)
+
+Maps each production `DependencyValues` key in [DEPENDENCY_REGISTRY.md](./DEPENDENCY_REGISTRY.md) to behavioral tests.  
+`make audit-architecture` enforces row count and on-disk test paths (`audit_dependency_client_tests.sh`).
+
+**Total: 14** (must match dependency registry)
+
+| Key | Test file | Notes |
+| --- | --- | --- |
+| `addressSearch` | `Tests/XcoreTests/Clients/LiveAddressSearchClientTests.swift` | Live MapKit; `#if !CI` (see `TEST_CI_POLICY.md`) |
+| `appMonitoring` | — | **Exempt:** host-wired (`liveValue: .unimplemented`) |
+| `appPhase` | `Tests/XcoreTests/Clients/AppPhaseClientTests.swift` | `EventsClient<AppPhase>` (**P-003**) |
+| `appStatus` | `Tests/XcoreTests/Clients/AppStatus+SessionStateTests.swift` | Partial: `SessionState` shape only |
+| `audioPlayer` | — | **Backlog:** AVFoundation live client |
+| `hapticFeedback` | `Tests/XcoreTests/Clients/HapticFeedbackClientTests.swift` | |
+| `imageColor` | — | **Backlog:** UIKit image sampling |
+| `openURL` | `Tests/XcoreTests/Clients/OpenURLClientTests.swift` | |
+| `pasteboard` | `Tests/XcoreTests/Clients/PasteboardClientTests.swift` | |
+| `pond` | `Tests/XcoreTests/PondTests.swift` | `DependencyValues.pond` via Pond component tests |
+| `pushNotifications` | — | **Backlog:** `UNUserNotificationCenter` live |
+| `qrCode` | — | **Backlog:** CoreImage live |
+| `requestReview` | `Tests/XcoreTests/Clients/RequestReviewClientTests.swift` | |
+| `sessionCounter` | `Tests/XcoreTests/Clients/SessionCounterPondStorageTests.swift`; `Tests/XcoreTests/DependencyKeyDefaultsTests.swift` | Storage + inert `testValue` |
+
+## Adding coverage
+
+1. Add or extend a row here when introducing a dedicated client test file.
+2. Move a key off **Backlog** only when a committed test file path is listed.
+3. **Exempt** rows are allowed only for host-wired keys documented in [DEPENDENCY_LAYOUT.md](./DEPENDENCY_LAYOUT.md).

@@ -965,6 +965,11 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Test:** `RequestReviewClientTests` dependency override (post `+Live` split).
 
+### Round 175 — Dependency client test SSOT (T-198)
+
+- **Docs:** `DEPENDENCY_CLIENT_TESTS.md` (14 keys, backlog/exempt rows).
+- **Enforce:** `audit_dependency_client_tests.sh` (**34** audits); `DEPENDENCY_REGISTRY` link.
+
 ### Round 150 — SessionCounterPondStorage tests (T-173)
 
 - **Test:** `SessionCounterPondStorageTests` on in-memory `Pond`.
