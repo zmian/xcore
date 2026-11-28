@@ -84,8 +84,8 @@ extension OpenURLClient {
         }
     }
 
-    /// Returns the system variant of `OpenURLClient`.
-    public static var system: Self {
+    /// Returns the live variant of `OpenURLClient`.
+    public static var live: Self {
         .init { @MainActor urlDescriptor in
             let url = urlDescriptor.url
             let environment = EnvironmentValues()
@@ -99,7 +99,7 @@ extension OpenURLClient {
 
 extension DependencyValues {
     private enum OpenURLClientKey: DependencyKey {
-        static let liveValue: OpenURLClient = .system
+        static let liveValue: OpenURLClient = .live
         static let testValue: OpenURLClient = .unimplemented
         static let previewValue: OpenURLClient = .noop
     }

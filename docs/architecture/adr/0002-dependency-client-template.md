@@ -13,6 +13,7 @@ Xcore dependency clients should look identical across the module so agents and h
 ### Placement
 
 - Platform / service clients: `Sources/Xcore/Swift/Dependencies/<Name>/`
+- Small root clients (`OpenURLClient`, etc.): `Swift/Dependencies/<Client>.swift` with inline `live` (T-176)
 - UI-adjacent storage (`Pond`): `Sources/Xcore/SwiftUI/Components/Pond/` (existing)
 - App hosts define app-specific clients in the app target using the same template (see `EventsClient` doc comment).
 

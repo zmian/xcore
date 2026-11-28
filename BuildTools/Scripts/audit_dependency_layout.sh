@@ -76,4 +76,28 @@ while IFS= read -r client_swift; do
   fi
 done < <(find "$DEPS" -mindepth 2 -name '*Client.swift' ! -path '*/EventsClient.swift')
 
+# Root-level production clients keep `live` in the same file (small surface, T-176).
+ROOT_INLINE_LIVE=(
+  ImageColorClient
+  OpenURLClient
+  PasteboardClient
+  QRCodeClient
+)
+
+for client_name in "${ROOT_INLINE_LIVE[@]}"; do
+  client_swift="$DEPS/${client_name}.swift"
+  if [[ ! -f "$client_swift" ]]; then
+    echo "Missing root dependency client $client_swift (update DEPENDENCY_LAYOUT.md)"
+    exit 1
+  fi
+  if [[ -f "$DEPS/${client_name}+Live.swift" ]]; then
+    echo "Root client ${client_name} must use inline live, not +Live.swift"
+    exit 1
+  fi
+  if ! rg -q 'static var live' "$client_swift"; then
+    echo "${client_name}.swift must define static var live inline (root client layout)"
+    exit 1
+  fi
+done
+
 echo "Dependency layout audit passed ($live_subfolders subfolders, $live_root root clients)."

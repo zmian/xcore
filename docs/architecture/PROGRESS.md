@@ -837,6 +837,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Enforce:** `audit_dependency_layout.sh` walks subfolder `*Client.swift` files with a `+Live` peer (incl. `HapticFeedback+Live` naming); bans inline `static var live`.
 - **Docs:** ADR 0002 + task pool.
 
+### Round 153 — Root client inline-`live` policy (T-176)
+
+- **Enforce:** `ROOT_INLINE_LIVE` in `audit_dependency_layout.sh` (four root clients, no `+Live` split).
+- **Migrate:** `OpenURLClient.system` → `.live` (matches other root clients).
+- **Docs:** `DEPENDENCY_LAYOUT.md`, ADR 0002 placement note.
+
 ### Round 150 — SessionCounterPondStorage tests (T-173)
 
 - **Test:** `SessionCounterPondStorageTests` on in-memory `Pond`.
