@@ -978,6 +978,10 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Test:** `ImageColorClientTests` async injection; `imageColor` SSOT row.
 
+### Round 178 — AudioPlayerClient tests (T-201)
+
+- **Test:** `AudioPlayerClientTests` `play` injection; `audioPlayer` SSOT row.
+
 ### Round 150 — SessionCounterPondStorage tests (T-173)
 
 - **Test:** `SessionCounterPondStorageTests` on in-memory `Pond`.

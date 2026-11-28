@@ -11,7 +11,7 @@ Maps each production `DependencyValues` key in [DEPENDENCY_REGISTRY.md](./DEPEND
 | `appMonitoring` | — | **Exempt:** host-wired (`liveValue: .unimplemented`) |
 | `appPhase` | `Tests/XcoreTests/Clients/AppPhaseClientTests.swift` | `EventsClient<AppPhase>` (**P-003**) |
 | `appStatus` | `Tests/XcoreTests/Clients/AppStatus+SessionStateTests.swift` | Partial: `SessionState` shape only |
-| `audioPlayer` | — | **Backlog:** AVFoundation live client |
+| `audioPlayer` | `Tests/XcoreTests/Clients/AudioPlayerClientTests.swift` | Injected `play`; live in `+Live` |
 | `hapticFeedback` | `Tests/XcoreTests/Clients/HapticFeedbackClientTests.swift` | |
 | `imageColor` | `Tests/XcoreTests/Clients/ImageColorClientTests.swift` | Injected extract; live uses UIKit |
 | `openURL` | `Tests/XcoreTests/Clients/OpenURLClientTests.swift` | |
