@@ -921,6 +921,7 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Enforce:** only `AudioPlayerClient` / `PushNotificationsClient` may use `*Client` folder names.
 - **Enforce:** `audit_product_gates.sh` P-001 layout audit cross-link.
 - **Docs:** `DEPENDENCY_LAYOUT.md`.
+- **CI:** verified on `e19089a6` (run 46195673070; dedicated `7f349b79` run cancelled).
 
 ### Round 167 — DateTests CI skip for relative-until-era (T-190)
 
@@ -931,6 +932,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 ### Round 168 — CI policy DateTests guards (T-191)
 
 - **Enforce:** `audit_ci_test_policy.sh` requires CI disable on policy-listed Date relative tests.
+- **CI:** green `e19089a6` ([run 46195673070](https://github.com/zmian/xcore/actions/runs/46195673070)) — includes T-189 layout policy.
+
+### Round 169 — Registry catalog CI skip count (T-192)
+
+- **Docs:** `REGISTRY_CATALOG.md` (5 runtime skips).
+- **Enforce:** `audit_registry_catalog.sh` catalog row parity with `TEST_CI_POLICY`.
 
 ### Round 150 — SessionCounterPondStorage tests (T-173)
 

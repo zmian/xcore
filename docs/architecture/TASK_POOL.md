@@ -202,3 +202,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Independent 
 | T-189 | Legacy `*Client` dependency folder suffix allowlist + audit |
 | T-190 | CI skip `formatted_relative_until_era` + policy metrics sync |
 | T-191 | `audit_ci_test_policy` DateTests relative-format CI guards |
+| T-192 | `REGISTRY_CATALOG` runtime skip count sync (T-190) |
