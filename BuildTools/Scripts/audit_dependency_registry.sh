@@ -54,4 +54,9 @@ if [[ "$path_errors" -ne 0 ]]; then
   exit 1
 fi
 
+if ! rg -q 'SessionCounterPondStorage' "$REGISTRY"; then
+  echo "DEPENDENCY_REGISTRY.md must document SessionCounterPondStorage for sessionCounter (T-170)"
+  exit 1
+fi
+
 echo "Dependency registry audit passed ($live_count production keys)."

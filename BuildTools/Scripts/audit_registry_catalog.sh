@@ -107,6 +107,12 @@ for script in audit_layout_ssot audit_spacing_scale audit_theme_test_isolation; 
   fi
 done
 
+ADR0002="$ROOT/docs/architecture/adr/0002-dependency-client-template.md"
+if ! rg -q 'SessionCounterPondStorage' "$ADR0002"; then
+  echo "ADR 0002 must document live storage helper pattern (T-170)"
+  exit 1
+fi
+
 for needle in 'SPACING_SCALE.md' 'TEST_CI_POLICY' '0005-metadata-and-theme-globals' 'GOVERNANCE_METRICS.md'; do
   if ! rg -q "$needle" "$AGENTS"; then
     echo "AGENTS.md must reference $needle (layout spacing SSOT; T-145)"

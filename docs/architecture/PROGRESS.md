@@ -819,6 +819,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Document:** `DEPENDENCY_LAYOUT` + `DEPENDENCY_REGISTRY` Pond storage SSOT.
 - **Enforce:** `audit_dependency_layout.sh`.
+- **CI:** green `51d78498` ([run 46176163199](https://github.com/zmian/xcore/actions/runs/46176163199)).
+
+### Round 149 — ADR 0002 live storage helper pattern (T-172)
+
+- **ADR 0002:** Pond storage helpers; no `Pond` extensions in `*+Live.swift`.
+- **Enforce:** `audit_dependency_registry` + `audit_registry_catalog` guards.
 
 ### Round 80 — Regex/MapKit LockIsolated capture (T-099)
 

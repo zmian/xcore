@@ -62,6 +62,10 @@ extension DependencyValues {
 }
 ```
 
+### Live storage helpers (Pond / persistence)
+
+When `live` reads or writes through `Pond` (or similar), use a small dedicated file in the client folder (e.g. `SessionCounterPondStorage.swift`, T-170). Do **not** add `extension Pond` on `*+Live.swift`; enforced by `audit_module_placement.sh`.
+
 ### Protocol client (exceptional)
 
 Protocol-based dependency clients are not used in Xcore production keys (`AddressSearchClient` converged to struct — T-107).
