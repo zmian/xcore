@@ -938,6 +938,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Docs:** `REGISTRY_CATALOG.md` (5 runtime skips).
 - **Enforce:** `audit_registry_catalog.sh` catalog row parity with `TEST_CI_POLICY`.
+- **CI:** green `8f19bf31` ([run 46196773881](https://github.com/zmian/xcore/actions/runs/46196773881)).
+
+### Round 170 — CI skip headline SSOT (T-193)
+
+- **Docs:** `GOVERNANCE_SUMMARY.md`, `ARCHITECTURE_MAP.md`.
+- **Enforce:** `audit_registry_catalog.sh` runtime skip parity.
 
 ### Round 150 — SessionCounterPondStorage tests (T-173)
 

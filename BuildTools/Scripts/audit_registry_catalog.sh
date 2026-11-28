@@ -121,6 +121,16 @@ if ! rg -q "${policy_runtime} runtime skips" "$CATALOG"; then
   exit 1
 fi
 
+if ! rg -q "${policy_runtime} runtime skips" "$SUMMARY"; then
+  echo "GOVERNANCE_SUMMARY.md must document $policy_runtime runtime skips (T-193)"
+  exit 1
+fi
+
+if ! rg -q "${policy_runtime} runtime skips" "$ARCH_MAP"; then
+  echo "ARCHITECTURE_MAP.md CI test isolation row must cite $policy_runtime runtime skips (T-193)"
+  exit 1
+fi
+
 for script in audit_layout_ssot audit_spacing_scale audit_theme_test_isolation; do
   if ! rg -q "${script}" "$SUMMARY"; then
     echo "GOVERNANCE_SUMMARY.md must reference ${script}.sh (layout SSOT chain)"
