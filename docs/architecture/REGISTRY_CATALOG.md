@@ -11,6 +11,7 @@ Single entry point for architecture artifacts on [PR #153](https://github.com/zm
 | [ROOT_DEPENDENCY_CLIENTS.md](./ROOT_DEPENDENCY_CLIENTS.md) | Four root inline `live` clients; `OpenURLClient.live` naming (T-176) |
 | [HOST_WIRED_DEPENDENCY_CLIENTS.md](./HOST_WIRED_DEPENDENCY_CLIENTS.md) | `appMonitoring` / `appStatus`; package `liveValue: .unimplemented` (T-177) |
 | [DEPENDENCY_CLIENT_TESTS.md](./DEPENDENCY_CLIENT_TESTS.md) | 14 keys → test paths; zero Backlog/Exempt (`audit_dependency_client_tests.sh`) |
+| [DEPENDENCY_SUPPLEMENTAL_TESTS.md](./DEPENDENCY_SUPPLEMENTAL_TESTS.md) | Template / live / defaults tests outside registry rows |
 | [EVENTS_CLIENT.md](./EVENTS_CLIENT.md) | `EventsClient` template; sole in-package typealias `AppPhaseClient` |
 | [ADDRESS_SEARCH_CLIENT.md](./ADDRESS_SEARCH_CLIENT.md) | Address search struct client |
 | [APP_PHASE_CLIENT.md](./APP_PHASE_CLIENT.md) | App phase client test defaults (P-003) |
@@ -65,6 +66,6 @@ Single entry point for architecture artifacts on [PR #153](https://github.com/zm
 ## Commands
 
 ```bash
-make audit-architecture   # Linux-safe, 34 checks (includes audit index parity)
+make audit-architecture   # Linux-safe, 35 checks (includes audit index parity)
 make build && make test    # macOS / Xcode
 ```

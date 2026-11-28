@@ -57,6 +57,7 @@ Resolved (Round 13): removed stale Device macOS `#warning`s; `osName` / `family`
 | Dependency folder layout (+Live / root / host-wired) | `audit_dependency_layout.sh` (`DEPENDENCY_LAYOUT.md`) |
 | Dependency client shapes | `audit_dependency_client_shapes.sh` (P-001, host-wired count T-178) |
 | Dependency client tests | `audit_dependency_client_tests.sh` (`DEPENDENCY_CLIENT_TESTS.md`, T-198+) |
+| Supplemental dependency tests | `audit_dependency_supplemental_tests.sh` (`DEPENDENCY_SUPPLEMENTAL_TESTS.md`, T-216) |
 | Module placement / unimplemented copy | `audit_module_placement.sh` |
 | Layer import allowlists | `audit_layer_imports.sh` |
 | `nonisolated(unsafe)` count | `audit_concurrency_inventory.sh` |

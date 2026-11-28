@@ -22,6 +22,8 @@ Maps each production `DependencyValues` key in [DEPENDENCY_REGISTRY.md](./DEPEND
 | `requestReview` | `Tests/XcoreTests/Clients/RequestReviewClientTests.swift` | |
 | `sessionCounter` | `Tests/XcoreTests/Clients/SessionCounterPondStorageTests.swift`; `Tests/XcoreTests/DependencyKeyDefaultsTests.swift` | Storage + inert `testValue` |
 
+Supplemental dependency tests (template, live MapKit, etc.): [DEPENDENCY_SUPPLEMENTAL_TESTS.md](./DEPENDENCY_SUPPLEMENTAL_TESTS.md).
+
 ## Adding coverage
 
 1. Add or extend a row here when introducing a dedicated client test file.

@@ -16,6 +16,6 @@ ADR 0007 allows removing `@unchecked` when types can be made properly `Sendable`
 
 ## Consequences
 
-- Part of `make audit-architecture` (34 scripts).
+- Part of `make audit-architecture` (35 scripts).
 - `UNCHECKED_SENDABLE_ROADMAP.md` links CI holds; reduction queue defers to evidence for listed sites.
 - Preference order in ADR 0007 still applies; this ADR documents **proven** exceptions to naive application of (a)–(c).

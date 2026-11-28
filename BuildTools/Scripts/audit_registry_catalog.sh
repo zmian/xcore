@@ -95,6 +95,11 @@ if ! rg -q 'DEPENDENCY_CLIENT_TESTS' "$CATALOG"; then
   exit 1
 fi
 
+if ! rg -q 'DEPENDENCY_SUPPLEMENTAL_TESTS' "$CATALOG"; then
+  echo "REGISTRY_CATALOG.md must document DEPENDENCY_SUPPLEMENTAL_TESTS.md (T-216)"
+  exit 1
+fi
+
 if ! rg -q 'EVENTS_CLIENT' "$CATALOG"; then
   echo "REGISTRY_CATALOG.md must document EVENTS_CLIENT.md (T-209)"
   exit 1

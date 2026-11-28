@@ -1039,6 +1039,10 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Docs:** `GOVERNANCE_SUMMARY` root/host rows; ADR 0002 consequence links.
 
+### Round 193 — Supplemental dependency tests SSOT (T-216)
+
+- **Docs:** `DEPENDENCY_SUPPLEMENTAL_TESTS.md`; `audit_dependency_supplemental_tests.sh` (**35** audits).
+
 ### macOS CI (client test batch)
 
 - **CI:** green `f619f129` ([run 46200780707](https://github.com/zmian/xcore/actions/runs/46200780707)) — build, test, lint, **34** architecture audits (T-197–T-203).
