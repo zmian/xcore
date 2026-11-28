@@ -1059,6 +1059,10 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Docs:** `SESSION_COUNTER_POND_STORAGE.md`; `audit_module_placement` doc guard.
 
+### Round 198 — ADR 0003 Pond storage cross-link (T-221)
+
+- **Docs:** ADR 0003 + `ENTROPY_INVENTORY` → `SESSION_COUNTER_POND_STORAGE.md`.
+
 ### macOS CI (client test batch)
 
 - **CI:** green `f619f129` ([run 46200780707](https://github.com/zmian/xcore/actions/runs/46200780707)) — build, test, lint, **34** architecture audits (T-197–T-203).

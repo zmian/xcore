@@ -36,6 +36,7 @@ Xcore uses folder conventions (`Swift/`, `SwiftUI/`, `Cocoa/`) without separate 
 ## Consequences
 
 - `audit_module_placement.sh` runs under `make audit-architecture`.
+- Pond-backed live clients use a dedicated storage helper file ([SESSION_COUNTER_POND_STORAGE.md](../SESSION_COUNTER_POND_STORAGE.md); canonical example: `SessionCounterPondStorage`).
 - New `DependencyKey` types in `Swift/Components` fail CI.
 - Agents adding clients follow a single directory rule.
 
