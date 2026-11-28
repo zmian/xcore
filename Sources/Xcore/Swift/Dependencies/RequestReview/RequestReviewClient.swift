@@ -4,8 +4,7 @@
 // MIT license, see LICENSE file for details
 //
 
-import SwiftUI
-import StoreKit
+import Foundation
 
 /// Provides functionality to request an App Store rating or review from the
 /// user, if appropriate.
@@ -63,18 +62,6 @@ extension RequestReviewClient {
         }
     }
 
-    /// Returns the live variant of `RequestReviewClient`.
-    public static var live: Self {
-        .init {
-            Task { @MainActor in
-                guard FeatureFlag.reviewPromptEnabled else {
-                    return
-                }
-
-                EnvironmentValues().requestReview()
-            }
-        }
-    }
 }
 
 // MARK: - Dependency

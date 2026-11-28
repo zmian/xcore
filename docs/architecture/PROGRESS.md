@@ -827,11 +827,17 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Enforce:** `audit_dependency_registry` + `audit_registry_catalog` guards.
 - **CI:** green `2b5306dd` ([run 46177588286](https://github.com/zmian/xcore/actions/runs/46177588286)).
 
+### Round 151 — RequestReviewClient+Live file split (T-174)
+
+- **Migrate:** `live` into `RequestReviewClient+Live.swift` (matches SessionCounter / AudioPlayer layout).
+- **Enforce:** `audit_dependency_layout.sh`.
+
 ### Round 150 — SessionCounterPondStorage tests (T-173)
 
 - **Test:** `SessionCounterPondStorageTests` on in-memory `Pond`.
 - **Enforce:** `audit_module_placement.sh` requires test file.
 - **Fix:** use `InMemoryPond()` (CI; `Pond.inMemory` is `where Self == InMemoryPond`).
+- **CI:** green `64a0bdb7` ([run 46180093124](https://github.com/zmian/xcore/actions/runs/46180093124)).
 
 ### Round 80 — Regex/MapKit LockIsolated capture (T-099)
 

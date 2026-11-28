@@ -184,3 +184,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Independent 
 | T-171 | Dependency layout/registry docs for session counter storage |
 | T-172 | ADR 0002 live Pond storage helper pattern |
 | T-173 | `SessionCounterPondStorageTests` |
+| T-174 | `RequestReviewClient+Live.swift` split |

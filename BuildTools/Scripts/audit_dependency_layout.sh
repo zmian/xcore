@@ -49,4 +49,14 @@ if [[ ! -f "$DEPS/SessionCounter/SessionCounterPondStorage.swift" ]]; then
   exit 1
 fi
 
+if [[ ! -f "$DEPS/RequestReview/RequestReviewClient+Live.swift" ]]; then
+  echo "RequestReview folder must use RequestReviewClient+Live.swift (ADR 0002)"
+  exit 1
+fi
+
+if rg -q 'static var live' "$DEPS/RequestReview/RequestReviewClient.swift"; then
+  echo "RequestReviewClient.swift must not define live (use +Live.swift)"
+  exit 1
+fi
+
 echo "Dependency layout audit passed ($live_subfolders subfolders, $live_root root clients)."

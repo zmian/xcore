@@ -41,6 +41,11 @@ extension ExampleClient {
 
     // Use `reportIssue`, not `IssueReporting.unimplemented` (see ADR 0003).
 
+    // Prefer `ClientName+Live.swift` for `live` when the subfolder already uses +Live peers (T-174).
+}
+
+// ClientName+Live.swift
+extension ExampleClient {
     public static var live: Self {
         .init { /* real implementation */ }
     }
