@@ -998,9 +998,22 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Docs:** `ARCHITECTURE_MAP` + `AUDIT_INDEX` note on Backlog ban.
 
+### Round 183 — Catalog entropy client-test rows (T-206)
+
+- **Docs:** `REGISTRY_CATALOG` + `ENTROPY_INVENTORY` → `DEPENDENCY_CLIENT_TESTS`.
+
+### Round 184 — AppMonitoring injection tests (T-207)
+
+- **Test:** `AppMonitoringTests` (last host-wired gap).
+
+### Round 185 — Full client test coverage audit (T-208)
+
+- **Enforce:** no **Exempt**, no `—` paths in `DEPENDENCY_CLIENT_TESTS.md`.
+
 ### macOS CI (client test batch)
 
 - **CI:** green `f619f129` ([run 46200780707](https://github.com/zmian/xcore/actions/runs/46200780707)) — build, test, lint, **34** architecture audits (T-197–T-203).
+- **Pending:** `83a76b0b` doc-only CI; then post–T-208 head.
 
 ### Round 150 — SessionCounterPondStorage tests (T-173)
 

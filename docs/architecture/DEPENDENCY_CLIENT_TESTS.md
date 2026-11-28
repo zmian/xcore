@@ -8,7 +8,7 @@ Maps each production `DependencyValues` key in [DEPENDENCY_REGISTRY.md](./DEPEND
 | Key | Test file | Notes |
 | --- | --- | --- |
 | `addressSearch` | `Tests/XcoreTests/Clients/LiveAddressSearchClientTests.swift` | Live MapKit; `#if !CI` (see `TEST_CI_POLICY.md`) |
-| `appMonitoring` | — | **Exempt:** host-wired (`liveValue: .unimplemented`) |
+| `appMonitoring` | `Tests/XcoreTests/Clients/AppMonitoringTests.swift` | Host-wired in package; injection-only |
 | `appPhase` | `Tests/XcoreTests/Clients/AppPhaseClientTests.swift` | `EventsClient<AppPhase>` (**P-003**) |
 | `appStatus` | `Tests/XcoreTests/Clients/AppStatus+SessionStateTests.swift`; `Tests/XcoreTests/Clients/AppStatusClientTests.swift` | `SessionState` rules + `changeSession` wiring |
 | `audioPlayer` | `Tests/XcoreTests/Clients/AudioPlayerClientTests.swift` | Injected `play`; live in `+Live` |
@@ -26,4 +26,4 @@ Maps each production `DependencyValues` key in [DEPENDENCY_REGISTRY.md](./DEPEND
 
 1. Add or extend a row here when introducing a dedicated client test file.
 2. Move a key off **Backlog** only when a committed test file path is listed.
-3. **Exempt** rows are allowed only for host-wired keys documented in [DEPENDENCY_LAYOUT.md](./DEPENDENCY_LAYOUT.md).
+3. Every key must list at least one test file (no **Exempt** or **Backlog** rows).

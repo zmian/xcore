@@ -6,7 +6,7 @@ Tasks are independent unless marked **blocked by**. Status: `ready` | `in-progre
 
 Dependency **live layout** enforcement is complete (**T-174–T-195**): subfolder `+Live`, root inline `live`, host-wired clients, PushNotifications variant split, AddressSearch `Client/` nesting, registry/catalog/AGENTS SSOT (`DEPENDENCY_LAYOUT.md`, `DEPENDENCY_REGISTRY.md` § Live wiring).
 
-Dependency **client test SSOT** is enforced (**T-198–T-202**): every registry key has an on-disk test path or **Exempt** (`appMonitoring` only); `audit_dependency_client_tests.sh` bans open **Backlog** rows.
+Dependency **client test SSOT** is enforced (**T-198–T-208**): all **14** registry keys map to on-disk tests; `audit_dependency_client_tests.sh` bans **Backlog**, **Exempt**, and empty paths.
 
 Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Independent code work is gated by **P-002–P-003** unless expanding audits/docs, `@unchecked` reduction, or module-boundary refactors.
 
@@ -220,3 +220,6 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Independent 
 | T-203 | `AppStatusClientTests`; dual-path `appStatus` SSOT row |
 | T-204 | Ban **Backlog** rows in `audit_dependency_client_tests.sh` |
 | T-205 | `ARCHITECTURE_MAP` + `AUDIT_INDEX` client-test audit wording |
+| T-206 | `REGISTRY_CATALOG` + `ENTROPY_INVENTORY` client-test rows |
+| T-207 | `AppMonitoringTests`; host-wired injection coverage |
+| T-208 | Ban **Exempt** and empty paths in client-test audit |

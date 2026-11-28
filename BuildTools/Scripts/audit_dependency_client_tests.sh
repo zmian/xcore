@@ -31,10 +31,8 @@ while IFS='|' read -r _ key path notes _; do
   notes="$(echo "$notes" | sed 's/^ *//;s/ *$//')"
 
   if [[ "$path" == "—" || "$path" == "-" ]]; then
-    if ! echo "$notes" | rg -q 'Exempt|Backlog'; then
-      echo "DEPENDENCY_CLIENT_TESTS: '\`$key\`' has no test file but notes are not Exempt/Backlog"
-      errors=1
-    fi
+    echo "DEPENDENCY_CLIENT_TESTS: '\`$key\`' must list at least one test file"
+    errors=1
     continue
   fi
 
@@ -60,7 +58,14 @@ fi
 backlog_rows="$(rg -c '\*\*Backlog:\*\*' "$DOC" 2>/dev/null || true)"
 backlog_rows="${backlog_rows:-0}"
 if [[ "$backlog_rows" -ne 0 ]]; then
-  echo "DEPENDENCY_CLIENT_TESTS still lists $backlog_rows Backlog row(s); add tests or document Exempt"
+  echo "DEPENDENCY_CLIENT_TESTS still lists $backlog_rows Backlog row(s)"
+  exit 1
+fi
+
+exempt_rows="$(rg -c '\*\*Exempt:\*\*' "$DOC" 2>/dev/null || true)"
+exempt_rows="${exempt_rows:-0}"
+if [[ "$exempt_rows" -ne 0 ]]; then
+  echo "DEPENDENCY_CLIENT_TESTS still lists $exempt_rows Exempt row(s)"
   exit 1
 fi
 

@@ -90,6 +90,16 @@ if ! rg -q 'live wiring|host-wired|\+Live' "$CATALOG"; then
   exit 1
 fi
 
+if ! rg -q 'DEPENDENCY_CLIENT_TESTS' "$CATALOG"; then
+  echo "REGISTRY_CATALOG.md must document DEPENDENCY_CLIENT_TESTS (T-206)"
+  exit 1
+fi
+
+if ! rg -q 'audit_dependency_client_tests' "$ENTROPY"; then
+  echo "ENTROPY_INVENTORY.md must list dependency client tests audit (T-206)"
+  exit 1
+fi
+
 if ! rg -q 'serialized suites' "$CATALOG"; then
   echo "REGISTRY_CATALOG.md must document serialized suites on TEST_CI_POLICY row"
   exit 1
