@@ -813,6 +813,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Migrate:** `SessionCounterPondStorage` (canonical `sessionCount` Pond key).
 - **Delete:** `Pond` extension from `SessionCounterClient+Live.swift`.
 - **Enforce:** `audit_module_placement.sh` + `ENTROPY_INVENTORY` row.
+- **CI:** green `252d34c6` ([run 46175015315](https://github.com/zmian/xcore/actions/runs/46175015315)).
+
+### Round 148 — Session counter registry/layout docs (T-171)
+
+- **Document:** `DEPENDENCY_LAYOUT` + `DEPENDENCY_REGISTRY` Pond storage SSOT.
+- **Enforce:** `audit_dependency_layout.sh`.
 
 ### Round 80 — Regex/MapKit LockIsolated capture (T-099)
 

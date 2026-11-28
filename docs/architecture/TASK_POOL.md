@@ -181,3 +181,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Independent 
 | T-168 | P-001 `ADDRESS_SEARCH_CLIENT` enforcement SSOT |
 | T-169 | ADR 0008 + dependency client shapes cross-audit |
 | T-170 | `SessionCounterPondStorage` extract from live client |
+| T-171 | Dependency layout/registry docs for session counter storage |

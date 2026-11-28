@@ -39,4 +39,14 @@ if [[ "$root_rows" != "$doc_root" ]]; then
   exit 1
 fi
 
+if ! rg -q 'SessionCounterPondStorage' "$LAYOUT"; then
+  echo "DEPENDENCY_LAYOUT.md must document SessionCounterPondStorage (T-170)"
+  exit 1
+fi
+
+if [[ ! -f "$DEPS/SessionCounter/SessionCounterPondStorage.swift" ]]; then
+  echo "Missing Swift/Dependencies/SessionCounter/SessionCounterPondStorage.swift"
+  exit 1
+fi
+
 echo "Dependency layout audit passed ($live_subfolders subfolders, $live_root root clients)."

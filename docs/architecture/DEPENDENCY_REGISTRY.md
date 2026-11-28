@@ -20,7 +20,7 @@ Authoritative list of dependency keys shipped in the **Xcore** package (app-defi
 | `pushNotifications` | `PushNotificationsClient` | `Swift/Dependencies/PushNotificationsClient/` |
 | `qrCode` | `QRCodeClient` | `Swift/Dependencies/` |
 | `requestReview` | `RequestReviewClient` | `Swift/Dependencies/RequestReview/` |
-| `sessionCounter` | `SessionCounterClient` | `Swift/Dependencies/SessionCounter/` |
+| `sessionCounter` | `SessionCounterClient` | `Swift/Dependencies/SessionCounter/` (`SessionCounterPondStorage` for Pond key) |
 
 ## Patterns
 

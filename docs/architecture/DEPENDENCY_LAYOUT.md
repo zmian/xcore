@@ -17,7 +17,7 @@ Canonical key list: [DEPENDENCY_REGISTRY.md](./DEPENDENCY_REGISTRY.md).
 | `HapticFeedback/` | `hapticFeedback` |
 | `PushNotificationsClient/` | `pushNotifications` |
 | `RequestReview/` | `requestReview` |
-| `SessionCounter/` | `sessionCounter` |
+| `SessionCounter/` | `sessionCounter` (+ `SessionCounterPondStorage.swift` Pond `sessionCount` SSOT, T-170) |
 
 ## Root-level client files
 
