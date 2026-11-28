@@ -5,6 +5,8 @@ Canonical key list: [DEPENDENCY_REGISTRY.md](./DEPENDENCY_REGISTRY.md) (per-key 
 
 **Total subfolders: 9** · **Total production root clients: 4** (`audit_dependency_layout.sh`). Subfolder struct clients with a dedicated `+Live` file must not define `static var live` in the main client file (T-175).
 
+**Folder naming:** prefer a short domain folder name (`SessionCounter/`, `RequestReview/`). Legacy folders that include a `Client` suffix: `AudioPlayerClient/`, `PushNotificationsClient/` only — do not add more `*Client` subfolders without updating `LEGACY_CLIENT_SUFFIX_FOLDERS` in `audit_dependency_layout.sh` (T-189).
+
 ## Subfolders (domain clients)
 
 | Folder | Keys |

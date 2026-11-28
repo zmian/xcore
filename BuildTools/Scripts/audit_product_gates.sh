@@ -80,6 +80,10 @@ for entry in "${required_resolved[@]}"; do
       echo "ADDRESS_SEARCH_CLIENT.md must reference audit_product_gates.sh"
       exit 1
     fi
+    if ! rg -q 'audit_dependency_layout' "$ARCH/$doc"; then
+      echo "ADDRESS_SEARCH_CLIENT.md must reference audit_dependency_layout.sh (P-001 layout; T-189)"
+      exit 1
+    fi
   fi
 done
 

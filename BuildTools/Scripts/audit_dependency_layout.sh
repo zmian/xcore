@@ -105,6 +105,41 @@ if [[ ! -f "$DEPS/SessionCounter/SessionCounterPondStorage.swift" ]]; then
   exit 1
 fi
 
+# Legacy top-level folders that end with Client (prefer domain names for new clients, T-189).
+LEGACY_CLIENT_SUFFIX_FOLDERS=(
+  AudioPlayerClient
+  PushNotificationsClient
+)
+
+for folder in "${LEGACY_CLIENT_SUFFIX_FOLDERS[@]}"; do
+  if [[ ! -d "$DEPS/$folder" ]]; then
+    echo "Missing legacy Client-suffix folder $DEPS/$folder"
+    exit 1
+  fi
+done
+
+while IFS= read -r domain_dir; do
+  folder_name="$(basename "$domain_dir")"
+  if [[ "$folder_name" == *Client ]]; then
+    allowed=false
+    for legacy in "${LEGACY_CLIENT_SUFFIX_FOLDERS[@]}"; do
+      if [[ "$folder_name" == "$legacy" ]]; then
+        allowed=true
+        break
+      fi
+    done
+    if ! $allowed; then
+      echo "Dependency folder $folder_name uses forbidden Client suffix (legacy allowlist: ${LEGACY_CLIENT_SUFFIX_FOLDERS[*]})"
+      exit 1
+    fi
+  fi
+done < <(find "$DEPS" -mindepth 1 -maxdepth 1 -type d)
+
+if ! rg -q 'LEGACY_CLIENT_SUFFIX|AudioPlayerClient' "$LAYOUT"; then
+  echo "DEPENDENCY_LAYOUT.md must document legacy Client-suffix folders (T-189)"
+  exit 1
+fi
+
 # AddressSearch is the sole nested Client/ layout (do not add more without updating doc + audit).
 nested_client_dirs=0
 while IFS= read -r domain_dir; do

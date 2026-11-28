@@ -199,3 +199,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Independent 
 | T-186 | Registry + ADR 0002 + AUDIT_INDEX variant-split cross-links |
 | T-187 | AddressSearch nested `Client/` folder sole exception + audit |
 | T-188 | `ADDRESS_SEARCH_CLIENT` nested layout + shapes audit cross-links |
+| T-189 | Legacy `*Client` dependency folder suffix allowlist + audit |
