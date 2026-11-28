@@ -1035,7 +1035,7 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **CI:** green `f619f129` ([run 46200780707](https://github.com/zmian/xcore/actions/runs/46200780707)) — build, test, lint, **34** architecture audits (T-197–T-203).
 - **CI:** green `7d9a0e76` ([run 46201917627](https://github.com/zmian/xcore/actions/runs/46201917627)) — T-207–T-209.
-- **Pending:** `4a661d86` (T-210 `EventsClientTests`).
+- **Pending:** green on `c6c88650` (T-210–T-213; includes `EventsClientTests`).
 
 ### Round 150 — SessionCounterPondStorage tests (T-173)
 
