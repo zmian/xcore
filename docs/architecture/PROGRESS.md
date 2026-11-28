@@ -994,6 +994,14 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Enforce:** `audit_dependency_client_tests.sh` fails on any **Backlog** row.
 
+### Round 182 — ARCHITECTURE_MAP client tests link (T-205)
+
+- **Docs:** `ARCHITECTURE_MAP` + `AUDIT_INDEX` note on Backlog ban.
+
+### macOS CI (client test batch)
+
+- **CI:** green `f619f129` ([run 46200780707](https://github.com/zmian/xcore/actions/runs/46200780707)) — build, test, lint, **34** architecture audits (T-197–T-203).
+
 ### Round 150 — SessionCounterPondStorage tests (T-173)
 
 - **Test:** `SessionCounterPondStorageTests` on in-memory `Pond`.

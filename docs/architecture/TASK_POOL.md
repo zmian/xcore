@@ -219,3 +219,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Independent 
 | T-202 | `PushNotificationsClientTests`; clear last client test backlog row |
 | T-203 | `AppStatusClientTests`; dual-path `appStatus` SSOT row |
 | T-204 | Ban **Backlog** rows in `audit_dependency_client_tests.sh` |
+| T-205 | `ARCHITECTURE_MAP` + `AUDIT_INDEX` client-test audit wording |
