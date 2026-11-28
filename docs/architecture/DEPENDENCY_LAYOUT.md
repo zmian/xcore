@@ -3,7 +3,7 @@
 All production `@Dependency` keys (except `pond`) live under `Sources/Xcore/Swift/Dependencies/`.  
 Canonical key list: [DEPENDENCY_REGISTRY.md](./DEPENDENCY_REGISTRY.md).
 
-**Total subfolders: 9** · **Total production root clients: 4** (`audit_dependency_layout.sh`).
+**Total subfolders: 9** · **Total production root clients: 4** (`audit_dependency_layout.sh`). Subfolder struct clients with a dedicated `+Live` file must not define `static var live` in the main client file (T-175).
 
 ## Subfolders (domain clients)
 

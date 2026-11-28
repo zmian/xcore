@@ -830,7 +830,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 ### Round 151 — RequestReviewClient+Live file split (T-174)
 
 - **Migrate:** `live` into `RequestReviewClient+Live.swift` (matches SessionCounter / AudioPlayer layout).
-- **Enforce:** `audit_dependency_layout.sh`.
+- **Enforce:** `audit_dependency_layout.sh` (RequestReview-specific guards).
+
+### Round 152 — Subfolder +Live layout audit loop (T-175)
+
+- **Enforce:** `audit_dependency_layout.sh` walks subfolder `*Client.swift` files with a `+Live` peer (incl. `HapticFeedback+Live` naming); bans inline `static var live`.
+- **Docs:** ADR 0002 + task pool.
 
 ### Round 150 — SessionCounterPondStorage tests (T-173)
 

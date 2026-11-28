@@ -49,14 +49,31 @@ if [[ ! -f "$DEPS/SessionCounter/SessionCounterPondStorage.swift" ]]; then
   exit 1
 fi
 
-if [[ ! -f "$DEPS/RequestReview/RequestReviewClient+Live.swift" ]]; then
-  echo "RequestReview folder must use RequestReviewClient+Live.swift (ADR 0002)"
-  exit 1
-fi
+# Subfolder struct clients with a dedicated live file (ADR 0002, T-174+).
+while IFS= read -r client_swift; do
+  client_dir="$(dirname "$client_swift")"
+  client_base="$(basename "$client_swift" .swift)"
 
-if rg -q 'static var live' "$DEPS/RequestReview/RequestReviewClient.swift"; then
-  echo "RequestReviewClient.swift must not define live (use +Live.swift)"
-  exit 1
-fi
+  if rg -q 'EventsClient<' "$client_swift" 2>/dev/null; then
+    continue
+  fi
+
+  live_swift="$client_dir/${client_base}+Live.swift"
+  if [[ ! -f "$live_swift" ]]; then
+  # HapticFeedback uses `HapticFeedback+Live.swift` (folder name, not Client suffix).
+    folder_name="$(basename "$client_dir")"
+    alt_live="$client_dir/${folder_name}+Live.swift"
+    if [[ -f "$alt_live" ]]; then
+      live_swift="$alt_live"
+    else
+      continue
+    fi
+  fi
+
+  if rg -q 'static var live' "$client_swift"; then
+    echo "$client_swift must not define static var live (use $(basename "$live_swift"))"
+    exit 1
+  fi
+done < <(find "$DEPS" -mindepth 2 -name '*Client.swift' ! -path '*/EventsClient.swift')
 
 echo "Dependency layout audit passed ($live_subfolders subfolders, $live_root root clients)."
