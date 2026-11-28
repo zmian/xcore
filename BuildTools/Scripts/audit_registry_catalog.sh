@@ -221,6 +221,16 @@ if ! rg -q 'DEPENDENCY_CLIENT_TESTS' "$AGENTS"; then
   exit 1
 fi
 
+if ! rg -q 'ROOT_DEPENDENCY_CLIENTS' "$AGENTS"; then
+  echo "AGENTS.md must reference ROOT_DEPENDENCY_CLIENTS.md (T-214)"
+  exit 1
+fi
+
+if ! rg -q 'HOST_WIRED_DEPENDENCY_CLIENTS' "$AGENTS"; then
+  echo "AGENTS.md must reference HOST_WIRED_DEPENDENCY_CLIENTS.md (T-214)"
+  exit 1
+fi
+
 if ! rg -q '@Suite\(\.serialized\)' "$AGENTS"; then
   echo "AGENTS.md must reference @Suite(.serialized) (CI test policy; T-158)"
   exit 1
@@ -233,6 +243,16 @@ fi
 
 if ! rg -q 'audit_ci_test_policy' "$ARCH_MAP"; then
   echo "ARCHITECTURE_MAP.md must reference audit_ci_test_policy.sh for CI test isolation"
+  exit 1
+fi
+
+if ! rg -q 'ROOT_DEPENDENCY_CLIENTS' "$ARCH_MAP"; then
+  echo "ARCHITECTURE_MAP.md must link ROOT_DEPENDENCY_CLIENTS.md (T-214)"
+  exit 1
+fi
+
+if ! rg -q 'HOST_WIRED_DEPENDENCY_CLIENTS' "$ARCH_MAP"; then
+  echo "ARCHITECTURE_MAP.md must link HOST_WIRED_DEPENDENCY_CLIENTS.md (T-214)"
   exit 1
 fi
 

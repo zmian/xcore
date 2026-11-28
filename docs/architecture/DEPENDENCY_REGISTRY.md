@@ -24,7 +24,16 @@ Authoritative list of dependency keys shipped in the **Xcore** package (app-defi
 
 ## Test coverage
 
-Per-key behavioral tests (including backlog/exempt): [DEPENDENCY_CLIENT_TESTS.md](./DEPENDENCY_CLIENT_TESTS.md) (`audit_dependency_client_tests.sh`).
+Per-key behavioral tests: [DEPENDENCY_CLIENT_TESTS.md](./DEPENDENCY_CLIENT_TESTS.md) (`audit_dependency_client_tests.sh`).
+
+## Layout sub-SSOT
+
+| Pattern | Doc |
+| --- | --- |
+| Folder `+Live` / root inline / host-wired | [DEPENDENCY_LAYOUT.md](./DEPENDENCY_LAYOUT.md) |
+| `EventsClient` template | [EVENTS_CLIENT.md](./EVENTS_CLIENT.md) |
+| Four root inline `live` files | [ROOT_DEPENDENCY_CLIENTS.md](./ROOT_DEPENDENCY_CLIENTS.md) |
+| Host `liveValue: .unimplemented` | [HOST_WIRED_DEPENDENCY_CLIENTS.md](./HOST_WIRED_DEPENDENCY_CLIENTS.md) |
 
 ## Patterns
 

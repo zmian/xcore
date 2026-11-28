@@ -59,6 +59,16 @@ if ! rg -q 'SessionCounterPondStorage' "$REGISTRY"; then
   exit 1
 fi
 
+if ! rg -q 'ROOT_DEPENDENCY_CLIENTS' "$REGISTRY"; then
+  echo "DEPENDENCY_REGISTRY.md must link ROOT_DEPENDENCY_CLIENTS.md (T-214)"
+  exit 1
+fi
+
+if ! rg -q 'HOST_WIRED_DEPENDENCY_CLIENTS' "$REGISTRY"; then
+  echo "DEPENDENCY_REGISTRY.md must link HOST_WIRED_DEPENDENCY_CLIENTS.md (T-214)"
+  exit 1
+fi
+
 if ! rg -q 'DEPENDENCY_LAYOUT' "$REGISTRY"; then
   echo "DEPENDENCY_REGISTRY.md must link DEPENDENCY_LAYOUT.md for live wiring (T-179)"
   exit 1

@@ -49,7 +49,8 @@ Registries: `DEPENDENCY_REGISTRY.md`, `COMPONENT_INDEX.md`, `SWIFTUI_COMPONENT_I
 Before adding a `@Dependency` client, read `docs/architecture/adr/0002-dependency-client-template.md`,
 then place it per `docs/architecture/DEPENDENCY_LAYOUT.md` (subfolder `*+Live.swift`, root inline `live`,
 or host-wired `liveValue: .unimplemented` — see live wiring table in `DEPENDENCY_REGISTRY.md`;
-`audit_dependency_layout.sh`). Event hub: `docs/architecture/EVENTS_CLIENT.md` (`EventsClient` template).
+`audit_dependency_layout.sh`). Event hub: `docs/architecture/EVENTS_CLIENT.md`. Root inline clients:
+`docs/architecture/ROOT_DEPENDENCY_CLIENTS.md`. Host-wired: `docs/architecture/HOST_WIRED_DEPENDENCY_CLIENTS.md`.
 Dependency test map: `docs/architecture/DEPENDENCY_CLIENT_TESTS.md` (`audit_dependency_client_tests.sh`).
 Concurrency: no `nonisolated(unsafe)` in `Sources/Xcore`; associated keys use `AssociatedObjectKey` (`adr/0006-concurrency-and-associated-keys.md`). New `@unchecked Sendable` requires `UNCHECKED_SENDABLE_INVENTORY.md` (`adr/0007-unchecked-sendable-inventory.md`). Do not re-apply macOS-failed reductions listed in `UNCHECKED_SENDABLE_CI_EVIDENCE.md` (`adr/0009-unchecked-sendable-ci-holds.md`).
 Layout spacing: `SPACING_SCALE.md` (`Theme.init` defaults `.s5`/`.s3`; parallel CI resets in `TEST_CI_POLICY.md`; `adr/0005-metadata-and-theme-globals.md`).

@@ -1031,6 +1031,10 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Docs:** `HOST_WIRED_DEPENDENCY_CLIENTS.md`; catalog + `ENTROPY_INVENTORY` link.
 
+### Round 191 — Dependency layout doc hub (T-214)
+
+- **Docs:** `DEPENDENCY_REGISTRY` layout sub-SSOT; `ARCHITECTURE_MAP` + `AGENTS` cross-links.
+
 ### macOS CI (client test batch)
 
 - **CI:** green `f619f129` ([run 46200780707](https://github.com/zmian/xcore/actions/runs/46200780707)) — build, test, lint, **34** architecture audits (T-197–T-203).
