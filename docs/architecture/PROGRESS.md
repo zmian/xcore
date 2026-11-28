@@ -860,6 +860,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Document:** `DEPENDENCY_REGISTRY.md` live wiring table (host-wired / +Live / root inline / pond).
 - **Enforce:** `audit_dependency_registry.sh` guards layout link and host-wired rows.
+- **CI:** green `ddf06d49` ([run 46184587183](https://github.com/zmian/xcore/actions/runs/46184587183)).
+
+### Round 157 — Registry ↔ layout live wiring links (T-180)
+
+- **Enforce:** bidirectional `DEPENDENCY_REGISTRY` / `DEPENDENCY_LAYOUT` links in `audit_dependency_layout.sh`.
+- **Docs:** `GOVERNANCE_SUMMARY.md`, layout header anchor to registry live wiring.
 
 ### Round 150 — SessionCounterPondStorage tests (T-173)
 

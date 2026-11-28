@@ -4,6 +4,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 LAYOUT="$ROOT/docs/architecture/DEPENDENCY_LAYOUT.md"
+REGISTRY="$ROOT/docs/architecture/DEPENDENCY_REGISTRY.md"
 DEPS="$ROOT/Sources/Xcore/Swift/Dependencies"
 
 live_subfolders="$(find "$DEPS" -mindepth 1 -maxdepth 1 -type d | wc -l | tr -d ' ')"
@@ -13,6 +14,21 @@ doc_root="$(rg -o 'Total production root clients: [0-9]+' "$LAYOUT" | head -1 | 
 
 if [[ -z "$doc_subfolders" || -z "$doc_root" ]]; then
   echo "Could not read totals from DEPENDENCY_LAYOUT.md"
+  exit 1
+fi
+
+if ! rg -q 'DEPENDENCY_REGISTRY' "$LAYOUT"; then
+  echo "DEPENDENCY_LAYOUT.md must link DEPENDENCY_REGISTRY.md"
+  exit 1
+fi
+
+if ! rg -q 'live wiring|Live wiring' "$LAYOUT"; then
+  echo "DEPENDENCY_LAYOUT.md must reference DEPENDENCY_REGISTRY live wiring (T-180)"
+  exit 1
+fi
+
+if ! rg -q 'DEPENDENCY_LAYOUT' "$REGISTRY"; then
+  echo "DEPENDENCY_REGISTRY.md must link DEPENDENCY_LAYOUT.md (T-179)"
   exit 1
 fi
 
