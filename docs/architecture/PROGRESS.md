@@ -908,6 +908,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Enforce:** only `AddressSearch/Client/` may nest client sources; must keep `+Live`.
 - **Docs:** `DEPENDENCY_LAYOUT.md`, `ENTROPY_INVENTORY.md`.
+- **CI:** green `5a1adb52` ([run 46192644474](https://github.com/zmian/xcore/actions/runs/46192644474)).
+
+### Round 165 — Address search SSOT layout links (T-188)
+
+- **Docs:** `ADDRESS_SEARCH_CLIENT.md` location + layout enforcement.
+- **Enforce:** `audit_dependency_client_shapes.sh` AddressSearch doc guards.
 
 ### Round 150 — SessionCounterPondStorage tests (T-173)
 

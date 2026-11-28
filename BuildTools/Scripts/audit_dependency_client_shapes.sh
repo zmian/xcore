@@ -83,6 +83,16 @@ if ! rg -q 'P-001' "$ADDRESS_SEARCH_DOC"; then
   exit 1
 fi
 
+if ! rg -q 'AddressSearch/Client|nested.*Client' "$ADDRESS_SEARCH_DOC"; then
+  echo "ADDRESS_SEARCH_CLIENT.md must document nested Client/ layout (T-188)"
+  exit 1
+fi
+
+if ! rg -q 'audit_dependency_layout' "$ADDRESS_SEARCH_DOC"; then
+  echo "ADDRESS_SEARCH_CLIENT.md must reference audit_dependency_layout.sh (T-188)"
+  exit 1
+fi
+
 if ! rg -q 'public struct AddressSearchClient: Sendable' "$DEPS/AddressSearch/Client/AddressSearchClient.swift"; then
   echo "AddressSearchClient must be a public struct client (ADR 0002)"
   exit 1
