@@ -25,6 +25,8 @@ Extensions: [EXTENSIONS_INDEX.md](./EXTENSIONS_INDEX.md) (4 folders, 24 root fil
 | Dependency live layout: subfolder `+Live`, root inline `live`, host-wired `liveValue: .unimplemented` | 0002 + `audit_dependency_layout.sh` + `DEPENDENCY_REGISTRY.md` § Live wiring |
 | Dependency client tests: every registry key has on-disk tests | `DEPENDENCY_CLIENT_TESTS.md` + `audit_dependency_client_tests.sh` |
 | Single in-package `EventsClient` typealias (`appPhase`) | [EVENTS_CLIENT.md](./EVENTS_CLIENT.md) + `audit_dependency_client_shapes.sh` |
+| Root inline `live` (4 clients) | [ROOT_DEPENDENCY_CLIENTS.md](./ROOT_DEPENDENCY_CLIENTS.md) + `audit_dependency_layout.sh` |
+| Host-wired `liveValue: .unimplemented` (2 clients) | [HOST_WIRED_DEPENDENCY_CLIENTS.md](./HOST_WIRED_DEPENDENCY_CLIENTS.md) + `audit_dependency_layout.sh` |
 | Dependency keys: `live` + `test` + `preview` when `noop` exists | 0001, 0002 |
 | Keys live under `Swift/Dependencies/` (except `Pond`) | 0003 |
 | `reportIssue` for unimplemented; no `IssueReporting` | 0003 |

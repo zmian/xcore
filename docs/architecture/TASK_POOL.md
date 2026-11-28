@@ -229,3 +229,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Independent 
 | T-212 | `ROOT_DEPENDENCY_CLIENTS.md` + layout audit (`OpenURLClient.live`) |
 | T-213 | `HOST_WIRED_DEPENDENCY_CLIENTS.md` + layout audit guards |
 | T-214 | Registry layout sub-SSOT + `ARCHITECTURE_MAP` / `AGENTS` links |
+| T-215 | ADR 0002 + `GOVERNANCE_SUMMARY` root/host-wired rule rows |

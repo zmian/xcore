@@ -97,5 +97,6 @@ Protocol-based dependency clients are not used in Xcore production keys (`Addres
 - Per-key live categories: [DEPENDENCY_REGISTRY.md](../DEPENDENCY_REGISTRY.md) § Live wiring (`audit_dependency_registry.sh`, T-179).
 - Client shape / host-wired count: `audit_dependency_client_shapes.sh` + [ENTROPY_INVENTORY.md](../ENTROPY_INVENTORY.md) (T-178).
 - Event hub + per-key tests: [EVENTS_CLIENT.md](../EVENTS_CLIENT.md), [DEPENDENCY_CLIENT_TESTS.md](../DEPENDENCY_CLIENT_TESTS.md) (`audit_dependency_client_tests.sh`, T-198+).
+- Root vs host-wired: [ROOT_DEPENDENCY_CLIENTS.md](../ROOT_DEPENDENCY_CLIENTS.md), [HOST_WIRED_DEPENDENCY_CLIENTS.md](../HOST_WIRED_DEPENDENCY_CLIENTS.md) (`audit_dependency_layout.sh`, T-212–T-213).
 - Agent entry points: [GOVERNANCE_SUMMARY.md](../GOVERNANCE_SUMMARY.md), root `AGENTS.md` (T-181–T-182).
 - New clients that copy this template pass CI without additional checklist steps.

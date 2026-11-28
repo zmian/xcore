@@ -1035,6 +1035,10 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Docs:** `DEPENDENCY_REGISTRY` layout sub-SSOT; `ARCHITECTURE_MAP` + `AGENTS` cross-links.
 
+### Round 192 — Governance summary layout rules (T-215)
+
+- **Docs:** `GOVERNANCE_SUMMARY` root/host rows; ADR 0002 consequence links.
+
 ### macOS CI (client test batch)
 
 - **CI:** green `f619f129` ([run 46200780707](https://github.com/zmian/xcore/actions/runs/46200780707)) — build, test, lint, **34** architecture audits (T-197–T-203).
