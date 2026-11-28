@@ -230,6 +230,29 @@ for entry in "${HOST_WIRED[@]}"; do
   fi
 done
 
+ROOT_CLIENTS_DOC="$ROOT/docs/architecture/ROOT_DEPENDENCY_CLIENTS.md"
+if [[ ! -f "$ROOT_CLIENTS_DOC" ]]; then
+  echo "Missing docs/architecture/ROOT_DEPENDENCY_CLIENTS.md"
+  exit 1
+fi
+
+for client_name in "${ROOT_INLINE_LIVE[@]}"; do
+  if ! rg -q "$client_name" "$ROOT_CLIENTS_DOC"; then
+    echo "ROOT_DEPENDENCY_CLIENTS.md must list $client_name"
+    exit 1
+  fi
+done
+
+if ! rg -q 'audit_dependency_layout' "$ROOT_CLIENTS_DOC"; then
+  echo "ROOT_DEPENDENCY_CLIENTS.md must reference audit_dependency_layout.sh"
+  exit 1
+fi
+
+if rg -q 'static var system' "$DEPS/OpenURLClient.swift" 2>/dev/null; then
+  echo "OpenURLClient must use static var live, not system (T-176; ROOT_DEPENDENCY_CLIENTS.md)"
+  exit 1
+fi
+
 for client_name in "${ROOT_INLINE_LIVE[@]}"; do
   client_swift="$DEPS/${client_name}.swift"
   if [[ ! -f "$client_swift" ]]; then

@@ -226,3 +226,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Independent 
 | T-209 | `EVENTS_CLIENT.md` SSOT + catalog/shapes/registry guards |
 | T-210 | `EventsClientTests`; `AGENTS.md` + layout EVENTS link |
 | T-211 | ADR 0002 `EventsClient` section + layout/shapes audit guards |
+| T-212 | `ROOT_DEPENDENCY_CLIENTS.md` + layout audit (`OpenURLClient.live`) |

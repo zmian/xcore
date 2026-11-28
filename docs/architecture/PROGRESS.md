@@ -1022,6 +1022,11 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Docs:** ADR 0002 pub/sub section; audit guards for test file + layout link.
 
+### Round 189 — Root inline client SSOT (T-212)
+
+- **Docs:** `ROOT_DEPENDENCY_CLIENTS.md` (`OpenURLClient.live` migration note).
+- **Enforce:** layout audit bans `OpenURLClient.system`.
+
 ### macOS CI (client test batch)
 
 - **CI:** green `f619f129` ([run 46200780707](https://github.com/zmian/xcore/actions/runs/46200780707)) — build, test, lint, **34** architecture audits (T-197–T-203).
