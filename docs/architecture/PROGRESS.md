@@ -1014,6 +1014,10 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Docs:** `EVENTS_CLIENT.md`; `GOVERNANCE_SUMMARY` / `REGISTRY_CATALOG` / shapes audit guards.
 
+### Round 187 — EventsClient generic tests (T-210)
+
+- **Test:** `EventsClientTests` `.live` send/receive; `AGENTS.md` event + client-test SSOT.
+
 ### macOS CI (client test batch)
 
 - **CI:** green `f619f129` ([run 46200780707](https://github.com/zmian/xcore/actions/runs/46200780707)) — build, test, lint, **34** architecture audits (T-197–T-203).

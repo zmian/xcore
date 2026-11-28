@@ -191,6 +191,16 @@ if ! rg -q 'audit_dependency_layout' "$AGENTS"; then
   exit 1
 fi
 
+if ! rg -q 'EVENTS_CLIENT' "$AGENTS"; then
+  echo "AGENTS.md must reference EVENTS_CLIENT.md (T-210)"
+  exit 1
+fi
+
+if ! rg -q 'DEPENDENCY_CLIENT_TESTS' "$AGENTS"; then
+  echo "AGENTS.md must reference DEPENDENCY_CLIENT_TESTS.md (T-210)"
+  exit 1
+fi
+
 if ! rg -q '@Suite\(\.serialized\)' "$AGENTS"; then
   echo "AGENTS.md must reference @Suite(.serialized) (CI test policy; T-158)"
   exit 1

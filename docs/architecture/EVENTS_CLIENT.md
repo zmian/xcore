@@ -8,7 +8,7 @@ Canonical pub/sub dependency shape for **event enums** in Xcore and host apps.
 | --- | --- |
 | Generic client | `Sources/Xcore/Swift/Dependencies/EventsClient.swift` (`#if canImport(Combine)`) |
 | Sole production typealias | `AppPhaseClient` = `EventsClient<AppPhase>` → `appPhase` key |
-| Tests | `AppPhaseClientTests` ([DEPENDENCY_CLIENT_TESTS.md](./DEPENDENCY_CLIENT_TESTS.md)) |
+| Tests | `EventsClientTests` (generic `.live` hub); `AppPhaseClientTests` for `appPhase` ([DEPENDENCY_CLIENT_TESTS.md](./DEPENDENCY_CLIENT_TESTS.md)) |
 
 Host apps define additional keys by extending `DependencyValues` (pattern in `EventsClient.swift` doc comment). The Xcore package registers **one** concrete `EventsClient` key: `appPhase`.
 

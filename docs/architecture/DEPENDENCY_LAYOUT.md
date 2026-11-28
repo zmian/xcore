@@ -53,6 +53,6 @@ These keys ship **unimplemented** `liveValue` defaults in Xcore; the host app (o
 
 | File | Role |
 | --- | --- |
-| `EventsClient.swift` | Host apps define typed event clients (see ADR 0002) |
+| `EventsClient.swift` | Host apps define typed event clients ([EVENTS_CLIENT.md](./EVENTS_CLIENT.md), ADR 0002) |
 
 Exception: `pond` → `SwiftUI/Components/Pond/` (ADR 0003).

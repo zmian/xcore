@@ -84,6 +84,11 @@ if ! rg -q 'AppPhaseClient' "$EVENTS_CLIENT_DOC"; then
   exit 1
 fi
 
+if ! rg -q 'EventsClientTests' "$EVENTS_CLIENT_DOC"; then
+  echo "EVENTS_CLIENT.md must document EventsClientTests (T-210)"
+  exit 1
+fi
+
 if [[ ! -f "$ADDRESS_SEARCH_DOC" ]]; then
   echo "Missing docs/architecture/ADDRESS_SEARCH_CLIENT.md"
   exit 1
