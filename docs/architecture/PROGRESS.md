@@ -1017,7 +1017,7 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 ### macOS CI (client test batch)
 
 - **CI:** green `f619f129` ([run 46200780707](https://github.com/zmian/xcore/actions/runs/46200780707)) — build, test, lint, **34** architecture audits (T-197–T-203).
-- **Pending:** `83a76b0b` doc-only CI; then post–T-208 head.
+- **CI:** green `7d9a0e76` ([run 46201917627](https://github.com/zmian/xcore/actions/runs/46201917627)) — T-207–T-209 (AppMonitoring tests, client-test full coverage, `EVENTS_CLIENT.md`).
 
 ### Round 150 — SessionCounterPondStorage tests (T-173)
 
