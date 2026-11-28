@@ -950,10 +950,16 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Docs:** `AGENTS.md` (5 runtime skips), `ENTROPY_INVENTORY.md` DateTests row.
 - **Enforce:** `audit_registry_catalog.sh` AGENTS headline guard.
+- **CI:** green `1de5d4e2` ([run 46198587810](https://github.com/zmian/xcore/actions/runs/46198587810)).
 
 ### Round 172 — ENTROPY ↔ CI policy Date skip link (T-195)
 
 - **Enforce:** `audit_ci_test_policy.sh` requires ENTROPY row when policy lists `formatted_relative_until_era`.
+- **CI:** green `dcb6ece9` ([run 46199620489](https://github.com/zmian/xcore/actions/runs/46199620489)).
+
+### Round 173 — Task pool dependency layout milestone (T-196)
+
+- **Docs:** `TASK_POOL.md` Ready + `PROGRESS.md` next-work pointer (T-174–T-195 complete).
 
 ### Round 150 — SessionCounterPondStorage tests (T-173)
 
@@ -968,4 +974,4 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 ## Next scheduled work (task pool excerpt)
 
-See [TASK_POOL.md](./TASK_POOL.md).
+See [TASK_POOL.md](./TASK_POOL.md). Dependency live layout batch **T-174–T-195** is merged on this branch; next independent levers: **P-002** / **P-003**, `@unchecked Sendable` roadmap (21), and deeper module refactors outside product gates.
