@@ -74,6 +74,11 @@ if ! rg -q 'VARIANT_SPLIT_CLIENTS' "$REGISTRY"; then
   exit 1
 fi
 
+if ! rg -q 'LEGACY_DEPENDENCY_FOLDER_SUFFIX' "$REGISTRY"; then
+  echo "DEPENDENCY_REGISTRY.md must link LEGACY_DEPENDENCY_FOLDER_SUFFIX.md (T-219)"
+  exit 1
+fi
+
 if ! rg -q 'DEPENDENCY_LAYOUT' "$REGISTRY"; then
   echo "DEPENDENCY_REGISTRY.md must link DEPENDENCY_LAYOUT.md for live wiring (T-179)"
   exit 1

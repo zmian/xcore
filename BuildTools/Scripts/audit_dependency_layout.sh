@@ -135,6 +135,25 @@ LEGACY_CLIENT_SUFFIX_FOLDERS=(
   PushNotificationsClient
 )
 
+LEGACY_SUFFIX_DOC="$ROOT/docs/architecture/LEGACY_DEPENDENCY_FOLDER_SUFFIX.md"
+if [[ ! -f "$LEGACY_SUFFIX_DOC" ]]; then
+  echo "Missing docs/architecture/LEGACY_DEPENDENCY_FOLDER_SUFFIX.md"
+  exit 1
+fi
+
+legacy_doc_total="$(rg -o 'Total: [0-9]+' "$LEGACY_SUFFIX_DOC" | head -1 | rg -o '[0-9]+' || true)"
+if [[ -z "$legacy_doc_total" || "$legacy_doc_total" != "${#LEGACY_CLIENT_SUFFIX_FOLDERS[@]}" ]]; then
+  echo "LEGACY_DEPENDENCY_FOLDER_SUFFIX.md total must be ${#LEGACY_CLIENT_SUFFIX_FOLDERS[@]} (got $legacy_doc_total)"
+  exit 1
+fi
+
+for folder in "${LEGACY_CLIENT_SUFFIX_FOLDERS[@]}"; do
+  if ! rg -q "$folder" "$LEGACY_SUFFIX_DOC"; then
+    echo "LEGACY_DEPENDENCY_FOLDER_SUFFIX.md must document $folder"
+    exit 1
+  fi
+done
+
 for folder in "${LEGACY_CLIENT_SUFFIX_FOLDERS[@]}"; do
   if [[ ! -d "$DEPS/$folder" ]]; then
     echo "Missing legacy Client-suffix folder $DEPS/$folder"

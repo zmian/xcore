@@ -1051,6 +1051,10 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Docs:** `AGENTS` supplemental + variant links; `ENTROPY` / catalog audit guards.
 
+### Round 196 — Legacy Client folder suffix SSOT (T-219)
+
+- **Docs:** `LEGACY_DEPENDENCY_FOLDER_SUFFIX.md`; registry layout hub rows.
+
 ### macOS CI (client test batch)
 
 - **CI:** green `f619f129` ([run 46200780707](https://github.com/zmian/xcore/actions/runs/46200780707)) — build, test, lint, **34** architecture audits (T-197–T-203).
