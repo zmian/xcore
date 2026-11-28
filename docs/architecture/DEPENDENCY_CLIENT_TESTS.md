@@ -13,12 +13,12 @@ Maps each production `DependencyValues` key in [DEPENDENCY_REGISTRY.md](./DEPEND
 | `appStatus` | `Tests/XcoreTests/Clients/AppStatus+SessionStateTests.swift` | Partial: `SessionState` shape only |
 | `audioPlayer` | — | **Backlog:** AVFoundation live client |
 | `hapticFeedback` | `Tests/XcoreTests/Clients/HapticFeedbackClientTests.swift` | |
-| `imageColor` | — | **Backlog:** UIKit image sampling |
+| `imageColor` | `Tests/XcoreTests/Clients/ImageColorClientTests.swift` | Injected extract; live uses UIKit |
 | `openURL` | `Tests/XcoreTests/Clients/OpenURLClientTests.swift` | |
 | `pasteboard` | `Tests/XcoreTests/Clients/PasteboardClientTests.swift` | |
 | `pond` | `Tests/XcoreTests/PondTests.swift` | `DependencyValues.pond` via Pond component tests |
 | `pushNotifications` | — | **Backlog:** `UNUserNotificationCenter` live |
-| `qrCode` | — | **Backlog:** CoreImage live |
+| `qrCode` | `Tests/XcoreTests/Clients/QRCodeClientTests.swift` | UIKit-gated (`#if canImport(UIKit)`) |
 | `requestReview` | `Tests/XcoreTests/Clients/RequestReviewClientTests.swift` | |
 | `sessionCounter` | `Tests/XcoreTests/Clients/SessionCounterPondStorageTests.swift`; `Tests/XcoreTests/DependencyKeyDefaultsTests.swift` | Storage + inert `testValue` |
 

@@ -211,3 +211,5 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Independent 
 | T-196 | Task pool + PROGRESS dependency layout milestone note |
 | T-197 | `RequestReviewClientTests` (T-174 layout) |
 | T-198 | `DEPENDENCY_CLIENT_TESTS` + `audit_dependency_client_tests.sh` (**34** audits) |
+| T-199 | `QRCodeClientTests`; clear `qrCode` backlog row |
+| T-200 | `ImageColorClientTests`; clear `imageColor` backlog row |

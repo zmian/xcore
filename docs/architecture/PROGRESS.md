@@ -970,6 +970,14 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Docs:** `DEPENDENCY_CLIENT_TESTS.md` (14 keys, backlog/exempt rows).
 - **Enforce:** `audit_dependency_client_tests.sh` (**34** audits); `DEPENDENCY_REGISTRY` link.
 
+### Round 176 — QRCodeClient tests (T-199)
+
+- **Test:** `QRCodeClientTests` injection; `DEPENDENCY_CLIENT_TESTS` `qrCode` row.
+
+### Round 177 — ImageColorClient tests (T-200)
+
+- **Test:** `ImageColorClientTests` async injection; `imageColor` SSOT row.
+
 ### Round 150 — SessionCounterPondStorage tests (T-173)
 
 - **Test:** `SessionCounterPondStorageTests` on in-memory `Pond`.
