@@ -57,4 +57,11 @@ if [[ "$errors" -ne 0 ]]; then
   exit 1
 fi
 
+backlog_rows="$(rg -c '\*\*Backlog:\*\*' "$DOC" 2>/dev/null || true)"
+backlog_rows="${backlog_rows:-0}"
+if [[ "$backlog_rows" -ne 0 ]]; then
+  echo "DEPENDENCY_CLIENT_TESTS still lists $backlog_rows Backlog row(s); add tests or document Exempt"
+  exit 1
+fi
+
 echo "Dependency client tests SSOT passed ($table_rows keys)."

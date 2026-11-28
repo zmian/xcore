@@ -986,6 +986,14 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Test:** `PushNotificationsClientTests`; all registry keys now have paths or Exempt.
 
+### Round 180 — AppStatus client wiring tests (T-203)
+
+- **Test:** `AppStatusClientTests` `changeSession`; SSOT dual file row for `appStatus`.
+
+### Round 181 — No open client test backlog (T-204)
+
+- **Enforce:** `audit_dependency_client_tests.sh` fails on any **Backlog** row.
+
 ### Round 150 — SessionCounterPondStorage tests (T-173)
 
 - **Test:** `SessionCounterPondStorageTests` on in-memory `Pond`.

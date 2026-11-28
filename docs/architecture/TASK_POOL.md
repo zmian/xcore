@@ -6,6 +6,8 @@ Tasks are independent unless marked **blocked by**. Status: `ready` | `in-progre
 
 Dependency **live layout** enforcement is complete (**T-174–T-195**): subfolder `+Live`, root inline `live`, host-wired clients, PushNotifications variant split, AddressSearch `Client/` nesting, registry/catalog/AGENTS SSOT (`DEPENDENCY_LAYOUT.md`, `DEPENDENCY_REGISTRY.md` § Live wiring).
 
+Dependency **client test SSOT** is enforced (**T-198–T-202**): every registry key has an on-disk test path or **Exempt** (`appMonitoring` only); `audit_dependency_client_tests.sh` bans open **Backlog** rows.
+
 Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Independent code work is gated by **P-002–P-003** unless expanding audits/docs, `@unchecked` reduction, or module-boundary refactors.
 
 ## Pending confirmation
@@ -215,3 +217,5 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Independent 
 | T-200 | `ImageColorClientTests`; clear `imageColor` backlog row |
 | T-201 | `AudioPlayerClientTests`; clear `audioPlayer` backlog row |
 | T-202 | `PushNotificationsClientTests`; clear last client test backlog row |
+| T-203 | `AppStatusClientTests`; dual-path `appStatus` SSOT row |
+| T-204 | Ban **Backlog** rows in `audit_dependency_client_tests.sh` |

@@ -10,7 +10,7 @@ Maps each production `DependencyValues` key in [DEPENDENCY_REGISTRY.md](./DEPEND
 | `addressSearch` | `Tests/XcoreTests/Clients/LiveAddressSearchClientTests.swift` | Live MapKit; `#if !CI` (see `TEST_CI_POLICY.md`) |
 | `appMonitoring` | — | **Exempt:** host-wired (`liveValue: .unimplemented`) |
 | `appPhase` | `Tests/XcoreTests/Clients/AppPhaseClientTests.swift` | `EventsClient<AppPhase>` (**P-003**) |
-| `appStatus` | `Tests/XcoreTests/Clients/AppStatus+SessionStateTests.swift` | Partial: `SessionState` shape only |
+| `appStatus` | `Tests/XcoreTests/Clients/AppStatus+SessionStateTests.swift`; `Tests/XcoreTests/Clients/AppStatusClientTests.swift` | `SessionState` rules + `changeSession` wiring |
 | `audioPlayer` | `Tests/XcoreTests/Clients/AudioPlayerClientTests.swift` | Injected `play`; live in `+Live` |
 | `hapticFeedback` | `Tests/XcoreTests/Clients/HapticFeedbackClientTests.swift` | |
 | `imageColor` | `Tests/XcoreTests/Clients/ImageColorClientTests.swift` | Injected extract; live uses UIKit |
