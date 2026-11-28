@@ -825,6 +825,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **ADR 0002:** Pond storage helpers; no `Pond` extensions in `*+Live.swift`.
 - **Enforce:** `audit_dependency_registry` + `audit_registry_catalog` guards.
+- **CI:** green `2b5306dd` ([run 46177588286](https://github.com/zmian/xcore/actions/runs/46177588286)).
+
+### Round 150 — SessionCounterPondStorage tests (T-173)
+
+- **Test:** `SessionCounterPondStorageTests` on in-memory `Pond`.
+- **Enforce:** `audit_module_placement.sh` requires test file.
 
 ### Round 80 — Regex/MapKit LockIsolated capture (T-099)
 

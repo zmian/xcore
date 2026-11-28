@@ -74,6 +74,13 @@ elif rg -q 'extension Pond' "$SESSION_COUNTER_LIVE"; then
   failures+=("SessionCounterClient+Live must not extend Pond (use SessionCounterPondStorage)")
 fi
 
+SESSION_COUNTER_TEST="$ROOT/Tests/XcoreTests/Clients/SessionCounterPondStorageTests.swift"
+if [[ ! -f "$SESSION_COUNTER_TEST" ]]; then
+  failures+=("Missing SessionCounterPondStorageTests.swift (canonical Pond storage behavior)")
+elif ! rg -q 'SessionCounterPondStorage' "$SESSION_COUNTER_TEST"; then
+  failures+=("SessionCounterPondStorageTests must exercise SessionCounterPondStorage")
+fi
+
 if ((${#failures[@]} > 0)); then
   echo "Module placement audit failed:"
   printf '  - %s\n' "${failures[@]}"
