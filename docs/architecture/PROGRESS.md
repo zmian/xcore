@@ -926,6 +926,11 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Fix:** `@Test(.disabled(if: TestEnvironment.isCI))` on `formatted_relative_until_era` (flake on run 46193378566).
 - **Docs:** `TEST_CI_POLICY.md`, `GOVERNANCE_METRICS.md` (runtime skips 5).
+- **CI:** green `7de4b8f2` ([run 46194936950](https://github.com/zmian/xcore/actions/runs/46194936950)).
+
+### Round 168 — CI policy DateTests guards (T-191)
+
+- **Enforce:** `audit_ci_test_policy.sh` requires CI disable on policy-listed Date relative tests.
 
 ### Round 150 — SessionCounterPondStorage tests (T-173)
 

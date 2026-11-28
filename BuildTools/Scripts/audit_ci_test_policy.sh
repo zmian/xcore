@@ -33,6 +33,16 @@ if ! rg -q 'struct LiveAddressSearchClientTests' "$LIVE_ADDRESS_TESTS"; then
   exit 1
 fi
 
+DATE_TESTS="$ROOT/Tests/XcoreTests/DateTests.swift"
+for relative_test in formatted_relative_until_era formatted_relative_until_month; do
+  if rg -q "$relative_test" "$POLICY"; then
+    if ! rg -B3 "func ${relative_test}\(\)" "$DATE_TESTS" | rg -q 'TestEnvironment\.isCI'; then
+      echo "DateTests.${relative_test} must use @Test(.disabled(if: TestEnvironment.isCI)) when listed in TEST_CI_POLICY (T-191)"
+      exit 1
+    fi
+  fi
+done
+
 compile_live="$(
   rg -l '#if !CI' "$ROOT/Tests" --glob '*.swift' 2>/dev/null | wc -l | tr -d ' '
 )"
