@@ -1204,7 +1204,7 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 ### Round 256 — Cache delegate naming (T-294)
 
 - **Code:** `CacheNSCacheDelegate` (ADR 0010 naming); roadmap budget-holds section (T-293).
-- **Verify:** macOS CI required; budget **18**.
+- **Verify:** macOS CI **green** on `7b834723` (T-296); budget **18**.
 
 ### Round 255 — Audit index + P-003 gate (T-292)
 
