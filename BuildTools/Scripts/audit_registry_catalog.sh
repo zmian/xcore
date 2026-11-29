@@ -879,7 +879,7 @@ if ! rg -q 'audit_dependency_supplemental_tests' "$ENTROPY"; then
   exit 1
 fi
 
-if ! rg -q 'T-439' "$ENTROPY" || ! rg -q '8 component' "$ENTROPY"; then
+if ! rg -q 'site budget' "$ENTROPY" || ! rg -q 'T-439' "$ENTROPY"; then
   echo "ENTROPY_INVENTORY.md must document Sendable site budget buckets (T-442)"
   exit 1
 fi
@@ -1031,6 +1031,11 @@ fi
 
 if ! rg -q 'T-422' "$SUMMARY" || ! rg -q 'T-425' "$SUMMARY"; then
   echo "GOVERNANCE_SUMMARY.md must cite Sendable site inventories T-422/T-425 (T-431)"
+  exit 1
+fi
+
+if ! rg -q 'T-439' "$SUMMARY" || ! rg -q '5\+5\+8' "$SUMMARY"; then
+  echo "GOVERNANCE_SUMMARY.md must cite Sendable site budget T-439 (T-442)"
   exit 1
 fi
 
