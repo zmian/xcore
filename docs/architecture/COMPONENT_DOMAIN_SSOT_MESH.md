@@ -38,9 +38,12 @@ Root primitives: [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md).
 | `List` | [LIST_COMPONENT.md](./LIST_COMPONENT.md) | Row insets / Theme SSOT (T-321) |
 | `Button` | [BUTTON_COMPONENT.md](./BUTTON_COMPONENT.md) | Theme-driven styles (T-322) |
 | `PageView` | [PAGEVIEW_COMPONENT.md](./PAGEVIEW_COMPONENT.md) | Story pager env keys (T-322) |
-| *Other 10* | [SWIFTUI_COMPONENT_INDEX.md](./SWIFTUI_COMPONENT_INDEX.md) | Add `*_COMPONENT.md` when domain gains gates or cross-layer rules |
+| `Label` | [LABEL_COMPONENT.md](./LABEL_COMPONENT.md) | Settings icon label (T-323) |
+| `Toggle` | [TOGGLE_COMPONENT.md](./TOGGLE_COMPONENT.md) | Theme-colored toggles (T-323) |
+| `Readers` | [READERS_COMPONENT.md](./READERS_COMPONENT.md) | `EnvironmentReader` (T-323) |
+| *Other 7* | [SWIFTUI_COMPONENT_INDEX.md](./SWIFTUI_COMPONENT_INDEX.md) | Add `*_COMPONENT.md` when domain gains gates or cross-layer rules |
 
-**Deep docs: 11/21** (minimum enforced in `audit_swiftui_component_index.sh`, T-322).
+**Deep docs: 14/21** (minimum enforced in `audit_swiftui_component_index.sh`, T-323).
 
 ## Cocoa (`Cocoa/Components/`) — 3 domains
 

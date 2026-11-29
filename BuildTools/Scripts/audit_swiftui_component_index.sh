@@ -55,7 +55,7 @@ if ! rg -q 'DATA_STATUS_COMPONENT' "$INDEX"; then
   exit 1
 fi
 
-for domain_doc in ENVIRONMENT_COMPONENT SHEETS_COMPONENT WEBVIEW_COMPONENT DEVICE_COMPONENT LIST_COMPONENT BUTTON_COMPONENT PAGEVIEW_COMPONENT; do
+for domain_doc in ENVIRONMENT_COMPONENT SHEETS_COMPONENT WEBVIEW_COMPONENT DEVICE_COMPONENT LIST_COMPONENT BUTTON_COMPONENT PAGEVIEW_COMPONENT LABEL_COMPONENT TOGGLE_COMPONENT READERS_COMPONENT; do
   if ! rg -q "$domain_doc" "$INDEX"; then
     echo "SWIFTUI_COMPONENT_INDEX.md must link ${domain_doc}.md"
     exit 1
@@ -63,9 +63,9 @@ for domain_doc in ENVIRONMENT_COMPONENT SHEETS_COMPONENT WEBVIEW_COMPONENT DEVIC
 done
 
 deep_links="$(rg '(_COMPONENT\.md|POND_STORAGE\.md)' "$INDEX" | wc -l | tr -d ' ')"
-min_deep=11
+min_deep=14
 if [[ "$deep_links" -lt "$min_deep" ]]; then
-  echo "SWIFTUI_COMPONENT_INDEX.md must link at least $min_deep domain SSOT docs (got $deep_links; T-322)"
+  echo "SWIFTUI_COMPONENT_INDEX.md must link at least $min_deep domain SSOT docs (got $deep_links; T-323)"
   exit 1
 fi
 

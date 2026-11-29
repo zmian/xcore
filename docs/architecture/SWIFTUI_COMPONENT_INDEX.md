@@ -14,18 +14,18 @@ Loose files at the same level (e.g. `BoundedView.swift`, `Separator.swift`) are 
 | `DynamicTextField` | Formattable fields and styles |
 | `Environment` | Package environment keys — [ENVIRONMENT_COMPONENT.md](./ENVIRONMENT_COMPONENT.md) |
 | `InternalViews` | Package-private view helpers |
-| `Label` | Label styles |
+| `Label` | Settings icon styles — [LABEL_COMPONENT.md](./LABEL_COMPONENT.md) |
 | `LabeledContent` | Settings-style labeled rows |
 | `List` | Row insets / separators — [LIST_COMPONENT.md](./LIST_COMPONENT.md) |
 | `PageView` | Story pager — [PAGEVIEW_COMPONENT.md](./PAGEVIEW_COMPONENT.md) |
 | `Pond` | Typed storage — [POND_STORAGE.md](./POND_STORAGE.md) (`pond` dependency) |
 | `Popup` | Alerts, toasts, windows — [POPUP_COMPONENT.md](./POPUP_COMPONENT.md) |
 | `ProgressViewStyle` | Progress indicators |
-| `Readers` | `EnvironmentReader` utilities |
+| `Readers` | Env/geometry readers — [READERS_COMPONENT.md](./READERS_COMPONENT.md) |
 | `Shapes` | Custom shapes |
 | `Sheets` | Fitted sheet content — [SHEETS_COMPONENT.md](./SHEETS_COMPONENT.md) |
 | `Theme` | Layout defaults — [THEME_COMPONENT.md](./THEME_COMPONENT.md) · [SPACING_SCALE.md](./SPACING_SCALE.md) |
-| `Toggle` | Toggle/checkbox styles |
+| `Toggle` | Checkbox / switch styles — [TOGGLE_COMPONENT.md](./TOGGLE_COMPONENT.md) |
 | `ToolbarContent` | Toolbar helpers |
 | `WebView` | `WKWebView` wrapper — [WEBVIEW_COMPONENT.md](./WEBVIEW_COMPONENT.md) |
 

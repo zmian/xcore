@@ -61,6 +61,9 @@ Single entry point for architecture artifacts on [PR #153](https://github.com/zm
 | [LIST_COMPONENT.md](./LIST_COMPONENT.md) | List row layout (T-321) |
 | [BUTTON_COMPONENT.md](./BUTTON_COMPONENT.md) | Button styles (T-322) |
 | [PAGEVIEW_COMPONENT.md](./PAGEVIEW_COMPONENT.md) | Story pager (T-322) |
+| [LABEL_COMPONENT.md](./LABEL_COMPONENT.md) | Label styles (T-323) |
+| [TOGGLE_COMPONENT.md](./TOGGLE_COMPONENT.md) | Toggle styles (T-323) |
+| [READERS_COMPONENT.md](./READERS_COMPONENT.md) | Reader utilities (T-323) |
 | [COMPONENT_INDEX.md](./COMPONENT_INDEX.md) | 14 `Swift/Components` domains |
 | [CACHE_COMPONENT.md](./CACHE_COMPONENT.md) | `Cache` + `CacheNSCacheDelegate`; E-009 (T-297) |
 | [VALIDATION_COMPONENT.md](./VALIDATION_COMPONENT.md) | `RegexValidationPattern`; E-005 (T-298) |

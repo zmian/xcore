@@ -338,3 +338,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-320 | `WEBVIEW` / `ENVIRONMENT` / `SHEETS` SwiftUI SSOT |
 | T-321 | `DEVICE_COMPONENT` + `LIST_COMPONENT` + SwiftUI deep-doc floor |
 | T-322 | `BUTTON_COMPONENT` + `PAGEVIEW_COMPONENT` |
+| T-323 | `LABEL` + `TOGGLE` + `READERS` SwiftUI SSOT |
