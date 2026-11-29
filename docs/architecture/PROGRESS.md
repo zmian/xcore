@@ -1193,6 +1193,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Code:** `LiveAddressSearchClient: Sendable`; budget **19→18**.
 - **Revert (T-255):** `FormatterCodingFormatStyle` `LockIsolated` — E-010 (`f9df3b6d`).
 
+### Round 283 — Pond error SSOT + InMemory cleanup (T-333)
+
+- **Code:** deleted unreachable DEBUG `fatalError` in `Pond+InMemory.swift`.
+- **Docs:** `FATAL_ERROR_HELPERS`; `POND_STORAGE` canonical set note.
+- **Verify:** `make audit-architecture` (Linux); macOS `make test` for Pond on merge.
+
 ### Round 282 — Component root primitives hub (T-332)
 
 - **Docs:** `COMPONENT_ROOT_PRIMITIVES_INDEX`; `LAYOUT_INDEXES` row; total **37** in metrics.

@@ -43,6 +43,7 @@ Single entry point for architecture artifacts on [PR #153](https://github.com/zm
 | [SWIFT_COMPONENT_ROOT_PRIMITIVES.md](./SWIFT_COMPONENT_ROOT_PRIMITIVES.md) | Swift/Components root types (T-331) |
 | [COCOA_COMPONENT_ROOT_PRIMITIVES.md](./COCOA_COMPONENT_ROOT_PRIMITIVES.md) | Cocoa/Components root UIKit (T-331) |
 | [COMPONENT_ROOT_PRIMITIVES_INDEX.md](./COMPONENT_ROOT_PRIMITIVES_INDEX.md) | Hub: 37 root component files (T-332) |
+| [FATAL_ERROR_HELPERS.md](./FATAL_ERROR_HELPERS.md) | FatalReason / Pond debug traps (T-333) |
 | [SWIFTUI_VIEW_EXTENSIONS_ROUTING.md](./SWIFTUI_VIEW_EXTENSIONS_ROUTING.md) | 35 root extension files (T-327) |
 | [EXTENSION_SSOT_MESHES.md](./EXTENSION_SSOT_MESHES.md) | Extension mesh hub (T-328–T-329) |
 | [SWIFT_EXTENSIONS_SSOT_MESH.md](./SWIFT_EXTENSIONS_SSOT_MESH.md) | Swift/Extensions (T-329) |

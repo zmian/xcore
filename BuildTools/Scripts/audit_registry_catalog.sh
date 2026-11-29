@@ -373,6 +373,16 @@ if ! rg -q 'SENDABLE_PRIMITIVES' "$FOUNDATION_HUB"; then
   exit 1
 fi
 
+if ! rg -q 'FATAL_ERROR_HELPERS' "$FOUNDATION_HUB"; then
+  echo "FOUNDATION_INDEXES.md must link FATAL_ERROR_HELPERS.md (T-333)"
+  exit 1
+fi
+
+if ! rg -q 'FATAL_ERROR_HELPERS' "$ROOT/docs/architecture/POND_STORAGE.md"; then
+  echo "POND_STORAGE.md must link FATAL_ERROR_HELPERS.md (T-333)"
+  exit 1
+fi
+
 if ! rg -q 'FOUNDATION_INDEXES' "$ARCH_MAP"; then
   echo "ARCHITECTURE_MAP.md must reference FOUNDATION_INDEXES.md (T-231)"
   exit 1

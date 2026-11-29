@@ -21,6 +21,8 @@ Resolved (Round 13): removed stale Device macOS `#warning`s; `osName` / `family`
 
 Resolved (Round 222 / **T-246**): removed public `inout`-key associated-object overloads on `ExtensibleByAssociatedObject`; `AssociatedObjectKey` only (ADR 0006; `audit_associated_object_keys.sh`).
 
+Resolved (Round 283 / **T-333**): removed duplicate DEBUG `fatalError` save path from `InMemoryPond` (canonical Pond error SSOT in [FATAL_ERROR_HELPERS.md](./FATAL_ERROR_HELPERS.md)).
+
 ## Multiple implementations (same semantics)
 
 | Semantics | Locations | Canonical | Action |

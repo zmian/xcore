@@ -39,10 +39,6 @@ public struct InMemoryPond: Pond, Sendable {
         } else if let value {
             let data = try JSONEncoder().encode(value)
             storage[key.id] = data
-        } else {
-            #if DEBUG
-            fatalError("Unable to save value for \(key.id): \(String(describing: value))")
-            #endif
         }
     }
 

@@ -13,7 +13,7 @@ Hub: [FOUNDATION_INDEXES.md](./FOUNDATION_INDEXES.md). Flat **cross-cutting prim
 | `Memoize.swift` | Memoization helper |
 | `Meta.swift` | Reflection / metadata utilities |
 | `Mirror+OpenExistential.swift` | Mirror ergonomics |
-| `FatalReason.swift` | Debuggable precondition messages |
+| `FatalReason.swift` | Debuggable precondition messages — [FATAL_ERROR_HELPERS.md](./FATAL_ERROR_HELPERS.md) |
 | `Samples.swift` | Preview / sample data helpers |
 
 Prefer `Swift/Components/` for new domain code; only add helpers used across layers.

@@ -348,3 +348,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-330 | `ARCHITECTURE_MAP` + metrics placement closure |
 | T-331 | Swift/Cocoa component root primitive SSOT |
 | T-332 | `COMPONENT_ROOT_PRIMITIVES_INDEX` hub |
+| T-333 | `FATAL_ERROR_HELPERS` + InMemory Pond dedupe |
