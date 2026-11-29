@@ -4,6 +4,8 @@ Single entry point for architecture artifacts on [PR #153](https://github.com/zm
 
 **Where to put new code:** [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md) → [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md) · [EXTENSION_INDEXES.md](./EXTENSION_INDEXES.md) · [FOUNDATION_INDEXES.md](./FOUNDATION_INDEXES.md).
 
+**Events vs composites (ADR 0002 vs 0004):** lifecycle pub/sub → [EVENTS_CLIENT.md](./EVENTS_CLIENT.md) · [DEPENDENCY_REGISTRY.md](./DEPENDENCY_REGISTRY.md) § Composite registration (**T-366**). Provider/fetcher id dedupe → [COMPOSITE_REGISTRATION.md](./COMPOSITE_REGISTRATION.md) (**T-349–T-354**). Cross-doc enforcement mesh **T-366–T-391** (`audit_registry_catalog.sh`, `audit_composite_registration.sh`, `audit_dependency_client_shapes.sh`).
+
 ## Registries (counts enforced in CI)
 
 | Doc | What |

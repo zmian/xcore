@@ -409,3 +409,5 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-389 | `AUDIT_INDEX` dependency vs composite audit scope |
 | T-390 | macOS CI proof `5faccac0` (T-388–T-389); batched latest-green |
 | T-391 | `ENTROPY_INVENTORY` enforcement ADR 0002 vs 0004 rows |
+| T-392 | macOS CI proof `a71800d2` (T-390–T-391); batched latest-green |
+| T-393 | `REGISTRY_CATALOG` events vs composites agent rule (**T-366–T-391**) |

@@ -582,6 +582,11 @@ if ! rg -q 'LAYOUT_INDEXES' "$CATALOG"; then
   exit 1
 fi
 
+if ! rg -q 'T-366–T-391' "$CATALOG" || ! rg -q 'ADR 0002 vs 0004' "$CATALOG"; then
+  echo "REGISTRY_CATALOG.md must document events vs composites mesh T-366–T-391 (T-393)"
+  exit 1
+fi
+
 for hub in COMPONENT_INDEXES EXTENSION_INDEXES FOUNDATION_INDEXES DEPENDENCY_REGISTRY LAYER_IMPORTS; do
   if ! rg -q "$hub" "$LAYOUT_ROUTER"; then
     echo "LAYOUT_INDEXES.md must reference $hub"
