@@ -1199,6 +1199,11 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 341 — macOS CI proof T-388–T-389 (T-390)
+
+- **CI:** green **`5faccac0`** ([run 46260529972](https://github.com/zmian/xcore/actions/runs/46260529972)).
+- **Docs:** `GOVERNANCE_SUMMARY` latest-green (batched push with **T-391**).
+
 ### Round 340 — Entropy enforcement ADR scope (T-391)
 
 - **Docs:** `ENTROPY_INVENTORY` § Enforcement clarifies shapes vs composite audits (**T-389**).
