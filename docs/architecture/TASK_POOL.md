@@ -443,4 +443,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-421 | macOS CI proof `76fa7480` (T-418–T-420); batched latest-green |
 | T-422 | `DEPENDENCY_UNCHECKED_SENDABLE` site inventory audit (**42** audits) |
 | T-423 | Registry catalog T-422 cross-links |
-| T-424 | macOS CI proof pending head (`6f3f70bc` / T-422–T-423); latest-green |
+| T-424 | macOS CI proof `e2a2932d` (T-422–T-423); batched latest-green (**42** audits) |
