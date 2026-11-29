@@ -25,4 +25,14 @@ if [[ "$table_rows" != "$doc_count" ]]; then
   exit 1
 fi
 
+if ! rg -q 'SPACING_SCALE' "$INDEX"; then
+  echo "HELPERS_INDEX.md must link SPACING_SCALE.md (Constants spacing)"
+  exit 1
+fi
+
+if ! rg -q 'COMPONENT_INDEXES' "$INDEX"; then
+  echo "HELPERS_INDEX.md must link COMPONENT_INDEXES.md"
+  exit 1
+fi
+
 echo "Helpers index audit passed ($live_count files)."

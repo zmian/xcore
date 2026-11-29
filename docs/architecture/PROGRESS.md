@@ -1087,6 +1087,10 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Docs:** `COMPONENT_INDEXES.md`; Analytics/DatesTimers SSOT links; catalog/map/AGENTS.
 
+### Round 205 — Helpers ↔ spacing hub (T-228)
+
+- **Docs:** `HELPERS_INDEX` → `SPACING_SCALE` / `COMPONENT_INDEXES`; helpers audit.
+
 ### macOS CI (client test batch)
 
 - **CI:** green `f619f129` ([run 46200780707](https://github.com/zmian/xcore/actions/runs/46200780707)) — build, test, lint, **34** architecture audits (T-197–T-203).

@@ -1,13 +1,13 @@
 # Swift/Helpers index
 
-Flat **cross-cutting primitives** under `Sources/Xcore/Swift/Helpers/` (not domain logic — see `COMPONENT_INDEX.md`).
+Flat **cross-cutting primitives** under `Sources/Xcore/Swift/Helpers/` (not domain logic — see [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md)).
 
 **Total: 9** files (`audit_helpers_index.sh`).
 
 | File | Role |
 | --- | --- |
 | `Xcore.swift` | Module entry: `@_exported` AnyCodable, KeychainAccess, Dependencies |
-| `Constants.swift` | AppConstants, spacing scale, layout forwards to Theme |
+| `Constants.swift` | AppConstants; spacing forwards — [SPACING_SCALE.md](./SPACING_SCALE.md) |
 | `AppInfo.swift` | Bundle / version helpers for host apps |
 | `Functions.swift` | Small shared top-level utilities |
 | `Memoize.swift` | Memoization helper |
