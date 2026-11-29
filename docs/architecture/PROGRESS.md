@@ -1193,6 +1193,10 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Code:** `LiveAddressSearchClient: Sendable`; budget **19→18**.
 - **Revert (T-255):** `FormatterCodingFormatStyle` `LockIsolated` — E-010 (`f9df3b6d`).
 
+### Round 237 — ADR 0009 holds expansion (T-272)
+
+- **Docs:** E-007–E-012 + `DEPENDENCY_LIVE_WIRING` in ADR 0009.
+
 ### Round 236 — AGENTS live wiring pointer (T-271)
 
 - **Docs:** `AGENTS.md` + catalog audit for `DEPENDENCY_LIVE_WIRING.md`.
