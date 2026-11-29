@@ -365,3 +365,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-347 | Pond mesh docs + ADR 0011 range **T-334–T-346** (anti-stale T-343 cap) |
 | T-348 | JSON `Encoder()` / `Decoder()` instantiation allowlist (`audit_coding_defaults.sh`) |
 | T-349 | Analytics `init` `uniqued(\.id)` + composite audit |
+| T-350 | Composite init-dedupe test SSOT + mesh accuracy audit |

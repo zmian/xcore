@@ -34,4 +34,4 @@ Event multiplexing for app lifecycle uses `EventsClient<Event>` with `AppPhaseCl
 
 - Agent SSOT: [COMPOSITE_REGISTRATION.md](../COMPOSITE_REGISTRATION.md); `ENTROPY_INVENTORY.md`
 - `audit_composite_registration.sh` checks init `uniqued(\.id)` and `add` guards; `CompositeImageTransform` exempt.
-- Regression: composite init behavior covered by existing fetcher/feature tests where present; audits do not replace behavioral tests for fetch ordering
+- Regression: `FeatureFlagTests.compositeInitDeduplicatesProvidersWithSameId`, `ImageFetcherCompositeTests.initDeduplicatesFetchersWithSameId`, `AnalyticsTests.initDeduplicatesProvidersWithSameId` (T-349); audits do not replace behavioral tests for fetch ordering

@@ -22,5 +22,13 @@ Lifecycle events use `EventsClient` / `AppPhaseClient` — see [EVENTS_CLIENT.md
 
 ## Enforcement
 
-- `audit_composite_registration.sh` — init `uniqued(\.id)`, `add` duplicate guard; `CompositeImageTransform` must **not** use init dedupe.
+- `audit_composite_registration.sh` — init `uniqued(\.id)`, `add`/`register` duplicate guard on all three composites; `CompositeImageTransform` must **not** use init dedupe.
 - [ENTROPY_INVENTORY.md](./ENTROPY_INVENTORY.md) — multiple implementations row.
+
+## Regression tests (init dedupe)
+
+| Composite | Test |
+| --- | --- |
+| `CompositeFeatureFlagProvider` | `FeatureFlagTests.compositeInitDeduplicatesProvidersWithSameId` |
+| `CompositeImageFetcher` | `ImageFetcherCompositeTests.initDeduplicatesFetchersWithSameId` |
+| `Analytics` | `AnalyticsTests.initDeduplicatesProvidersWithSameId` (T-349) |

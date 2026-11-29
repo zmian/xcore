@@ -65,4 +65,31 @@ if [[ -f "$exception" ]] && rg -q 'uniqued\(\\\.id\)' "$exception"; then
   exit 1
 fi
 
+MESH="$ROOT/docs/architecture/COMPOSITE_SSOT_MESH.md"
+if [[ -f "$MESH" ]] && rg -q 'Manual dedupe in `register`' "$MESH"; then
+  echo "COMPOSITE_SSOT_MESH.md must document Analytics init uniqued (T-349)"
+  exit 1
+fi
+
+declare -a composite_tests=(
+  "Tests/XcoreTests/Components/FeatureFlagTests.swift:compositeInitDeduplicatesProvidersWithSameId"
+  "Tests/XcoreTests/ImageFetcherCompositeTests.swift:initDeduplicatesFetchersWithSameId"
+  "Tests/XcoreTests/AnalyticsTests.swift:initDeduplicatesProvidersWithSameId"
+)
+
+for entry in "${composite_tests[@]}"; do
+  rel="${entry%%:*}"
+  test_name="${entry#*:}"
+  path="$ROOT/$rel"
+  if ! rg -q "func $test_name" "$path"; then
+    echo "Missing composite init dedupe test $test_name in $rel (T-349)"
+    exit 1
+  fi
+done
+
+if ! rg -q 'initDeduplicatesProvidersWithSameId' "$DOC"; then
+  echo "COMPOSITE_REGISTRATION.md must document Analytics init dedupe test (T-349)"
+  exit 1
+fi
+
 echo "Composite registration audit passed (ADR 0004)."

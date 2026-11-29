@@ -1193,6 +1193,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Code:** `LiveAddressSearchClient: Sendable`; budget **19→18**.
 - **Revert (T-255):** `FormatterCodingFormatStyle` `LockIsolated` — E-010 (`f9df3b6d`).
 
+### Round 300 — Composite regression mesh (T-350)
+
+- **Docs:** `COMPOSITE_REGISTRATION` init-dedupe test table; `COMPOSITE_SSOT_MESH` Analytics audit row.
+- **Audit:** `audit_composite_registration.sh` requires three init-dedupe tests + mesh accuracy.
+- **Verify:** `make audit-architecture`.
+
 ### Round 299 — Analytics init composite dedupe (T-349)
 
 - **Code:** `Analytics.init` uses `providers.uniqued(\.id)` (ADR 0004 parity with FeatureFlag / ImageFetcher).

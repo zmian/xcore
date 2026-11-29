@@ -5,7 +5,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Maps each **dedupe-by-id** com
 | Composite | Layer | SSOT | Audit checks |
 | --- | --- | --- | --- |
 | `CompositeFeatureFlagProvider` | Swift `FeatureFlag` | [FEATURE_FLAG_COMPONENT.md](./FEATURE_FLAG_COMPONENT.md) | `uniqued(\.id)` + `add` guard |
-| `Analytics` (hub) | Swift `Analytics` | [ANALYTICS_COMPONENT.md](./ANALYTICS_COMPONENT.md) | Manual dedupe in `register` |
+| `Analytics` (hub) | Swift `Analytics` | [ANALYTICS_COMPONENT.md](./ANALYTICS_COMPONENT.md) | `uniqued(\.id)` on `init` + `register` guard (T-349) |
 | `CompositeImageFetcher` | Cocoa `UIImage` | [UIImage_COMPONENT.md](./UIImage_COMPONENT.md) | `uniqued(\.id)` + `add` guard |
 | `CompositeImageTransform` | Cocoa `UIImage` | [UIImage_COMPONENT.md](./UIImage_COMPONENT.md) § exception | Must **not** init-dedupe |
 
