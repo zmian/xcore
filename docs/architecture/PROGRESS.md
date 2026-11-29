@@ -1193,6 +1193,11 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Code:** `LiveAddressSearchClient: Sendable`; budget **19→18**.
 - **Revert (T-255):** `FormatterCodingFormatStyle` `LockIsolated` — E-010 (`f9df3b6d`).
 
+### Round 301 — macOS CI proof composite track (T-351)
+
+- **CI:** green on **`366c9bff`** ([run 46236165333](https://github.com/zmian/xcore/actions/runs/46236165333)) — build, test, lint, `audit-architecture`; covers **T-349–T-350** (Analytics init dedupe + composite test SSOT).
+- **Docs:** FeatureFlag / Analytics component cross-link accuracy; audit forbids stale Analytics dedupe copy.
+
 ### Round 300 — Composite regression mesh (T-350)
 
 - **Docs:** `COMPOSITE_REGISTRATION` init-dedupe test table; `COMPOSITE_SSOT_MESH` Analytics audit row.

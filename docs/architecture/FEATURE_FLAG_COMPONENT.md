@@ -7,7 +7,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for `Swift/Components/Fea
 | `FeatureFlag.swift` / `FeatureFlag+Key.swift` | Typed keys and value resolution |
 | `FeatureFlag+Providers.swift` | `LockIsolated<CompositeFeatureFlagProvider>`; `register` / `unregister` |
 | `FeatureFlagProvider+Composite.swift` | Init `uniqued(\.id)` + `add` duplicate guard (ADR 0004) |
-| `Tests/XcoreTests/Components/FeatureFlagTests.swift` | Provider registration, key reads |
+| `Tests/XcoreTests/Components/FeatureFlagTests.swift` | Provider registration, key reads; `compositeInitDeduplicatesProvidersWithSameId` |
 
 ## Composite registration
 
@@ -16,7 +16,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for `Swift/Components/Fea
 | Concern | FeatureFlag | Analytics |
 | --- | --- | --- |
 | Entry API | `FeatureFlag.register(_:)` | `analytics.register(_:)` |
-| Dedupe | `CompositeFeatureFlagProvider` | Manual `id` check in `register` |
+| Dedupe | `CompositeFeatureFlagProvider` `uniqued(\.id)` + `add` | `uniqued(\.id)` on `init` + `register` guard (T-349) |
 | Default provider | `ProcessInfoEnvironmentVariablesFeatureFlagProvider` | None in type |
 
 Shared policy: [COMPOSITE_REGISTRATION.md](./COMPOSITE_REGISTRATION.md) · `audit_composite_registration.sh`.

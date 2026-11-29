@@ -15,7 +15,7 @@ Provider lists dedupe on **`id`** at `init` (`providers.uniqued(\.id)`, T-349) a
 | Concern | Analytics | FeatureFlag |
 | --- | --- | --- |
 | Registry owner | `Analytics` instance (`register`) | `FeatureFlag.provider` static composite |
-| Dedupe | `id` on providers | `id` on flag providers |
+| Dedupe | `uniqued(\.id)` on `init` + `register` | `uniqued(\.id)` + `add` on composite |
 | Sendable | `AnalyticsProvider` / hub `Sendable`; state in `LockIsolated` | Flag providers `Sendable` |
 
 Do not add a second dedupe implementation — use the composite pattern or extend this hub.

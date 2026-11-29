@@ -366,3 +366,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-348 | JSON `Encoder()` / `Decoder()` instantiation allowlist (`audit_coding_defaults.sh`) |
 | T-349 | Analytics `init` `uniqued(\.id)` + composite audit |
 | T-350 | Composite init-dedupe test SSOT + mesh accuracy audit |
+| T-351 | macOS CI proof `366c9bff` (composite T-349–T-350) + component cross-links |

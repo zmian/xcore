@@ -92,4 +92,10 @@ if ! rg -q 'initDeduplicatesProvidersWithSameId' "$DOC"; then
   exit 1
 fi
 
+FEATURE_FLAG_DOC="$ROOT/docs/architecture/FEATURE_FLAG_COMPONENT.md"
+if [[ -f "$FEATURE_FLAG_DOC" ]] && rg -q 'Manual `id` check in `register`' "$FEATURE_FLAG_DOC"; then
+  echo "FEATURE_FLAG_COMPONENT.md must document Analytics init uniqued (T-351)"
+  exit 1
+fi
+
 echo "Composite registration audit passed (ADR 0004)."
