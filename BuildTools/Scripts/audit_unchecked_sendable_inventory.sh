@@ -101,6 +101,11 @@ if ! rg -q 'audit_dependency_unchecked_sendable_sites' "$MESH" || ! rg -q 'audit
   exit 1
 fi
 
+if ! rg -q 'PRODUCT_GATES' "$MESH" || ! rg -q 'T-446' "$MESH"; then
+  echo "UNCHECKED_SENDABLE_SSOT_MESH must link product gates T-446 (T-454)"
+  exit 1
+fi
+
 if ! rg -q 'UNCHECKED_SENDABLE_SSOT_MESH' "$INVENTORY"; then
   echo "UNCHECKED_SENDABLE_INVENTORY.md must link UNCHECKED_SENDABLE_SSOT_MESH.md (T-307)"
   exit 1
