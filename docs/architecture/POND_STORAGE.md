@@ -41,6 +41,7 @@ Reduction for `Storage` enum is tied to [product debt](#product-debt-not-a-produ
 | --- | --- |
 | `writePayload` | `set` branch logic (T-334) |
 | `readValue` | Shared decode after backend fetch (T-335) |
+| `storesDataDirectly` | `Data` / `Data?` direct fetch guard (T-338) |
 
 Variants only fetch/store raw `Data` / `String` (or `Any` for in-memory `Data` types); they do not duplicate `StringConverter` / `JSONDecoder` paths. Failures use **`PondError.saveFailure`** on write; UserDefaults / Keychain use `Pond.debugTrapOnSaveErrorIfNeeded` — [FATAL_ERROR_HELPERS.md](./FATAL_ERROR_HELPERS.md).
 

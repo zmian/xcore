@@ -10,7 +10,7 @@ Accepted (PR #153, T-334–T-335).
 
 ## Decision
 
-1. **Single module:** `Pond+CodableStorage.swift` defines `PondCodableStorage.writePayload` and `PondCodableStorage.readValue` — the only Codable encode/decode branch logic for the three persisting variants.
+1. **Single module:** `Pond+CodableStorage.swift` defines `writePayload`, `readValue`, and `storesDataDirectly` — the only Codable encode/decode branch logic for the three persisting variants (T-338).
 2. **Thin backends:** Variants fetch or store raw `Data` / `String` / remove only; they do not call `JSONEncoder` / `JSONDecoder` directly.
 3. **Debug traps:** `Pond.debugTrapOnSaveErrorIfNeeded` centralizes DEBUG debugger fatal on UserDefaults / Keychain write errors ([FATAL_ERROR_HELPERS.md](../FATAL_ERROR_HELPERS.md)).
 4. **Enforcement:** `audit_registry_catalog.sh` requires `writePayload` / `readValue` on InMemory, UserDefaults, and Keychain; [POND_STORAGE.md](../POND_STORAGE.md) documents the SSOT.

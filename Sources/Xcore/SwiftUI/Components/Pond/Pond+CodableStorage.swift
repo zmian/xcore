@@ -36,22 +36,22 @@ enum PondCodableStorage {
         throw PondError.saveFailure(id: key.id, value: value)
     }
 
-  static func readValue<T: Codable>(
-    _ type: T.Type,
-    storedData: Data?,
-    storedString: String?
-  ) throws -> T? {
-    if storesDataDirectly(type) {
-        return storedData as? T
+    static func readValue<T: Codable>(
+        _ type: T.Type,
+        storedData: Data?,
+        storedString: String?
+    ) throws -> T? {
+        if storesDataDirectly(type) {
+            return storedData as? T
+        }
+        if let stringValue = storedString {
+            return StringConverter(stringValue)?.get(type)
+        }
+        if let storedData {
+            return try JSONDecoder().decode(T.self, from: storedData)
+        }
+        return nil
     }
-    if let stringValue = storedString {
-        return StringConverter(stringValue)?.get(type)
-    }
-    if let storedData {
-        return try JSONDecoder().decode(T.self, from: storedData)
-    }
-    return nil
-  }
 }
 
 extension Pond {

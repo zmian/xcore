@@ -425,6 +425,14 @@ for pond_variant in Pond+InMemory Pond+UserDefaults Pond+Keychain; do
     echo "${pond_variant}.swift must use PondCodableStorage.readValue (T-335)"
     exit 1
   fi
+  if ! rg -q 'storesDataDirectly' "$variant_path"; then
+    echo "${pond_variant}.swift must use PondCodableStorage.storesDataDirectly (T-339)"
+    exit 1
+  fi
+  if rg -q 'is Data\.Type' "$variant_path"; then
+    echo "${pond_variant}.swift must not duplicate Data type checks (T-339)"
+    exit 1
+  fi
 done
 
 if ! rg -q 'FOUNDATION_INDEXES' "$ARCH_MAP"; then

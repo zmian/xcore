@@ -354,3 +354,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-336 | ADR 0011 Pond Codable SSOT |
 | T-337 | macOS CI proof `ec630e25` (Pond refactor) |
 | T-338 | `storesDataDirectly` + AGENTS ADR 0011 |
+| T-339 | Pond variant audit: no duplicate Data checks |
