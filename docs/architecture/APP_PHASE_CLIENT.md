@@ -43,6 +43,7 @@ Switching `testValue` / `previewValue` to `.unimplemented` is allowed only when:
 
 ## Related
 
-- [EVENTS_CLIENT.md](./EVENTS_CLIENT.md) — generic `EventsClient` template
-- [DEPENDENCY_REGISTRY.md](./DEPENDENCY_REGISTRY.md) — Key default exceptions
+- [EVENTS_CLIENT.md](./EVENTS_CLIENT.md) — generic `EventsClient` template (not a composite list; **T-349–T-354**)
+- [DEPENDENCY_REGISTRY.md](./DEPENDENCY_REGISTRY.md) — Key default exceptions; § Composite registration (components, not DI keys)
+- [COMPOSITE_REGISTRATION.md](./COMPOSITE_REGISTRATION.md) — event bus vs provider dedupe (ADR 0004)
 - [TEST_CI_POLICY.md](./TEST_CI_POLICY.md) — `AppPhaseOperationTests` CI timing skips

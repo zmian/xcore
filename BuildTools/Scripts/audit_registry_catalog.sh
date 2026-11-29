@@ -149,6 +149,17 @@ if ! rg -q 'EVENTS_CLIENT' "$CATALOG"; then
   exit 1
 fi
 
+if ! awk '/DEPENDENCY_REGISTRY\.md/,/\|/' "$CATALOG" | head -1 | rg -q 'T-366'; then
+  echo "REGISTRY_CATALOG.md DEPENDENCY_REGISTRY row must cite T-366 composite boundary (T-369)"
+  exit 1
+fi
+
+APP_PHASE="$ROOT/docs/architecture/APP_PHASE_CLIENT.md"
+if ! rg -q 'COMPOSITE_REGISTRATION' "$APP_PHASE" || ! rg -q 'T-349–T-354' "$APP_PHASE"; then
+  echo "APP_PHASE_CLIENT.md must link composite policy T-349–T-354 (T-369)"
+  exit 1
+fi
+
 if ! rg -q 'ROOT_DEPENDENCY_CLIENTS' "$CATALOG"; then
   echo "REGISTRY_CATALOG.md must document ROOT_DEPENDENCY_CLIENTS.md (T-212)"
   exit 1

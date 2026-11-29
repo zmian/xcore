@@ -1199,6 +1199,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 318 — Catalog + P-003 composite boundary (T-369)
+
+- **Docs:** `REGISTRY_CATALOG` dependency row cites **T-366**; `APP_PHASE_CLIENT` links composite policy **T-349–T-354**.
+- **Audit:** `audit_registry_catalog.sh`.
+- **Verify:** `make audit-architecture`.
+
 ### Round 317 — Events vs composite mesh closure (T-367)
 
 - **Docs:** `EVENTS_CLIENT` cites composite policy **T-349–T-354**; `COMPOSITE_REGISTRATION` links dependency-registry boundary (**T-366**).
