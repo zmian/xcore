@@ -998,6 +998,11 @@ if ! rg -q 'audit_dependency_unchecked_sendable_sites' "$LAYOUT_ROUTER"; then
   exit 1
 fi
 
+if ! rg -q 'audit_sendable_primitives_sites' "$LAYOUT_ROUTER"; then
+  echo "LAYOUT_INDEXES.md must route primitive Sendable site audit (T-437)"
+  exit 1
+fi
+
 if ! rg -q 'UNCHECKED_SENDABLE_ROADMAP' "$SUMMARY"; then
   echo "GOVERNANCE_SUMMARY.md must link UNCHECKED_SENDABLE_ROADMAP.md (T-245)"
   exit 1

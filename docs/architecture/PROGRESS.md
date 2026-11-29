@@ -1199,6 +1199,11 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 387 — Layout router primitive site audit (T-437)
+
+- **Docs:** `LAYOUT_INDEXES` foundation row cites **T-425** site audit.
+- **Enforce:** `audit_registry_catalog.sh`.
+
 ### Round 386 — Layout router dependency site audit (T-436)
 
 - **Docs:** `LAYOUT_INDEXES` `@Dependency` row cites **T-422** site audit.
