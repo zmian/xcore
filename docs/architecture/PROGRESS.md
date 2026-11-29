@@ -1187,13 +1187,14 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Code:** `LockIsolated<AVAudioPlayer?>`; `.live` holder pattern; budget **19→18**.
 
-### Round 229 — Formatter + AddressSearch client (T-255–T-256)
+### Round 229 — AddressSearch client (T-256)
 
-- **Code:** `FormatterCodingFormatStyle` `LockIsolated<Formatter>`; `LiveAddressSearchClient: Sendable`; budget **18→16**.
+- **Code:** `LiveAddressSearchClient: Sendable`; budget **18→17**.
+- **Revert (T-255):** `FormatterCodingFormatStyle` `LockIsolated` — E-010 (`f9df3b6d`).
 
 ### Round 230 — Cache Sendable attempt (T-257)
 
-- **Revert:** macOS CI `ee291f83` — `NSCache` / `Value?` in `LockIsolated.withValue` (E-009); budget stays **16**.
+- **Revert:** macOS CI `ee291f83` — `NSCache` / `Value?` in `LockIsolated.withValue` (E-009).
 
 ### macOS CI (client test batch)
 
@@ -1229,4 +1230,4 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 ## Next scheduled work (task pool excerpt)
 
-See [TASK_POOL.md](./TASK_POOL.md). Dependency live layout batch **T-174–T-195** is merged on this branch; next independent levers: **P-002** / **P-003**, `@unchecked Sendable` roadmap (16), and deeper module refactors outside product gates.
+See [TASK_POOL.md](./TASK_POOL.md). Dependency live layout batch **T-174–T-195** is merged on this branch; next independent levers: **P-002** / **P-003**, `@unchecked Sendable` roadmap (17), and deeper module refactors outside product gates.

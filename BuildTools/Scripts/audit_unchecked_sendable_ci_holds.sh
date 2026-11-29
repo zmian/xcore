@@ -58,8 +58,18 @@ if ! rg -q 'class Cache<.*: @unchecked Sendable' "$SOURCES/Swift/Components/Cach
   fail=1
 fi
 
+if rg -q 'LockIsolated<Formatter>' "$SOURCES/Swift/Extensions/Codable/FormatStyle/CodingFormatStyle+Formatter.swift"; then
+  echo "FormatterCodingFormatStyle must not use LockIsolated<Formatter> (CI E-010)"
+  fail=1
+fi
+
+if ! rg -q 'FormatterCodingFormatStyle<Output>: CodingFormatStyle, @unchecked Sendable' "$SOURCES/Swift/Extensions/Codable/FormatStyle/CodingFormatStyle+Formatter.swift"; then
+  echo "FormatterCodingFormatStyle must remain @unchecked Sendable (CI E-010)"
+  fail=1
+fi
+
 if [[ "$fail" -ne 0 ]]; then
   exit 1
 fi
 
-echo "Unchecked Sendable CI holds audit passed (8 evidence rows enforced)."
+echo "Unchecked Sendable CI holds audit passed (10 evidence rows enforced)."
