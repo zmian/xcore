@@ -30,7 +30,7 @@ Layout hubs: [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md) · [EXTENSION_INDEXE
 | Dependency keys: `live` + `test` + `preview` when `noop` exists | 0001, 0002 |
 | Keys live under `Swift/Dependencies/` (except `Pond`) | 0003 |
 | `reportIssue` for unimplemented; no `IssueReporting` | 0003 |
-| Registration composites dedupe by `id` | ADR 0004 + [COMPOSITE_REGISTRATION.md](./COMPOSITE_REGISTRATION.md) + `audit_composite_registration.sh` (init/register; mesh + tests **T-349–T-353**) |
+| Registration composites dedupe by `id` | ADR 0004 + [COMPOSITE_REGISTRATION.md](./COMPOSITE_REGISTRATION.md) + `audit_composite_registration.sh` (init/register; mesh + tests **T-349–T-354**) |
 | Metadata: `UserInfoContainer`, `Theme` layout, `FeatureFlag.provider` | 0005 |
 | `Theme.cornerRadius` canonical; `AppConstants.cornerRadius` forwarder only | 0005 + `audit_layout_ssot.sh` |
 | Theme spacing: `Theme.init` uses `CGFloat.s5`/`.s3`; frozen `s1`…`s8` | 0005 + `audit_layout_ssot.sh`, `audit_spacing_scale.sh` |
@@ -58,4 +58,4 @@ Layout hubs: [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md) · [EXTENSION_INDEXE
 
 ## macOS verification
 
-`make build` · `make test` · `make lint` · `make audit-architecture` (Xcode required). Latest green macOS CI on this branch: **`366c9bff`** ([run 46236165333](https://github.com/zmian/xcore/actions/runs/46236165333)) — composite ADR 0004 **T-349–T-350** + prior Pond/JSON work (build/test/lint/audit). Prior Pond proof: **`a3a9e6c4`** ([run 46235028985](https://github.com/zmian/xcore/actions/runs/46235028985)). `@unchecked Sendable` budget unchanged at **18**; see [PROGRESS.md](./PROGRESS.md).
+`make build` · `make test` · `make lint` · `make audit-architecture` (Xcode required). Latest green macOS CI on this branch: **`8762599e`** ([run 46238190408](https://github.com/zmian/xcore/actions/runs/46238190408)) — composite ADR 0004 **T-349–T-354** (build/test/lint/audit). Prior composite proof: **`366c9bff`** ([run 46236165333](https://github.com/zmian/xcore/actions/runs/46236165333)). `@unchecked Sendable` budget unchanged at **18**; see [PROGRESS.md](./PROGRESS.md).

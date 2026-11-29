@@ -124,8 +124,8 @@ if [[ "$composite_rule_count" -ne 1 ]]; then
   exit 1
 fi
 
-if ! rg -q 'T-349–T-353' "$SUMMARY"; then
-  echo "GOVERNANCE_SUMMARY.md must cite composite task range T-349–T-353 (T-354)"
+if ! rg -q 'T-349–T-354' "$SUMMARY"; then
+  echo "GOVERNANCE_SUMMARY.md must cite composite task range T-349–T-354 (T-355)"
   exit 1
 fi
 
@@ -281,8 +281,8 @@ if ! rg -q 'POND_STORAGE' "$MESH_HUB"; then
   exit 1
 fi
 
-if ! rg -q 'COMPOSITE_REGISTRATION' "$MESH_HUB" || ! rg -q 'T-349–T-353' "$MESH_HUB"; then
-  echo "GOVERNANCE_SSOT_MESHES.md must link COMPOSITE_REGISTRATION.md and composite range T-349–T-353 (T-354)"
+if ! rg -q 'COMPOSITE_REGISTRATION' "$MESH_HUB" || ! rg -q 'T-349–T-354' "$MESH_HUB"; then
+  echo "GOVERNANCE_SSOT_MESHES.md must link COMPOSITE_REGISTRATION.md and composite range T-349–T-354 (T-355)"
   exit 1
 fi
 

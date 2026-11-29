@@ -1193,6 +1193,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Code:** `LiveAddressSearchClient: Sendable`; budget **19→18**.
 - **Revert (T-255):** `FormatterCodingFormatStyle` `LockIsolated` — E-010 (`f9df3b6d`).
 
+### Round 305 — macOS CI proof composite track (T-355)
+
+- **CI:** green on **`8762599e`** ([run 46238190408](https://github.com/zmian/xcore/actions/runs/46238190408)) — build, test, lint, `audit-architecture`; covers composite ADR 0004 **T-349–T-354**.
+- **Docs:** `GOVERNANCE_SUMMARY` latest green + composite rule range **T-349–T-354**; mesh hub range aligned.
+- **Audit:** `audit_registry_catalog.sh` — composite task range **T-349–T-354**.
+
 ### Round 304 — Composite AGENTS + mesh hub (T-354)
 
 - **Docs:** `AGENTS.md` composite registration routing; `GOVERNANCE_SSOT_MESHES` links policy + **T-349–T-353**.
