@@ -1199,6 +1199,11 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 391 — macOS CI proof T-439–T-441 (T-440)
+
+- **CI:** [run 46289651188](https://github.com/zmian/xcore/actions/runs/46289651188) green on **`4d2b447c`**.
+- **Docs:** `GOVERNANCE_SUMMARY` latest-green.
+
 ### Round 390 — Registry catalog inventory buckets (T-441)
 
 - **Enforce:** `audit_registry_catalog` T-439 guard on inventory + catalog.
