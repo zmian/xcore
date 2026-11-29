@@ -362,3 +362,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-343 | Pond `applyWriteTrappingSaveErrors` for UserDefaults / Keychain |
 | T-345 | Pond variant contract + `GOVERNANCE_SSOT_MESHES` link |
 | T-346 | Pond variant audit: no JSONEncoder/JSONDecoder |
+| T-347 | Pond mesh docs + ADR 0011 range **T-334–T-346** (anti-stale T-343 cap) |

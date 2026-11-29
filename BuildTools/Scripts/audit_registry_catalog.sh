@@ -429,6 +429,18 @@ if ! rg -q 'Variant file contract' "$POND_DOC"; then
   exit 1
 fi
 
+if ! rg -q 'JSONEncoder' "$POND_DOC"; then
+  echo "POND_STORAGE.md must forbid JSONEncoder/JSONDecoder in variants (T-346)"
+  exit 1
+fi
+
+for pond_mesh_doc in "$SUMMARY" "$CATALOG" "$ADR_INDEX" "$ADR_0011"; do
+  if ! rg -q 'T-334–T-346' "$pond_mesh_doc"; then
+    echo "$(basename "$pond_mesh_doc") must reference Pond Codable task range T-334–T-346 (T-347)"
+    exit 1
+  fi
+done
+
 POND_CODABLE="$ROOT/Sources/Xcore/SwiftUI/Components/Pond/Pond+CodableStorage.swift"
 if [[ ! -f "$POND_CODABLE" ]]; then
   echo "Missing Pond+CodableStorage.swift (T-334)"

@@ -1193,6 +1193,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Code:** `LiveAddressSearchClient: Sendable`; budget **19→18**.
 - **Revert (T-255):** `FormatterCodingFormatStyle` `LockIsolated` — E-010 (`f9df3b6d`).
 
+### Round 297 — Pond mesh range sync (T-347)
+
+- **Docs:** governance mesh + ADR 0011 cite Pond Codable **T-334–T-346** (was stale T-343 cap).
+- **Audit:** `audit_registry_catalog.sh` — POND_STORAGE JSON forbid doc + mesh `T-334–T-346` guards.
+- **Verify:** `make audit-architecture`.
+
 ### Round 296 — macOS CI proof Pond closure (T-344)
 
 - **CI:** green on **`a3a9e6c4`** ([run 46235028985](https://github.com/zmian/xcore/actions/runs/46235028985)) — build, test, lint, `audit-architecture`; covers Pond **T-338–T-346**.

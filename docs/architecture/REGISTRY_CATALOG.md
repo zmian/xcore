@@ -18,7 +18,7 @@ Single entry point for architecture artifacts on [PR #153](https://github.com/zm
 | [VARIANT_SPLIT_CLIENTS.md](./VARIANT_SPLIT_CLIENTS.md) | `PushNotificationsClient` `+Noop` / `+Unimplemented` split (T-185) |
 | [LEGACY_DEPENDENCY_FOLDER_SUFFIX.md](./LEGACY_DEPENDENCY_FOLDER_SUFFIX.md) | Two allowed `*Client` subfolder names (T-189) |
 | [SESSION_COUNTER_POND_STORAGE.md](./SESSION_COUNTER_POND_STORAGE.md) | Pond storage helper pattern (`sessionCounter`, T-170) |
-| [POND_STORAGE.md](./POND_STORAGE.md) | `pond` placement, Codable SSOT (ADR 0011), variant contract (T-334–T-343) |
+| [POND_STORAGE.md](./POND_STORAGE.md) | `pond` placement, Codable SSOT (ADR 0011), variant contract (T-334–T-346) |
 | [COMPOSITE_REGISTRATION.md](./COMPOSITE_REGISTRATION.md) | Feature flag / image fetcher / analytics id dedupe (ADR 0004) |
 | [COMPOSITE_SSOT_MESH.md](./COMPOSITE_SSOT_MESH.md) | Composite → layer SSOT map (T-312) |
 | [FEATURE_FLAG_COMPONENT.md](./FEATURE_FLAG_COMPONENT.md) | Static `FeatureFlag` composite (T-310) |

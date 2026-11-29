@@ -60,7 +60,7 @@ Persisting variants (`Pond+InMemory`, `Pond+UserDefaults`, `Pond+Keychain`) are 
 
 ## Enforcement
 
-- `audit_registry_catalog.sh` — SSOT file + variant contract (T-334–T-343).
+- `audit_registry_catalog.sh` — SSOT file + variant contract (T-334–T-346).
 - `audit_module_placement.sh` — single Pond `DependencyKey` allowlist.
 - `DEPENDENCY_CLIENT_TESTS.md` — `pond` test path.
 - `audit_unchecked_sendable_ci_holds.sh` — **E-002** `UserDefaultsPond`; **T-305** `PondKey.Storage`.
