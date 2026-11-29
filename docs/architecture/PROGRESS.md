@@ -1193,6 +1193,10 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Code:** `LiveAddressSearchClient: Sendable`; budget **19→18**.
 - **Revert (T-255):** `FormatterCodingFormatStyle` `LockIsolated` — E-010 (`f9df3b6d`).
 
+### Round 231 — PushNotifications live holder (T-262)
+
+- **Code:** `PushNotificationsClient.live` uses `LockIsolated` holder (E-007).
+
 ### Round 230 — Cache Sendable attempt (T-257)
 
 - **Revert:** macOS CI `ee291f83` — `NSCache` / `Value?` in `LockIsolated.withValue` (E-009).
