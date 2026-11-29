@@ -1199,6 +1199,11 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 319 — macOS CI proof T-366–T-367 (T-368)
+
+- **CI:** green **`a4d1a238`** ([run 46248249573](https://github.com/zmian/xcore/actions/runs/46248249573)).
+- **Docs:** `GOVERNANCE_SUMMARY` latest-green → branch head at proof (batched push with **T-369**).
+
 ### Round 318 — Catalog + P-003 composite boundary (T-369)
 
 - **Docs:** `REGISTRY_CATALOG` dependency row cites **T-366**; `APP_PHASE_CLIENT` links composite policy **T-349–T-354**.
