@@ -967,6 +967,11 @@ if ! rg -q 'Agent work queue' "$LAYOUT_ROUTER"; then
   exit 1
 fi
 
+if ! rg -q 'T-419' "$LAYOUT_ROUTER" || ! rg -q 'T-400–T-415' "$LAYOUT_ROUTER"; then
+  echo "LAYOUT_INDEXES.md must cite Sendable component closure and dependency track (T-420)"
+  exit 1
+fi
+
 if ! rg -q 'UNCHECKED_SENDABLE_ROADMAP' "$SUMMARY"; then
   echo "GOVERNANCE_SUMMARY.md must link UNCHECKED_SENDABLE_ROADMAP.md (T-245)"
   exit 1

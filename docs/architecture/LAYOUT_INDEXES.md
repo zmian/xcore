@@ -50,6 +50,6 @@ Before adding `nonisolated(unsafe)`, `#warning`, or `@unchecked Sendable`, updat
 
 The placement router mesh (**T-224–T-244**, root primitives **T-331–T-332**) is complete: hubs, domain + root primitive indexes, extension meshes ([EXTENSION_SSOT_MESHES.md](./EXTENSION_SSOT_MESHES.md)), inventories, and ADR 0002/0003 links are enforced by `audit_registry_catalog.sh` and related audits.
 
-Independent **code** work should follow [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md) (budget **18**; green **macOS** CI required). Do not repeat patterns in [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md).
+Component `@unchecked` call-site audits are closed (**T-400–T-415**; **41** Linux checks). Independent **code** work follows [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md) → [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) active track (**T-419**). Budget **18**; green **macOS** CI for reductions. Do not repeat [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) patterns.
 
 Product sign-off still gates **P-002** / **P-003** ([PRODUCT_GATES.md](./PRODUCT_GATES.md)); document only unless product approves removal.
