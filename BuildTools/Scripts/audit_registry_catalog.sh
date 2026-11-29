@@ -145,6 +145,29 @@ if ! rg -q 'COMPOSITE_REGISTRATION' "$ENTROPY"; then
   exit 1
 fi
 
+if ! rg -q 'COMPONENT_INDEXES' "$CATALOG"; then
+  echo "REGISTRY_CATALOG.md must document COMPONENT_INDEXES.md (T-227)"
+  exit 1
+fi
+
+COMPONENT_HUB="$ROOT/docs/architecture/COMPONENT_INDEXES.md"
+if [[ ! -f "$COMPONENT_HUB" ]]; then
+  echo "Missing docs/architecture/COMPONENT_INDEXES.md"
+  exit 1
+fi
+
+for idx in COMPONENT_INDEX SWIFTUI_COMPONENT_INDEX COCOA_COMPONENT_INDEX; do
+  if ! rg -q "$idx" "$COMPONENT_HUB"; then
+    echo "COMPONENT_INDEXES.md must reference $idx"
+    exit 1
+  fi
+done
+
+if ! rg -q 'COMPONENT_INDEXES' "$ARCH_MAP"; then
+  echo "ARCHITECTURE_MAP.md must reference COMPONENT_INDEXES.md (T-227)"
+  exit 1
+fi
+
 if ! rg -q 'audit_dependency_client_tests' "$ENTROPY"; then
   echo "ENTROPY_INVENTORY.md must list dependency client tests audit (T-206)"
   exit 1
@@ -288,6 +311,11 @@ fi
 
 if ! rg -q 'ADDRESS_SEARCH_CLIENT' "$AGENTS"; then
   echo "AGENTS.md must reference ADDRESS_SEARCH_CLIENT.md (T-223)"
+  exit 1
+fi
+
+if ! rg -q 'COMPONENT_INDEXES' "$AGENTS"; then
+  echo "AGENTS.md must reference COMPONENT_INDEXES.md (T-227)"
   exit 1
 fi
 

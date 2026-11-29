@@ -31,4 +31,9 @@ if ! rg -q 'COMPOSITE_REGISTRATION' "$INDEX"; then
   exit 1
 fi
 
+if ! rg -q 'COMPONENT_INDEXES' "$INDEX"; then
+  echo "COCOA_COMPONENT_INDEX.md must link COMPONENT_INDEXES.md hub"
+  exit 1
+fi
+
 echo "Cocoa component index audit passed ($live_count domains)."

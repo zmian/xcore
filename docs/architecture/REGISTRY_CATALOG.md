@@ -28,6 +28,7 @@ Single entry point for architecture artifacts on [PR #153](https://github.com/zm
 | [HELPERS_INDEX.md](./HELPERS_INDEX.md) | 9 `Swift/Helpers` files |
 | [SWIFT_PROTOCOLS_INDEX.md](./SWIFT_PROTOCOLS_INDEX.md) | 4 `Swift/Protocols` files |
 | [SWIFT_PROPERTY_WRAPPERS_INDEX.md](./SWIFT_PROPERTY_WRAPPERS_INDEX.md) | 6 `Swift/PropertyWrappers` files |
+| [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md) | Hub: Swift / SwiftUI / Cocoa component domain indexes |
 | [COMPONENT_INDEX.md](./COMPONENT_INDEX.md) | 14 `Swift/Components` domains |
 | [SWIFTUI_COMPONENT_INDEX.md](./SWIFTUI_COMPONENT_INDEX.md) | 21 `SwiftUI/Components` domains |
 | [COCOA_COMPONENT_INDEX.md](./COCOA_COMPONENT_INDEX.md) | 3 `Cocoa/Components` domains |

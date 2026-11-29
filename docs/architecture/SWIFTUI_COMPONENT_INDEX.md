@@ -1,6 +1,6 @@
 # SwiftUI/Components index
 
-Domain folders under `Sources/Xcore/SwiftUI/Components/`.  
+Hub: [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md). Domain folders under `Sources/Xcore/SwiftUI/Components/`.  
 Loose files at the same level (e.g. `BoundedView.swift`, `Separator.swift`) are shared UI primitives.
 
 **Total: 21** (`audit_swiftui_component_index.sh`).

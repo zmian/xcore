@@ -1,13 +1,13 @@
 # Swift/Components domain index
 
-Authoritative map of **domain folders** under `Sources/Xcore/Swift/Components/`.  
+Hub: [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md). Authoritative map of **domain folders** under `Sources/Xcore/Swift/Components/`.  
 Root-level Swift files in the same directory are shared primitives (not counted in **Total**).
 
 **Total: 14** domain folders (`audit_component_index.sh`).
 
 | Folder | Responsibility |
 | --- | --- |
-| `Analytics` | Provider stack, event traits, registration |
+| `Analytics` | Provider stack — [COMPOSITE_REGISTRATION.md](./COMPOSITE_REGISTRATION.md) |
 | `AppError` | Typed errors, `AppResult`, user-facing messages |
 | `Assets` | `SystemAssetIdentifier` and symbol catalogs |
 | `Cache` | In-memory / session-aware caching |
@@ -15,7 +15,7 @@ Root-level Swift files in the same directory are shared primitives (not counted 
 | `Concurrency` | Async sequence utilities |
 | `Configuration` | `Appliable` / configuration objects |
 | `DataStatus` | Loadable / reloadable UI state models |
-| `DatesTimers` | Date, timer, inactivity; includes legacy format (P-002) |
+| `DatesTimers` | Date, timer, inactivity — [DATE_LEGACY_FORMAT.md](./DATE_LEGACY_FORMAT.md) (P-002) |
 | `Encoding` | Hex, Base64, crypto helpers |
 | `FeatureFlag` | Provider composite, flag keys — [COMPOSITE_REGISTRATION.md](./COMPOSITE_REGISTRATION.md) |
 | `Money` | Currency formatting and SwiftUI styles |

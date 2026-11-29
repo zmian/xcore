@@ -30,10 +30,10 @@ flowchart TB
 | Layer | Directory | Depends on | Notes |
 | --- | --- | --- | --- |
 | Foundation helpers | `Swift/Extensions`, `Swift/Helpers`, `Swift/Protocols`, `Swift/PropertyWrappers` | Foundation, re-exported deps | [EXTENSIONS_INDEX.md](./EXTENSIONS_INDEX.md), [HELPERS_INDEX.md](./HELPERS_INDEX.md), [SWIFT_PROTOCOLS_INDEX.md](./SWIFT_PROTOCOLS_INDEX.md), [SWIFT_PROPERTY_WRAPPERS_INDEX.md](./SWIFT_PROPERTY_WRAPPERS_INDEX.md) |
-| Components | `Swift/Components/*` | Helpers | [COMPONENT_INDEX.md](./COMPONENT_INDEX.md); registration [COMPOSITE_REGISTRATION.md](./COMPOSITE_REGISTRATION.md) |
+| Components | `Swift/Components/*` | Helpers | [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md) · [COMPONENT_INDEX.md](./COMPONENT_INDEX.md) · [COMPOSITE_REGISTRATION.md](./COMPOSITE_REGISTRATION.md) |
 | DI clients | `Swift/Dependencies/*` | Components + Cocoa/SwiftUI as needed | [DEPENDENCY_REGISTRY.md](./DEPENDENCY_REGISTRY.md) § layout sub-SSOT; [ROOT_DEPENDENCY_CLIENTS.md](./ROOT_DEPENDENCY_CLIENTS.md); [HOST_WIRED_DEPENDENCY_CLIENTS.md](./HOST_WIRED_DEPENDENCY_CLIENTS.md); [POND_STORAGE.md](./POND_STORAGE.md); tests [DEPENDENCY_CLIENT_TESTS.md](./DEPENDENCY_CLIENT_TESTS.md) |
-| UIKit | `Cocoa/*` | Swift components | [COCOA_COMPONENT_INDEX.md](./COCOA_COMPONENT_INDEX.md), [COCOA_EXTENSIONS_INDEX.md](./COCOA_EXTENSIONS_INDEX.md), [COCOA_SUPPORTING_INDEX.md](./COCOA_SUPPORTING_INDEX.md) |
-| SwiftUI | `SwiftUI/*` | Swift + Cocoa | [SWIFTUI_COMPONENT_INDEX.md](./SWIFTUI_COMPONENT_INDEX.md), [SWIFTUI_EXTENSIONS_INDEX.md](./SWIFTUI_EXTENSIONS_INDEX.md) |
+| UIKit | `Cocoa/*` | Swift components | [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md) · [COCOA_COMPONENT_INDEX.md](./COCOA_COMPONENT_INDEX.md), [COCOA_EXTENSIONS_INDEX.md](./COCOA_EXTENSIONS_INDEX.md), [COCOA_SUPPORTING_INDEX.md](./COCOA_SUPPORTING_INDEX.md) |
+| SwiftUI | `SwiftUI/*` | Swift + Cocoa | [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md) · [SWIFTUI_COMPONENT_INDEX.md](./SWIFTUI_COMPONENT_INDEX.md), [SWIFTUI_EXTENSIONS_INDEX.md](./SWIFTUI_EXTENSIONS_INDEX.md) |
 
 **Dependency direction:** SwiftUI → Cocoa/UIKit → Swift components → Helpers. Cocoa→SwiftUI import allowlist: [LAYER_IMPORTS.md](./LAYER_IMPORTS.md).
 

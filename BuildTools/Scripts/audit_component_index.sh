@@ -31,4 +31,14 @@ if ! rg -q 'COMPOSITE_REGISTRATION' "$INDEX"; then
   exit 1
 fi
 
+if ! rg -q 'DATE_LEGACY_FORMAT' "$INDEX"; then
+  echo "COMPONENT_INDEX.md must link DATE_LEGACY_FORMAT.md (DatesTimers / P-002)"
+  exit 1
+fi
+
+if ! rg -q 'COMPONENT_INDEXES' "$INDEX"; then
+  echo "COMPONENT_INDEX.md must link COMPONENT_INDEXES.md hub"
+  exit 1
+fi
+
 echo "Component index audit passed ($live_count domains)."

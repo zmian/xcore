@@ -35,4 +35,9 @@ if ! rg -q 'SPACING_SCALE' "$INDEX"; then
   exit 1
 fi
 
+if ! rg -q 'COMPONENT_INDEXES' "$INDEX"; then
+  echo "SWIFTUI_COMPONENT_INDEX.md must link COMPONENT_INDEXES.md hub"
+  exit 1
+fi
+
 echo "SwiftUI component index audit passed ($live_count domains)."

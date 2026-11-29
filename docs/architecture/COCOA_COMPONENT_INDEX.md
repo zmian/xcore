@@ -1,6 +1,6 @@
 # Cocoa layer index
 
-Authoritative map of **domain folders** under `Sources/Xcore/Cocoa/Components/`.  
+Hub: [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md). Authoritative map of **domain folders** under `Sources/Xcore/Cocoa/Components/`.  
 Sibling areas (`Blocks/`, `Extensions/`, `Protocols/`) are documented below but not included in **Total**.
 
 **Total: 3** domain folders (`audit_cocoa_component_index.sh`).

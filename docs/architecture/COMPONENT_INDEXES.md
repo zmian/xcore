@@ -1,0 +1,24 @@
+# Component domain indexes (hub)
+
+**Domain folders** under each layer’s `Components/` tree are listed in layer-specific indexes. Counts and table rows are enforced by `audit_*_component_index.sh`.
+
+## Layer indexes
+
+| Layer | Path | Index | Audit |
+| --- | --- | --- | --- |
+| Swift | `Sources/Xcore/Swift/Components/` | [COMPONENT_INDEX.md](./COMPONENT_INDEX.md) | `audit_component_index.sh` |
+| SwiftUI | `Sources/Xcore/SwiftUI/Components/` | [SWIFTUI_COMPONENT_INDEX.md](./SWIFTUI_COMPONENT_INDEX.md) | `audit_swiftui_component_index.sh` |
+| Cocoa | `Sources/Xcore/Cocoa/Components/` | [COCOA_COMPONENT_INDEX.md](./COCOA_COMPONENT_INDEX.md) | `audit_cocoa_component_index.sh` |
+
+Add a table row in the matching index **before** merging substantial new domains.
+
+## Cross-domain SSOT (not separate indexes)
+
+| Concern | Domains | Doc |
+| --- | --- | --- |
+| Id dedupe registration | `FeatureFlag`, `UIImage` fetcher, `Analytics` | [COMPOSITE_REGISTRATION.md](./COMPOSITE_REGISTRATION.md) |
+| Typed storage (`pond`) | SwiftUI `Pond` | [POND_STORAGE.md](./POND_STORAGE.md) |
+| Layout spacing scale | SwiftUI `Theme`; forwards from `Constants.swift` | [SPACING_SCALE.md](./SPACING_SCALE.md) |
+| Legacy date formatting | Swift `DatesTimers` | [DATE_LEGACY_FORMAT.md](./DATE_LEGACY_FORMAT.md) (P-002) |
+
+Flat **helpers** and **extensions** are not component domains — see [HELPERS_INDEX.md](./HELPERS_INDEX.md) and [EXTENSIONS_INDEX.md](./EXTENSIONS_INDEX.md).
