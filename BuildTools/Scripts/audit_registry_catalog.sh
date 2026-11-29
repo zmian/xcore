@@ -318,6 +318,11 @@ if ! rg -q 'COMPOSITE_REGISTRATION' "$MESH_HUB" || ! rg -q 'T-349–T-354' "$MES
   exit 1
 fi
 
+if ! rg -q 'T-400–T-408' "$MESH_HUB"; then
+  echo "GOVERNANCE_SSOT_MESHES.md must cite Sendable call-site spikes T-400–T-408 (T-411)"
+  exit 1
+fi
+
 if ! rg -q 'COMPOSITE_REGISTRATION' "$AGENTS"; then
   echo "AGENTS.md must reference COMPOSITE_REGISTRATION.md (T-354)"
   exit 1

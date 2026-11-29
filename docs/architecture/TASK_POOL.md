@@ -430,4 +430,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-408 | `COMBINE_COMPONENT` Publisher.done call-site spike (**39** audits) |
 | T-409 | macOS CI proof pending head (T-407–T-408); batched latest-green |
 | T-410 | Sendable component call-site spike closure (**T-400–T-408**) |
-| T-411 | macOS CI proof pending head (T-409–T-410); batched latest-green |
+| T-411 | macOS CI proof `ce063e01` (T-409–T-410); batched latest-green |
