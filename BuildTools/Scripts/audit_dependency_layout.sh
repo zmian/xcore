@@ -43,6 +43,11 @@ if ! rg -q 'DEPENDENCY_LAYOUT' "$REGISTRY"; then
   exit 1
 fi
 
+if ! rg -q 'DEPENDENCY_LIVE_WIRING' "$REGISTRY"; then
+  echo "DEPENDENCY_REGISTRY.md must link DEPENDENCY_LIVE_WIRING.md (T-265)"
+  exit 1
+fi
+
 if [[ "$live_subfolders" != "$doc_subfolders" ]]; then
   echo "Dependency layout subfolders: $live_subfolders on disk, doc says $doc_subfolders"
   exit 1

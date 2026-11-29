@@ -83,6 +83,11 @@ if rg -q 'LockIsolated\(LivePushNotificationsClient' "$SOURCES/Swift/Dependencie
   fail=1
 fi
 
+if rg -q 'LockIsolated\(LiveAddressSearchClient' "$SOURCES/Swift/Dependencies/AddressSearch/Client/AddressSearchClient+Live.swift"; then
+  echo "AddressSearchClient.live must not use LockIsolated holder (CI E-012)"
+  fail=1
+fi
+
 if [[ "$fail" -ne 0 ]]; then
   exit 1
 fi
