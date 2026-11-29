@@ -592,6 +592,16 @@ if ! rg -q 'COMPOSITE_REGISTRATION' "$LAYOUT_ROUTER"; then
   exit 1
 fi
 
+if ! rg -q 'T-349–T-354' "$LAYOUT_ROUTER"; then
+  echo "LAYOUT_INDEXES.md must cite composite task range T-349–T-354 (T-360)"
+  exit 1
+fi
+
+if ! rg -q 'T-349–T-354' "$ENTROPY"; then
+  echo "ENTROPY_INVENTORY.md must cite composite task range T-349–T-354 (T-360)"
+  exit 1
+fi
+
 if ! rg -q 'COCOA_SUPPORTING_INDEX' "$LAYOUT_ROUTER"; then
   echo "LAYOUT_INDEXES.md must reference COCOA_SUPPORTING_INDEX.md (T-234)"
   exit 1

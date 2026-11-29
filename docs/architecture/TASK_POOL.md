@@ -377,3 +377,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-357 | `REGISTRY_CATALOG` composite range T-349–T-354 + audit |
 | T-358 | macOS CI proof `2af879b6` (T-357); summary latest-green |
 | T-359 | macOS CI proof `1d8647e4` (T-358); summary latest-green + batching note |
+| T-360 | `LAYOUT_INDEXES` + `ENTROPY_INVENTORY` composite range T-349–T-354 |

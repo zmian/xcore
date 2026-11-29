@@ -1193,6 +1193,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Code:** `LiveAddressSearchClient: Sendable`; budget **19→18**.
 - **Revert (T-255):** `FormatterCodingFormatStyle` `LockIsolated` — E-010 (`f9df3b6d`).
 
+### Round 310 — Composite range on layout + entropy routers (T-360)
+
+- **Docs:** `LAYOUT_INDEXES` + `ENTROPY_INVENTORY` cite composite track **T-349–T-354**.
+- **Audit:** `audit_registry_catalog.sh` enforces range on both.
+- **Verify:** `make audit-architecture` (pending push after green macOS CI on T-359).
+
 ### Round 309 — Branch-head CI proof (T-359)
 
 - **CI:** green on **`1d8647e4`** ([run 46241689634](https://github.com/zmian/xcore/actions/runs/46241689634)) — validates T-358 doc commit.
