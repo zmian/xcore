@@ -1193,6 +1193,11 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Code:** `LiveAddressSearchClient: Sendable`; budget **19→18**.
 - **Revert (T-255):** `FormatterCodingFormatStyle` `LockIsolated` — E-010 (`f9df3b6d`).
 
+### Round 295 — Pond variant JSON anti-regression (T-346)
+
+- **Audit:** forbid `JSONEncoder` / `JSONDecoder` in persisting variant files.
+- **Verify:** `make audit-architecture`.
+
 ### Round 294 — Pond variant contract + mesh hub (T-345)
 
 - **Docs:** `POND_STORAGE` variant contract table; `GOVERNANCE_SSOT_MESHES` + catalog guards.

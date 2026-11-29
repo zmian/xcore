@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted (PR #153, T-334–T-335).
+Accepted (PR #153, T-334–T-343; variant contract T-345).
 
 ## Context
 

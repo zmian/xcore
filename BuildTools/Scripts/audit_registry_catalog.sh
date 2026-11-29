@@ -480,6 +480,10 @@ for pond_variant in Pond+InMemory Pond+UserDefaults Pond+Keychain; do
     echo "${pond_variant}.swift must not duplicate Data type checks (T-339)"
     exit 1
   fi
+  if rg -q 'JSONEncoder|JSONDecoder' "$variant_path"; then
+    echo "${pond_variant}.swift must not use JSONEncoder/JSONDecoder (T-346; POND_STORAGE variant contract)"
+    exit 1
+  fi
 done
 
 if ! rg -q 'FOUNDATION_INDEXES' "$ARCH_MAP"; then

@@ -361,3 +361,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-343 | Pond `applyWriteTrappingSaveErrors` for UserDefaults / Keychain |
 | T-344 | macOS CI proof for T-338–T-343 (pending run on `d57a9b32`) |
 | T-345 | Pond variant contract + `GOVERNANCE_SSOT_MESHES` link |
+| T-346 | Pond variant audit: no JSONEncoder/JSONDecoder |

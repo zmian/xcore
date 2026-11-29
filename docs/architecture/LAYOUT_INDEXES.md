@@ -15,7 +15,7 @@ Use this router before adding files under `Sources/Xcore/`. Layer map: [ARCHITEC
 | Cocoa blocks / associated-object protocol | [COCOA_SUPPORTING_INDEX.md](./COCOA_SUPPORTING_INDEX.md) | `audit_cocoa_supporting_index.sh` |
 | Product sign-off before removal / behavior change | [PRODUCT_GATES.md](./PRODUCT_GATES.md) | `audit_product_gates.sh` |
 | Theme spacing / layout globals | [SPACING_SCALE.md](./SPACING_SCALE.md) | `audit_spacing_scale.sh`, `audit_layout_ssot.sh` |
-| `pond` dependency (ADR 0003 exception) | [POND_STORAGE.md](./POND_STORAGE.md) | `audit_module_placement.sh` |
+| `pond` dependency (ADR 0003 exception) | [POND_STORAGE.md](./POND_STORAGE.md) | `audit_module_placement.sh`, `audit_registry_catalog.sh` (variant contract T-345) |
 | Legacy date formatting (**P-002**, do not extend) | [DATE_LEGACY_FORMAT.md](./DATE_LEGACY_FORMAT.md) | `audit_date_legacy_format.sh` |
 | App phase test defaults (**P-003**) | [APP_PHASE_CLIENT.md](./APP_PHASE_CLIENT.md) | `audit_product_gates.sh` |
 | Shared formatting / random bounds | [FORMATTING_DEFAULTS.md](./FORMATTING_DEFAULTS.md) | `audit_formatting_defaults.sh` |
