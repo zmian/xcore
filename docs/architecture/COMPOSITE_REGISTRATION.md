@@ -1,6 +1,6 @@
 # Composite registration (provider / fetcher lists)
 
-SSOT for duplicate-id registration in Xcore composites. Full decision record: [adr/0004-composite-registration.md](./adr/0004-composite-registration.md).
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for duplicate-id registration in Xcore composites. Full decision record: [adr/0004-composite-registration.md](./adr/0004-composite-registration.md).
 
 ## Canonical composites
 

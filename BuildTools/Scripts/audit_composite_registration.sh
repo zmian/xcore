@@ -20,6 +20,11 @@ if ! rg -q 'CompositeImageTransform' "$DOC"; then
   exit 1
 fi
 
+if ! rg -q 'LAYOUT_INDEXES' "$DOC"; then
+  echo "COMPOSITE_REGISTRATION.md must link LAYOUT_INDEXES.md (T-237)"
+  exit 1
+fi
+
 declare -a composites=(
   "Sources/Xcore/Cocoa/Components/UIImage/ImageFetcher/ImageFetcher+Composite.swift"
   "Sources/Xcore/Swift/Components/FeatureFlag/Core/Providers/FeatureFlagProvider+Composite.swift"

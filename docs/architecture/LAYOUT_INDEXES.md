@@ -12,6 +12,8 @@ Use this router before adding files under `Sources/Xcore/`. Layer map: [ARCHITEC
 | Cross-layer `import` (exception) | [LAYER_IMPORTS.md](./LAYER_IMPORTS.md) | `audit_layer_imports.sh` |
 | Cocoa blocks / associated-object protocol | [COCOA_SUPPORTING_INDEX.md](./COCOA_SUPPORTING_INDEX.md) | `audit_cocoa_supporting_index.sh` |
 | Product sign-off before removal / behavior change | [PRODUCT_GATES.md](./PRODUCT_GATES.md) | `audit_product_gates.sh` |
+| Theme spacing / layout globals | [SPACING_SCALE.md](./SPACING_SCALE.md) | `audit_spacing_scale.sh`, `audit_layout_ssot.sh` |
+| `pond` dependency (ADR 0003 exception) | [POND_STORAGE.md](./POND_STORAGE.md) | `audit_module_placement.sh` |
 
-**Dependencies** live only under `Swift/Dependencies/` (see ADR 0003). **`pond`** is documented in [POND_STORAGE.md](./POND_STORAGE.md).  
+**Dependencies** otherwise live only under `Swift/Dependencies/` (see ADR 0003).  
 Pending gates **P-002** / **P-003** link from [COMPONENT_INDEX.md](./COMPONENT_INDEX.md) (`DatesTimers`) and [DEPENDENCY_REGISTRY.md](./DEPENDENCY_REGISTRY.md) (`appPhase`).

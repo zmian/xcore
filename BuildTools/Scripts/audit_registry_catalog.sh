@@ -292,6 +292,16 @@ if ! rg -q 'LAYOUT_INDEXES' "$ROOT/docs/architecture/DEPENDENCY_LAYOUT.md"; then
   exit 1
 fi
 
+if ! rg -q 'SPACING_SCALE' "$LAYOUT_ROUTER"; then
+  echo "LAYOUT_INDEXES.md must reference SPACING_SCALE.md (T-237)"
+  exit 1
+fi
+
+if ! rg -q 'POND_STORAGE' "$LAYOUT_ROUTER"; then
+  echo "LAYOUT_INDEXES.md must reference POND_STORAGE.md in table (T-237)"
+  exit 1
+fi
+
 if ! rg -q 'LAYOUT_INDEXES' "$ROOT/docs/architecture/PRODUCT_GATES.md"; then
   echo "PRODUCT_GATES.md must link LAYOUT_INDEXES.md (T-235)"
   exit 1

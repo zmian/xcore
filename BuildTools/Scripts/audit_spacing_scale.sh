@@ -32,6 +32,11 @@ if [[ ! -f "$SCALE_DOC" ]]; then
   exit 1
 fi
 
+if ! rg -q 'LAYOUT_INDEXES' "$SCALE_DOC"; then
+  echo "SPACING_SCALE.md must link LAYOUT_INDEXES.md (T-237)"
+  exit 1
+fi
+
 s3="$(rg -o 'static let s3: Self = [0-9]+' "$CONSTANTS" | head -1 | rg -o '[0-9]+$')"
 s5="$(rg -o 'static let s5: Self = [0-9]+' "$CONSTANTS" | head -1 | rg -o '[0-9]+$')"
 

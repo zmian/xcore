@@ -1,6 +1,6 @@
 # Pond storage (`@Dependency(\.pond)`)
 
-SSOT for the **Pond** dependency and its deliberate placement outside `Swift/Dependencies/` (ADR 0003).
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for the **Pond** dependency and its deliberate placement outside `Swift/Dependencies/` (ADR 0003).
 
 ## Placement
 

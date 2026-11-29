@@ -1,6 +1,6 @@
 # Spacing scale (layout SSOT)
 
-Canonical spacing tokens for Xcore UI. **Theme-owned** metrics forward through `CGFloat` for source compatibility.
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Canonical spacing tokens for Xcore UI. **Theme-owned** metrics forward through `CGFloat` for source compatibility.
 
 ## Theme-owned (mutable at launch)
 

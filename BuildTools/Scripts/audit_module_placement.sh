@@ -69,6 +69,8 @@ if [[ ! -f "$POND_DOC" ]]; then
   failures+=("Missing docs/architecture/POND_STORAGE.md")
 elif ! rg -q 'audit_module_placement' "$POND_DOC"; then
   failures+=("POND_STORAGE.md must reference audit_module_placement.sh")
+elif ! rg -q 'LAYOUT_INDEXES' "$POND_DOC"; then
+  failures+=("POND_STORAGE.md must link LAYOUT_INDEXES.md (T-237)")
 fi
 
 POND_STORAGE_DOC="$ROOT/docs/architecture/SESSION_COUNTER_POND_STORAGE.md"
