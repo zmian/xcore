@@ -1199,6 +1199,11 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 377 — macOS CI proof T-425–T-426 (T-427)
+
+- **CI:** [run 46281105163](https://github.com/zmian/xcore/actions/runs/46281105163) green on **`8daac5b0`** — **T-425–T-426**.
+- **Docs:** `GOVERNANCE_SUMMARY` latest-green (**43** audits).
+
 ### Round 376 — Sendable primitives site audit (T-425–T-426)
 
 - **Enforce:** `audit_sendable_primitives_sites.sh` + catalog guards (**43** audits).
