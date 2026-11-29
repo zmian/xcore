@@ -436,3 +436,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-414 | macOS CI proof pending head (T-412–T-413); batched latest-green |
 | T-415 | `POND_STORAGE` UserDefaultsPond call-site spike (**41** audits) |
 | T-416 | macOS CI proof pending head (T-414–T-415); batched latest-green |
+| T-417 | Extend component spike closure to **T-400–T-415** (mesh + audits) |

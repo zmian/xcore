@@ -318,8 +318,8 @@ if ! rg -q 'COMPOSITE_REGISTRATION' "$MESH_HUB" || ! rg -q 'T-349–T-354' "$MES
   exit 1
 fi
 
-if ! rg -q 'T-400–T-408' "$MESH_HUB"; then
-  echo "GOVERNANCE_SSOT_MESHES.md must cite Sendable call-site spikes T-400–T-408 (T-411)"
+if ! rg -q 'T-400–T-415' "$MESH_HUB"; then
+  echo "GOVERNANCE_SSOT_MESHES.md must cite Sendable call-site spikes T-400–T-415 (T-417)"
   exit 1
 fi
 
@@ -972,8 +972,8 @@ if ! rg -q 'UNCHECKED_SENDABLE_ROADMAP' "$SUMMARY"; then
   exit 1
 fi
 
-if ! rg -q 'T-400–T-408' "$SUMMARY"; then
-  echo "GOVERNANCE_SUMMARY.md must cite Sendable call-site spikes T-400–T-408 (T-410)"
+if ! rg -q 'T-400–T-415' "$SUMMARY"; then
+  echo "GOVERNANCE_SUMMARY.md must cite Sendable call-site spikes T-400–T-415 (T-417)"
   exit 1
 fi
 

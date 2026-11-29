@@ -48,17 +48,12 @@ if ! rg -q 'Active code track' "$ROADMAP" || ! rg -q 'T-366–T-391' "$ROADMAP";
   exit 1
 fi
 
-for spike in T-400 T-402 T-404 T-408; do
+for spike in T-400 T-402 T-404 T-408 T-412 T-415; do
   if ! rg -q "$spike" "$ROADMAP"; then
     echo "UNCHECKED_SENDABLE_ROADMAP.md must cite design spike $spike"
     exit 1
   fi
 done
-
-if ! rg -q 'Component call-site spikes' "$ROADMAP" || ! rg -q 'T-400–T-408' "$ROADMAP"; then
-  echo "UNCHECKED_SENDABLE_ROADMAP.md must document closed component spike batch (T-410)"
-  exit 1
-fi
 
 MESH="$ROOT/docs/architecture/UNCHECKED_SENDABLE_SSOT_MESH.md"
 if [[ ! -f "$MESH" ]]; then
@@ -66,8 +61,13 @@ if [[ ! -f "$MESH" ]]; then
   exit 1
 fi
 
-if ! rg -q 'Design spikes \(call-site audits, T-400–T-408\)' "$MESH"; then
-  echo "UNCHECKED_SENDABLE_SSOT_MESH.md must document T-400–T-408 call-site spike track"
+if ! rg -q 'Design spikes \(call-site audits, T-400–T-415\)' "$MESH"; then
+  echo "UNCHECKED_SENDABLE_SSOT_MESH.md must document T-400–T-415 call-site spike track"
+  exit 1
+fi
+
+if ! rg -q 'Component call-site spikes \(closed \*\*T-400–T-415\*\*\)' "$ROADMAP"; then
+  echo "UNCHECKED_SENDABLE_ROADMAP.md must document closed component spike batch T-400–T-415 (T-417)"
   exit 1
 fi
 

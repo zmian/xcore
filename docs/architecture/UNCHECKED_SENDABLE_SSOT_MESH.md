@@ -17,9 +17,9 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Single map from **live annotat
 
 **Total: 18** — every site must appear in exactly one row above.
 
-## Design spikes (call-site audits, T-400–T-408)
+## Design spikes (call-site audits, T-400–T-415)
 
-Component / extension budget holders **Cache**, **Regex**, **Formatter**, and **Combine `done`** have enforced production call-site inventories. Dependency and product/API levers remain in [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md).
+Component / SwiftUI budget holders through **Pond** and **Popup** have enforced production call-site inventories. Next levers: [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) and product gates (**P-002**, **P-003**) — [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md).
 
 ## Agent workflow
 
