@@ -83,6 +83,21 @@ if rg -q 'LockIsolated\(LivePushNotificationsClient' "$SOURCES/Swift/Dependencie
   fail=1
 fi
 
+if ! rg -q 'class LivePushNotificationsClient: Sendable' "$SOURCES/Swift/Dependencies/PushNotificationsClient/PushNotificationsClient+Live.swift"; then
+  echo "LivePushNotificationsClient must be Sendable with NSObject delegate split (T-276)"
+  fail=1
+fi
+
+if ! rg -q 'class LivePushNotificationsCenterDelegate: NSObject, UNUserNotificationCenterDelegate, @unchecked Sendable' "$SOURCES/Swift/Dependencies/PushNotificationsClient/PushNotificationsClient+Live.swift"; then
+  echo "LivePushNotificationsCenterDelegate must be @unchecked NSObject (T-276)"
+  fail=1
+fi
+
+if rg -q 'class LivePushNotificationsClient: NSObject' "$SOURCES/Swift/Dependencies/PushNotificationsClient/PushNotificationsClient+Live.swift"; then
+  echo "LivePushNotificationsClient must not subclass NSObject (T-276)"
+  fail=1
+fi
+
 if rg -q 'LockIsolated\(LiveAddressSearchClient' "$SOURCES/Swift/Dependencies/AddressSearch/Client/AddressSearchClient+Live.swift"; then
   echo "AddressSearchClient.live must not use LockIsolated holder (CI E-012)"
   fail=1

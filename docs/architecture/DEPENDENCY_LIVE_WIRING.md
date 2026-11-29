@@ -29,7 +29,7 @@ return .init(
 )
 ```
 
-**Proven:** `PushNotificationsClient.live`, `AddressSearchClient.live` (engine may be `Sendable` or `@unchecked`; capture is method/closure reference, not `var` struct mutation — contrast E-007 session counter).
+**Proven:** `PushNotificationsClient.live`, `AddressSearchClient.live` (live engine is `Sendable`; `UNUserNotificationCenter` / MapKit `Delegate` types stay `@unchecked NSObject`; capture is method/closure reference — contrast E-007 session counter).
 
 ## Do not
 

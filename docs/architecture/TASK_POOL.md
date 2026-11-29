@@ -291,3 +291,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-273 | macOS CI evidence `83e13552` (T-270–272) |
 | T-274 | `AUDIT_INDEX` ↔ live wiring holds |
 | T-275 | E-013 stateless `.live` audit (Haptic / RequestReview) |
+| T-276 | Push live `Sendable` engine + center delegate split |

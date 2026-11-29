@@ -1193,6 +1193,11 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Code:** `LiveAddressSearchClient: Sendable`; budget **19→18**.
 - **Revert (T-255):** `FormatterCodingFormatStyle` `LockIsolated` — E-010 (`f9df3b6d`).
 
+### Round 240 — Push delegate split (T-276)
+
+- **Code:** `LivePushNotificationsClient: Sendable`; `LivePushNotificationsCenterDelegate` `@unchecked` (mirrors AddressSearch).
+- **Audit:** shape guards on push live file. Budget **18**; macOS CI required.
+
 ### Round 239 — Stateless `.live` hold E-013 (T-275)
 
 - **Audit:** forbid `LockIsolated` on `HapticFeedback` / `RequestReview` `.live` (13 CI rows).

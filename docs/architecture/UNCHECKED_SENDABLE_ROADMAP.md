@@ -20,7 +20,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Agent queue for lowering the b
 | `AddressSearchClient+Live.swift` | `Delegate` | `NSObject` + `MKLocalSearchCompleter` |
 | `CodingFormatStyle+Formatter.swift` | `FormatterCodingFormatStyle` | `Formatter` bridge (E-010) |
 | `AudioPlayerClient+Live.swift` | `LiveAudioClient` | `AVAudioPlayer` (E-011); `NSLock` holder |
-| `PushNotificationsClient+Live.swift` | `LivePushNotificationsClient` | `UNUserNotificationCenterDelegate` |
+| `PushNotificationsClient+Live.swift` | `LivePushNotificationsCenterDelegate` | `UNUserNotificationCenterDelegate` (engine `Sendable`, T-276) |
 | `PushNotificationsClient.swift` | `NotificationReceivedHandler` | UIKit completion closures |
 | `AppPhaseClient.swift` | `AppPhase` enum | UIKit payload types (**P-003**) |
 
@@ -40,5 +40,6 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Agent queue for lowering the b
 - `AddressSearchResult.swift` (T-113) — struct `Sendable`
 - `SessionAwareCache.swift` (T-251) — `Sendable` struct
 - `AddressSearchClient+Live.swift` (T-256) — `LiveAddressSearchClient` plain `Sendable`
+- `PushNotificationsClient+Live.swift` (T-276) — `LivePushNotificationsClient` plain `Sendable`; delegate split (budget unchanged)
 
 Update this file whenever the live count changes.

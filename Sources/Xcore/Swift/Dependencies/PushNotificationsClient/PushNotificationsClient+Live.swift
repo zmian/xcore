@@ -23,20 +23,59 @@ extension PushNotificationsClient {
     }
 }
 
+// MARK: - Center delegate
+
+private final class LivePushNotificationsCenterDelegate: NSObject, UNUserNotificationCenterDelegate, @unchecked Sendable {
+    typealias Event = PushNotificationsClient.Event
+
+    fileprivate let stream: AsyncPassthroughStream<Event>
+    @Dependency(\.appPhase) private var appPhase
+
+    init(stream: AsyncPassthroughStream<Event>) {
+        self.stream = stream
+        super.init()
+    }
+
+    func userNotificationCenter(
+        _ center: UNUserNotificationCenter,
+        didReceive response: UNNotificationResponse,
+        withCompletionHandler completionHandler: @escaping () -> Void
+    ) {
+        let handler = PushNotificationsClient.NotificationReceivedHandler(
+            center: center,
+            response: response,
+            completion: completionHandler
+        )
+
+        stream.send(.openedAppFromNotification(handler: handler))
+    }
+
+    func userNotificationCenter(
+        _ center: UNUserNotificationCenter,
+        willPresent notification: UNNotification,
+        withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void
+    ) {
+        let userInfo = notification.request.content.userInfo
+        appPhase.send(.remoteNotificationReceived(userInfo: userInfo))
+        completionHandler([.banner])
+    }
+}
+
 // MARK: - Implementation
 
-private final class LivePushNotificationsClient: NSObject, @unchecked Sendable {
+private final class LivePushNotificationsClient: Sendable {
     typealias Event = PushNotificationsClient.Event
     typealias AuthorizationStatus = PushNotificationsClient.AuthorizationStatus
-    @Dependency(\.appPhase) private var appPhase
+
     private var center: UNUserNotificationCenter { .current() }
     fileprivate let stream = AsyncPassthroughStream<Event>()
+    private let centerDelegate: LivePushNotificationsCenterDelegate
     private let notificationTask = LockIsolated<Task<Void, Never>?>(nil)
     private let currentAuthorizationStatus = LockIsolated(AuthorizationStatus.notDetermined)
 
-    override init() {
-        super.init()
-        UNUserNotificationCenter.current().delegate = self
+    init() {
+        centerDelegate = LivePushNotificationsCenterDelegate(stream: stream)
+        UNUserNotificationCenter.current().delegate = centerDelegate
         addObserver()
     }
 
@@ -137,34 +176,6 @@ private final class LivePushNotificationsClient: NSObject, @unchecked Sendable {
                 UIApplication.sharedOrNil?.unregisterForRemoteNotifications()
             }
         }
-    }
-}
-
-// MARK: - Delegate
-
-extension LivePushNotificationsClient: UNUserNotificationCenterDelegate {
-    func userNotificationCenter(
-        _ center: UNUserNotificationCenter,
-        didReceive response: UNNotificationResponse,
-        withCompletionHandler completionHandler: @escaping () -> Void
-    ) {
-        let handler = PushNotificationsClient.NotificationReceivedHandler(
-            center: center,
-            response: response,
-            completion: completionHandler
-        )
-
-        stream.send(.openedAppFromNotification(handler: handler))
-    }
-
-    func userNotificationCenter(
-        _ center: UNUserNotificationCenter,
-        willPresent notification: UNNotification,
-        withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void
-    ) {
-        let userInfo = notification.request.content.userInfo
-        appPhase.send(.remoteNotificationReceived(userInfo: userInfo))
-        completionHandler([.banner])
     }
 }
 #endif
