@@ -40,6 +40,7 @@ Layout hubs: [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md) · [EXTENSION_INDEXE
 | Headline metrics match inventories | `audit_governance_metrics.sh` |
 | Zero `nonisolated(unsafe)`; `AssociatedObjectKey` tokens | 0006 + `audit_concurrency_inventory.sh`, `audit_associated_object_keys.sh` |
 | `@unchecked Sendable` inventory parity | 0007 + `audit_unchecked_sendable_inventory.sh` |
+| Product gates ↔ Sendable budget (**T-439**); P-002 / P-003 SSOT parity | ADR 0008 + [PRODUCT_GATES.md](./PRODUCT_GATES.md) + `audit_product_gates.sh` (**T-446**) |
 | macOS CI `@unchecked` holds | 0009 + `audit_unchecked_sendable_ci_holds.sh` |
 | Platform `+Live` delegate split | 0010 + `DEPENDENCY_LIVE_WIRING.md` + `ci_holds` (push/address) |
 | Pond Codable `get`/`set` SSOT | 0011 + [POND_STORAGE.md](./POND_STORAGE.md) + `audit_registry_catalog.sh` (T-334–T-346) |

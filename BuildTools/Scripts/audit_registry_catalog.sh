@@ -1289,6 +1289,16 @@ if ! rg -q 'T-422' "$ARCH_MAP"; then
   exit 1
 fi
 
+if ! rg -q 'PRODUCT_GATES' "$ARCH_MAP" || ! rg -q 'T-446' "$ARCH_MAP" || ! rg -q 'audit_product_gates' "$ARCH_MAP"; then
+  echo "ARCHITECTURE_MAP.md must link product gates state ownership (T-446; T-496)"
+  exit 1
+fi
+
+if ! rg -q 'audit_product_gates' "$SUMMARY" || ! rg -q 'T-446' "$SUMMARY" || ! rg -q '0008' "$SUMMARY"; then
+  echo "GOVERNANCE_SUMMARY.md rules table must cite product gates ADR 0008 (T-496)"
+  exit 1
+fi
+
 ADR0005="$ROOT/docs/architecture/adr/0005-metadata-and-theme-globals.md"
 if ! rg -q 'T-161' "$ADR0005"; then
   echo "ADR 0005 must document ThemeLayoutTests scale token policy (T-161–T-164)"
