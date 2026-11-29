@@ -15,13 +15,14 @@ Events/composites doc mesh **T-366–T-391** is closed ([TASK_POOL.md](./TASK_PO
 | Design spike | `FormatterCodingFormatStyle` (E-010) | Call-site inventory + bridge options — [FORMATTER_CODING_FORMAT_STYLE.md](./FORMATTER_CODING_FORMAT_STYLE.md) (**T-404**) |
 | Product / API | `NotificationReceivedHandler`, `AppPhase` | Payload APIs (T-290, T-291; **P-003** is dependency defaults only) |
 | Design spike | `DoneSubscriberCancellables` (E-006) | Call-site inventory — [COMBINE_COMPONENT.md](./COMBINE_COMPONENT.md) (**T-408**) |
+| Design spike | `TransitionStorage` (E-001) | Call-site inventory — [POPUP_COMPONENT.md](./POPUP_COMPONENT.md) (**T-412**) |
 | Keep | Primitives E-003–E-004 | Conditional `@unchecked` — [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md) |
 
 Budget changes require green macOS CI plus [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) and [GOVERNANCE_METRICS.md](./GOVERNANCE_METRICS.md).
 
 ## Component call-site spikes (closed **T-400–T-408**)
 
-Enforced inventories: [CACHE_COMPONENT.md](./CACHE_COMPONENT.md), [VALIDATION_COMPONENT.md](./VALIDATION_COMPONENT.md), [FORMATTER_CODING_FORMAT_STYLE.md](./FORMATTER_CODING_FORMAT_STYLE.md), [COMBINE_COMPONENT.md](./COMBINE_COMPONENT.md) — see [UNCHECKED_SENDABLE_SSOT_MESH.md](./UNCHECKED_SENDABLE_SSOT_MESH.md). Remaining component budgets without call-site audits: [POPUP_COMPONENT.md](./POPUP_COMPONENT.md) (E-001), [POND_STORAGE.md](./POND_STORAGE.md) (E-002).
+Enforced inventories: [CACHE_COMPONENT.md](./CACHE_COMPONENT.md), [VALIDATION_COMPONENT.md](./VALIDATION_COMPONENT.md), [FORMATTER_CODING_FORMAT_STYLE.md](./FORMATTER_CODING_FORMAT_STYLE.md), [COMBINE_COMPONENT.md](./COMBINE_COMPONENT.md) — see [UNCHECKED_SENDABLE_SSOT_MESH.md](./UNCHECKED_SENDABLE_SSOT_MESH.md). SwiftUI extension: [POPUP_COMPONENT.md](./POPUP_COMPONENT.md) (**T-412**). Remaining without call-site audit: [POND_STORAGE.md](./POND_STORAGE.md) (E-002).
 
 ## Primitives (keep conditional `@unchecked`)
 

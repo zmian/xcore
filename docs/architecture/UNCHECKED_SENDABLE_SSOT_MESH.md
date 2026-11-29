@@ -12,7 +12,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Single map from **live annotat
 | [POND_STORAGE.md](./POND_STORAGE.md) | `UserDefaultsPond`, `PondKey.Storage` (2) | E-002, T-305 in `ci_holds` |
 | [COMBINE_COMPONENT.md](./COMBINE_COMPONENT.md) | `DoneSubscriberCancellables` (1) | E-006; `audit_combine_done_call_sites.sh` (**T-408**) |
 | [VALIDATION_COMPONENT.md](./VALIDATION_COMPONENT.md) | `RegexValidationPattern` (1) | E-005; `audit_validation_regex_call_sites.sh` (**T-402**) |
-| [POPUP_COMPONENT.md](./POPUP_COMPONENT.md) | `TransitionStorage` (1) | E-001 |
+| [POPUP_COMPONENT.md](./POPUP_COMPONENT.md) | `TransitionStorage` (1) | E-001; `audit_popup_transition_call_sites.sh` (**T-412**) |
 | [FORMATTER_CODING_FORMAT_STYLE.md](./FORMATTER_CODING_FORMAT_STYLE.md) | `FormatterCodingFormatStyle` (1) | E-010; `audit_formatter_coding_call_sites.sh` (**T-404**) |
 
 **Total: 18** — every site must appear in exactly one row above.

@@ -62,7 +62,7 @@ Concurrency: no `nonisolated(unsafe)` in `Sources/Xcore`; associated keys use `A
 Layout spacing: `SPACING_SCALE.md` (`Theme.init` defaults `.s5`/`.s3`; parallel CI resets in `TEST_CI_POLICY.md`; `adr/0005-metadata-and-theme-globals.md`).
 CI tests: `TEST_CI_POLICY.md` (5 runtime skips incl. Date relative formatting, `#if !CI` live suites, `@Suite(.serialized)` catalog; headline counts in `GOVERNANCE_METRICS.md`).
 
-Verification without Xcode: `make audit-architecture` (**39** checks; see
+Verification without Xcode: `make audit-architecture` (**40** checks; see
 `docs/architecture/AUDIT_INDEX.md`). macOS CI needs Homebrew `ripgrep`; audit shell scripts
 target Bash 3.2 (no `mapfile` / `declare -A`).
 
