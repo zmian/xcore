@@ -920,6 +920,11 @@ if ! rg -q 'T-439' "$ADR0007" || ! rg -q 'audit_dependency_unchecked_sendable_si
   exit 1
 fi
 
+if ! rg -q 'PRODUCT_GATES' "$ADR0007" || ! rg -q 'T-446' "$ADR0007"; then
+  echo "ADR 0007 must cite product gates T-446 (T-476)"
+  exit 1
+fi
+
 if ! rg -q 'serialized suites' "$CATALOG"; then
   echo "REGISTRY_CATALOG.md must document serialized suites on TEST_CI_POLICY row"
   exit 1
