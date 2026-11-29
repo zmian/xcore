@@ -1199,6 +1199,11 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 363 — macOS CI proof T-411 (T-413 partial)
+
+- **CI:** green **`5c8d9e20`** ([run 46272561347](https://github.com/zmian/xcore/actions/runs/46272561347)).
+- **Docs:** `GOVERNANCE_SUMMARY` latest-green (batched push with **T-412**; **40** audits on next head).
+
 ### Round 362 — Popup E-001 transition spike (T-412)
 
 - **Docs:** `POPUP_COMPONENT` call-site inventory (**1** `TransitionStorage` site).
