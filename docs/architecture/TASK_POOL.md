@@ -307,3 +307,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-289 | Shapes audit dead vars + GOVERNANCE_SUMMARY ADR 0010 |
 | T-290 | `NotificationReceivedHandler` ci hold + PUSH SSOT |
 | T-291 | `AppPhase` @unchecked ci hold (P-003) |
+| T-292 | AUDIT_INDEX + product gate ↔ `ci_holds` |

@@ -64,7 +64,11 @@ Agents: prefer `LockIsolated`, frozen `static let`, or `ReferenceBox` before add
 
 **Resolved (Round 228 / T-260):** `LiveAudioClient` `@unchecked` + `NSLock`; holder wiring retained (budget **19→18** net after T-256).
 
-**Resolved (Round 229 / T-256):** `LiveAddressSearchClient` is plain `Sendable` (`Delegate` stays `@unchecked`) (budget **19→18**).
+**Resolved (Round 229 / T-256):** `LiveAddressSearchClient` is plain `Sendable` (`LiveAddressSearchCompleterDelegate` stays `@unchecked`) (budget **19→18**).
+
+**Resolved (Round 247 / T-276):** `LivePushNotificationsClient` is plain `Sendable` (`LivePushNotificationsCenterDelegate` stays `@unchecked`; budget unchanged).
+
+**Resolved (Round 247 / T-284):** `LiveAddressSearchCompleterDelegate` extracted (naming; budget unchanged).
 
 **Attempted (Round 229 / T-255):** `FormatterCodingFormatStyle` `LockIsolated<Formatter>` reverted — macOS CI `f9df3b6d` (E-010).
 

@@ -60,6 +60,10 @@ for entry in "${required_pending[@]}"; do
       echo "APP_PHASE_CLIENT.md must reference audit_product_gates.sh"
       exit 1
     fi
+    if ! rg -q 'audit_unchecked_sendable_ci_holds' "$ARCH/$doc"; then
+      echo "APP_PHASE_CLIENT.md must reference audit_unchecked_sendable_ci_holds.sh (T-291)"
+      exit 1
+    fi
   fi
   if [[ "$id" == "P-002" ]]; then
     if ! rg -q 'ENTROPY_INVENTORY' "$ARCH/$doc"; then
