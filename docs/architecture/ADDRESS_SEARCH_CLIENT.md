@@ -17,7 +17,12 @@ Call sites use unlabeled closure invocation (e.g. `observe(sessionID)`, `updateQ
 
 ## Live implementation
 
-`LiveAddressSearchClient` in `AddressSearchClient+Live.swift` is the MapKit/Contacts engine wired by `AddressSearchClient.live`. It is **not** a protocol conformer; it remains public so tests can configure `LiveAddressSearchClient.supportedRegions`.
+| Type | Role |
+| --- | --- |
+| `LiveAddressSearchClient` | `Sendable` MapKit/Contacts engine wired by `AddressSearchClient.live` (public for `supportedRegions` tests) |
+| `LiveAddressSearchCompleterDelegate` | `@unchecked` `NSObject` + `MKLocalSearchCompleterDelegate` for `observe` sessions |
+
+Wiring: [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md) (async direct capture, **E-012**).
 
 ## Breaking change (P-001, resolved)
 

@@ -41,7 +41,7 @@ extension LiveAddressSearchClient {
 
 public final class LiveAddressSearchClient: Sendable {
     private typealias L = Localized.PostalAddress
-    private let delegates = LockIsolated([UUID: Delegate]())
+    private let delegates = LockIsolated([UUID: LiveAddressSearchCompleterDelegate]())
 
     public func query(_ query: String) async throws -> PostalAddress {
         let request = MKLocalSearch.Request().apply {
@@ -102,7 +102,7 @@ public final class LiveAddressSearchClient: Sendable {
     public func observe(id: UUID) -> AsyncStream<[AddressSearchResult]> {
         AsyncStream { [weak self] continuation in
             self?.delegates.withValue {
-                $0[id] = Delegate { results in
+                $0[id] = LiveAddressSearchCompleterDelegate { results in
                     continuation.yield(results)
                 }
             }
@@ -181,40 +181,38 @@ public final class LiveAddressSearchClient: Sendable {
     }
 }
 
-// MARK: - Delegate
+// MARK: - Completer delegate
 
-extension LiveAddressSearchClient {
-    private final class Delegate: NSObject, MKLocalSearchCompleterDelegate, @unchecked Sendable {
-        private let searchCompleter = LockIsolated(MKLocalSearchCompleter())
-        private let onResults: @Sendable ([AddressSearchResult]) -> Void
+private final class LiveAddressSearchCompleterDelegate: NSObject, MKLocalSearchCompleterDelegate, @unchecked Sendable {
+    private let searchCompleter = LockIsolated(MKLocalSearchCompleter())
+    private let onResults: @Sendable ([AddressSearchResult]) -> Void
 
-        init(onResults: @escaping @Sendable ([AddressSearchResult]) -> Void) {
-            self.onResults = onResults
-            super.init()
-            searchCompleter.withValue { completer in
-                completer.delegate = self
-                completer.resultTypes = .address
-            }
+    init(onResults: @escaping @Sendable ([AddressSearchResult]) -> Void) {
+        self.onResults = onResults
+        super.init()
+        searchCompleter.withValue { completer in
+            completer.delegate = self
+            completer.resultTypes = .address
         }
+    }
 
-        func completerDidUpdateResults(_ completer: MKLocalSearchCompleter) {
-            onResults(completer.results.map(AddressSearchResult.init))
-        }
+    func completerDidUpdateResults(_ completer: MKLocalSearchCompleter) {
+        onResults(completer.results.map(AddressSearchResult.init))
+    }
 
-        func completer(_ completer: MKLocalSearchCompleter, didFailWithError error: Error) {
-            onResults([])
-        }
+    func completer(_ completer: MKLocalSearchCompleter, didFailWithError error: Error) {
+        onResults([])
+    }
 
-        var query: String {
-            get { searchCompleter.withValue { $0.queryFragment } }
-            set {
-                searchCompleter.withValue { $0.queryFragment = newValue }
-            }
+    var query: String {
+        get { searchCompleter.withValue { $0.queryFragment } }
+        set {
+            searchCompleter.withValue { $0.queryFragment = newValue }
         }
+    }
 
-        deinit {
-            searchCompleter.withValue { $0.cancel() }
-        }
+    deinit {
+        searchCompleter.withValue { $0.cancel() }
     }
 }
 

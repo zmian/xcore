@@ -1193,6 +1193,11 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Code:** `LiveAddressSearchClient: Sendable`; budget **19→18**.
 - **Revert (T-255):** `FormatterCodingFormatStyle` `LockIsolated` — E-010 (`f9df3b6d`).
 
+### Round 247 — Address search delegate name (T-284)
+
+- **Code:** `LiveAddressSearchCompleterDelegate` (mirrors push center delegate naming).
+- **Verify:** macOS CI required after push; budget **18**.
+
 ### Round 246 — Entropy live mesh (T-283)
 
 - **Docs:** `ENTROPY_INVENTORY` +Live row; registry STATELESS link; catalog entropy guard.

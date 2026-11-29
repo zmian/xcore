@@ -17,7 +17,7 @@ Agents: prefer `LockIsolated`, frozen `static let`, or `ReferenceBox` before add
 
 | Location | Role |
 | --- | --- |
-| `AddressSearchClient+Live.swift` | `Delegate` (`NSObject` + `MKLocalSearchCompleter`) |
+| `AddressSearchClient+Live.swift` | `LiveAddressSearchCompleterDelegate` (`NSObject` + `MKLocalSearchCompleter`, T-284) |
 | `AudioPlayerClient+Live.swift` | `LiveAudioClient` (`AVAudioPlayer` + `NSLock`; struct reverted T-254 / E-011) |
 | `PushNotificationsClient+Live.swift` | `LivePushNotificationsCenterDelegate` (`NSObject` + `UNUserNotificationCenterDelegate`; engine is `Sendable`, T-276) |
 | `PushNotificationsClient.swift` | `NotificationReceivedHandler` (non-Sendable closure storage) |

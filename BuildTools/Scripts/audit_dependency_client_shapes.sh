@@ -172,6 +172,11 @@ if [[ ! -f "$ADDRESS_SEARCH_LIVE" ]] || ! rg -q 'class LiveAddressSearchClient: 
   exit 1
 fi
 
+if ! rg -q 'class LiveAddressSearchCompleterDelegate: NSObject, MKLocalSearchCompleterDelegate, @unchecked Sendable' "$ADDRESS_SEARCH_LIVE"; then
+  echo "LiveAddressSearchCompleterDelegate must be @unchecked NSObject (T-284)"
+  exit 1
+fi
+
 if [[ ! -f "$AUDIO_PLAYER_DOC" ]]; then
   echo "Missing docs/architecture/AUDIO_PLAYER_CLIENT.md"
   exit 1
