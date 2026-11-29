@@ -1270,6 +1270,11 @@ if ! rg -q 'T-167' "$ADR0008"; then
   exit 1
 fi
 
+if ! rg -q 'T-446' "$ADR0008" || ! rg -q 'T-439' "$ADR0008"; then
+  echo "ADR 0008 must cite Sendable budget T-446 (T-477)"
+  exit 1
+fi
+
 if ! rg -q 'HOST_WIRED|ROOT_INLINE_LIVE' "$INDEX"; then
   echo "AUDIT_INDEX.md must document dependency layout enforcement (+Live, root, host-wired; T-184)"
   exit 1

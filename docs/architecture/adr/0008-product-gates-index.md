@@ -20,3 +20,4 @@ Some architectural cleanups need product confirmation (breaking API, test defaul
 
 - Agents check `PRODUCT_GATES.md` before large migrations blocked on product input.
 - Resolved gates stay listed briefly with SSOT links for migration archaeology (e.g. P-001).
+- **`@unchecked Sendable` budget (T-439):** pending **P-002** / **P-003** may block lowering the count — [PRODUCT_GATES.md](../PRODUCT_GATES.md) (**T-446**); mesh: [UNCHECKED_SENDABLE_SSOT_MESH.md](../UNCHECKED_SENDABLE_SSOT_MESH.md).
