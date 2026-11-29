@@ -31,7 +31,7 @@ The public `protocol AddressSearchClient` and `NoopAddressSearchClient` / `Unimp
 ## Enforcement
 
 - `audit_unchecked_sendable_ci_holds.sh` — `LiveAddressSearchClient: Sendable`; `LiveAddressSearchCompleterDelegate` (T-284); no nested `Delegate` (T-285).
-- `audit_dependency_client_shapes.sh` — zero protocol clients under `Swift/Dependencies`; struct `AddressSearchClient`.
+- `audit_dependency_client_shapes.sh` — zero protocol clients; struct `AddressSearchClient` (engine/delegate: `ci_holds`).
 - `audit_dependency_layout.sh` — only `AddressSearch/Client/` may nest client sources; `live` in `AddressSearchClient+Live.swift` (T-187–T-188).
 - `audit_product_gates.sh` — resolved **P-001** row in `PRODUCT_GATES.md` links this doc.
 - `TEST_CI_POLICY.md` + `audit_ci_test_policy.sh` — `LiveAddressSearchClientTests` compile-excluded on CI.
