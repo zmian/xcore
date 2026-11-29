@@ -68,8 +68,18 @@ if ! rg -q 'FormatterCodingFormatStyle<Output>: CodingFormatStyle, @unchecked Se
   fail=1
 fi
 
+if rg -q 'struct LiveAudioClient: Sendable' "$SOURCES/Swift/Dependencies/AudioPlayerClient/AudioPlayerClient+Live.swift"; then
+  echo "LiveAudioClient must not be a plain Sendable struct (CI E-011)"
+  fail=1
+fi
+
+if ! rg -q 'class LiveAudioClient: @unchecked Sendable' "$SOURCES/Swift/Dependencies/AudioPlayerClient/AudioPlayerClient+Live.swift"; then
+  echo "LiveAudioClient must remain @unchecked Sendable (CI E-011)"
+  fail=1
+fi
+
 if [[ "$fail" -ne 0 ]]; then
   exit 1
 fi
 
-echo "Unchecked Sendable CI holds audit passed (10 evidence rows enforced)."
+echo "Unchecked Sendable CI holds audit passed (11 evidence rows enforced)."

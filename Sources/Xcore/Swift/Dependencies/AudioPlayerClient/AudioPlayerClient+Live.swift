@@ -20,8 +20,9 @@ extension AudioPlayerClient {
 
 // MARK: - Implementation
 
-private struct LiveAudioClient: Sendable {
-    private let audioPlayer = LockIsolated<AVAudioPlayer?>(nil)
+private final class LiveAudioClient: @unchecked Sendable {
+    private let lock = NSLock()
+    private var audioPlayer: AVAudioPlayer?
 
     fileprivate func play(_ file: AudioFile) {
         guard
@@ -32,8 +33,8 @@ private struct LiveAudioClient: Sendable {
         }
 
         try? AVAudioSession.sharedInstance().setCategory(file.category)
-        audioPlayer.withValue {
-            $0 = player
+        lock.withLock {
+            audioPlayer = player
             player.play()
         }
     }

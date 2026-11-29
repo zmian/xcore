@@ -276,3 +276,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-257 | `Cache` `LockIsolated` attempt reverted (E-009) |
 | T-258 | Record E-009 + reinstate `Cache` `@unchecked` |
 | T-259 | Revert Formatter `LockIsolated`; record E-010 |
+| T-260 | Revert Audio `Sendable` struct; E-011 + holder `.live` |

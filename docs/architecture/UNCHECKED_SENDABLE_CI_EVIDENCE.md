@@ -14,5 +14,6 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for reduction attempts th
 | E-008 | `SessionAwareCache.init` | `Task` captures `self` storage in `init` | mutable capture of `inout` parameter `self` | T-251, T-252 |
 | E-009 | `Cache` | `LockIsolated<NSCache<…>>` + plain `Sendable` | `NSCache` not `Sendable`; `Value?` in `@Sendable` `withValue` | T-257 |
 | E-010 | `FormatterCodingFormatStyle` | `LockIsolated<Formatter>` | `Formatter` not `Sendable`; `Output` in `@Sendable` `withValue` | T-255 |
+| E-011 | `LiveAudioClient` | `Sendable` struct + `LockIsolated<AVAudioPlayer?>` | `AVAudioPlayer` capture in `@Sendable` `withValue` | T-254 |
 
-**Enforced:** `audit_unchecked_sendable_ci_holds.sh` (ADR 0009; canonical holders / annotations for E-003–E-006). E-007 / E-008 are documentation-only (`LockIsolated` holder for `.live`; local `LockIsolated` lets in `init` `Task`s). E-009 / E-010 are documentation-only until API redesign (`Value: Sendable` on `Cache`, typed formatters, etc.).
+**Enforced:** `audit_unchecked_sendable_ci_holds.sh` (ADR 0009; canonical holders / annotations for E-003–E-006, E-009–E-011). E-007 / E-008 are documentation-only (`LockIsolated` holder for `.live`; local `LockIsolated` lets in `init` `Task`s).

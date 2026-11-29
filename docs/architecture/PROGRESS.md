@@ -1183,13 +1183,14 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Fix:** Local `LockIsolated` refs in `init` `Task`; restore `import Combine`.
 
-### Round 228 — LiveAudioClient Sendable struct (T-254)
+### Round 228 — LiveAudioClient (T-254 / T-260)
 
-- **Code:** `LockIsolated<AVAudioPlayer?>`; `.live` holder pattern; budget **19→18**.
+- **Revert (T-254):** `Sendable` struct — `AVAudioPlayer` in `LockIsolated` (E-011).
+- **Keep:** `.live` `LockIsolated` holder; `LiveAudioClient` `@unchecked` + `NSLock`.
 
 ### Round 229 — AddressSearch client (T-256)
 
-- **Code:** `LiveAddressSearchClient: Sendable`; budget **18→17**.
+- **Code:** `LiveAddressSearchClient: Sendable`; budget **19→18**.
 - **Revert (T-255):** `FormatterCodingFormatStyle` `LockIsolated` — E-010 (`f9df3b6d`).
 
 ### Round 230 — Cache Sendable attempt (T-257)
@@ -1230,4 +1231,4 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 ## Next scheduled work (task pool excerpt)
 
-See [TASK_POOL.md](./TASK_POOL.md). Dependency live layout batch **T-174–T-195** is merged on this branch; next independent levers: **P-002** / **P-003**, `@unchecked Sendable` roadmap (17), and deeper module refactors outside product gates.
+See [TASK_POOL.md](./TASK_POOL.md). Dependency live layout batch **T-174–T-195** is merged on this branch; next independent levers: **P-002** / **P-003**, `@unchecked Sendable` roadmap (18), and deeper module refactors outside product gates.

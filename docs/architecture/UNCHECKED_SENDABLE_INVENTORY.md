@@ -1,6 +1,6 @@
 # `@unchecked Sendable` inventory
 
-Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Living snapshot of deliberate Sendable erasure in `Sources/Xcore`. **Total: 17 annotations** (regenerate with `make audit-architecture`).
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Living snapshot of deliberate Sendable erasure in `Sources/Xcore`. **Total: 18 annotations** (regenerate with `make audit-architecture`).
 
 Agents: prefer `LockIsolated`, frozen `static let`, or `ReferenceBox` before adding new `@unchecked Sendable`. Never combine with `nonisolated(unsafe)` (ADR 0006). Reduction queue: [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md). macOS CI failures: [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md).
 
@@ -18,6 +18,7 @@ Agents: prefer `LockIsolated`, frozen `static let`, or `ReferenceBox` before add
 | Location | Role |
 | --- | --- |
 | `AddressSearchClient+Live.swift` | `Delegate` (`NSObject` + `MKLocalSearchCompleter`) |
+| `AudioPlayerClient+Live.swift` | `LiveAudioClient` (`AVAudioPlayer` + `NSLock`; struct reverted T-254 / E-011) |
 | `PushNotificationsClient+Live.swift` | `NSObject` live client |
 | `PushNotificationsClient.swift` | `NotificationReceivedHandler` (non-Sendable closure storage) |
 | `AppPhaseClient.swift` | `AppPhase` enum payloads |
@@ -59,9 +60,11 @@ Agents: prefer `LockIsolated`, frozen `static let`, or `ReferenceBox` before add
 
 **Resolved (Round 226 / T-251):** `SessionAwareCache` is a `Sendable` struct; app-phase observation via `Task` + `@Dependency(\.appPhase)` (budget **20→19**).
 
-**Resolved (Round 228 / T-254):** `LiveAudioClient` is a `Sendable` struct; `AVAudioPlayer` in `LockIsolated`; `.live` uses holder (budget **19→18**).
+**Attempted (Round 228 / T-254):** `LiveAudioClient` `Sendable` struct reverted — `AVAudioPlayer` in `LockIsolated.withValue` (E-011); `.live` keeps `LockIsolated` holder (E-007).
 
-**Resolved (Round 229 / T-256):** `LiveAddressSearchClient` is plain `Sendable` (`Delegate` stays `@unchecked`) (budget **18→17**).
+**Resolved (Round 228 / T-260):** `LiveAudioClient` `@unchecked` + `NSLock`; holder wiring retained (budget **19→18** net after T-256).
+
+**Resolved (Round 229 / T-256):** `LiveAddressSearchClient` is plain `Sendable` (`Delegate` stays `@unchecked`) (budget **19→18**).
 
 **Attempted (Round 229 / T-255):** `FormatterCodingFormatStyle` `LockIsolated<Formatter>` reverted — macOS CI `f9df3b6d` (E-010).
 
