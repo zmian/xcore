@@ -38,6 +38,11 @@ if ! rg -q 'live wiring|Live wiring' "$LAYOUT"; then
   exit 1
 fi
 
+if ! rg -q 'DEPENDENCY_LIVE_WIRING' "$LAYOUT"; then
+  echo "DEPENDENCY_LAYOUT.md must link DEPENDENCY_LIVE_WIRING.md (T-269)"
+  exit 1
+fi
+
 if ! rg -q 'DEPENDENCY_LAYOUT' "$REGISTRY"; then
   echo "DEPENDENCY_REGISTRY.md must link DEPENDENCY_LAYOUT.md (T-179)"
   exit 1
