@@ -17,7 +17,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). **Flat Swift foundation** fold
 | Domain components (per layer) | [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md) |
 | Extensions (per layer) | [EXTENSION_INDEXES.md](./EXTENSION_INDEXES.md) |
 | Layout spacing (`Constants.swift`) | [SPACING_SCALE.md](./SPACING_SCALE.md) |
-| `@unchecked` conditional primitives | [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md) (E-003, E-004; T-303) |
+| `@unchecked` conditional primitives | [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md) — site inventory **T-425** (`audit_sendable_primitives_sites.sh`; E-003, E-004) |
 | Fatal errors / debug traps | [FATAL_ERROR_HELPERS.md](./FATAL_ERROR_HELPERS.md) (T-333) |
 
 Add a row in the matching index before merging new **shared primitive** files (not new domains).

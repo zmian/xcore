@@ -478,6 +478,11 @@ if ! rg -q 'SENDABLE_PRIMITIVES' "$FOUNDATION_HUB"; then
   exit 1
 fi
 
+if ! rg -q 'T-425' "$FOUNDATION_HUB" || ! rg -q 'audit_sendable_primitives_sites' "$FOUNDATION_HUB"; then
+  echo "FOUNDATION_INDEXES.md must cite primitive site audit (T-433)"
+  exit 1
+fi
+
 if ! rg -q 'FATAL_ERROR_HELPERS' "$FOUNDATION_HUB"; then
   echo "FOUNDATION_INDEXES.md must link FATAL_ERROR_HELPERS.md (T-333)"
   exit 1
