@@ -7,6 +7,7 @@
 import Foundation
 
 /// Canonical encoding of values for Pond `set` implementations (T-334).
+/// Decode path for Pond `get` sharing lives in `PondCodableStorage.readValue` (T-335).
 enum PondCodableWrite {
     case remove
     case data(Data)
@@ -30,6 +31,25 @@ enum PondCodableStorage {
         }
         throw PondError.saveFailure(id: key.id, value: value)
     }
+
+  static func readValue<T: Codable>(
+    _ type: T.Type,
+    storedData: Data?,
+    storedString: String?
+  ) throws -> T? {
+    switch type {
+      case is Data.Type, is Optional<Data>.Type:
+        return storedData as? T
+      default:
+        if let stringValue = storedString {
+          return StringConverter(stringValue)?.get(type)
+        }
+        if let storedData {
+          return try JSONDecoder().decode(T.self, from: storedData)
+        }
+        return nil
+    }
+  }
 }
 
 extension Pond {

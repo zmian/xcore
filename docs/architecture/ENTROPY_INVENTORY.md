@@ -34,6 +34,7 @@ Resolved (Round 283 / **T-333**): removed duplicate DEBUG `fatalError` save path
 | App phase dependency defaults | `testValue` / `previewValue` `.live` vs `.unimplemented` | Documented exception | P-003 (`APP_PHASE_CLIENT.md`; `@unchecked` on `AppPhase` is separate) |
 | Storage | `Pond` vs future Shared | [POND_STORAGE.md](./POND_STORAGE.md) | See tracked debt below |
 | Pond `set` encoding branches | Was triplicated in InMemory / UserDefaults / Keychain | `PondCodableStorage.writePayload` | T-334 |
+| Pond `get` decode branches | Was triplicated in InMemory / UserDefaults / Keychain | `PondCodableStorage.readValue` | T-335 |
 | Session count in Pond | `SessionCounterPondStorage` (`sessionCount` key) | [SESSION_COUNTER_POND_STORAGE.md](./SESSION_COUNTER_POND_STORAGE.md) | `audit_module_placement.sh` |
 | In-memory cache | `Cache` + `ReferenceBox` over `NSCache` | [CACHE_COMPONENT.md](./CACHE_COMPONENT.md) | `audit_unchecked_sendable_ci_holds.sh` (delegate), inventory budget |
 | Regex in validation rules | `RegexValidationPattern` holder | [VALIDATION_COMPONENT.md](./VALIDATION_COMPONENT.md) | `audit_unchecked_sendable_ci_holds.sh` (E-005) |

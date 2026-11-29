@@ -16,20 +16,14 @@ public struct KeychainPond: Pond {
     }
 
     public func get<T: Codable>(_ type: T.Type, _ key: Key) throws -> T? {
-        switch T.self {
-            case is Data.Type, is Optional<Data>.Type:
-                return try keychain.getData(key.id) as? T
-            default:
-                if let stringValue = keychain[key.id] {
-                    return StringConverter(stringValue)?.get(type)
-                }
-
-                if let data = try keychain.getData(key.id) {
-                    return try JSONDecoder().decode(T.self, from: data)
-                }
-
-                return nil
+        if type is Data.Type || type is Optional<Data>.Type {
+            return try keychain.getData(key.id) as? T
         }
+        return try PondCodableStorage.readValue(
+            type,
+            storedData: try keychain.getData(key.id),
+            storedString: keychain[key.id]
+        )
     }
 
     public func set<T: Codable>(_ key: Key, value: T?) throws {

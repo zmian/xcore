@@ -384,7 +384,12 @@ if ! rg -q 'FATAL_ERROR_HELPERS' "$ROOT/docs/architecture/POND_STORAGE.md"; then
 fi
 
 if ! rg -q 'PondCodableStorage' "$POND_DOC"; then
-  echo "POND_STORAGE.md must document PondCodableStorage.writePayload (T-334)"
+  echo "POND_STORAGE.md must document PondCodableStorage (T-334)"
+  exit 1
+fi
+
+if ! rg -q 'readValue' "$POND_DOC"; then
+  echo "POND_STORAGE.md must document PondCodableStorage.readValue (T-335)"
   exit 1
 fi
 
@@ -398,6 +403,10 @@ for pond_variant in Pond+InMemory Pond+UserDefaults Pond+Keychain; do
   variant_path="$ROOT/Sources/Xcore/SwiftUI/Components/Pond/Variants/${pond_variant}.swift"
   if ! rg -q 'PondCodableStorage.writePayload' "$variant_path"; then
     echo "${pond_variant}.swift must use PondCodableStorage.writePayload (T-334)"
+    exit 1
+  fi
+  if ! rg -q 'PondCodableStorage.readValue' "$variant_path"; then
+    echo "${pond_variant}.swift must use PondCodableStorage.readValue (T-335)"
     exit 1
   fi
 done

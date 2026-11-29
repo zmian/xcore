@@ -13,20 +13,15 @@ public struct InMemoryPond: Pond, Sendable {
     public init() {}
 
     public func get<T: Codable>(_ type: T.Type, _ key: Key) throws -> T? {
-        switch T.self {
-            case is Data.Type, is Optional<Data>.Type:
-                return storage[key.id] as? T
-            default:
-                if let stringValue = storage[key.id] as? String {
-                    return StringConverter(stringValue)?.get(type)
-                }
-
-                if let data = storage[key.id] as? Data {
-                    return try JSONDecoder().decode(T.self, from: data)
-                }
-
-                return nil
+        let entry = storage[key.id]
+        if type is Data.Type || type is Optional<Data>.Type {
+            return entry as? T
         }
+        return try PondCodableStorage.readValue(
+            type,
+            storedData: entry as? Data,
+            storedString: entry as? String
+        )
     }
 
     public func set<T: Codable>(_ key: Key, value: T?) throws {
