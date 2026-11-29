@@ -479,6 +479,16 @@ if ! rg -q 'HOST_WIRED_DEPENDENCY_CLIENTS' "$ADR0002"; then
   exit 1
 fi
 
+if ! rg -q 'LAYOUT_INDEXES' "$ADR0002"; then
+  echo "ADR 0002 must link LAYOUT_INDEXES.md (T-244)"
+  exit 1
+fi
+
+if ! rg -q '0002-dependency-client' "$LAYOUT_ROUTER"; then
+  echo "LAYOUT_INDEXES.md must reference adr/0002-dependency-client-template.md (T-244)"
+  exit 1
+fi
+
 for needle in 'SPACING_SCALE.md' 'TEST_CI_POLICY' '0005-metadata-and-theme-globals' 'GOVERNANCE_METRICS.md'; do
   if ! rg -q "$needle" "$AGENTS"; then
     echo "AGENTS.md must reference $needle (layout spacing SSOT; T-145)"

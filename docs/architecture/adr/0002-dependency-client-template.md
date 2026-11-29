@@ -12,6 +12,8 @@ Xcore dependency clients should look identical across the module so agents and h
 
 ### Placement
 
+Agent router: [LAYOUT_INDEXES.md](../LAYOUT_INDEXES.md) · folder rules [DEPENDENCY_LAYOUT.md](../DEPENDENCY_LAYOUT.md).
+
 - Platform / service clients: `Sources/Xcore/Swift/Dependencies/<Name>/`
 - Small root clients (`OpenURLClient`, etc.): `Swift/Dependencies/<Client>.swift` with inline `live` (T-176)
 - Host-wired subfolder clients (`AppMonitoring`, `AppStatus`): package ships `liveValue: .unimplemented`; apps override at launch (T-177)

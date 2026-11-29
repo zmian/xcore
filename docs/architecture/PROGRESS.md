@@ -1147,6 +1147,10 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Docs:** ADR 0003 ↔ `LAYOUT_INDEXES`; `audit_module_placement` ADR guard.
 
+### Round 220 — ADR 0002 dependency placement router (T-244)
+
+- **Docs:** ADR 0002 ↔ `LAYOUT_INDEXES`; registry catalog guards.
+
 ### macOS CI (client test batch)
 
 - **CI:** green `f619f129` ([run 46200780707](https://github.com/zmian/xcore/actions/runs/46200780707)) — build, test, lint, **34** architecture audits (T-197–T-203).
@@ -1163,6 +1167,7 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **CI:** green `cb0823c7` ([run 46212331063](https://github.com/zmian/xcore/actions/runs/46212331063)) — T-240 (dependency sub-SSOT mesh).
 - **CI:** green `b6b541ab` ([run 46213298502](https://github.com/zmian/xcore/actions/runs/46213298502)) — T-241 (defaults + CI policy router).
 - **CI:** green `9d6d1f24` ([run 46214087266](https://github.com/zmian/xcore/actions/runs/46214087266)) — T-242 (inventory budgets router).
+- **CI:** green `7f468da0` ([run 46215114995](https://github.com/zmian/xcore/actions/runs/46215114995)) — T-243 (ADR 0003 router).
 
 ### Round 150 — SessionCounterPondStorage tests (T-173)
 
