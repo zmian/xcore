@@ -1218,6 +1218,11 @@ if ! rg -q 'HOST_WIRED_DEPENDENCY_CLIENTS' "$ARCH_MAP"; then
   exit 1
 fi
 
+if ! rg -q 'T-422' "$ARCH_MAP"; then
+  echo "ARCHITECTURE_MAP.md must cite dependency Sendable site inventory (T-444)"
+  exit 1
+fi
+
 ADR0005="$ROOT/docs/architecture/adr/0005-metadata-and-theme-globals.md"
 if ! rg -q 'T-161' "$ADR0005"; then
   echo "ADR 0005 must document ThemeLayoutTests scale token policy (T-161–T-164)"

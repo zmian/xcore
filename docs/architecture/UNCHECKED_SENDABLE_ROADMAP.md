@@ -1,6 +1,6 @@
 # `@unchecked Sendable` reduction roadmap
 
-Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Agent queue for lowering the budget in [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) (ADR 0007).  
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Agent queue for lowering the budget in [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) (ADR 0007; site buckets **T-439**: **5+5+8**).  
 **Open annotations: 18** (must match `make audit-architecture`).  
 **CI holds:** do not re-attempt patterns in [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) (`audit_unchecked_sendable_ci_holds.sh`, incl. E-009 `Cache`).
 
@@ -10,7 +10,7 @@ Events/composites doc mesh **T-366–T-391** is closed ([TASK_POOL.md](./TASK_PO
 
 | Priority | Site | Requirement |
 | --- | --- | --- |
-| Dependency | Live clients + handlers (6 sites) | Per-key SSOT + `ci_holds` — [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) (**T-419**) |
+| Dependency | Live clients + handlers (**5** sites) | Per-key SSOT + `ci_holds` — [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) (**T-419**, **T-422**) |
 | Product / API | `NotificationReceivedHandler`, `AppPhase` | Payload APIs (T-290, T-291; **P-003** is dependency defaults only) |
 | Product | `Date.LegacyFormatStyle` | Removal gate **P-002** blocks Cache `Value: Sendable` migration |
 | Keep | Primitives E-003–E-004 | Conditional `@unchecked` — [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md) |

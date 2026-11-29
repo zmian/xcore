@@ -1199,6 +1199,11 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 394 — Sendable roadmap budget alignment (T-444)
+
+- **Docs:** Roadmap **T-439** **5+5+8**; dependency track **5** sites (not 6); arch map **T-422**.
+- **Enforce:** `audit_unchecked_sendable_inventory.sh`.
+
 ### Round 393 — macOS CI proof T-442 (T-443)
 
 - **CI:** [run 46291158182](https://github.com/zmian/xcore/actions/runs/46291158182) green on **`c45320c9`**.

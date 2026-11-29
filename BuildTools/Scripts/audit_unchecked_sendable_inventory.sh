@@ -86,6 +86,16 @@ if ! rg -q 'T-422' "$ROADMAP" || ! rg -q 'T-425' "$ROADMAP"; then
   exit 1
 fi
 
+if ! rg -q 'T-439' "$ROADMAP" || ! rg -q '5\+5\+8' "$ROADMAP"; then
+  echo "UNCHECKED_SENDABLE_ROADMAP must cite site budget buckets T-439 (T-444)"
+  exit 1
+fi
+
+if rg -q 'handlers \(6 sites\)' "$ROADMAP"; then
+  echo "UNCHECKED_SENDABLE_ROADMAP must not cite 6 dependency sites (budget is 5; T-444)"
+  exit 1
+fi
+
 if ! rg -q 'audit_dependency_unchecked_sendable_sites' "$MESH" || ! rg -q 'audit_sendable_primitives_sites' "$MESH"; then
   echo "UNCHECKED_SENDABLE_SSOT_MESH must wire site inventory audits (T-430)"
   exit 1

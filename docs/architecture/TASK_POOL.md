@@ -463,3 +463,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-441 | Registry catalog T-439 inventory cross-link |
 | T-442 | ADR 0007 + `ENTROPY_INVENTORY` Sendable **5+5+8** buckets |
 | T-443 | macOS CI proof `c45320c9` (T-442); batched latest-green |
+| T-444 | Sendable roadmap **5+5+8** + dependency site count fix |
