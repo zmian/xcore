@@ -39,7 +39,8 @@ Reduction for `Storage` enum is tied to [product debt](#product-debt-not-a-produ
 
 | API | Role |
 | --- | --- |
-| `writePayload` | `set` branch logic (T-334) |
+| `writePayload` | Classifies `set` into remove / data / string / json (T-334) |
+| `applyWrite` | Applies `writePayload` through backend hooks (T-341) |
 | `readValue` | Shared decode after backend fetch (T-335) |
 | `storesDataDirectly` | `Data` / `Data?` direct fetch guard (T-338) |
 

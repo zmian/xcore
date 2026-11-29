@@ -36,6 +36,24 @@ enum PondCodableStorage {
         throw PondError.saveFailure(id: key.id, value: value)
     }
 
+    /// Applies `writePayload` through backend storage hooks (T-341); variants must not switch on `PondCodableWrite` locally.
+    static func applyWrite<T: Codable>(
+        key: Pond.Key,
+        value: T?,
+        remove: () throws -> Void,
+        storeData: (Data) throws -> Void,
+        storeString: (String) throws -> Void
+    ) throws {
+        switch try writePayload(key: key, value: value) {
+        case .remove:
+            try remove()
+        case .data(let data), .json(let data):
+            try storeData(data)
+        case .string(let string):
+            try storeString(string)
+        }
+    }
+
     static func readValue<T: Codable>(
         _ type: T.Type,
         storedData: Data?,

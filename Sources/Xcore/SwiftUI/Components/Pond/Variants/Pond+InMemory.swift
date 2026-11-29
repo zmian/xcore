@@ -25,14 +25,13 @@ public struct InMemoryPond: Pond, Sendable {
     }
 
     public func set<T: Codable>(_ key: Key, value: T?) throws {
-        switch try PondCodableStorage.writePayload(key: key, value: value) {
-            case .remove:
-                remove(key)
-            case .data(let data), .json(let data):
-                storage[key.id] = data
-            case .string(let string):
-                storage[key.id] = string
-        }
+        try PondCodableStorage.applyWrite(
+            key: key,
+            value: value,
+            remove: { remove(key) },
+            storeData: { storage[key.id] = $0 },
+            storeString: { storage[key.id] = $0 }
+        )
     }
 
     public func remove(_ key: Key) {

@@ -409,6 +409,11 @@ if ! rg -q 'readValue' "$POND_DOC"; then
   exit 1
 fi
 
+if ! rg -q 'applyWrite' "$POND_DOC"; then
+  echo "POND_STORAGE.md must document PondCodableStorage.applyWrite (T-341)"
+  exit 1
+fi
+
 POND_CODABLE="$ROOT/Sources/Xcore/SwiftUI/Components/Pond/Pond+CodableStorage.swift"
 if [[ ! -f "$POND_CODABLE" ]]; then
   echo "Missing Pond+CodableStorage.swift (T-334)"
@@ -417,8 +422,12 @@ fi
 
 for pond_variant in Pond+InMemory Pond+UserDefaults Pond+Keychain; do
   variant_path="$ROOT/Sources/Xcore/SwiftUI/Components/Pond/Variants/${pond_variant}.swift"
-  if ! rg -q 'PondCodableStorage.writePayload' "$variant_path"; then
-    echo "${pond_variant}.swift must use PondCodableStorage.writePayload (T-334)"
+  if ! rg -q 'PondCodableStorage.applyWrite' "$variant_path"; then
+    echo "${pond_variant}.swift must use PondCodableStorage.applyWrite (T-341)"
+    exit 1
+  fi
+  if rg -q 'PondCodableStorage\.writePayload' "$variant_path"; then
+    echo "${pond_variant}.swift must not call writePayload directly (T-341)"
     exit 1
   fi
   if ! rg -q 'PondCodableStorage.readValue' "$variant_path"; then

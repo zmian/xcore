@@ -28,14 +28,13 @@ public struct KeychainPond: Pond {
 
     public func set<T: Codable>(_ key: Key, value: T?) throws {
         do {
-            switch try PondCodableStorage.writePayload(key: key, value: value) {
-                case .remove:
-                    remove(key)
-                case .data(let data), .json(let data):
-                    try keychain.set(data, key: key.id)
-                case .string(let string):
-                    try keychain.set(string, key: key.id)
-            }
+            try PondCodableStorage.applyWrite(
+                key: key,
+                value: value,
+                remove: { remove(key) },
+                storeData: { try keychain.set($0, key: key.id) },
+                storeString: { try keychain.set($0, key: key.id) }
+            )
         } catch {
             try Self.debugTrapOnSaveErrorIfNeeded(error)
         }

@@ -1193,6 +1193,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Code:** `LiveAddressSearchClient: Sendable`; budget **19→18**.
 - **Revert (T-255):** `FormatterCodingFormatStyle` `LockIsolated` — E-010 (`f9df3b6d`).
 
+### Round 291 — Pond `applyWrite` set-path dedupe (T-341)
+
+- **Code:** `PondCodableStorage.applyWrite`; variants use hooks only.
+- **Audit:** forbid direct `writePayload` in variant files.
+- **Verify:** `make audit-architecture` (macOS CI pending).
+
 ### Round 290 — Pond SSOT doc mesh closure (T-340)
 
 - **Docs:** entropy row, `GOVERNANCE_SUMMARY` / `AUDIT_INDEX` / `FATAL_ERROR_HELPERS` ↔ ADR 0011; pending macOS CI `c4e8400`.
