@@ -506,3 +506,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-484 | `adr/README` ADR **0008** **T-446** blurb |
 | T-485 | macOS CI proof `adb97e92` (T-483–T-484); batched with **T-486** |
 | T-486 | `UNCHECKED_SENDABLE_CI_EVIDENCE` ↔ **P-002** (**T-446**) |
+| T-487 | macOS CI proof `9ecff13b` (T-485–T-486); latest-green |
