@@ -254,6 +254,11 @@ if ! rg -q 'COMPOSITE_REGISTRATION' "$CATALOG"; then
   exit 1
 fi
 
+if ! rg -q 'T-349–T-354' "$CATALOG"; then
+  echo "REGISTRY_CATALOG.md must cite composite task range T-349–T-354 (T-357)"
+  exit 1
+fi
+
 if ! rg -q 'COMPOSITE_REGISTRATION' "$ENTROPY"; then
   echo "ENTROPY_INVENTORY.md must link COMPOSITE_REGISTRATION.md (T-224)"
   exit 1
