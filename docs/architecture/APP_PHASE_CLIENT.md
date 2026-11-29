@@ -1,6 +1,6 @@
 # App phase client (P-003)
 
-SSOT for `AppPhaseClient` (`EventsClient<AppPhase>`) and its **live** dependency defaults in tests.
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for `AppPhaseClient` (`EventsClient<AppPhase>`) and its **live** dependency defaults in tests.
 
 ## Shape
 

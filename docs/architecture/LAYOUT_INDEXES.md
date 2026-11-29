@@ -15,6 +15,8 @@ Use this router before adding files under `Sources/Xcore/`. Layer map: [ARCHITEC
 | Product sign-off before removal / behavior change | [PRODUCT_GATES.md](./PRODUCT_GATES.md) | `audit_product_gates.sh` |
 | Theme spacing / layout globals | [SPACING_SCALE.md](./SPACING_SCALE.md) | `audit_spacing_scale.sh`, `audit_layout_ssot.sh` |
 | `pond` dependency (ADR 0003 exception) | [POND_STORAGE.md](./POND_STORAGE.md) | `audit_module_placement.sh` |
+| Legacy date formatting (**P-002**, do not extend) | [DATE_LEGACY_FORMAT.md](./DATE_LEGACY_FORMAT.md) | `audit_date_legacy_format.sh` |
+| App phase test defaults (**P-003**) | [APP_PHASE_CLIENT.md](./APP_PHASE_CLIENT.md) | `audit_product_gates.sh` |
 
 **Dependencies** otherwise live only under `Swift/Dependencies/` (see ADR 0003).  
-Pending gates **P-002** / **P-003** link from [COMPONENT_INDEX.md](./COMPONENT_INDEX.md) (`DatesTimers`) and [DEPENDENCY_REGISTRY.md](./DEPENDENCY_REGISTRY.md) (`appPhase`).
+Gate index: [PRODUCT_GATES.md](./PRODUCT_GATES.md). Placement hooks: `DatesTimers` in [COMPONENT_INDEX.md](./COMPONENT_INDEX.md), `appPhase` in [DEPENDENCY_REGISTRY.md](./DEPENDENCY_REGISTRY.md).

@@ -24,6 +24,14 @@ if ! rg -q 'LAYOUT_INDEXES' "$GATES"; then
   exit 1
 fi
 
+for gate_doc in DATE_LEGACY_FORMAT.md APP_PHASE_CLIENT.md; do
+  path="$ARCH/$gate_doc"
+  if ! rg -q 'LAYOUT_INDEXES' "$path"; then
+    echo "$gate_doc must link LAYOUT_INDEXES.md (T-239)"
+    exit 1
+  fi
+done
+
 for entry in "${required_pending[@]}"; do
   id="${entry%%:*}"
   doc="${entry#*:}"

@@ -1,6 +1,6 @@
 # Legacy date formatting (P-002)
 
-SSOT for `Date.LegacyFormatStyle` until product confirms removal.
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for `Date.LegacyFormatStyle` until product confirms removal.
 
 ## Why it exists
 

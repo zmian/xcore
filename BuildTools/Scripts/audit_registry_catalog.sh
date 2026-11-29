@@ -307,6 +307,16 @@ if ! rg -q 'EVENTS_CLIENT' "$LAYOUT_ROUTER"; then
   exit 1
 fi
 
+if ! rg -q 'DATE_LEGACY_FORMAT' "$LAYOUT_ROUTER"; then
+  echo "LAYOUT_INDEXES.md must reference DATE_LEGACY_FORMAT.md (T-239)"
+  exit 1
+fi
+
+if ! rg -q 'APP_PHASE_CLIENT' "$LAYOUT_ROUTER"; then
+  echo "LAYOUT_INDEXES.md must reference APP_PHASE_CLIENT.md (T-239)"
+  exit 1
+fi
+
 if ! rg -q 'LAYOUT_INDEXES' "$ROOT/docs/architecture/PRODUCT_GATES.md"; then
   echo "PRODUCT_GATES.md must link LAYOUT_INDEXES.md (T-235)"
   exit 1

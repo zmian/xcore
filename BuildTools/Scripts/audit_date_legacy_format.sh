@@ -20,6 +20,11 @@ if ! grep -q 'P-002' "$DOC"; then
   exit 1
 fi
 
+if ! rg -q 'LAYOUT_INDEXES' "$DOC"; then
+  echo "DATE_LEGACY_FORMAT.md must link LAYOUT_INDEXES.md (T-239)"
+  exit 1
+fi
+
 live_outside=0
 while IFS= read -r file; do
   [[ "$file" == *"Date+LegacyFormatStyle.swift" ]] && continue
