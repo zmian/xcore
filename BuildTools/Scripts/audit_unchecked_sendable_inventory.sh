@@ -121,6 +121,11 @@ if ! rg -q 'UNCHECKED_SENDABLE_SSOT_MESH' "$INVENTORY"; then
   exit 1
 fi
 
+if ! rg -q 'PRODUCT_GATES' "$INVENTORY" || ! rg -q 'T-446' "$INVENTORY"; then
+  echo "UNCHECKED_SENDABLE_INVENTORY.md must link product gates T-446 (T-471)"
+  exit 1
+fi
+
 if ! rg -q 'Enforced site inventories' "$INVENTORY" || ! rg -q 'T-422' "$INVENTORY" || ! rg -q 'T-425' "$INVENTORY"; then
   echo "UNCHECKED_SENDABLE_INVENTORY.md must document site inventories T-422/T-425 (T-439)"
   exit 1
