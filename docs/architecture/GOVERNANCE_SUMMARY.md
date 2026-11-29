@@ -13,7 +13,7 @@
 
 ## Single source of truth
 
-Production dependency keys: [DEPENDENCY_REGISTRY.md](./DEPENDENCY_REGISTRY.md) (14 keys; live wiring table + [DEPENDENCY_LAYOUT.md](./DEPENDENCY_LAYOUT.md) folder rules).  
+Production dependency keys: [DEPENDENCY_REGISTRY.md](./DEPENDENCY_REGISTRY.md) (14 keys; live wiring table + [DEPENDENCY_LAYOUT.md](./DEPENDENCY_LAYOUT.md) + [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md)).  
 Per-key tests: [DEPENDENCY_CLIENT_TESTS.md](./DEPENDENCY_CLIENT_TESTS.md) (14 paths; `audit_dependency_client_tests.sh`). Supplemental: [DEPENDENCY_SUPPLEMENTAL_TESTS.md](./DEPENDENCY_SUPPLEMENTAL_TESTS.md). Event hub: [EVENTS_CLIENT.md](./EVENTS_CLIENT.md). Root inline clients: [ROOT_DEPENDENCY_CLIENTS.md](./ROOT_DEPENDENCY_CLIENTS.md). Host-wired: [HOST_WIRED_DEPENDENCY_CLIENTS.md](./HOST_WIRED_DEPENDENCY_CLIENTS.md). Pond: [POND_STORAGE.md](./POND_STORAGE.md).  
 Product gates index: [PRODUCT_GATES.md](./PRODUCT_GATES.md) (P-002, P-003; P-001 resolved).  
 Layout hubs: [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md) · [EXTENSION_INDEXES.md](./EXTENSION_INDEXES.md) · [FOUNDATION_INDEXES.md](./FOUNDATION_INDEXES.md). Cocoa supporting blocks: [COCOA_SUPPORTING_INDEX.md](./COCOA_SUPPORTING_INDEX.md). CI tests: [TEST_CI_POLICY.md](./TEST_CI_POLICY.md) (5 runtime skips; headline counts in [GOVERNANCE_METRICS.md](./GOVERNANCE_METRICS.md)).

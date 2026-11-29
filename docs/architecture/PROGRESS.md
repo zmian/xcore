@@ -1193,6 +1193,10 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Code:** `LiveAddressSearchClient: Sendable`; budget **19→18**.
 - **Revert (T-255):** `FormatterCodingFormatStyle` `LockIsolated` — E-010 (`f9df3b6d`).
 
+### Round 233 — Enforce E-012 Push wiring (T-267)
+
+- **Audit:** `audit_unchecked_sendable_ci_holds.sh` forbids `LockIsolated(LivePushNotificationsClient)`.
+
 ### Round 232 — Dependency live wiring SSOT (T-265)
 
 - **Docs:** [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md) (E-007 vs E-012); registry catalog guard.
@@ -1229,6 +1233,7 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **CI:** failed `f9df3b6d` / `79f104a6` — T-255 Formatter (E-010), T-254 Audio struct (E-011).
 - **CI:** green `cca9afc6` ([run 46222424943](https://github.com/zmian/xcore/actions/runs/46222424943)) — T-256–T-260 (`@unchecked` **18**; `LiveAddressSearchClient` Sendable; audio `.live` holder + `NSLock`).
 - **CI:** failed `076f218e` ([run 46223894004](https://github.com/zmian/xcore/actions/runs/46223894004)) — T-262 Push `.live` holder (E-012).
+- **CI:** green `3cb5269f` ([run 46225110246](https://github.com/zmian/xcore/actions/runs/46225110246)) — T-264–T-265 (revert Push holder; `DEPENDENCY_LIVE_WIRING` SSOT).
 
 ### Round 150 — SessionCounterPondStorage tests (T-173)
 

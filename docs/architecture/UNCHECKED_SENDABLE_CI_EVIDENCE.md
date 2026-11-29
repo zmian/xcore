@@ -17,4 +17,4 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for reduction attempts th
 | E-011 | `LiveAudioClient` | `Sendable` struct + `LockIsolated<AVAudioPlayer?>` | `AVAudioPlayer` capture in `@Sendable` `withValue` | T-254 |
 | E-012 | `PushNotificationsClient.live` | `LockIsolated` holder on async live client | async body in sync `withValue`; `events` type erasure | T-262 |
 
-**Enforced:** `audit_unchecked_sendable_ci_holds.sh` (ADR 0009; canonical holders / annotations for E-003–E-006, E-009–E-011). E-007 / E-008 are documentation-only (`LockIsolated` holder for `.live` when closures are **sync**; local `LockIsolated` lets in `init` `Task`s). E-012 is documentation-only for async `+Live` clients.
+**Enforced:** `audit_unchecked_sendable_ci_holds.sh` (ADR 0009; canonical holders / annotations for E-003–E-006, E-009–E-012). E-007 / E-008 are documentation-only (`LockIsolated` holder for `.live` when closures are **sync**; local `LockIsolated` lets in `init` `Task`s).

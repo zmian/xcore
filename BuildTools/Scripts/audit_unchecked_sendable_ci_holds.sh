@@ -78,6 +78,11 @@ if ! rg -q 'class LiveAudioClient: @unchecked Sendable' "$SOURCES/Swift/Dependen
   fail=1
 fi
 
+if rg -q 'LockIsolated\(LivePushNotificationsClient' "$SOURCES/Swift/Dependencies/PushNotificationsClient/PushNotificationsClient+Live.swift"; then
+  echo "PushNotificationsClient.live must not use LockIsolated holder (CI E-012)"
+  fail=1
+fi
+
 if [[ "$fail" -ne 0 ]]; then
   exit 1
 fi
