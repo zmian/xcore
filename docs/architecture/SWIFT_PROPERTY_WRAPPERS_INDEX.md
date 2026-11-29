@@ -1,6 +1,6 @@
 # Swift/PropertyWrappers index
 
-Reusable `@propertyWrapper` types under `Sources/Xcore/Swift/PropertyWrappers/`.
+Hub: [FOUNDATION_INDEXES.md](./FOUNDATION_INDEXES.md). Reusable `@propertyWrapper` types under `Sources/Xcore/Swift/PropertyWrappers/`.
 
 **Total: 6** files (`audit_swift_property_wrappers_index.sh`).
 

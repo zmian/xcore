@@ -1,6 +1,6 @@
 # Swift/Helpers index
 
-Flat **cross-cutting primitives** under `Sources/Xcore/Swift/Helpers/` (not domain logic — see [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md)).
+Hub: [FOUNDATION_INDEXES.md](./FOUNDATION_INDEXES.md). Flat **cross-cutting primitives** under `Sources/Xcore/Swift/Helpers/` (not domain logic — [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md)).
 
 **Total: 9** files (`audit_helpers_index.sh`).
 

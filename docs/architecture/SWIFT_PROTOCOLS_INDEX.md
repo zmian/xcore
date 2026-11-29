@@ -1,6 +1,6 @@
 # Swift/Protocols index
 
-Cross-cutting Swift protocols under `Sources/Xcore/Swift/Protocols/` (not domain components).
+Hub: [FOUNDATION_INDEXES.md](./FOUNDATION_INDEXES.md). Cross-cutting Swift protocols under `Sources/Xcore/Swift/Protocols/` (not domain components).
 
 **Total: 4** files (`audit_swift_protocols_index.sh`).
 

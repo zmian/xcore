@@ -16,4 +16,4 @@ Add a folder row in the matching index when introducing a new **top-level extens
 
 Cocoa→SwiftUI and Swift/Components→UIKit allowlists: [LAYER_IMPORTS.md](./LAYER_IMPORTS.md) (`audit_layer_imports.sh`, ADR 0003).
 
-Domain logic belongs in [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md), not extension folders.
+Domain logic: [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md). Shared primitives: [FOUNDATION_INDEXES.md](./FOUNDATION_INDEXES.md).

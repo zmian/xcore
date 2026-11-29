@@ -244,3 +244,5 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Independent 
 | T-227 | `COMPONENT_INDEXES.md` hub + domain SSOT overlays |
 | T-228 | `HELPERS_INDEX` spacing + component hub links |
 | T-229 | `EXTENSION_INDEXES.md` hub + layer import links |
+| T-230 | `GOVERNANCE_SUMMARY` component/extension/foundation hubs |
+| T-231 | `FOUNDATION_INDEXES.md` hub |

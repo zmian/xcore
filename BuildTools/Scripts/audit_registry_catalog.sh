@@ -196,6 +196,44 @@ if ! rg -q 'EXTENSION_INDEXES' "$ARCH_MAP"; then
   exit 1
 fi
 
+if ! rg -q 'FOUNDATION_INDEXES' "$CATALOG"; then
+  echo "REGISTRY_CATALOG.md must document FOUNDATION_INDEXES.md (T-231)"
+  exit 1
+fi
+
+FOUNDATION_HUB="$ROOT/docs/architecture/FOUNDATION_INDEXES.md"
+if [[ ! -f "$FOUNDATION_HUB" ]]; then
+  echo "Missing docs/architecture/FOUNDATION_INDEXES.md"
+  exit 1
+fi
+
+for idx in HELPERS_INDEX SWIFT_PROTOCOLS_INDEX SWIFT_PROPERTY_WRAPPERS_INDEX; do
+  if ! rg -q "$idx" "$FOUNDATION_HUB"; then
+    echo "FOUNDATION_INDEXES.md must reference $idx"
+    exit 1
+  fi
+done
+
+if ! rg -q 'FOUNDATION_INDEXES' "$ARCH_MAP"; then
+  echo "ARCHITECTURE_MAP.md must reference FOUNDATION_INDEXES.md (T-231)"
+  exit 1
+fi
+
+if ! rg -q 'COMPONENT_INDEXES' "$SUMMARY"; then
+  echo "GOVERNANCE_SUMMARY.md must reference COMPONENT_INDEXES.md (T-230)"
+  exit 1
+fi
+
+if ! rg -q 'EXTENSION_INDEXES' "$SUMMARY"; then
+  echo "GOVERNANCE_SUMMARY.md must reference EXTENSION_INDEXES.md (T-230)"
+  exit 1
+fi
+
+if ! rg -q 'FOUNDATION_INDEXES' "$SUMMARY"; then
+  echo "GOVERNANCE_SUMMARY.md must reference FOUNDATION_INDEXES.md (T-231)"
+  exit 1
+fi
+
 if ! rg -q 'audit_dependency_client_tests' "$ENTROPY"; then
   echo "ENTROPY_INVENTORY.md must list dependency client tests audit (T-206)"
   exit 1

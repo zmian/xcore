@@ -21,5 +21,5 @@ Add a table row in the matching index **before** merging substantial new domains
 | Layout spacing scale | SwiftUI `Theme`; forwards from `Constants.swift` | [SPACING_SCALE.md](./SPACING_SCALE.md) |
 | Legacy date formatting | Swift `DatesTimers` | [DATE_LEGACY_FORMAT.md](./DATE_LEGACY_FORMAT.md) (P-002) |
 
-Flat **helpers** are not component domains — [HELPERS_INDEX.md](./HELPERS_INDEX.md) (`Constants.swift` forwards spacing).  
+**Foundation** primitives — [FOUNDATION_INDEXES.md](./FOUNDATION_INDEXES.md).  
 **Extensions** per layer — [EXTENSION_INDEXES.md](./EXTENSION_INDEXES.md).

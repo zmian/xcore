@@ -30,8 +30,8 @@ if ! rg -q 'SPACING_SCALE' "$INDEX"; then
   exit 1
 fi
 
-if ! rg -q 'COMPONENT_INDEXES' "$INDEX"; then
-  echo "HELPERS_INDEX.md must link COMPONENT_INDEXES.md"
+if ! rg -q 'FOUNDATION_INDEXES' "$INDEX"; then
+  echo "HELPERS_INDEX.md must link FOUNDATION_INDEXES.md hub"
   exit 1
 fi
 

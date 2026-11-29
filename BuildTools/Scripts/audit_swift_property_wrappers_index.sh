@@ -25,4 +25,9 @@ if [[ "$table_rows" != "$doc_count" ]]; then
   exit 1
 fi
 
+if ! rg -q 'FOUNDATION_INDEXES' "$INDEX"; then
+  echo "SWIFT_PROPERTY_WRAPPERS_INDEX.md must link FOUNDATION_INDEXES.md hub"
+  exit 1
+fi
+
 echo "Swift property wrappers index audit passed ($live_count files)."

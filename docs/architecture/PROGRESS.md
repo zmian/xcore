@@ -1095,6 +1095,10 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Docs:** `EXTENSION_INDEXES.md`; layer extension audits + `LAYER_IMPORTS` cross-links.
 
+### Round 207 — Foundation hub + agent routing (T-230–T-231)
+
+- **Docs:** `FOUNDATION_INDEXES.md`; `GOVERNANCE_SUMMARY` layout hubs; foundation index audits.
+
 ### macOS CI (client test batch)
 
 - **CI:** green `f619f129` ([run 46200780707](https://github.com/zmian/xcore/actions/runs/46200780707)) — build, test, lint, **34** architecture audits (T-197–T-203).
