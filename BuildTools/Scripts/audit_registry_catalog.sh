@@ -742,6 +742,12 @@ if ! rg -q 'COMPOSITE_REGISTRATION' "$DEP_REGISTRY" || ! rg -q 'T-349–T-354' "
   exit 1
 fi
 
+EVENTS_DOC="$ROOT/docs/architecture/EVENTS_CLIENT.md"
+if ! rg -q 'COMPOSITE_REGISTRATION' "$EVENTS_DOC" || ! rg -q 'T-349–T-354' "$EVENTS_DOC"; then
+  echo "EVENTS_CLIENT.md must link COMPOSITE_REGISTRATION.md and range T-349–T-354 (T-367)"
+  exit 1
+fi
+
 if ! rg -q 'audit_dependency_client_tests' "$ENTROPY"; then
   echo "ENTROPY_INVENTORY.md must list dependency client tests audit (T-206)"
   exit 1

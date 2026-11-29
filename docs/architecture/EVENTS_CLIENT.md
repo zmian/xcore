@@ -37,6 +37,7 @@ Host apps define additional keys by extending `DependencyValues` (pattern in `Ev
 
 ## Related
 
-- [DEPENDENCY_REGISTRY.md](./DEPENDENCY_REGISTRY.md) — Patterns
+- [DEPENDENCY_REGISTRY.md](./DEPENDENCY_REGISTRY.md) — § Composite registration (components, not DI keys); Patterns
+- [COMPOSITE_REGISTRATION.md](./COMPOSITE_REGISTRATION.md) · [COMPOSITE_SSOT_MESH.md](./COMPOSITE_SSOT_MESH.md) — ADR 0004 dedupe lists (**T-349–T-354**); event bus is out of scope
 - [ENTROPY_INVENTORY.md](./ENTROPY_INVENTORY.md) — Event client row
 - [adr/0004-composite-registration.md](./adr/0004-composite-registration.md) — complements struct clients, not events

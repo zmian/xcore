@@ -30,6 +30,11 @@ if ! rg -q 'COMPOSITE_SSOT_MESH' "$DOC"; then
   exit 1
 fi
 
+if ! rg -q 'DEPENDENCY_REGISTRY' "$DOC"; then
+  echo "COMPOSITE_REGISTRATION.md must link DEPENDENCY_REGISTRY boundary (T-366)"
+  exit 1
+fi
+
 for layer_doc in FEATURE_FLAG_COMPONENT ANALYTICS_COMPONENT UIImage_COMPONENT; do
   if ! rg -q "$layer_doc" "$DOC"; then
     echo "COMPOSITE_REGISTRATION.md must link ${layer_doc}.md (T-310–T-312)"

@@ -384,3 +384,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-364 | `COMPONENT_INDEXES` composite policy **T-349–T-354** + audit |
 | T-365 | macOS CI proof `d23889b0` (T-364); batched latest-green |
 | T-366 | `DEPENDENCY_REGISTRY` composite vs DI boundary **T-349–T-354** + audit |
+| T-367 | `EVENTS_CLIENT` ↔ composite policy mesh closure **T-349–T-354** + audits |
