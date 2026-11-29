@@ -1,6 +1,6 @@
 # Layer import boundaries
 
-ADR 0003: UIKit/AppKit code lives under `Cocoa/`; SwiftUI under `SwiftUI/`. Cross-layer imports are exceptions, not defaults. Index hub: [EXTENSION_INDEXES.md](./EXTENSION_INDEXES.md). Enforced by `audit_layer_imports.sh`.
+ADR 0003: UIKit/AppKit code lives under `Cocoa/`; SwiftUI under `SwiftUI/`. Cross-layer imports are exceptions, not defaults. Placement: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Extension indexes: [EXTENSION_INDEXES.md](./EXTENSION_INDEXES.md). Enforced by `audit_layer_imports.sh`.
 
 ## Cocoa importing SwiftUI
 

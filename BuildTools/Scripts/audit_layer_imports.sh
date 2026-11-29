@@ -15,6 +15,11 @@ if ! rg -q 'EXTENSION_INDEXES' "$DOC"; then
   exit 1
 fi
 
+if ! rg -q 'LAYOUT_INDEXES' "$DOC"; then
+  echo "LAYER_IMPORTS.md must link LAYOUT_INDEXES.md (T-238)"
+  exit 1
+fi
+
 check_allowlist() {
   local label="$1"
   local search_root="$2"

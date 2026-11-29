@@ -1,6 +1,6 @@
 # `EventsClient` template (SSOT)
 
-Canonical pub/sub dependency shape for **event enums** in Xcore and host apps.
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Canonical pub/sub dependency shape for **event enums** in Xcore and host apps.
 
 ## Package scope
 

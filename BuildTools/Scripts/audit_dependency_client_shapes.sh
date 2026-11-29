@@ -89,6 +89,11 @@ if ! rg -q 'EventsClientTests' "$EVENTS_CLIENT_DOC"; then
   exit 1
 fi
 
+if ! rg -q 'LAYOUT_INDEXES' "$EVENTS_CLIENT_DOC"; then
+  echo "EVENTS_CLIENT.md must link LAYOUT_INDEXES.md (T-238)"
+  exit 1
+fi
+
 EVENTS_CLIENT_TESTS="$ROOT/Tests/XcoreTests/Clients/EventsClientTests.swift"
 if [[ ! -f "$EVENTS_CLIENT_TESTS" ]]; then
   echo "Missing EventsClientTests.swift (EVENTS_CLIENT.md SSOT)"

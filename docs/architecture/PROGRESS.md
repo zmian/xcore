@@ -1123,6 +1123,10 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Docs:** `SPACING_SCALE` / `POND_STORAGE` / `COMPOSITE_REGISTRATION` → `LAYOUT_INDEXES`; router table rows.
 
+### Round 214 — Events + layer imports router (T-238)
+
+- **Docs:** `EVENTS_CLIENT` / `LAYER_IMPORTS` ↔ `LAYOUT_INDEXES`; shape/layer audits.
+
 ### macOS CI (client test batch)
 
 - **CI:** green `f619f129` ([run 46200780707](https://github.com/zmian/xcore/actions/runs/46200780707)) — build, test, lint, **34** architecture audits (T-197–T-203).
@@ -1133,6 +1137,7 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **CI:** green `41621488` ([run 46206196995](https://github.com/zmian/xcore/actions/runs/46206196995)) — T-234 (`COCOA_SUPPORTING` in placement router).
 - **CI:** green `2f2ea5d7` ([run 46207322405](https://github.com/zmian/xcore/actions/runs/46207322405)) — T-235 (`PRODUCT_GATES` in placement router).
 - **CI:** green `7e62b637` ([run 46208266310](https://github.com/zmian/xcore/actions/runs/46208266310)) — T-236 (`DEPENDENCY_LAYOUT` router link).
+- **CI:** green `e18f32b9` ([run 46209297524](https://github.com/zmian/xcore/actions/runs/46209297524)) — T-237 (pond/spacing/composite ↔ router).
 
 ### Round 150 — SessionCounterPondStorage tests (T-173)
 

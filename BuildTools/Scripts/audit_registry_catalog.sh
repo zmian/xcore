@@ -302,6 +302,11 @@ if ! rg -q 'POND_STORAGE' "$LAYOUT_ROUTER"; then
   exit 1
 fi
 
+if ! rg -q 'EVENTS_CLIENT' "$LAYOUT_ROUTER"; then
+  echo "LAYOUT_INDEXES.md must reference EVENTS_CLIENT.md (T-238)"
+  exit 1
+fi
+
 if ! rg -q 'LAYOUT_INDEXES' "$ROOT/docs/architecture/PRODUCT_GATES.md"; then
   echo "PRODUCT_GATES.md must link LAYOUT_INDEXES.md (T-235)"
   exit 1

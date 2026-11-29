@@ -252,3 +252,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Independent 
 | T-235 | `PRODUCT_GATES` in `LAYOUT_INDEXES` |
 | T-236 | `DEPENDENCY_LAYOUT` links placement router |
 | T-237 | Pond/spacing/composite SSOT ↔ `LAYOUT_INDEXES` |
+| T-238 | `EVENTS_CLIENT` + `LAYER_IMPORTS` router links |
