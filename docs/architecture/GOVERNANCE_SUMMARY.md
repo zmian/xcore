@@ -58,4 +58,4 @@ Layout hubs: [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md) · [EXTENSION_INDEXE
 
 ## macOS verification
 
-`make build` · `make test` · `make lint` · `make audit-architecture` (Xcode required). Latest green macOS CI on this branch: **`b60239b7`** ([run 46253379358](https://github.com/zmian/xcore/actions/runs/46253379358)) — **T-376–T-377** layout/ADR event boundary + **T-349–T-354** (build/test/lint/audit). Prior proof: **`100fbe97`** ([run 46252442038](https://github.com/zmian/xcore/actions/runs/46252442038)). `@unchecked Sendable` budget unchanged at **18**; see [PROGRESS.md](./PROGRESS.md).
+`make build` · `make test` · `make lint` · `make audit-architecture` (Xcode required). Latest green macOS CI on this branch: **`5f53097f`** ([run 46254273944](https://github.com/zmian/xcore/actions/runs/46254273944)) — **T-378–T-379** agent events vs ADR 0004 + **T-349–T-354** (build/test/lint/audit). Prior proof: **`b60239b7`** ([run 46253379358](https://github.com/zmian/xcore/actions/runs/46253379358)). `@unchecked Sendable` budget unchanged at **18**; see [PROGRESS.md](./PROGRESS.md).
