@@ -1199,10 +1199,11 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
-### Round 428 — Haptic impact style canonical wiring (T-498)
+### Round 428 — Haptic impact style canonical wiring (T-498 / T-499)
 
+- **CI:** [run 46325059238](https://github.com/zmian/xcore/actions/runs/46325059238) green on **`54afc5ed`** (**T-498**).
 - **Code:** `makeImpactFeedbackGenerator` uses the requested `UIImpactFeedbackGenerator.FeedbackStyle` (was hard-coded `.light` for all five impact variants).
-- **Verify:** `make audit-architecture` local; macOS CI.
+- **Verify:** `make audit-architecture`; latest-green.
 
 ### Round 427 — Product gates on architecture map + summary rules (T-496 / T-497)
 

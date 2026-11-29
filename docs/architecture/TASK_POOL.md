@@ -518,3 +518,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-496 | `ARCHITECTURE_MAP` + `GOVERNANCE_SUMMARY` product gates rules row (**T-446**) |
 | T-497 | macOS CI proof `6033972a` (T-494–T-496); latest-green |
 | T-498 | Fix haptic impact `FeedbackStyle` wiring in `HapticFeedback+Live` |
+| T-499 | macOS CI proof `54afc5ed` (T-498); latest-green |
