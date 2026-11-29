@@ -9,7 +9,7 @@
 | [0005](./0005-metadata-and-theme-globals.md) | Metadata, theme, layout SSOT |
 | [0006](./0006-concurrency-and-associated-keys.md) | Zero `nonisolated(unsafe)`; LockIsolated; UInt8 associated keys |
 | [0007](./0007-unchecked-sendable-inventory.md) | `@unchecked Sendable` inventory + preference order |
-| [0008](./0008-product-gates-index.md) | `PRODUCT_GATES.md` index + audits for P-00x gates |
+| [0008](./0008-product-gates-index.md) | `PRODUCT_GATES.md` index + audits; Sendable **T-446** |
 | [0009](./0009-unchecked-sendable-ci-holds.md) | macOS CI-proven `@unchecked` holds + `UNCHECKED_SENDABLE_CI_EVIDENCE.md` |
 | [0010](./0010-platform-live-delegates.md) | `Sendable` live engines + file-private platform delegates (T-285) |
 | [0011](./0011-pond-codable-storage.md) | Pond Codable SSOT (`applyWrite` / `readValue` / trap wrapper / variant contract) (T-334–T-346) |

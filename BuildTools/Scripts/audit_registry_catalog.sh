@@ -94,6 +94,11 @@ if ! rg -q 'T-366–T-391' "$ADR_INDEX" || ! rg -q '0002 vs 0004' "$ADR_INDEX"; 
   exit 1
 fi
 
+if ! rg -q 'T-446' "$ADR_INDEX" || ! rg -q '0008-product-gates' "$ADR_INDEX"; then
+  echo "adr/README.md must cite ADR 0008 Sendable T-446 (T-484)"
+  exit 1
+fi
+
 if ! rg -q 'audit_unchecked_sendable_ci_holds' "$ADR_0010"; then
   echo "ADR 0010 must reference audit_unchecked_sendable_ci_holds.sh"
   exit 1
