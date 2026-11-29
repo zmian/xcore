@@ -46,7 +46,7 @@ Resolved (Round 283 / **T-333**): removed duplicate DEBUG `fatalError` save path
 | One-shot Combine subscriptions | `DoneSubscriberCancellables` | [COMBINE_COMPONENT.md](./COMBINE_COMPONENT.md) | `audit_combine_done_call_sites.sh` (E-006 **T-408**), `audit_unchecked_sendable_ci_holds.sh` |
 | Popup style transitions | `TransitionStorage` | [POPUP_COMPONENT.md](./POPUP_COMPONENT.md) | `audit_popup_transition_call_sites.sh` (E-001 **T-412**), `ci_holds` |
 | Formatter coding bridge | `FormatterCodingFormatStyle` | [FORMATTER_CODING_FORMAT_STYLE.md](./FORMATTER_CODING_FORMAT_STYLE.md) | `audit_formatter_coding_call_sites.sh` (E-010 **T-404**), `audit_unchecked_sendable_ci_holds.sh` |
-| Pond `UserDefaults` variant | `UserDefaultsPond` | [POND_STORAGE.md](./POND_STORAGE.md) § concurrency | `audit_unchecked_sendable_ci_holds.sh` (E-002) |
+| Pond `UserDefaults` variant | `UserDefaultsPond` | [POND_STORAGE.md](./POND_STORAGE.md) § concurrency | `audit_pond_userdefaults_call_sites.sh` (E-002 **T-415**), `ci_holds` |
 | Sendable wrapper primitives | `ReferenceBox`, `Weak`, `ValuePublisher`, `AssociatedObjectKey` | [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md) | E-003–E-004 in `ci_holds` |
 | Push notification variant files | `+Noop` / `+Unimplemented` split (only `PushNotificationsClient`) | [VARIANT_SPLIT_CLIENTS.md](./VARIANT_SPLIT_CLIENTS.md) | `audit_dependency_layout.sh` (T-185) |
 | Subfolder `+Live` wiring (6 keys) | Sync holder vs async capture vs stateless | [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md) + [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) | `audit_dependency_client_shapes.sh`, `audit_unchecked_sendable_ci_holds.sh` (T-282, T-304) |

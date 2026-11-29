@@ -1199,6 +1199,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 364 — Pond E-002 UserDefaults spike (T-415)
+
+- **Docs:** `POND_STORAGE` call-site inventory (**1** production `UserDefaultsPond(`).
+- **Enforce:** `audit_pond_userdefaults_call_sites.sh` (**41** audits).
+- **Verify:** `make audit-architecture`.
+
 ### Round 363 — macOS CI proof T-411 (T-413 partial)
 
 - **CI:** green **`5c8d9e20`** ([run 46272561347](https://github.com/zmian/xcore/actions/runs/46272561347)).

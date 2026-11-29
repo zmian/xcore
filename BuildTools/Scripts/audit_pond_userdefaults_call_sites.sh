@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+# Budgets UserDefaultsPond construction for E-002 design spike (T-415).
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+DOC="$ROOT/docs/architecture/POND_STORAGE.md"
+SOURCES="$ROOT/Sources/Xcore"
+definition="$SOURCES/SwiftUI/Components/Pond/Variants/Pond+UserDefaults.swift"
+
+expected_production=1
+
+if [[ ! -f "$DOC" || ! -f "$definition" ]]; then
+  echo "POND_STORAGE.md or Pond+UserDefaults.swift missing"
+  exit 1
+fi
+
+for token in 'Call-site inventory' T-415; do
+  if ! rg -q "$token" "$DOC"; then
+    echo "POND_STORAGE.md must document $token (T-415)"
+    exit 1
+  fi
+done
+
+if ! rg -q 'audit_pond_userdefaults_call_sites' "$DOC"; then
+  echo "POND_STORAGE.md must reference audit_pond_userdefaults_call_sites.sh"
+  exit 1
+fi
+
+if ! rg -q 'struct UserDefaultsPond: Pond, @unchecked Sendable' "$definition"; then
+  echo "UserDefaultsPond must remain @unchecked Sendable (E-002)"
+  exit 1
+fi
+
+live_production=0
+while IFS= read -r file; do
+  [[ "$file" == "$definition" ]] && continue
+  count="$(rg -c 'UserDefaultsPond\(' "$file" 2>/dev/null | awk -F: '{print $NF}' || echo 0)"
+  live_production=$((live_production + count))
+done < <(rg -l 'UserDefaultsPond\(' "$SOURCES" --glob '*.swift' 2>/dev/null || true)
+
+[[ "$live_production" == "$expected_production" ]] || {
+  echo "Expected $expected_production UserDefaultsPond( site(s) outside definition; found $live_production"
+  exit 1
+}
+
+if ! rg -q -F 'Pond+Composite.swift' "$DOC"; then
+  echo "POND_STORAGE.md must list Pond+Composite.swift"
+  exit 1
+fi
+
+echo "Pond UserDefaults call-site audit passed ($live_production production site(s); E-002 spike)."

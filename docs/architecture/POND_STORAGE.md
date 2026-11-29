@@ -33,6 +33,21 @@ Pond backs several persistence variants; two public surfaces erase Sendable for 
 
 Reduction for `Storage` enum is tied to [product debt](#product-debt-not-a-product-gate) (Point-Free Shared), not a one-line annotation change.
 
+## Call-site inventory (T-415 / E-002 spike)
+
+`audit_pond_userdefaults_call_sites.sh` budgets **1** production `UserDefaultsPond(` outside `Pond+UserDefaults.swift` (`Pond+Composite.swift`). Tests may construct additional instances (`PondTests.swift`).
+
+| Site | Role |
+| --- | --- |
+| `Pond+Composite.swift` | Wired composite variant factory |
+| `PondKey.Storage` | Keychain policy path (inventory; **T-305** `ci_holds`) |
+
+### Reduction options
+
+1. **Pond → Shared migration** — product debt; not agent-initiated ([ENTROPY_INVENTORY.md](./ENTROPY_INVENTORY.md)).
+2. **Sendable storage protocol** — new variant behind `@unchecked` until callers migrate.
+3. **Keep E-002 hold** — no plain `Sendable` on `UserDefaultsPond` (T-115).
+
 ## Canonical Codable read/write
 
 **SSOT:** `Pond+CodableStorage.swift` — types `PondCodableStorage`, `PondCodableWrite`.
@@ -64,4 +79,5 @@ Persisting variants (`Pond+InMemory`, `Pond+UserDefaults`, `Pond+Keychain`) are 
 - `audit_coding_defaults.sh` — package `JSONEncoder()` allowlist is `Pond+CodableStorage.swift` only (T-348).
 - `audit_module_placement.sh` — single Pond `DependencyKey` allowlist.
 - `DEPENDENCY_CLIENT_TESTS.md` — `pond` test path.
+- `audit_pond_userdefaults_call_sites.sh` — **E-002** production `UserDefaultsPond(` budget (**T-415**).
 - `audit_unchecked_sendable_ci_holds.sh` — **E-002** `UserDefaultsPond`; **T-305** `PondKey.Storage`.
