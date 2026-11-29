@@ -41,10 +41,11 @@ Reduction for `Storage` enum is tied to [product debt](#product-debt-not-a-produ
 | --- | --- |
 | `writePayload` | Classifies `set` into remove / data / string / json (T-334) |
 | `applyWrite` | Applies `writePayload` through backend hooks (T-341) |
+| `applyWriteTrappingSaveErrors` | `applyWrite` + DEBUG save trap (UserDefaults / Keychain) (T-343) |
 | `readValue` | Shared decode after backend fetch (T-335) |
 | `storesDataDirectly` | `Data` / `Data?` direct fetch guard (T-338) |
 
-Variants only fetch/store raw `Data` / `String` (or `Any` for in-memory); they call **`readValue`** / **`applyWrite`** only — no `storesDataDirectly` in variant files (T-342). Failures use **`PondError.saveFailure`** on write; UserDefaults / Keychain use `Pond.debugTrapOnSaveErrorIfNeeded` — [FATAL_ERROR_HELPERS.md](./FATAL_ERROR_HELPERS.md).
+Variants only fetch/store raw `Data` / `String` (or `Any` for in-memory); they call **`readValue`** only on `get` (T-342). **InMemory** `set` uses `PondCodableStorage.applyWrite`; **UserDefaults** / **Keychain** use `Pond.applyWriteTrappingSaveErrors` (T-343) — no `debugTrapOnSaveErrorIfNeeded` in variant files. Failures use **`PondError.saveFailure`** on write — [FATAL_ERROR_HELPERS.md](./FATAL_ERROR_HELPERS.md).
 
 ## Enforcement
 

@@ -24,17 +24,13 @@ public struct KeychainPond: Pond {
     }
 
     public func set<T: Codable>(_ key: Key, value: T?) throws {
-        do {
-            try PondCodableStorage.applyWrite(
-                key: key,
-                value: value,
-                remove: { remove(key) },
-                storeData: { try keychain.set($0, key: key.id) },
-                storeString: { try keychain.set($0, key: key.id) }
-            )
-        } catch {
-            try Self.debugTrapOnSaveErrorIfNeeded(error)
-        }
+        try Self.applyWriteTrappingSaveErrors(
+            key: key,
+            value: value,
+            remove: { remove(key) },
+            storeData: { try keychain.set($0, key: key.id) },
+            storeString: { try keychain.set($0, key: key.id) }
+        )
     }
 
     public func contains(_ key: Key) -> Bool {

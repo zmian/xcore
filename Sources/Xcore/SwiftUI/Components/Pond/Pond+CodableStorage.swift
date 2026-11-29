@@ -82,4 +82,25 @@ extension Pond {
         #endif
         throw error
     }
+
+    /// Persists via `PondCodableStorage.applyWrite`, then `debugTrapOnSaveErrorIfNeeded` on failure (T-343).
+    static func applyWriteTrappingSaveErrors<T: Codable>(
+        key: Key,
+        value: T?,
+        remove: () throws -> Void,
+        storeData: (Data) throws -> Void,
+        storeString: (String) throws -> Void
+    ) throws {
+        do {
+            try PondCodableStorage.applyWrite(
+                key: key,
+                value: value,
+                remove: remove,
+                storeData: storeData,
+                storeString: storeString
+            )
+        } catch {
+            try debugTrapOnSaveErrorIfNeeded(error)
+        }
+    }
 }

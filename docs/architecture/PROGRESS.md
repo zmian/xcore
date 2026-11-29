@@ -1193,6 +1193,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Code:** `LiveAddressSearchClient: Sendable`; budget **19→18**.
 - **Revert (T-255):** `FormatterCodingFormatStyle` `LockIsolated` — E-010 (`f9df3b6d`).
 
+### Round 293 — Pond save trap SSOT (T-343)
+
+- **Code:** `Pond.applyWriteTrappingSaveErrors`; UserDefaults / Keychain variants only.
+- **Audit:** trapped variants forbid direct `debugTrap` / `applyWrite`.
+- **Verify:** `make audit-architecture`.
+
 ### Round 292 — Pond `get` delegates `readValue` only (T-342)
 
 - **Code:** removed variant `storesDataDirectly` branches; `readValue` owns Data fast path.

@@ -35,6 +35,7 @@ Resolved (Round 283 / **T-333**): removed duplicate DEBUG `fatalError` save path
 | Storage | `Pond` vs future Shared | [POND_STORAGE.md](./POND_STORAGE.md) | See tracked debt below |
 | Pond `set` encoding branches | Was triplicated in InMemory / UserDefaults / Keychain | `PondCodableStorage.writePayload` | T-334 |
 | Pond `set` `PondCodableWrite` switch | Was triplicated switch in variant `set` | `PondCodableStorage.applyWrite` | T-341 (`audit_registry_catalog.sh`) |
+| Pond save DEBUG trap `do/catch` | Duplicated in UserDefaults + Keychain | `Pond.applyWriteTrappingSaveErrors` | T-343 |
 | Pond `get` decode branches | Was triplicated in InMemory / UserDefaults / Keychain | `PondCodableStorage.readValue` | T-335 |
 | Pond `Data` direct `get` guard | Was triplicated in variants; now inside `readValue` | `PondCodableStorage.storesDataDirectly` (not in variants) | T-338 / T-342 |
 | Session count in Pond | `SessionCounterPondStorage` (`sessionCount` key) | [SESSION_COUNTER_POND_STORAGE.md](./SESSION_COUNTER_POND_STORAGE.md) | `audit_module_placement.sh` |

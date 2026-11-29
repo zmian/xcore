@@ -414,18 +414,46 @@ if ! rg -q 'applyWrite' "$POND_DOC"; then
   exit 1
 fi
 
+if ! rg -q 'applyWriteTrappingSaveErrors' "$POND_DOC"; then
+  echo "POND_STORAGE.md must document applyWriteTrappingSaveErrors (T-343)"
+  exit 1
+fi
+
 POND_CODABLE="$ROOT/Sources/Xcore/SwiftUI/Components/Pond/Pond+CodableStorage.swift"
 if [[ ! -f "$POND_CODABLE" ]]; then
   echo "Missing Pond+CodableStorage.swift (T-334)"
   exit 1
 fi
 
-for pond_variant in Pond+InMemory Pond+UserDefaults Pond+Keychain; do
-  variant_path="$ROOT/Sources/Xcore/SwiftUI/Components/Pond/Variants/${pond_variant}.swift"
-  if ! rg -q 'PondCodableStorage.applyWrite' "$variant_path"; then
-    echo "${pond_variant}.swift must use PondCodableStorage.applyWrite (T-341)"
+in_memory_variant="$ROOT/Sources/Xcore/SwiftUI/Components/Pond/Variants/Pond+InMemory.swift"
+if ! rg -q 'PondCodableStorage.applyWrite' "$in_memory_variant"; then
+  echo "Pond+InMemory.swift must use PondCodableStorage.applyWrite (T-341)"
+  exit 1
+fi
+
+for trapped_variant in Pond+UserDefaults Pond+Keychain; do
+  trapped_path="$ROOT/Sources/Xcore/SwiftUI/Components/Pond/Variants/${trapped_variant}.swift"
+  if ! rg -q 'applyWriteTrappingSaveErrors' "$trapped_path"; then
+    echo "${trapped_variant}.swift must use applyWriteTrappingSaveErrors (T-343)"
     exit 1
   fi
+  if rg -q 'debugTrapOnSaveErrorIfNeeded' "$trapped_path"; then
+    echo "${trapped_variant}.swift must not call debugTrapOnSaveErrorIfNeeded (T-343)"
+    exit 1
+  fi
+  if rg -q 'PondCodableStorage\.applyWrite' "$trapped_path"; then
+    echo "${trapped_variant}.swift must not call PondCodableStorage.applyWrite directly (T-343)"
+    exit 1
+  fi
+done
+
+if ! rg -q 'applyWriteTrappingSaveErrors' "$POND_CODABLE"; then
+  echo "Pond+CodableStorage.swift must define applyWriteTrappingSaveErrors (T-343)"
+  exit 1
+fi
+
+for pond_variant in Pond+InMemory Pond+UserDefaults Pond+Keychain; do
+  variant_path="$ROOT/Sources/Xcore/SwiftUI/Components/Pond/Variants/${pond_variant}.swift"
   if rg -q 'PondCodableStorage\.writePayload' "$variant_path"; then
     echo "${pond_variant}.swift must not call writePayload directly (T-341)"
     exit 1

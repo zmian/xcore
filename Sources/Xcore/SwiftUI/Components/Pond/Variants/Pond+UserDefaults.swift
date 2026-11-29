@@ -23,17 +23,13 @@ public struct UserDefaultsPond: Pond, @unchecked Sendable {
     }
 
     public func set<T: Codable>(_ key: Key, value: T?) throws {
-        do {
-            try PondCodableStorage.applyWrite(
-                key: key,
-                value: value,
-                remove: { remove(key) },
-                storeData: { userDefaults.set($0, forKey: key.id) },
-                storeString: { userDefaults.set($0, forKey: key.id) }
-            )
-        } catch {
-            try Self.debugTrapOnSaveErrorIfNeeded(error)
-        }
+        try Self.applyWriteTrappingSaveErrors(
+            key: key,
+            value: value,
+            remove: { remove(key) },
+            storeData: { userDefaults.set($0, forKey: key.id) },
+            storeString: { userDefaults.set($0, forKey: key.id) }
+        )
     }
 
     public func remove(_ key: Key) {
