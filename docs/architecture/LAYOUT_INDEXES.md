@@ -5,6 +5,7 @@ Use this router before adding files under `Sources/Xcore/`. Layer map: [ARCHITEC
 | You are adding… | Hub | Audit(s) |
 | --- | --- | --- |
 | Domain logic (feature area) | [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md) → [COMPONENT_DOMAIN_SSOT_MESH.md](./COMPONENT_DOMAIN_SSOT_MESH.md) | `audit_*_component_index.sh` |
+| Single-file type/view in `*/Components/*.swift` | [COMPONENT_ROOT_PRIMITIVES_INDEX.md](./COMPONENT_ROOT_PRIMITIVES_INDEX.md) → layer SSOT | `audit_*_component_index.sh` (root section) |
 | Extension on stdlib / Apple types | [EXTENSION_INDEXES.md](./EXTENSION_INDEXES.md) → layer index | `audit_*_extensions_index.sh` |
 | Cross-cutting helper, protocol, or `@propertyWrapper` | [FOUNDATION_INDEXES.md](./FOUNDATION_INDEXES.md) | `audit_helpers_index.sh`, etc. |
 | `@Dependency` client | [DEPENDENCY_REGISTRY.md](./DEPENDENCY_REGISTRY.md) + [DEPENDENCY_LAYOUT.md](./DEPENDENCY_LAYOUT.md) · [adr/0002](./adr/0002-dependency-client-template.md) | `audit_dependency_layout.sh` |
@@ -47,7 +48,7 @@ Before adding `nonisolated(unsafe)`, `#warning`, or `@unchecked Sendable`, updat
 
 ## Agent work queue (post mesh)
 
-The placement router mesh (**T-224–T-244**) is complete: hubs, dependency sub-SSOT rows, inventories, and ADR 0002/0003 links are enforced by `audit_registry_catalog.sh` and related audits.
+The placement router mesh (**T-224–T-244**, root primitives **T-331–T-332**) is complete: hubs, domain + root primitive indexes, extension meshes ([EXTENSION_SSOT_MESHES.md](./EXTENSION_SSOT_MESHES.md)), inventories, and ADR 0002/0003 links are enforced by `audit_registry_catalog.sh` and related audits.
 
 Independent **code** work should follow [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md) (budget **18**; green **macOS** CI required). Do not repeat patterns in [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md).
 

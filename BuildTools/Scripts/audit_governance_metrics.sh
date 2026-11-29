@@ -118,6 +118,18 @@ swiftui_ssot_min="$(expected_metric 'SwiftUI/Components domain SSOT docs (min)')
   exit 1
 }
 
+root_hub="$ROOT/docs/architecture/COMPONENT_ROOT_PRIMITIVES_INDEX.md"
+root_total_doc="$(expected_metric 'Component root primitives (all layers)')"
+root_total_live="$(( $(awk '/^## Root primitives/,/^Place new/' "$ROOT/docs/architecture/COMPONENT_INDEX.md" | rg -o 'Total: [0-9]+' | head -1 | rg -o '[0-9]+') + $(awk '/^## Root primitives/,/^Add a row/' "$ROOT/docs/architecture/SWIFTUI_COMPONENT_INDEX.md" | rg -o 'Total: [0-9]+' | head -1 | rg -o '[0-9]+') + $(awk '/^## Root primitives/,/^## Sibling/' "$ROOT/docs/architecture/COCOA_COMPONENT_INDEX.md" | rg -o 'Total: [0-9]+' | head -1 | rg -o '[0-9]+') ))"
+if ! rg -q "Total: ${root_total_live}" "$root_hub"; then
+  echo "COMPONENT_ROOT_PRIMITIVES_INDEX.md must show Total: $root_total_live (T-332)"
+  exit 1
+fi
+[[ "$root_total_live" == "$root_total_doc" ]] || {
+  echo "Component root primitives total: indexes sum $root_total_live, GOVERNANCE_METRICS $root_total_doc"
+  exit 1
+}
+
 imports_doc="$ROOT/docs/architecture/LAYER_IMPORTS.md"
 cocoa_allow="$(rg -o 'Allowlist count: [0-9]+' "$imports_doc" | sed -n '1p' | rg -o '[0-9]+')"
 swift_allow="$(rg -o 'Allowlist count: [0-9]+' "$imports_doc" | sed -n '2p' | rg -o '[0-9]+')"

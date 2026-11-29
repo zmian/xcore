@@ -20,6 +20,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md) § Inventories and budgets. Hea
 | SwiftUI/Components domain SSOT docs (min) | 21 |
 | Cocoa/Components domains | 3 |
 | Cocoa/Components root primitives | 7 |
+| Component root primitives (all layers) | 37 |
 | Cocoa/Extensions folders | 1 |
 | Cocoa/Extensions root files | 23 |
 | Cocoa/Blocks files | 4 |
