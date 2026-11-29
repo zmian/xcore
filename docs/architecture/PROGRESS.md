@@ -1199,6 +1199,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 314 — Component hub composite SSOT (T-364)
+
+- **Docs:** `COMPONENT_INDEXES` cross-domain composite row cites **T-349–T-354** + policy doc.
+- **Audit:** `audit_registry_catalog.sh` enforces composite range on component hub.
+- **Verify:** `make audit-architecture` (push after green CI on T-363).
+
 ### Round 312 — Architecture map composite SSOT (T-362)
 
 - **Docs:** `ARCHITECTURE_MAP` links composite policy **T-349–T-354**; entropy row → ADR 0004 SSOT; `COMPONENT_DOMAIN_SSOT_MESH` Analytics/FeatureFlag composite cues.

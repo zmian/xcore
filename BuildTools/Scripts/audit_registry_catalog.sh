@@ -329,6 +329,11 @@ if ! rg -q 'COMPONENT_DOMAIN_SSOT_MESH' "$COMPONENT_HUB"; then
   exit 1
 fi
 
+if ! rg -q 'COMPOSITE_REGISTRATION' "$COMPONENT_HUB" || ! rg -q 'T-349–T-354' "$COMPONENT_HUB"; then
+  echo "COMPONENT_INDEXES.md must link COMPOSITE_REGISTRATION.md and range T-349–T-354 (T-364)"
+  exit 1
+fi
+
 if awk '/^## Swift \(/,/^## SwiftUI \(/' "$MESH_COMPONENT" | rg -q 'Index only'; then
   echo "COMPONENT_DOMAIN_SSOT_MESH Swift section must not contain index-only domains (T-318)"
   exit 1

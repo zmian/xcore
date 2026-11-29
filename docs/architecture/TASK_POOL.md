@@ -381,3 +381,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-361 | macOS CI proof `7c4084c6` (T-360); batched latest-green update |
 | T-362 | `ARCHITECTURE_MAP` + domain mesh composite SSOT (T-349–T-354) |
 | T-363 | macOS CI proof `ebc7e3a0` (T-362); batched latest-green |
+| T-364 | `COMPONENT_INDEXES` composite policy **T-349–T-354** + audit |
