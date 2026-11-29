@@ -38,7 +38,8 @@ Root primitives: [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md).
 | Folder | SSOT | Notes |
 | --- | --- | --- |
 | `UIImage` | [UIImage_COMPONENT.md](./UIImage_COMPONENT.md) | Composite fetcher/transform |
-| `HUD`, `Swizzle` | [COCOA_COMPONENT_INDEX.md](./COCOA_COMPONENT_INDEX.md) | Add doc when swizzle/HUD policies need enforcement |
+| `HUD` | [HUD_COMPONENT.md](./HUD_COMPONENT.md) | Layer import allowlist (T-319) |
+| `Swizzle` | [SWIZZLE_COMPONENT.md](./SWIZZLE_COMPONENT.md) | Launch `SwizzleManager` (T-319) |
 
 ## Related meshes
 

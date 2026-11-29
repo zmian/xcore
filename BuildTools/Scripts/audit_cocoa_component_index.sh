@@ -31,6 +31,13 @@ if ! rg -q 'UIImage_COMPONENT' "$INDEX"; then
   exit 1
 fi
 
+for domain_doc in HUD_COMPONENT SWIZZLE_COMPONENT; do
+  if ! rg -q "$domain_doc" "$INDEX"; then
+    echo "COCOA_COMPONENT_INDEX.md must link ${domain_doc}.md (T-319)"
+    exit 1
+  fi
+done
+
 if ! rg -q 'COMPONENT_INDEXES' "$INDEX"; then
   echo "COCOA_COMPONENT_INDEX.md must link COMPONENT_INDEXES.md hub"
   exit 1

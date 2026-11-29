@@ -8,7 +8,7 @@ ADR 0003: UIKit/AppKit code lives under `Cocoa/`; SwiftUI under `SwiftUI/`. Cros
 
 | File | Rationale |
 | --- | --- |
-| `Cocoa/Components/HUD/UIHostingWindow.swift` | HUD hosts SwiftUI content |
+| `Cocoa/Components/HUD/UIHostingWindow.swift` | HUD hosts SwiftUI content — [HUD_COMPONENT.md](./HUD_COMPONENT.md) |
 | `Cocoa/Components/UIImage/ImageView.swift` | SwiftUI-backed image view bridge |
 | `Cocoa/Extensions/UIColor+Extensions.swift` | `Color` / SwiftUI interop |
 | `Cocoa/Extensions/UIFont/UIFont+Typeface.swift` | `Font` bridging for typeface |

@@ -27,3 +27,5 @@ Add a table row in the matching index **before** merging substantial new domains
 
 **Foundation** primitives — [FOUNDATION_INDEXES.md](./FOUNDATION_INDEXES.md).  
 **Extensions** per layer — [EXTENSION_INDEXES.md](./EXTENSION_INDEXES.md).
+
+Cocoa HUD / Swizzle: [HUD_COMPONENT.md](./HUD_COMPONENT.md) · [SWIZZLE_COMPONENT.md](./SWIZZLE_COMPONENT.md) (T-319).

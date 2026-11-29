@@ -7,8 +7,8 @@ Sibling areas (`Blocks/`, `Extensions/`, `Protocols/`) are documented below but 
 
 | Folder | Responsibility |
 | --- | --- |
-| `HUD` | Blocking HUD overlay + hosting window |
-| `Swizzle` | Method swizzling helpers and manager |
+| `HUD` | Overlay + hosting window — [HUD_COMPONENT.md](./HUD_COMPONENT.md) |
+| `Swizzle` | Launch-time swizzling — [SWIZZLE_COMPONENT.md](./SWIZZLE_COMPONENT.md) |
 | `UIImage` | Fetcher/transform composites — [UIImage_COMPONENT.md](./UIImage_COMPONENT.md) |
 
 ## Root primitives (`Components/`)

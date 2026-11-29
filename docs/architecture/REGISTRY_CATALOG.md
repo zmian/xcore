@@ -52,6 +52,8 @@ Single entry point for architecture artifacts on [PR #153](https://github.com/zm
 | [CONFIGURATION_COMPONENT.md](./CONFIGURATION_COMPONENT.md) | `Appliable` pattern (T-318) |
 | [ENCODING_COMPONENT.md](./ENCODING_COMPONENT.md) | Hex / Base64 / crypto (T-318) |
 | [TRANSFORMER_COMPONENT.md](./TRANSFORMER_COMPONENT.md) | Sync + async transformers (T-318) |
+| [HUD_COMPONENT.md](./HUD_COMPONENT.md) | Cocoa HUD + SwiftUI hosting (T-319) |
+| [SWIZZLE_COMPONENT.md](./SWIZZLE_COMPONENT.md) | `SwizzleManager` launch contract (T-319) |
 | [COMPONENT_INDEX.md](./COMPONENT_INDEX.md) | 14 `Swift/Components` domains |
 | [CACHE_COMPONENT.md](./CACHE_COMPONENT.md) | `Cache` + `CacheNSCacheDelegate`; E-009 (T-297) |
 | [VALIDATION_COMPONENT.md](./VALIDATION_COMPONENT.md) | `RegexValidationPattern`; E-005 (T-298) |
