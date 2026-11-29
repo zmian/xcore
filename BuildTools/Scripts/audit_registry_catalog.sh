@@ -324,6 +324,18 @@ for token in FORMATTING_DEFAULTS CODING_DEFAULTS TEST_CI_POLICY; do
   fi
 done
 
+if ! rg -q 'Inventories and budgets' "$LAYOUT_ROUTER"; then
+  echo "LAYOUT_INDEXES.md must document Inventories and budgets (T-242)"
+  exit 1
+fi
+
+for token in GOVERNANCE_METRICS ENTROPY_INVENTORY CONCURRENCY_INVENTORY UNCHECKED_SENDABLE_INVENTORY UNCHECKED_SENDABLE_ROADMAP UNCHECKED_SENDABLE_CI_EVIDENCE; do
+  if ! rg -q "$token" "$LAYOUT_ROUTER"; then
+    echo "LAYOUT_INDEXES.md must reference $token (T-242)"
+    exit 1
+  fi
+done
+
 if ! rg -q 'LAYOUT_INDEXES' "$ROOT/docs/architecture/PRODUCT_GATES.md"; then
   echo "PRODUCT_GATES.md must link LAYOUT_INDEXES.md (T-235)"
   exit 1

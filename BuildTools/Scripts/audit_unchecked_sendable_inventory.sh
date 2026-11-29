@@ -36,4 +36,11 @@ if [[ -z "$roadmap_open" || "$roadmap_open" != "$live_count" ]]; then
   exit 1
 fi
 
+for path in "$INVENTORY" "$ROADMAP"; do
+  if ! rg -q 'LAYOUT_INDEXES' "$path"; then
+    echo "$(basename "$path") must link LAYOUT_INDEXES.md (T-242)"
+    exit 1
+  fi
+done
+
 echo "Unchecked Sendable inventory audit passed ($live_count annotations)."

@@ -24,4 +24,9 @@ if [[ "$live_count" != "$doc_count" ]]; then
   exit 1
 fi
 
+if ! rg -q 'LAYOUT_INDEXES' "$INVENTORY"; then
+  echo "CONCURRENCY_INVENTORY.md must link LAYOUT_INDEXES.md (T-242)"
+  exit 1
+fi
+
 echo "Concurrency inventory audit passed ($live_count annotations)."

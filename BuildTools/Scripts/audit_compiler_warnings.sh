@@ -23,4 +23,9 @@ if [[ "$live_count" != "$doc_count" ]]; then
   exit 1
 fi
 
+if ! rg -q 'LAYOUT_INDEXES' "$INVENTORY"; then
+  echo "ENTROPY_INVENTORY.md must link LAYOUT_INDEXES.md (T-242)"
+  exit 1
+fi
+
 echo "Compiler warning inventory audit passed ($live_count warnings)."

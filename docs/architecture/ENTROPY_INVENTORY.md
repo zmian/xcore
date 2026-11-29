@@ -1,6 +1,6 @@
 # Entropy inventory
 
-Living catalog of parallel implementations, drift, and tracked compiler warnings.  
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Living catalog of parallel implementations, drift, and tracked compiler warnings.  
 Pair with `TASK_POOL.md` for execution status.
 
 ## Compiler warnings in sources

@@ -1139,6 +1139,10 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Docs:** `FORMATTING_DEFAULTS` / `CODING_DEFAULTS` / `TEST_CI_POLICY` ↔ `LAYOUT_INDEXES`.
 
+### Round 218 — Inventory budgets in placement router (T-242)
+
+- **Docs:** concurrency/warning inventories ↔ `LAYOUT_INDEXES`; inventory audits.
+
 ### macOS CI (client test batch)
 
 - **CI:** green `f619f129` ([run 46200780707](https://github.com/zmian/xcore/actions/runs/46200780707)) — build, test, lint, **34** architecture audits (T-197–T-203).
@@ -1153,6 +1157,7 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **CI:** green `71db4586` ([run 46210361626](https://github.com/zmian/xcore/actions/runs/46210361626)) — T-238 (events + layer imports router).
 - **CI:** green `ddce9381` ([run 46211361275](https://github.com/zmian/xcore/actions/runs/46211361275)) — T-239 (P-002 / P-003 in placement router).
 - **CI:** green `cb0823c7` ([run 46212331063](https://github.com/zmian/xcore/actions/runs/46212331063)) — T-240 (dependency sub-SSOT mesh).
+- **CI:** green `b6b541ab` ([run 46213298502](https://github.com/zmian/xcore/actions/runs/46213298502)) — T-241 (defaults + CI policy router).
 
 ### Round 150 — SessionCounterPondStorage tests (T-173)
 

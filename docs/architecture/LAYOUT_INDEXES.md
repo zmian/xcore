@@ -29,3 +29,16 @@ Gate index: [PRODUCT_GATES.md](./PRODUCT_GATES.md).
 See [DEPENDENCY_REGISTRY.md](./DEPENDENCY_REGISTRY.md) § Layout sub-SSOT. Pattern docs (all link back here):
 
 [ROOT_DEPENDENCY_CLIENTS.md](./ROOT_DEPENDENCY_CLIENTS.md) · [HOST_WIRED_DEPENDENCY_CLIENTS.md](./HOST_WIRED_DEPENDENCY_CLIENTS.md) · [VARIANT_SPLIT_CLIENTS.md](./VARIANT_SPLIT_CLIENTS.md) · [LEGACY_DEPENDENCY_FOLDER_SUFFIX.md](./LEGACY_DEPENDENCY_FOLDER_SUFFIX.md) · [ADDRESS_SEARCH_CLIENT.md](./ADDRESS_SEARCH_CLIENT.md) · [SESSION_COUNTER_POND_STORAGE.md](./SESSION_COUNTER_POND_STORAGE.md) · [DEPENDENCY_CLIENT_TESTS.md](./DEPENDENCY_CLIENT_TESTS.md) · [DEPENDENCY_SUPPLEMENTAL_TESTS.md](./DEPENDENCY_SUPPLEMENTAL_TESTS.md)
+
+### Inventories and budgets (concurrency / warnings)
+
+Before adding `nonisolated(unsafe)`, `#warning`, or `@unchecked Sendable`, update the matching inventory and [GOVERNANCE_METRICS.md](./GOVERNANCE_METRICS.md).
+
+| Concern | Doc | Audit |
+| --- | --- | --- |
+| Headline snapshot | [GOVERNANCE_METRICS.md](./GOVERNANCE_METRICS.md) | `audit_governance_metrics.sh` |
+| Parallel implementations / `#warning` | [ENTROPY_INVENTORY.md](./ENTROPY_INVENTORY.md) | `audit_compiler_warnings.sh` |
+| `nonisolated(unsafe)` (budget **0**) | [CONCURRENCY_INVENTORY.md](./CONCURRENCY_INVENTORY.md) | `audit_concurrency_inventory.sh` |
+| `@unchecked Sendable` (budget **21**) | [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) | `audit_unchecked_sendable_inventory.sh` |
+| Sendable reduction queue | [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md) | (paired with inventory audit) |
+| macOS CI failed reductions | [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) | `audit_unchecked_sendable_ci_holds.sh` |

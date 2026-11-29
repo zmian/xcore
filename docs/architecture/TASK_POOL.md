@@ -256,3 +256,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Independent 
 | T-239 | P-002 / P-003 SSOT in `LAYOUT_INDEXES` |
 | T-240 | Dependency layout sub-SSOT router mesh |
 | T-241 | Formatting/coding/CI policy in placement router |
+| T-242 | Inventory budgets in `LAYOUT_INDEXES` |

@@ -11,6 +11,11 @@ if [[ ! -f "$EVIDENCE" ]]; then
   exit 1
 fi
 
+if ! rg -q 'LAYOUT_INDEXES' "$EVIDENCE"; then
+  echo "UNCHECKED_SENDABLE_CI_EVIDENCE.md must link LAYOUT_INDEXES.md (T-242)"
+  exit 1
+fi
+
 fail=0
 
 if ! rg -q 'RegexValidationPattern' "$SOURCES/Swift/Components/Validation/ValidationRule+Rules.swift"; then

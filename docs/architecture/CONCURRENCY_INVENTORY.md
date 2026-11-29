@@ -1,6 +1,6 @@
 # Concurrency inventory (`nonisolated(unsafe)`)
 
-Snapshot for reducing concurrency entropy. **Total: 0 annotations** (regenerate with `make audit-architecture`).
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Snapshot for reducing concurrency entropy. **Total: 0 annotations** (regenerate with `make audit-architecture`).
 
 ## Global / configurable state (high locality impact)
 

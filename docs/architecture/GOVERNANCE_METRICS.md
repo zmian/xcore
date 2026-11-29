@@ -1,6 +1,6 @@
 # Governance metrics (enforced snapshot)
 
-Headline budgets agents should not regress without updating source inventories and this file.  
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md) § Inventories and budgets. Headline budgets agents should not regress without updating source inventories and this file.  
 `audit_governance_metrics.sh` compares documented values to live counts and `make audit-architecture` script total.
 
 | Metric | Value |

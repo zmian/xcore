@@ -147,4 +147,9 @@ policy_serialized="$(rg -o 'Serialized suites: [0-9]+' "$POLICY" | head -1 | rg 
   exit 1
 }
 
+if ! rg -q 'LAYOUT_INDEXES' "$METRICS"; then
+  echo "GOVERNANCE_METRICS.md must link LAYOUT_INDEXES.md (T-242)"
+  exit 1
+fi
+
 echo "Governance metrics audit passed."
