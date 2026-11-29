@@ -17,4 +17,4 @@ Placement router (non-gate doc work): [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md).
 
 ## Enforcement
 
-`audit_product_gates.sh` verifies this index matches the SSOT files referenced above.
+`audit_product_gates.sh` verifies this index matches the SSOT files referenced above. macOS CI holds for Sendable reductions: [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) ([adr/0009-unchecked-sendable-ci-holds.md](./adr/0009-unchecked-sendable-ci-holds.md); **T-446** mesh **T-490**).

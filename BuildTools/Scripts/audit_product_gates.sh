@@ -29,6 +29,11 @@ if ! rg -q 'T-439' "$GATES" || ! rg -q 'UNCHECKED_SENDABLE_ROADMAP' "$GATES"; th
   exit 1
 fi
 
+if ! rg -q 'UNCHECKED_SENDABLE_CI_EVIDENCE' "$GATES" || ! rg -q '0009-unchecked-sendable-ci-holds' "$GATES"; then
+  echo "PRODUCT_GATES.md must link ADR 0009 / CI evidence (T-490)"
+  exit 1
+fi
+
 for gate_doc in DATE_LEGACY_FORMAT.md APP_PHASE_CLIENT.md; do
   path="$ARCH/$gate_doc"
   if ! rg -q 'LAYOUT_INDEXES' "$path"; then
