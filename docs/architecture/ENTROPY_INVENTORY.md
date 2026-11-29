@@ -64,6 +64,8 @@ Resolved (Round 222 / **T-246**): removed public `inout`-key associated-object o
 | Concern | Tool |
 | --- | --- |
 | New source file placement | [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md) + `audit_*_index.sh` |
+| Component domain deep docs | [COMPONENT_DOMAIN_SSOT_MESH.md](./COMPONENT_DOMAIN_SSOT_MESH.md) + `audit_swiftui_component_index.sh` (21/21 SwiftUI) |
+| Extension routing (all layers) | [EXTENSION_SSOT_MESHES.md](./EXTENSION_SSOT_MESHES.md) + `audit_{extensions,swiftui_extensions,cocoa_extensions}_index.sh` |
 | Dependency keys | `audit_dependency_keys.sh` |
 | Dependency folder layout (+Live / root / host-wired) | `audit_dependency_layout.sh` (`DEPENDENCY_LAYOUT.md`) |
 | Dependency client shapes | `audit_dependency_client_shapes.sh` (P-001, host-wired count T-178, live engine guards T-276–T-281) |

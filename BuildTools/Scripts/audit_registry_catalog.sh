@@ -335,6 +335,21 @@ if ! rg -q 'EXTENSION_INDEXES' "$ARCH_MAP"; then
   exit 1
 fi
 
+if ! rg -q 'EXTENSION_SSOT_MESHES' "$ARCH_MAP"; then
+  echo "ARCHITECTURE_MAP.md must reference EXTENSION_SSOT_MESHES.md (T-330)"
+  exit 1
+fi
+
+if ! rg -q 'COMPONENT_DOMAIN_SSOT_MESH' "$ARCH_MAP"; then
+  echo "ARCHITECTURE_MAP.md must reference COMPONENT_DOMAIN_SSOT_MESH.md (T-330)"
+  exit 1
+fi
+
+if ! rg -q 'ENTROPY_INVENTORY' "$ARCH_MAP"; then
+  echo "ARCHITECTURE_MAP.md must reference ENTROPY_INVENTORY.md (T-330)"
+  exit 1
+fi
+
 if ! rg -q 'FOUNDATION_INDEXES' "$CATALOG"; then
   echo "REGISTRY_CATALOG.md must document FOUNDATION_INDEXES.md (T-231)"
   exit 1
@@ -727,6 +742,11 @@ fi
 
 if ! rg -q 'GOVERNANCE_SSOT_MESHES' "$AGENTS"; then
   echo "AGENTS.md must reference GOVERNANCE_SSOT_MESHES.md (T-315)"
+  exit 1
+fi
+
+if ! rg -q 'EXTENSION_SSOT_MESHES' "$AGENTS"; then
+  echo "AGENTS.md must reference EXTENSION_SSOT_MESHES.md (T-330)"
   exit 1
 fi
 

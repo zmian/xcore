@@ -31,11 +31,11 @@ flowchart TB
 
 | Layer | Directory | Depends on | Notes |
 | --- | --- | --- | --- |
-| Foundation helpers | `Swift/Extensions`, `Swift/Helpers`, `Swift/Protocols`, `Swift/PropertyWrappers` | Foundation, re-exported deps | [FOUNDATION_INDEXES.md](./FOUNDATION_INDEXES.md) · [EXTENSION_INDEXES.md](./EXTENSION_INDEXES.md) |
-| Components | `Swift/Components/*` | Helpers | [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md) · [COMPONENT_INDEX.md](./COMPONENT_INDEX.md) · [COMPOSITE_SSOT_MESH.md](./COMPOSITE_SSOT_MESH.md) |
+| Foundation helpers | `Swift/Extensions`, `Swift/Helpers`, `Swift/Protocols`, `Swift/PropertyWrappers` | Foundation, re-exported deps | [FOUNDATION_INDEXES.md](./FOUNDATION_INDEXES.md) · [EXTENSION_INDEXES.md](./EXTENSION_INDEXES.md) · [EXTENSION_SSOT_MESHES.md](./EXTENSION_SSOT_MESHES.md) |
+| Components | `Swift/Components/*` | Helpers | [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md) · [COMPONENT_INDEX.md](./COMPONENT_INDEX.md) · [COMPONENT_DOMAIN_SSOT_MESH.md](./COMPONENT_DOMAIN_SSOT_MESH.md) · [COMPOSITE_SSOT_MESH.md](./COMPOSITE_SSOT_MESH.md) |
 | DI clients | `Swift/Dependencies/*` | Components + Cocoa/SwiftUI as needed | [DEPENDENCY_REGISTRY.md](./DEPENDENCY_REGISTRY.md) § layout sub-SSOT; [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md); [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md); [ROOT_DEPENDENCY_CLIENTS.md](./ROOT_DEPENDENCY_CLIENTS.md); [HOST_WIRED_DEPENDENCY_CLIENTS.md](./HOST_WIRED_DEPENDENCY_CLIENTS.md); [POND_STORAGE.md](./POND_STORAGE.md); tests [DEPENDENCY_CLIENT_TESTS.md](./DEPENDENCY_CLIENT_TESTS.md) |
 | UIKit | `Cocoa/*` | Swift components | [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md) · [COCOA_COMPONENT_INDEX.md](./COCOA_COMPONENT_INDEX.md), [COCOA_EXTENSIONS_INDEX.md](./COCOA_EXTENSIONS_INDEX.md), [COCOA_SUPPORTING_INDEX.md](./COCOA_SUPPORTING_INDEX.md) |
-| SwiftUI | `SwiftUI/*` | Swift + Cocoa | [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md) · [SWIFTUI_COMPONENT_INDEX.md](./SWIFTUI_COMPONENT_INDEX.md), [SWIFTUI_EXTENSIONS_INDEX.md](./SWIFTUI_EXTENSIONS_INDEX.md) |
+| SwiftUI | `SwiftUI/*` | Swift + Cocoa | [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md) · [SWIFTUI_COMPONENT_INDEX.md](./SWIFTUI_COMPONENT_INDEX.md) (+ [SWIFTUI_COMPONENT_ROOT_PRIMITIVES.md](./SWIFTUI_COMPONENT_ROOT_PRIMITIVES.md)), [SWIFTUI_EXTENSIONS_INDEX.md](./SWIFTUI_EXTENSIONS_INDEX.md) · [EXTENSION_SSOT_MESHES.md](./EXTENSION_SSOT_MESHES.md) |
 
 **Dependency direction:** SwiftUI → Cocoa/UIKit → Swift components → Helpers. Cocoa→SwiftUI import allowlist: [LAYER_IMPORTS.md](./LAYER_IMPORTS.md).
 
@@ -49,6 +49,16 @@ flowchart TB
 | `Cocoa/Components/` | `ImageFetcher`, `HUD` | SwiftUI-only types |
 
 `Pond` remains under SwiftUI because storage keys tie to SwiftUI previews and environment; dependency key is still audited like other clients.
+
+### Placement SSOT (components + extensions)
+
+| Layer | Components | Extensions |
+| --- | --- | --- |
+| Swift | 14 domains — [COMPONENT_DOMAIN_SSOT_MESH.md](./COMPONENT_DOMAIN_SSOT_MESH.md) | 4 folders + 24 root — [SWIFT_EXTENSIONS_SSOT_MESH.md](./SWIFT_EXTENSIONS_SSOT_MESH.md) |
+| SwiftUI | 21 domains + 12 root primitives | 2 folders + 35 root `View+` — [SWIFTUI_EXTENSIONS_SSOT_MESH.md](./SWIFTUI_EXTENSIONS_SSOT_MESH.md) |
+| Cocoa | 3 domains | `UIFont/` + 23 root — [COCOA_EXTENSIONS_SSOT_MESH.md](./COCOA_EXTENSIONS_SSOT_MESH.md) |
+
+Hub: [EXTENSION_SSOT_MESHES.md](./EXTENSION_SSOT_MESHES.md). Mesh index: [GOVERNANCE_SSOT_MESHES.md](./GOVERNANCE_SSOT_MESHES.md).
 
 ## State ownership
 
@@ -81,4 +91,4 @@ flowchart TB
 | `make build` | Compile Example + Xcore |
 | `make test` | Full test suite |
 | `make lint` | SwiftLint |
-| `make audit-architecture` | Governance audits — [AUDIT_INDEX.md](./AUDIT_INDEX.md), [GOVERNANCE_METRICS.md](./GOVERNANCE_METRICS.md) (no Xcode) |
+| `make audit-architecture` | Governance audits — [AUDIT_INDEX.md](./AUDIT_INDEX.md), [GOVERNANCE_METRICS.md](./GOVERNANCE_METRICS.md), [ENTROPY_INVENTORY.md](./ENTROPY_INVENTORY.md) (no Xcode) |

@@ -62,11 +62,14 @@ for pair in \
   "Swift/Extensions domains:EXTENSIONS_INDEX.md:Total:" \
   "Swift/Dependencies subfolders:DEPENDENCY_LAYOUT.md:Total subfolders:" \
   "Cocoa/Extensions folders:COCOA_EXTENSIONS_INDEX.md:Total:" \
-  "SwiftUI/Extensions folders:SWIFTUI_EXTENSIONS_INDEX.md:Total:"; do
+  "SwiftUI/Extensions folders:SWIFTUI_EXTENSIONS_INDEX.md:Total:" \
+  "SwiftUI/Components root primitives:SWIFTUI_COMPONENT_INDEX.md:Root:"; do
   IFS=':' read -r label file marker <<< "$pair"
   doc_path="$ROOT/docs/architecture/$file"
   if [[ "$marker" == "Total subfolders" ]]; then
     live="$(rg -o 'Total subfolders: [0-9]+' "$doc_path" | head -1 | rg -o '[0-9]+')"
+  elif [[ "$marker" == "Root" ]]; then
+    live="$(awk '/^## Root primitives/,/^Add a row/' "$doc_path" | rg -o 'Total: [0-9]+' | head -1 | rg -o '[0-9]+' || true)"
   else
     live="$(rg -o 'Total: [0-9]+' "$doc_path" | head -1 | rg -o '[0-9]+')"
   fi
@@ -104,6 +107,14 @@ for pair in \
     exit 1
   }
 done
+
+mesh_doc="$ROOT/docs/architecture/COMPONENT_DOMAIN_SSOT_MESH.md"
+swiftui_ssot_doc="$(rg -o 'Deep docs: [0-9]+' "$mesh_doc" | head -1 | rg -o '[0-9]+' || true)"
+swiftui_ssot_min="$(expected_metric 'SwiftUI/Components domain SSOT docs (min)')"
+[[ -n "$swiftui_ssot_doc" && "$swiftui_ssot_doc" == "$swiftui_ssot_min" ]] || {
+  echo "SwiftUI component SSOT doc minimum: mesh $swiftui_ssot_doc, GOVERNANCE_METRICS $swiftui_ssot_min"
+  exit 1
+}
 
 imports_doc="$ROOT/docs/architecture/LAYER_IMPORTS.md"
 cocoa_allow="$(rg -o 'Allowlist count: [0-9]+' "$imports_doc" | sed -n '1p' | rg -o '[0-9]+')"

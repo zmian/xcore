@@ -15,6 +15,8 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md) § Inventories and budgets. Hea
 | #warning in Sources/Xcore | 0 |
 | Swift/Components domains | 14 |
 | SwiftUI/Components domains | 21 |
+| SwiftUI/Components root primitives | 12 |
+| SwiftUI/Components domain SSOT docs (min) | 21 |
 | Cocoa/Components domains | 3 |
 | Cocoa/Extensions folders | 1 |
 | Cocoa/Extensions root files | 23 |
