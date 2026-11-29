@@ -87,4 +87,4 @@ if [[ "$fail" -ne 0 ]]; then
   exit 1
 fi
 
-echo "Unchecked Sendable CI holds audit passed (11 evidence rows enforced)."
+echo "Unchecked Sendable CI holds audit passed (12 evidence rows enforced)."
