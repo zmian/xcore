@@ -1134,4 +1134,13 @@ if ! rg -q 'VARIANT_SPLIT' "$INDEX"; then
   exit 1
 fi
 
+if ! rg 'audit_dependency_client_shapes' "$INDEX" | rg -q 'not ADR 0004'; then
+  echo "AUDIT_INDEX.md must distinguish EventsClient shapes from ADR 0004 (T-389)"
+  exit 1
+fi
+if ! rg 'audit_composite_registration' "$INDEX" | rg -q 'not.*EventsClient'; then
+  echo "AUDIT_INDEX.md composite audit row must exclude EventsClient (T-389)"
+  exit 1
+fi
+
 echo "Registry catalog inventory budgets passed (#warning $entropy_catalog, concurrency $concurrency_catalog, unchecked $unchecked_catalog)."

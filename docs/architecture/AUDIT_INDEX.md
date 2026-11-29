@@ -22,8 +22,8 @@ Agent start: [GOVERNANCE_SUMMARY.md](./GOVERNANCE_SUMMARY.md) · [REGISTRY_CATAL
 | `BuildTools/Scripts/audit_dependency_registry.sh` | `DEPENDENCY_REGISTRY.md` total, key paths, live wiring table + host-wired rows (T-179). |
 | `BuildTools/Scripts/audit_dependency_layout.sh` | `DEPENDENCY_LAYOUT.md` totals; subfolder `+Live` split; `ROOT_INLINE_LIVE`; `HOST_WIRED`; `VARIANT_SPLIT_CLIENTS`; `DEPENDENCY_LIVE_WIRING` link (T-174–T-185, T-269). |
 | `BuildTools/Scripts/audit_dependency_keys.sh` | Every `DependencyKey` has `testValue`; `previewValue` when `noop`/`empty` exists (see ADR 0001–0002). |
-| `BuildTools/Scripts/audit_dependency_client_shapes.sh` | `ENTROPY_INVENTORY` client shapes: zero protocol clients; struct `AddressSearchClient`; one `EventsClient` typealias; **2** host-wired clients (`AppMonitoring`, `AppStatus`). |
-| `BuildTools/Scripts/audit_dependency_client_tests.sh` | `DEPENDENCY_CLIENT_TESTS.md` — 14 keys, on-disk paths only (no Backlog/Exempt). |
+| `BuildTools/Scripts/audit_dependency_client_shapes.sh` | `ENTROPY_INVENTORY` client shapes: zero protocol clients; struct `AddressSearchClient`; one `EventsClient` typealias (ADR 0002; not ADR 0004 — [EVENTS_CLIENT.md](./EVENTS_CLIENT.md), **T-387**); **2** host-wired clients (`AppMonitoring`, `AppStatus`). |
+| `BuildTools/Scripts/audit_dependency_client_tests.sh` | `DEPENDENCY_CLIENT_TESTS.md` — 14 keys, on-disk paths; `appPhase` event hub SSOT (ADR 0002 vs 0004, **T-387**). |
 | `BuildTools/Scripts/audit_dependency_supplemental_tests.sh` | `DEPENDENCY_SUPPLEMENTAL_TESTS.md` — non-registry dependency test paths. |
 | `BuildTools/Scripts/audit_concurrency_inventory.sh` | `nonisolated(unsafe)` count matches `CONCURRENCY_INVENTORY.md`. |
 | `BuildTools/Scripts/audit_unchecked_sendable_inventory.sh` | `@unchecked Sendable` count matches `UNCHECKED_SENDABLE_INVENTORY.md` (ADR 0007). |
@@ -37,7 +37,7 @@ Agent start: [GOVERNANCE_SUMMARY.md](./GOVERNANCE_SUMMARY.md) · [REGISTRY_CATAL
 | `BuildTools/Scripts/audit_formatting_defaults.sh` | Frozen masking/fraction/random defaults match `FORMATTING_DEFAULTS.md`. |
 | `BuildTools/Scripts/audit_date_legacy_format.sh` | `DATE_LEGACY_FORMAT.md` — single `.legacy` call site until P-002. |
 | `BuildTools/Scripts/audit_coding_defaults.sh` | `CodingFormatStyleDefaults` SSOT; `JSONEncoder()` / `JSONDecoder()` instantiation allowlist (T-348). |
-| `BuildTools/Scripts/audit_composite_registration.sh` | FeatureFlag / ImageFetcher / Analytics composites dedupe by `id` (ADR 0004; ImageTransform exempt). |
+| `BuildTools/Scripts/audit_composite_registration.sh` | FeatureFlag / ImageFetcher / Analytics composites dedupe by `id` (ADR 0004 only; not `EventsClient` — [COMPOSITE_REGISTRATION.md](./COMPOSITE_REGISTRATION.md) § Event bus, **T-385**; ImageTransform exempt). |
 | `BuildTools/Scripts/audit_registry_catalog.sh` | Pond variants: InMemory `applyWrite`; UserDefaults/Keychain `applyWriteTrappingSaveErrors`; `readValue` only on `get`; no JSON in variants — T-334–T-346. |
 | `BuildTools/Scripts/audit_governance_metrics.sh` | `GOVERNANCE_METRICS.md` matches live inventory totals + `TEST_CI_POLICY.md` CI test budgets. |
 | `BuildTools/Scripts/audit_product_gates.sh` | `PRODUCT_GATES.md` matches P-001–P-003 SSOT docs. |
