@@ -1193,6 +1193,11 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Code:** `LiveAddressSearchClient: Sendable`; budget **19→18**.
 - **Revert (T-255):** `FormatterCodingFormatStyle` `LockIsolated` — E-010 (`f9df3b6d`).
 
+### Round 268 — DataStatus + governance mesh hub (T-314–T-315)
+
+- **Docs:** `DATA_STATUS_COMPONENT.md` (cross-layer); `GOVERNANCE_SSOT_MESHES.md`; `ARCHITECTURE_MAP` boundary.
+- **Verify:** `make audit-architecture`.
+
 ### Round 267 — Component domain SSOT mesh (T-313)
 
 - **Docs:** `COMPONENT_DOMAIN_SSOT_MESH.md`; index/catalog/router links; index-only vs deep SSOT policy.

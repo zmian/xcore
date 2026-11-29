@@ -14,7 +14,7 @@ Root-level Swift files in the same directory are shared primitives (not counted 
 | `Combine` | Publisher helpers — [COMBINE_COMPONENT.md](./COMBINE_COMPONENT.md) |
 | `Concurrency` | Async sequence utilities |
 | `Configuration` | `Appliable` / configuration objects |
-| `DataStatus` | Loadable / reloadable UI state models |
+| `DataStatus` | Loadable models — [DATA_STATUS_COMPONENT.md](./DATA_STATUS_COMPONENT.md) |
 | `DatesTimers` | Date, timer, inactivity — [DATE_LEGACY_FORMAT.md](./DATE_LEGACY_FORMAT.md) (P-002) |
 | `Encoding` | Hex, Base64, crypto helpers |
 | `FeatureFlag` | Provider composite — [FEATURE_FLAG_COMPONENT.md](./FEATURE_FLAG_COMPONENT.md); [COMPOSITE_REGISTRATION.md](./COMPOSITE_REGISTRATION.md) |

@@ -44,6 +44,7 @@ Single entry point for architecture artifacts on [PR #153](https://github.com/zm
 | [SWIFT_PROPERTY_WRAPPERS_INDEX.md](./SWIFT_PROPERTY_WRAPPERS_INDEX.md) | 6 `Swift/PropertyWrappers` files |
 | [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md) | Hub: Swift / SwiftUI / Cocoa component domain indexes |
 | [COMPONENT_DOMAIN_SSOT_MESH.md](./COMPONENT_DOMAIN_SSOT_MESH.md) | Domain folder → deep SSOT map (T-313) |
+| [DATA_STATUS_COMPONENT.md](./DATA_STATUS_COMPONENT.md) | Swift model + SwiftUI view (T-314) |
 | [COMPONENT_INDEX.md](./COMPONENT_INDEX.md) | 14 `Swift/Components` domains |
 | [CACHE_COMPONENT.md](./CACHE_COMPONENT.md) | `Cache` + `CacheNSCacheDelegate`; E-009 (T-297) |
 | [VALIDATION_COMPONENT.md](./VALIDATION_COMPONENT.md) | `RegexValidationPattern`; E-005 (T-298) |
@@ -85,6 +86,7 @@ Single entry point for architecture artifacts on [PR #153](https://github.com/zm
 | Doc | Use |
 | --- | --- |
 | [GOVERNANCE_SUMMARY.md](./GOVERNANCE_SUMMARY.md) | Quick start |
+| [GOVERNANCE_SSOT_MESHES.md](./GOVERNANCE_SSOT_MESHES.md) | Mesh index (T-315) |
 | [GOVERNANCE_METRICS.md](./GOVERNANCE_METRICS.md) | Headline budgets (inventories + CI test counts) |
 | [TASK_POOL.md](./TASK_POOL.md) | Ready / pending / done tasks |
 | [PROGRESS.md](./PROGRESS.md) | Round log |

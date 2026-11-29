@@ -45,7 +45,7 @@ flowchart TB
 | --- | --- | --- |
 | `Swift/Dependencies/` | `OpenURLClient`, `AppPhaseClient`, service structs | Heavy SwiftUI view code |
 | `Swift/Components/` | `FeatureFlag`, `Analytics`, `Cache` | Direct `UIApplication` calls without Cocoa layer |
-| `SwiftUI/Components/` | `Pond`, `DataStatusView` | Business rules duplicated from `Swift/Components` |
+| `SwiftUI/Components/` | `Pond`, `DataStatusView` | Presentation only — [DATA_STATUS_COMPONENT.md](./DATA_STATUS_COMPONENT.md); no duplicate state machines |
 | `Cocoa/Components/` | `ImageFetcher`, `HUD` | SwiftUI-only types |
 
 `Pond` remains under SwiftUI because storage keys tie to SwiftUI previews and environment; dependency key is still audited like other clients.

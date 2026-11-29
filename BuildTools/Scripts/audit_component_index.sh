@@ -41,6 +41,11 @@ if ! rg -q 'FEATURE_FLAG_COMPONENT' "$INDEX"; then
   exit 1
 fi
 
+if ! rg -q 'DATA_STATUS_COMPONENT' "$INDEX"; then
+  echo "COMPONENT_INDEX.md must link DATA_STATUS_COMPONENT.md (DataStatus domain / T-314)"
+  exit 1
+fi
+
 if ! rg -q 'DATE_LEGACY_FORMAT' "$INDEX"; then
   echo "COMPONENT_INDEX.md must link DATE_LEGACY_FORMAT.md (DatesTimers / P-002)"
   exit 1

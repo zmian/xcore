@@ -50,4 +50,9 @@ if ! rg -q 'THEME_COMPONENT' "$INDEX"; then
   exit 1
 fi
 
+if ! rg -q 'DATA_STATUS_COMPONENT' "$INDEX"; then
+  echo "SWIFTUI_COMPONENT_INDEX.md must link DATA_STATUS_COMPONENT.md (DataStatusView / T-314)"
+  exit 1
+fi
+
 echo "SwiftUI component index audit passed ($live_count domains)."

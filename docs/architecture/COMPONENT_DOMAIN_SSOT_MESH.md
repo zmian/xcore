@@ -13,7 +13,7 @@ Router: [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md). Maps **domain folders** 
 | `Combine` | [COMBINE_COMPONENT.md](./COMBINE_COMPONENT.md) | E-006 |
 | `Concurrency` | Index only | Async utilities |
 | `Configuration` | Index only | `Appliable` |
-| `DataStatus` | Index only | Pairs with SwiftUI `DataStatusView` |
+| `DataStatus` | [DATA_STATUS_COMPONENT.md](./DATA_STATUS_COMPONENT.md) | Cross-layer Swift + SwiftUI (T-314) |
 | `DatesTimers` | [DATE_LEGACY_FORMAT.md](./DATE_LEGACY_FORMAT.md) (P-002) | Product gate |
 | `Encoding` | Index only | Hex/crypto helpers |
 | `FeatureFlag` | [FEATURE_FLAG_COMPONENT.md](./FEATURE_FLAG_COMPONENT.md) | Composite |
@@ -30,7 +30,8 @@ Root primitives: [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md).
 | `Pond` | [POND_STORAGE.md](./POND_STORAGE.md) | Dependency placement + E-002 |
 | `Popup` | [POPUP_COMPONENT.md](./POPUP_COMPONENT.md) | E-001 |
 | `Theme` | [THEME_COMPONENT.md](./THEME_COMPONENT.md) | [SPACING_SCALE.md](./SPACING_SCALE.md) |
-| *Other 18* | [SWIFTUI_COMPONENT_INDEX.md](./SWIFTUI_COMPONENT_INDEX.md) | Add `*_COMPONENT.md` when domain gains gates or cross-layer rules |
+| `DataStatusView` | [DATA_STATUS_COMPONENT.md](./DATA_STATUS_COMPONENT.md) | Presentation half of T-314 |
+| *Other 17* | [SWIFTUI_COMPONENT_INDEX.md](./SWIFTUI_COMPONENT_INDEX.md) | Add `*_COMPONENT.md` when domain gains gates or cross-layer rules |
 
 ## Cocoa (`Cocoa/Components/`) — 3 domains
 

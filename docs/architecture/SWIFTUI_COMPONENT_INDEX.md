@@ -9,7 +9,7 @@ Loose files at the same level (e.g. `BoundedView.swift`, `Separator.swift`) are 
 | --- | --- |
 | `Button` | Button styles, timer/mail/filter controls |
 | `CoverViews` | Full-screen cover placeholders |
-| `DataStatusView` | Loading / empty / error presentation |
+| `DataStatusView` | Presentation for `DataStatus` — [DATA_STATUS_COMPONENT.md](./DATA_STATUS_COMPONENT.md) |
 | `Device` | Environment device metadata |
 | `DynamicTextField` | Formattable fields and styles |
 | `Environment` | SwiftUI environment keys |
