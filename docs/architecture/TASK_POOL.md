@@ -273,4 +273,5 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-254 | `LiveAudioClient` `Sendable` struct (−1 `@unchecked`) |
 | T-255 | `FormatterCodingFormatStyle` `LockIsolated<Formatter>` (−1) |
 | T-256 | `LiveAddressSearchClient` plain `Sendable` (−1) |
-| T-257 | `Cache` plain `Sendable` + `LockIsolated<NSCache>` (−1) |
+| T-257 | `Cache` `LockIsolated` attempt reverted (E-009) |
+| T-258 | Record E-009 + reinstate `Cache` `@unchecked` |

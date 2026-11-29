@@ -12,5 +12,6 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for reduction attempts th
 | E-006 | `Publisher.done` | `LockIsolated<Set<AnyCancellable>>` | `AnyCancellable` not `Sendable` in `@Sendable` closure | T-117, T-122 |
 | E-007 | `SessionCounterClient.live` | capture `var` live struct in `@Sendable` closures | reference to captured var in concurrently-executing code | T-248, T-249 |
 | E-008 | `SessionAwareCache.init` | `Task` captures `self` storage in `init` | mutable capture of `inout` parameter `self` | T-251, T-252 |
+| E-009 | `Cache` | `LockIsolated<NSCache<…>>` + plain `Sendable` | `NSCache` not `Sendable`; `Value?` in `@Sendable` `withValue` | T-257 |
 
-**Enforced:** `audit_unchecked_sendable_ci_holds.sh` (ADR 0009; canonical holders / annotations for E-003–E-006). E-007 / E-008 are documentation-only (`LockIsolated` holder for `.live`; local `LockIsolated` lets in `init` `Task`s).
+**Enforced:** `audit_unchecked_sendable_ci_holds.sh` (ADR 0009; canonical holders / annotations for E-003–E-006). E-007 / E-008 are documentation-only (`LockIsolated` holder for `.live`; local `LockIsolated` lets in `init` `Task`s). E-009 is documentation-only until `Cache` gains `Value: Sendable` or a redesigned holder.

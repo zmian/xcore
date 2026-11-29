@@ -1,6 +1,6 @@
 # `@unchecked Sendable` inventory
 
-Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Living snapshot of deliberate Sendable erasure in `Sources/Xcore`. **Total: 15 annotations** (regenerate with `make audit-architecture`).
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Living snapshot of deliberate Sendable erasure in `Sources/Xcore`. **Total: 16 annotations** (regenerate with `make audit-architecture`).
 
 Agents: prefer `LockIsolated`, frozen `static let`, or `ReferenceBox` before adding new `@unchecked Sendable`. Never combine with `nonisolated(unsafe)` (ADR 0006). Reduction queue: [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md). macOS CI failures: [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md).
 
@@ -27,7 +27,7 @@ Agents: prefer `LockIsolated`, frozen `static let`, or `ReferenceBox` before add
 | Location | Role |
 | --- | --- |
 | `Popup.swift` | `TransitionStorage` (`AnyTransition`) |
-| `Cache.swift` | `DelegateWrapper` (`NSCacheDelegate`) |
+| `Cache.swift` | `Cache` + `DelegateWrapper` (`NSCache`; `LockIsolated` reverted T-257 / E-009) |
 | `Publisher+Extensions.swift` | `DoneSubscriberCancellables` (`AnyCancellable` set; `LockIsolated` reverted T-122) |
 | `ValidationRule+Rules.swift` | `RegexValidationPattern` (`Regex` holder; direct capture reverted T-121) |
 | `PondKey.swift` / `Pond+UserDefaults.swift` | Pond storage variants |
@@ -62,7 +62,7 @@ Agents: prefer `LockIsolated`, frozen `static let`, or `ReferenceBox` before add
 
 **Resolved (Round 229 / T-255–T-256):** `FormatterCodingFormatStyle` holds `Formatter` in `LockIsolated`; `LiveAddressSearchClient` is plain `Sendable` (`Delegate` stays `@unchecked`) (budget **18→16**).
 
-**Resolved (Round 230 / T-257):** `Cache` is plain `Sendable`; `NSCache` in `LockIsolated` (`DelegateWrapper` unchanged) (budget **16→15**).
+**Attempted (Round 230 / T-257):** `Cache` `LockIsolated<NSCache>` reverted — macOS CI `ee291f83` (E-009); budget stays **16**.
 
 **Resolved (Round 72):** `Money.Appearance` global styling via `LockIsolated` (T-087).
 

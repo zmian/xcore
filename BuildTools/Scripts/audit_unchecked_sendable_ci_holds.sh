@@ -48,8 +48,18 @@ if ! rg -q 'extension ValuePublisher: @unchecked Sendable' "$SOURCES/Swift/Compo
   fail=1
 fi
 
+if rg -q 'LockIsolated<NSCache' "$SOURCES/Swift/Components/Cache/Cache.swift"; then
+  echo "Cache must not use LockIsolated<NSCache> (CI E-009)"
+  fail=1
+fi
+
+if ! rg -q 'class Cache<.*: @unchecked Sendable' "$SOURCES/Swift/Components/Cache/Cache.swift"; then
+  echo "Cache must remain @unchecked Sendable (CI E-009)"
+  fail=1
+fi
+
 if [[ "$fail" -ne 0 ]]; then
   exit 1
 fi
 
-echo "Unchecked Sendable CI holds audit passed (6 evidence rows enforced)."
+echo "Unchecked Sendable CI holds audit passed (8 evidence rows enforced)."
