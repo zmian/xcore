@@ -51,7 +51,8 @@ Registries: `DEPENDENCY_REGISTRY.md` (14 `@Dependency` keys).
 Before adding a `@Dependency` client, read `docs/architecture/adr/0002-dependency-client-template.md`,
 then place it per `docs/architecture/DEPENDENCY_LAYOUT.md` (subfolder `*+Live.swift`, root inline `live`,
 or host-wired `liveValue: .unimplemented` — see live wiring table in `DEPENDENCY_REGISTRY.md`;
-`audit_dependency_layout.sh`). Event hub: `docs/architecture/EVENTS_CLIENT.md`. Root inline clients:
+`DEPENDENCY_LIVE_WIRING.md` for sync `LockIsolated` holders vs async direct capture (E-007 / E-012;
+`audit_unchecked_sendable_ci_holds.sh`); `audit_dependency_layout.sh`). Event hub: `docs/architecture/EVENTS_CLIENT.md`. Root inline clients:
 `docs/architecture/ROOT_DEPENDENCY_CLIENTS.md`. Host-wired: `docs/architecture/HOST_WIRED_DEPENDENCY_CLIENTS.md`.
 Dependency test map: `docs/architecture/DEPENDENCY_CLIENT_TESTS.md` (`audit_dependency_client_tests.sh`).
 Supplemental tests: `docs/architecture/DEPENDENCY_SUPPLEMENTAL_TESTS.md`. Variant split: `docs/architecture/VARIANT_SPLIT_CLIENTS.md`.

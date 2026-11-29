@@ -561,6 +561,11 @@ if ! rg -q 'DEPENDENCY_SUPPLEMENTAL_TESTS' "$AGENTS"; then
   exit 1
 fi
 
+if ! rg -q 'DEPENDENCY_LIVE_WIRING' "$AGENTS"; then
+  echo "AGENTS.md must reference DEPENDENCY_LIVE_WIRING.md (T-271)"
+  exit 1
+fi
+
 if ! rg -q 'VARIANT_SPLIT_CLIENTS' "$AGENTS"; then
   echo "AGENTS.md must reference VARIANT_SPLIT_CLIENTS.md (T-217)"
   exit 1
