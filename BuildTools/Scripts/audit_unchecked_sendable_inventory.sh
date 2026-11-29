@@ -43,6 +43,11 @@ for path in "$INVENTORY" "$ROADMAP"; do
   fi
 done
 
+if ! rg -q 'Active code track' "$ROADMAP" || ! rg -q 'T-366–T-391' "$ROADMAP"; then
+  echo "UNCHECKED_SENDABLE_ROADMAP.md must document active code track after events mesh (T-399)"
+  exit 1
+fi
+
 MESH="$ROOT/docs/architecture/UNCHECKED_SENDABLE_SSOT_MESH.md"
 if [[ ! -f "$MESH" ]]; then
   echo "Missing UNCHECKED_SENDABLE_SSOT_MESH.md (T-307)"

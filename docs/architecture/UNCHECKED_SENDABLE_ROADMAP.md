@@ -4,6 +4,20 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Agent queue for lowering the b
 **Open annotations: 18** (must match `make audit-architecture`).  
 **CI holds:** do not re-attempt patterns in [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) (`audit_unchecked_sendable_ci_holds.sh`, incl. E-009 `Cache`).
 
+## Active code track (post T-395)
+
+Events/composites doc mesh **T-366–T-391** is closed ([TASK_POOL.md](./TASK_POOL.md)). Do **not** retry E-001–E-013 patterns without a new API design. Eligible next work:
+
+| Priority | Site | Requirement |
+| --- | --- | --- |
+| Design spike | `Cache` (E-009) | `Value: Sendable` bound or storage redesign — [CACHE_COMPONENT.md](./CACHE_COMPONENT.md) |
+| Design spike | `RegexValidationPattern` (E-005) | Keep `Regex` off `@Sendable` validation paths — [VALIDATION_COMPONENT.md](./VALIDATION_COMPONENT.md) |
+| Design spike | `FormatterCodingFormatStyle` (E-010) | `Formatter` bridge redesign — [FORMATTER_CODING_FORMAT_STYLE.md](./FORMATTER_CODING_FORMAT_STYLE.md) |
+| Product / API | `NotificationReceivedHandler`, `AppPhase` | Payload APIs (T-290, T-291; **P-003** is dependency defaults only) |
+| Keep | Primitives E-003–E-004 | Conditional `@unchecked` — [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md) |
+
+Budget changes require green macOS CI plus [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) and [GOVERNANCE_METRICS.md](./GOVERNANCE_METRICS.md).
+
 ## Primitives (keep conditional `@unchecked`)
 
 Doc: [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md) (T-303).

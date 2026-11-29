@@ -417,3 +417,5 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-395 | `adr/README` ADR 0002 vs 0004 index routing |
 | T-396 | macOS CI proof `08087a94` (T-394–T-395); batched latest-green |
 | T-397 | `GOVERNANCE_SUMMARY` catalog ADR 0002 vs 0004 pointer (**T-366–T-391**) |
+| T-398 | macOS CI proof `36ee71c4` (T-396–T-397); batched latest-green |
+| T-399 | `UNCHECKED_SENDABLE_ROADMAP` active code track (post events mesh) |
