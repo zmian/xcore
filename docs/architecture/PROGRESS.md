@@ -1199,6 +1199,11 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 373 — Registry catalog dependency site audit (T-423)
+
+- **Enforce:** `audit_registry_catalog` guards **T-422** in catalog + `DEPENDENCY_UNCHECKED_SENDABLE`.
+- **Docs:** `REGISTRY_CATALOG`, `ENTROPY_INVENTORY` enforcement row.
+
 ### Round 372 — Dependency Sendable site audit (T-422)
 
 - **Enforce:** `audit_dependency_unchecked_sendable_sites.sh` (**42** audits).

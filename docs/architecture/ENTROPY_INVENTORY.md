@@ -81,6 +81,7 @@ Resolved (Round 283 / **T-333**): removed duplicate DEBUG `fatalError` save path
 | Live client SSOT mesh | `GOVERNANCE_SUMMARY.md` + `audit_registry_catalog.sh` (T-282) |
 | Dependency client tests | `audit_dependency_client_tests.sh` (`DEPENDENCY_CLIENT_TESTS.md`, T-198+) |
 | Supplemental dependency tests | `audit_dependency_supplemental_tests.sh` (`DEPENDENCY_SUPPLEMENTAL_TESTS.md`, T-216) |
+| Dependency `@unchecked` sites | `audit_dependency_unchecked_sendable_sites.sh` (`DEPENDENCY_UNCHECKED_SENDABLE.md` § Site inventory, **T-422**) |
 | Module placement / unimplemented copy | `audit_module_placement.sh` |
 | Layer import allowlists | `audit_layer_imports.sh` |
 | `nonisolated(unsafe)` count | `audit_concurrency_inventory.sh` |

@@ -223,6 +223,11 @@ if ! rg -q 'DEPENDENCY_UNCHECKED_SENDABLE' "$CATALOG"; then
   exit 1
 fi
 
+if ! rg -q 'audit_dependency_unchecked_sendable_sites' "$DEP_UNCHECKED" || ! rg -q 'T-422' "$CATALOG"; then
+  echo "DEPENDENCY_UNCHECKED_SENDABLE site inventory must be cataloged (T-423)"
+  exit 1
+fi
+
 if ! rg -q 'UNCHECKED_SENDABLE_SSOT_MESH' "$CATALOG"; then
   echo "REGISTRY_CATALOG.md must document UNCHECKED_SENDABLE_SSOT_MESH.md (T-307)"
   exit 1
