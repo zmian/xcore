@@ -31,6 +31,11 @@ if ! rg -q 'COMPOSITE_REGISTRATION' "$INDEX"; then
   exit 1
 fi
 
+if ! rg -q 'ANALYTICS_COMPONENT' "$INDEX"; then
+  echo "COMPONENT_INDEX.md must link ANALYTICS_COMPONENT.md (Analytics domain / T-309)"
+  exit 1
+fi
+
 if ! rg -q 'DATE_LEGACY_FORMAT' "$INDEX"; then
   echo "COMPONENT_INDEX.md must link DATE_LEGACY_FORMAT.md (DatesTimers / P-002)"
   exit 1

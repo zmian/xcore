@@ -8,7 +8,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for duplicate-id registra
 | --- | --- | --- |
 | `CompositeFeatureFlagProvider` | `Swift/Components/FeatureFlag/Core/Providers/FeatureFlagProvider+Composite.swift` | Yes |
 | `CompositeImageFetcher` | `Cocoa/Components/UIImage/ImageFetcher/ImageFetcher+Composite.swift` | Yes |
-| `Analytics` | `Swift/Components/Analytics/` (instance `register` / `finalProviders`) | Yes (by provider id) |
+| `Analytics` | `Swift/Components/Analytics/` (instance `register` / `finalProviders`) | Yes (by provider id) — [ANALYTICS_COMPONENT.md](./ANALYTICS_COMPONENT.md) |
 
 ## Exception (no init dedupe)
 

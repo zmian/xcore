@@ -1193,6 +1193,11 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Code:** `LiveAddressSearchClient: Sendable`; budget **19→18**.
 - **Revert (T-255):** `FormatterCodingFormatStyle` `LockIsolated` — E-010 (`f9df3b6d`).
 
+### Round 265 — Theme + Analytics component SSOT (T-308–T-309)
+
+- **Docs:** `THEME_COMPONENT.md`, `ANALYTICS_COMPONENT.md`; index/composite links.
+- **Verify:** `make audit-architecture`.
+
 ### Round 264 — Unchecked Sendable doc mesh (T-306–T-307)
 
 - **Docs:** `UNCHECKED_SENDABLE_SSOT_MESH.md`; `ARCHITECTURE_MAP` concurrency row.

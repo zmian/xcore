@@ -47,6 +47,8 @@ Single entry point for architecture artifacts on [PR #153](https://github.com/zm
 | [POPUP_COMPONENT.md](./POPUP_COMPONENT.md) | `TransitionStorage`; E-001 (T-300) |
 | [FORMATTER_CODING_FORMAT_STYLE.md](./FORMATTER_CODING_FORMAT_STYLE.md) | `FormatterCodingFormatStyle`; E-010 (T-301) |
 | [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md) | Conditional `@unchecked` wrappers; E-003–E-004 (T-303) |
+| [THEME_COMPONENT.md](./THEME_COMPONENT.md) | SwiftUI `Theme` domain (T-308) |
+| [ANALYTICS_COMPONENT.md](./ANALYTICS_COMPONENT.md) | Analytics composite hub (T-309) |
 | [SWIFTUI_COMPONENT_INDEX.md](./SWIFTUI_COMPONENT_INDEX.md) | 21 `SwiftUI/Components` domains |
 | [COCOA_COMPONENT_INDEX.md](./COCOA_COMPONENT_INDEX.md) | 3 `Cocoa/Components` domains |
 | [SPACING_SCALE.md](./SPACING_SCALE.md) | Theme layout + frozen `s1`…`s8` |

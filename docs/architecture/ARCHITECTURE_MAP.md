@@ -60,7 +60,8 @@ flowchart TB
 | Dependency defaults | `DependencyKey` live/test/preview | `*/Dependencies/*` |
 | Localized copy | Generated `LocalizableStrings` | SwiftGen + `Resources/` |
 | Typed metadata bags | `UserInfoContainer` | `UserInfoKey.swift` (ADR 0005) |
-| Layout / theme defaults | `Theme.default` (spacing via `s5`/`s3` at init); frozen scale on `CGFloat`; forwarders in `AppConstants` | `Theme.swift`, `Constants.swift` (ADR 0005; `audit_layout_ssot.sh`, `audit_spacing_scale.sh`, `audit_theme_test_isolation.sh`) |
+| Layout / theme defaults | `Theme.default` (spacing via `s5`/`s3` at init); frozen scale on `CGFloat`; forwarders in `AppConstants` | [THEME_COMPONENT.md](./THEME_COMPONENT.md), `SPACING_SCALE.md` (ADR 0005; `audit_layout_ssot.sh`, `audit_spacing_scale.sh`, `audit_theme_test_isolation.sh`) |
+| Analytics provider hub | `Analytics` instance registration | [ANALYTICS_COMPONENT.md](./ANALYTICS_COMPONENT.md) (`COMPOSITE_REGISTRATION.md`) |
 | CI test isolation | 5 runtime skips, `#if !CI` suites, `@Suite(.serialized)` catalog | `TEST_CI_POLICY.md` (`audit_ci_test_policy.sh`, `audit_governance_metrics.sh`) |
 | `@unchecked Sendable` (18) | Layer SSOT mesh | [UNCHECKED_SENDABLE_SSOT_MESH.md](./UNCHECKED_SENDABLE_SSOT_MESH.md) (`audit_unchecked_sendable_inventory.sh`, `audit_unchecked_sendable_ci_holds.sh`) |
 

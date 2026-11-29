@@ -16,9 +16,9 @@ Add a table row in the matching index **before** merging substantial new domains
 
 | Concern | Domains | Doc |
 | --- | --- | --- |
-| Id dedupe registration | `FeatureFlag`, `UIImage` fetcher, `Analytics` | [COMPOSITE_REGISTRATION.md](./COMPOSITE_REGISTRATION.md) |
+| Id dedupe registration | `FeatureFlag`, `UIImage` fetcher, `Analytics` | [COMPOSITE_REGISTRATION.md](./COMPOSITE_REGISTRATION.md); Analytics detail [ANALYTICS_COMPONENT.md](./ANALYTICS_COMPONENT.md) (T-309) |
 | Typed storage (`pond`) | SwiftUI `Pond` | [POND_STORAGE.md](./POND_STORAGE.md) (E-002; T-302) |
-| Layout spacing scale | SwiftUI `Theme`; forwards from `Constants.swift` | [SPACING_SCALE.md](./SPACING_SCALE.md) |
+| Layout / Theme domain | SwiftUI `Theme`; forwards from `Constants.swift` | [THEME_COMPONENT.md](./THEME_COMPONENT.md) · [SPACING_SCALE.md](./SPACING_SCALE.md) (T-308) |
 | Legacy date formatting | Swift `DatesTimers` | [DATE_LEGACY_FORMAT.md](./DATE_LEGACY_FORMAT.md) (P-002) |
 | NSCache wrapper + delegate | Swift `Cache` | [CACHE_COMPONENT.md](./CACHE_COMPONENT.md) (T-297) |
 | Regex validation holder | Swift `Validation` | [VALIDATION_COMPONENT.md](./VALIDATION_COMPONENT.md) (T-298) |

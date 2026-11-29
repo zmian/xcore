@@ -45,4 +45,9 @@ if ! rg -q 'POPUP_COMPONENT' "$INDEX"; then
   exit 1
 fi
 
+if ! rg -q 'THEME_COMPONENT' "$INDEX"; then
+  echo "SWIFTUI_COMPONENT_INDEX.md must link THEME_COMPONENT.md (Theme domain / T-308)"
+  exit 1
+fi
+
 echo "SwiftUI component index audit passed ($live_count domains)."

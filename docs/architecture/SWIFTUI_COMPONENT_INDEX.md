@@ -24,7 +24,7 @@ Loose files at the same level (e.g. `BoundedView.swift`, `Separator.swift`) are 
 | `Readers` | `EnvironmentReader` utilities |
 | `Shapes` | Custom shapes |
 | `Sheets` | Fitted sheet content |
-| `Theme` | Layout defaults — [SPACING_SCALE.md](./SPACING_SCALE.md) (ADR 0005) |
+| `Theme` | Layout defaults — [THEME_COMPONENT.md](./THEME_COMPONENT.md) · [SPACING_SCALE.md](./SPACING_SCALE.md) |
 | `Toggle` | Toggle/checkbox styles |
 | `ToolbarContent` | Toolbar helpers |
 | `WebView` | `WKWebView` wrapper |
