@@ -866,6 +866,11 @@ if ! rg -q 'EVENTS_CLIENT' "$ADR0002"; then
   exit 1
 fi
 
+if ! rg -q 'COMPOSITE_REGISTRATION' "$ADR0002" || ! rg -q 'T-366' "$ADR0002"; then
+  echo "ADR 0002 must distinguish EventsClient from ADR 0004 composites (T-375)"
+  exit 1
+fi
+
 if ! rg -q 'DEPENDENCY_CLIENT_TESTS' "$ADR0002"; then
   echo "ADR 0002 must link DEPENDENCY_CLIENT_TESTS.md (T-211)"
   exit 1

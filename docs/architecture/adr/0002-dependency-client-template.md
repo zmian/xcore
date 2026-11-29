@@ -84,6 +84,8 @@ When `live` needs UIKit/MapKit `NSObject` delegates, split a `Sendable` engine f
 
 When many senders and subscribers share an event enum, use `EventsClient<Event>` (`send` + `receive` publisher) instead of a closure struct. The package registers **one** production key: `AppPhaseClient` = `EventsClient<AppPhase>` (`appPhase`). SSOT: [EVENTS_CLIENT.md](../EVENTS_CLIENT.md). Generic behavior: `EventsClientTests`; production key: `AppPhaseClientTests`.
 
+`EventsClient` is **not** an ADR 0004 composite provider list — contrast [COMPOSITE_REGISTRATION.md](../COMPOSITE_REGISTRATION.md) § Event bus (not a composite) and [DEPENDENCY_REGISTRY.md](../DEPENDENCY_REGISTRY.md) § Composite registration (**T-366**; mesh **T-349–T-354**).
+
 ### Protocol client (exceptional)
 
 Protocol-based dependency clients are not used in Xcore production keys (`AddressSearchClient` converged to struct — T-107).
