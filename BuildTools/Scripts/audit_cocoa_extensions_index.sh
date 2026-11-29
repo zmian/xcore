@@ -37,4 +37,20 @@ if ! rg -q 'LAYER_IMPORTS' "$INDEX"; then
   exit 1
 fi
 
+for ext_doc in COCOA_EXTENSIONS_SSOT_MESH UIFONT_EXTENSIONS COCOA_UIKIT_EXTENSIONS_ROUTING; do
+  if ! rg -q "$ext_doc" "$INDEX"; then
+    echo "COCOA_EXTENSIONS_INDEX.md must link ${ext_doc}.md (T-328)"
+    exit 1
+  fi
+done
+
+ROUTING="$ROOT/docs/architecture/COCOA_UIKIT_EXTENSIONS_ROUTING.md"
+while IFS= read -r swift_file; do
+  base="$(basename "$swift_file" .swift)"
+  if ! rg -qF "\`${base}\`" "$ROUTING"; then
+    echo "COCOA_UIKIT_EXTENSIONS_ROUTING.md must list \`${base}\` (T-328)"
+    exit 1
+  fi
+done < <(find "$EXTENSIONS" -maxdepth 1 -name '*.swift' | sort)
+
 echo "Cocoa extensions index audit passed ($live_domains folders, $live_root root files)."

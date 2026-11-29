@@ -1,6 +1,6 @@
 # SwiftUI extensions SSOT mesh
 
-Router: [GOVERNANCE_SSOT_MESHES.md](./GOVERNANCE_SSOT_MESHES.md). Maps `SwiftUI/Extensions/` folders and root `View+` catalog (T-327).
+Router: [EXTENSION_SSOT_MESHES.md](./EXTENSION_SSOT_MESHES.md). Maps `SwiftUI/Extensions/` folders and root `View+` catalog (T-327).
 
 | Area | SSOT | Notes |
 | --- | --- | --- |

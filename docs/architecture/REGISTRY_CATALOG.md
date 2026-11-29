@@ -41,6 +41,11 @@ Single entry point for architecture artifacts on [PR #153](https://github.com/zm
 | [SWIFTUI_EXTENSIONS_SSOT_MESH.md](./SWIFTUI_EXTENSIONS_SSOT_MESH.md) | Gesture/Size + View+ routing (T-327) |
 | [SWIFTUI_COMPONENT_ROOT_PRIMITIVES.md](./SWIFTUI_COMPONENT_ROOT_PRIMITIVES.md) | SwiftUI/Components root views (T-326) |
 | [SWIFTUI_VIEW_EXTENSIONS_ROUTING.md](./SWIFTUI_VIEW_EXTENSIONS_ROUTING.md) | 35 root extension files (T-327) |
+| [EXTENSION_SSOT_MESHES.md](./EXTENSION_SSOT_MESHES.md) | Extension mesh hub (T-328–T-329) |
+| [SWIFT_EXTENSIONS_SSOT_MESH.md](./SWIFT_EXTENSIONS_SSOT_MESH.md) | Swift/Extensions (T-329) |
+| [COCOA_EXTENSIONS_SSOT_MESH.md](./COCOA_EXTENSIONS_SSOT_MESH.md) | Cocoa/Extensions (T-328) |
+| [SWIFT_ROOT_EXTENSIONS_ROUTING.md](./SWIFT_ROOT_EXTENSIONS_ROUTING.md) | 24 Swift root extensions (T-329) |
+| [COCOA_UIKIT_EXTENSIONS_ROUTING.md](./COCOA_UIKIT_EXTENSIONS_ROUTING.md) | 23 Cocoa root extensions (T-328) |
 | [FOUNDATION_INDEXES.md](./FOUNDATION_INDEXES.md) | Hub: Helpers / Protocols / PropertyWrappers |
 | [HELPERS_INDEX.md](./HELPERS_INDEX.md) | 9 `Swift/Helpers` files |
 | [SWIFT_PROTOCOLS_INDEX.md](./SWIFT_PROTOCOLS_INDEX.md) | 4 `Swift/Protocols` files |

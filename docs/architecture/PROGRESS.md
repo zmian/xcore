@@ -1193,6 +1193,11 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Code:** `LiveAddressSearchClient: Sendable`; budget **19→18**.
 - **Revert (T-255):** `FormatterCodingFormatStyle` `LockIsolated` — E-010 (`f9df3b6d`).
 
+### Round 279 — Swift + Cocoa extension SSOT parity (T-328–T-329)
+
+- **Docs:** `EXTENSION_SSOT_MESHES` hub; Cocoa `UIFONT` + UIKit routing (23); Swift Numbers/String/URL + root routing (24).
+- **Verify:** `make audit-architecture`.
+
 ### Round 278 — SwiftUI root primitives + extensions SSOT (T-326–T-327)
 
 - **Docs:** `SWIFTUI_COMPONENT_ROOT_PRIMITIVES` (12 files); `SWIFTUI_EXTENSIONS_SSOT_MESH`, `GESTURE_EXTENSIONS`, `SIZE_EXTENSIONS`, `SWIFTUI_VIEW_EXTENSIONS_ROUTING`.

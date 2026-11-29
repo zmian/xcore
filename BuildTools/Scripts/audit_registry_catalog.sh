@@ -325,6 +325,11 @@ if ! rg -q 'FORMATTER_CODING_FORMAT_STYLE' "$EXTENSION_HUB"; then
   exit 1
 fi
 
+if ! rg -q 'EXTENSION_SSOT_MESHES' "$EXTENSION_HUB"; then
+  echo "EXTENSION_INDEXES.md must link EXTENSION_SSOT_MESHES.md (T-328)"
+  exit 1
+fi
+
 if ! rg -q 'EXTENSION_INDEXES' "$ARCH_MAP"; then
   echo "ARCHITECTURE_MAP.md must reference EXTENSION_INDEXES.md (T-229)"
   exit 1

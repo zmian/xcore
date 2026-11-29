@@ -42,4 +42,26 @@ if ! rg -q 'FORMATTER_CODING_FORMAT_STYLE' "$INDEX"; then
   exit 1
 fi
 
+for ext_doc in SWIFT_EXTENSIONS_SSOT_MESH NUMBERS_EXTENSIONS STRING_EXTENSIONS URL_EXTENSIONS SWIFT_ROOT_EXTENSIONS_ROUTING; do
+  if ! rg -q "$ext_doc" "$INDEX"; then
+    echo "EXTENSIONS_INDEX.md must link ${ext_doc}.md (T-329)"
+    exit 1
+  fi
+done
+
+ROUTING="$ROOT/docs/architecture/SWIFT_ROOT_EXTENSIONS_ROUTING.md"
+while IFS= read -r swift_file; do
+  base="$(basename "$swift_file" .swift)"
+  if ! rg -qF "\`${base}\`" "$ROUTING"; then
+    echo "SWIFT_ROOT_EXTENSIONS_ROUTING.md must list \`${base}\` (T-329)"
+    exit 1
+  fi
+done < <(find "$EXTENSIONS" -maxdepth 1 -name '*.swift' | sort)
+
+MESH="$ROOT/docs/architecture/SWIFT_EXTENSIONS_SSOT_MESH.md"
+if ! rg -q 'FORMATTER_CODING_FORMAT_STYLE' "$MESH" || ! rg -q 'SWIFT_ROOT_EXTENSIONS_ROUTING' "$MESH"; then
+  echo "SWIFT_EXTENSIONS_SSOT_MESH.md must link Codable and root routing (T-329)"
+  exit 1
+fi
+
 echo "Extensions index audit passed ($live_domains domains, $live_root root files)."
