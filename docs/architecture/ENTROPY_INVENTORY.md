@@ -33,6 +33,7 @@ Resolved (Round 222 / **T-246**): removed public `inout`-key associated-object o
 | Storage | `Pond` vs future Shared | [POND_STORAGE.md](./POND_STORAGE.md) | See tracked debt below |
 | Session count in Pond | `SessionCounterPondStorage` (`sessionCount` key) | [SESSION_COUNTER_POND_STORAGE.md](./SESSION_COUNTER_POND_STORAGE.md) | `audit_module_placement.sh` |
 | Push notification variant files | `+Noop` / `+Unimplemented` split (only `PushNotificationsClient`) | [VARIANT_SPLIT_CLIENTS.md](./VARIANT_SPLIT_CLIENTS.md) | `audit_dependency_layout.sh` (T-185) |
+| Subfolder `+Live` wiring (6 keys) | Sync holder vs async capture vs stateless | [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md) + per-key `*_CLIENT.md` / [STATELESS_LIVE_DEPENDENCY_CLIENTS.md](./STATELESS_LIVE_DEPENDENCY_CLIENTS.md) | `audit_dependency_client_shapes.sh`, `audit_unchecked_sendable_ci_holds.sh` (T-282) |
 | Date relative formatting on CI | `formatted_relative_until_era` / `until_month` | `@Test(.disabled(if: TestEnvironment.isCI))` | `TEST_CI_POLICY.md`, `audit_ci_test_policy.sh` (T-190–T-191) |
 
 ## Tracked product debt (no `#warning`)
@@ -58,7 +59,8 @@ Resolved (Round 222 / **T-246**): removed public `inout`-key associated-object o
 | New source file placement | [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md) + `audit_*_index.sh` |
 | Dependency keys | `audit_dependency_keys.sh` |
 | Dependency folder layout (+Live / root / host-wired) | `audit_dependency_layout.sh` (`DEPENDENCY_LAYOUT.md`) |
-| Dependency client shapes | `audit_dependency_client_shapes.sh` (P-001, host-wired count T-178) |
+| Dependency client shapes | `audit_dependency_client_shapes.sh` (P-001, host-wired count T-178, live engine guards T-276–T-281) |
+| Live client SSOT mesh | `GOVERNANCE_SUMMARY.md` + `audit_registry_catalog.sh` (T-282) |
 | Dependency client tests | `audit_dependency_client_tests.sh` (`DEPENDENCY_CLIENT_TESTS.md`, T-198+) |
 | Supplemental dependency tests | `audit_dependency_supplemental_tests.sh` (`DEPENDENCY_SUPPLEMENTAL_TESTS.md`, T-216) |
 | Module placement / unimplemented copy | `audit_module_placement.sh` |

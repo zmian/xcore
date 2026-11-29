@@ -298,3 +298,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-280 | `AUDIO_PLAYER_CLIENT.md` + live shape audits |
 | T-281 | `SESSION_COUNTER_CLIENT.md` + Sendable struct audit |
 | T-282 | `STATELESS_LIVE_DEPENDENCY_CLIENTS` + governance summary mesh |
+| T-283 | `ENTROPY_INVENTORY` live wiring row + audits |

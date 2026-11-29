@@ -372,6 +372,11 @@ if ! rg -q 'LAYOUT_INDEXES' "$ENTROPY"; then
   exit 1
 fi
 
+if ! rg -q 'DEPENDENCY_LIVE_WIRING' "$ENTROPY"; then
+  echo "ENTROPY_INVENTORY.md must reference +Live wiring mesh (T-283)"
+  exit 1
+fi
+
 for hub in COMPONENT_INDEXES EXTENSION_INDEXES FOUNDATION_INDEXES; do
   hub_file="$ROOT/docs/architecture/${hub}.md"
   if ! rg -q 'LAYOUT_INDEXES' "$hub_file"; then

@@ -104,6 +104,11 @@ if ! rg -q 'SESSION_COUNTER_CLIENT' "$REGISTRY"; then
   exit 1
 fi
 
+if ! rg -q 'STATELESS_LIVE_DEPENDENCY_CLIENTS' "$REGISTRY"; then
+  echo "DEPENDENCY_REGISTRY.md must link STATELESS_LIVE_DEPENDENCY_CLIENTS (T-282)"
+  exit 1
+fi
+
 if ! rg -q 'ADDRESS_SEARCH_CLIENT' "$REGISTRY"; then
   echo "DEPENDENCY_REGISTRY.md must link ADDRESS_SEARCH_CLIENT in layout sub-SSOT (T-223)"
   exit 1
