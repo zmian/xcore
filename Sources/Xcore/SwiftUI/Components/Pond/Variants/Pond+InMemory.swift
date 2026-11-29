@@ -14,7 +14,7 @@ public struct InMemoryPond: Pond, Sendable {
 
     public func get<T: Codable>(_ type: T.Type, _ key: Key) throws -> T? {
         let entry = storage[key.id]
-        if type is Data.Type || type is Optional<Data>.Type {
+        if PondCodableStorage.storesDataDirectly(type) {
             return entry as? T
         }
         return try PondCodableStorage.readValue(

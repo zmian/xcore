@@ -16,6 +16,10 @@ enum PondCodableWrite {
 }
 
 enum PondCodableStorage {
+    static func storesDataDirectly<T>(_ type: T.Type) -> Bool {
+        type is Data.Type || type is Optional<Data>.Type
+    }
+
     static func writePayload<T: Codable>(key: Pond.Key, value: T?) throws -> PondCodableWrite {
         if value == nil {
             return .remove
@@ -37,18 +41,16 @@ enum PondCodableStorage {
     storedData: Data?,
     storedString: String?
   ) throws -> T? {
-    switch type {
-      case is Data.Type, is Optional<Data>.Type:
+    if storesDataDirectly(type) {
         return storedData as? T
-      default:
-        if let stringValue = storedString {
-          return StringConverter(stringValue)?.get(type)
-        }
-        if let storedData {
-          return try JSONDecoder().decode(T.self, from: storedData)
-        }
-        return nil
     }
+    if let stringValue = storedString {
+        return StringConverter(stringValue)?.get(type)
+    }
+    if let storedData {
+        return try JSONDecoder().decode(T.self, from: storedData)
+    }
+    return nil
   }
 }
 

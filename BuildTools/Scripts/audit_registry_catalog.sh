@@ -799,6 +799,11 @@ if ! rg -q '0010-platform-live-delegates' "$AGENTS"; then
   exit 1
 fi
 
+if ! rg -q '0011-pond-codable-storage' "$AGENTS"; then
+  echo "AGENTS.md must reference ADR 0011 Pond Codable SSOT (T-338)"
+  exit 1
+fi
+
 if ! rg -q 'COMPONENT_DOMAIN_SSOT_MESH' "$AGENTS"; then
   echo "AGENTS.md must reference COMPONENT_DOMAIN_SSOT_MESH.md (T-313)"
   exit 1

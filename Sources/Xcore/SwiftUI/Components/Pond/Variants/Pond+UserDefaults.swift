@@ -15,7 +15,7 @@ public struct UserDefaultsPond: Pond, @unchecked Sendable {
     }
 
     public func get<T: Codable>(_ type: T.Type, _ key: Key) throws -> T? {
-        if type is Data.Type || type is Optional<Data>.Type {
+        if PondCodableStorage.storesDataDirectly(type) {
             return userDefaults.object(forKey: key.id) as? T
         }
         return try PondCodableStorage.readValue(

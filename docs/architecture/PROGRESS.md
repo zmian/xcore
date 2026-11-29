@@ -1193,6 +1193,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Code:** `LiveAddressSearchClient: Sendable`; budget **19→18**.
 - **Revert (T-255):** `FormatterCodingFormatStyle` `LockIsolated` — E-010 (`f9df3b6d`).
 
+### Round 288 — Pond `storesDataDirectly` + AGENTS ADR 0011 (T-338)
+
+- **Code:** `PondCodableStorage.storesDataDirectly` dedupes `Data` type checks.
+- **Docs:** `AGENTS.md` ADR 0011 line.
+- **Verify:** `make audit-architecture`.
+
 ### Round 287 — macOS CI proof for Pond refactor (T-337)
 
 - **CI:** green on **`ec630e25`** ([run 46233853365](https://github.com/zmian/xcore/actions/runs/46233853365)) — build, test, lint, `audit-architecture`.
