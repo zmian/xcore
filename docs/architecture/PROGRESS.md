@@ -1199,6 +1199,11 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 400 — Concurrency inventory Sendable routing (T-453)
+
+- **Docs:** `CONCURRENCY_INVENTORY` + `REGISTRY_CATALOG` cite **T-446**.
+- **Enforce:** `audit_registry_catalog.sh`.
+
 ### Round 399 — P-003 Sendable coupling + CI proof (T-451 / T-452)
 
 - **CI:** [run 46295535351](https://github.com/zmian/xcore/actions/runs/46295535351) green on **`12fc7826`** (**T-450**).

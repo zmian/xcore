@@ -116,7 +116,7 @@ Single entry point for architecture artifacts on [PR #153](https://github.com/zm
 
 | Doc | Use |
 | --- | --- |
-| [PRODUCT_GATES.md](./PRODUCT_GATES.md) | Pending P-002 / P-003 index |
+| [PRODUCT_GATES.md](./PRODUCT_GATES.md) | Pending P-002 / P-003; Sendable budget **T-439** routing (**T-446**) |
 | [ADDRESS_SEARCH_CLIENT.md](./ADDRESS_SEARCH_CLIENT.md) | Resolved P-001 |
 | [APP_PHASE_CLIENT.md](./APP_PHASE_CLIENT.md) | P-003 |
 | [DATE_LEGACY_FORMAT.md](./DATE_LEGACY_FORMAT.md) | P-002 |

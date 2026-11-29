@@ -770,6 +770,16 @@ if ! rg -q 'T-446' "$ENTROPY"; then
   exit 1
 fi
 
+if ! rg -q 'T-446' "$CATALOG" || ! rg -q 'T-439' "$CATALOG"; then
+  echo "REGISTRY_CATALOG.md product gates row must cite Sendable T-446 (T-453)"
+  exit 1
+fi
+
+if ! rg -q 'T-446' "$CONCURRENCY"; then
+  echo "CONCURRENCY_INVENTORY.md must cite PRODUCT_GATES Sendable routing T-446 (T-453)"
+  exit 1
+fi
+
 if ! rg -q 'LAYOUT_INDEXES' "$ARCH_MAP"; then
   echo "ARCHITECTURE_MAP.md must reference LAYOUT_INDEXES.md (T-232)"
   exit 1
