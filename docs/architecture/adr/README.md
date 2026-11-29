@@ -3,9 +3,9 @@
 | ADR | Title |
 | --- | --- |
 | [0001](./0001-dependency-client-registration.md) | Dependency client registration + registry |
-| [0002](./0002-dependency-client-template.md) | Struct dependency client template |
+| [0002](./0002-dependency-client-template.md) | Struct clients + `EventsClient` event hub (not ADR 0004 lists) |
 | [0003](./0003-module-boundaries.md) | Module placement and unimplemented copy |
-| [0004](./0004-composite-registration.md) | Composite provider/fetcher registration |
+| [0004](./0004-composite-registration.md) | Composite provider/fetcher dedupe (not `EventsClient`) |
 | [0005](./0005-metadata-and-theme-globals.md) | Metadata, theme, layout SSOT |
 | [0006](./0006-concurrency-and-associated-keys.md) | Zero `nonisolated(unsafe)`; LockIsolated; UInt8 associated keys |
 | [0007](./0007-unchecked-sendable-inventory.md) | `@unchecked Sendable` inventory + preference order |
@@ -15,3 +15,5 @@
 | [0011](./0011-pond-codable-storage.md) | Pond Codable SSOT (`applyWrite` / `readValue` / trap wrapper / variant contract) (T-334–T-346) |
 
 Add a new ADR when introducing cross-cutting rules agents must not rediscover.
+
+**ADR 0002 vs 0004:** lifecycle pub/sub → [0002](./0002-dependency-client-template.md) + [EVENTS_CLIENT.md](../EVENTS_CLIENT.md). Provider/fetcher id lists → [0004](./0004-composite-registration.md) + [COMPOSITE_REGISTRATION.md](../COMPOSITE_REGISTRATION.md). Agent mesh **T-366–T-391** — [REGISTRY_CATALOG.md](../REGISTRY_CATALOG.md).

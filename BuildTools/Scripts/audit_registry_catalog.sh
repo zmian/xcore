@@ -84,6 +84,11 @@ if ! rg -q '0011-pond-codable-storage' "$ADR_INDEX"; then
   exit 1
 fi
 
+if ! rg -q 'T-366–T-391' "$ADR_INDEX" || ! rg -q '0002 vs 0004' "$ADR_INDEX"; then
+  echo "adr/README.md must document ADR 0002 vs 0004 routing (T-395)"
+  exit 1
+fi
+
 if ! rg -q 'audit_unchecked_sendable_ci_holds' "$ADR_0010"; then
   echo "ADR 0010 must reference audit_unchecked_sendable_ci_holds.sh"
   exit 1

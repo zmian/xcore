@@ -14,6 +14,8 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 
 **CI discipline:** Batch macOS latest-green proof commits with substantive work; avoid chaining doc-only proof pushes (see T-356–T-359) that cancel in-flight macOS runs.
 
+**Events vs composites mesh (T-366–T-391):** closed in docs/audits — pivot to code (`UNCHECKED_SENDABLE_ROADMAP.md`) or product gates (P-002/P-003) unless a new ADR rule is required.
+
 ## Pending confirmation
 
 | ID | Task | Question |
@@ -411,3 +413,5 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-391 | `ENTROPY_INVENTORY` enforcement ADR 0002 vs 0004 rows |
 | T-392 | macOS CI proof `a71800d2` (T-390–T-391); batched latest-green |
 | T-393 | `REGISTRY_CATALOG` events vs composites agent rule (**T-366–T-391**) |
+| T-394 | macOS CI proof `3a99bbd3` (T-392–T-393); batched latest-green |
+| T-395 | `adr/README` ADR 0002 vs 0004 index routing |
