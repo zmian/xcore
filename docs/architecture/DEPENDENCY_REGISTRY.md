@@ -41,6 +41,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md) § Dependency layout sub-SSOT.
 | `+Noop` / `+Unimplemented` file split | [VARIANT_SPLIT_CLIENTS.md](./VARIANT_SPLIT_CLIENTS.md) |
 | Legacy `*Client` folder suffix (2) | [LEGACY_DEPENDENCY_FOLDER_SUFFIX.md](./LEGACY_DEPENDENCY_FOLDER_SUFFIX.md) |
 | Supplemental tests (non-registry) | [DEPENDENCY_SUPPLEMENTAL_TESTS.md](./DEPENDENCY_SUPPLEMENTAL_TESTS.md) |
+| `+Live` sync vs async wiring | [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md) |
 | Pond-backed live storage (`sessionCounter`) | [SESSION_COUNTER_POND_STORAGE.md](./SESSION_COUNTER_POND_STORAGE.md) |
 | `pond` dependency (SwiftUI placement) | [POND_STORAGE.md](./POND_STORAGE.md) |
 
@@ -52,7 +53,8 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md) § Dependency layout sub-SSOT.
 
 ## Live wiring
 
-Folder vs root placement and where `live` is defined: [DEPENDENCY_LAYOUT.md](./DEPENDENCY_LAYOUT.md) (`audit_dependency_layout.sh`).
+Folder vs root placement and where `live` is defined: [DEPENDENCY_LAYOUT.md](./DEPENDENCY_LAYOUT.md) (`audit_dependency_layout.sh`).  
+Implementation patterns (sync `LockIsolated` holder vs async direct capture): [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md).
 
 | Key | Package `liveValue` | Layout category |
 | --- | --- | --- |

@@ -1,0 +1,48 @@
+# Package `*.live` wiring patterns
+
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for how subfolder `*+Live.swift` files wire `static var live` in macOS CI (strict concurrency). Evidence table: [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md).
+
+## Sync closures — `LockIsolated` holder (E-007)
+
+Use when every closure passed to the client `init` is **synchronous** and only calls sync APIs on the live engine.
+
+```swift
+let state = LockIsolated(LiveEngine())
+
+return .init {
+    state.withValue { $0.doSyncWork($0) }
+}
+```
+
+**Proven:** `SessionCounterClient.live`, `AudioPlayerClient.live` (engine stays `@unchecked` when holding non-Sendable AVFoundation state; see E-011).
+
+## Async closures — direct engine capture (E-012)
+
+Use when any `live` closure is `async` or returns a typed `AsyncSequence` factory. `LockIsolated.withValue` is **synchronous**; async work inside it fails to compile on CI.
+
+```swift
+let client = LiveEngine()
+
+return .init(
+    query: { try await client.query($0) },
+    events: client.stream.eraseToAsyncSequence
+)
+```
+
+**Proven:** `PushNotificationsClient.live`, `AddressSearchClient.live` (engine may be `Sendable` or `@unchecked`; capture is method/closure reference, not `var` struct mutation — contrast E-007 session counter).
+
+## Do not
+
+- Wrap `NSCache`, `Formatter`, or `AVAudioPlayer` in `LockIsolated` only to drop `@unchecked` (E-009–E-011).
+- Capture a **mutable** live struct in `@Sendable` closures without a holder (E-007, SessionCounter).
+
+## Registry cross-links
+
+| Key | Pattern |
+| --- | --- |
+| `sessionCounter`, `audioPlayer` | Sync holder |
+| `pushNotifications`, `addressSearch` | Async direct capture |
+| `hapticFeedback` | See `HapticFeedback+Live.swift` (sync) |
+| `requestReview` | Stateless `@MainActor` `Task` (no engine) |
+
+Update this table when changing any `+Live.swift` wiring. Registry layout categories: [DEPENDENCY_REGISTRY.md](./DEPENDENCY_REGISTRY.md#live-wiring).

@@ -1193,6 +1193,10 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Code:** `LiveAddressSearchClient: Sendable`; budget **19→18**.
 - **Revert (T-255):** `FormatterCodingFormatStyle` `LockIsolated` — E-010 (`f9df3b6d`).
 
+### Round 232 — Dependency live wiring SSOT (T-265)
+
+- **Docs:** [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md) (E-007 vs E-012); registry catalog guard.
+
 ### Round 231 — Push live holder attempt (T-262–T-264)
 
 - **Revert:** `PushNotificationsClient.live` `LockIsolated` holder — macOS `076f218e` (E-012); async `+Live` keeps direct client capture.
