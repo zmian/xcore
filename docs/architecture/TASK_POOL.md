@@ -447,3 +447,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-425 | `SENDABLE_PRIMITIVES` site inventory audit (**43** audits) |
 | T-426 | Registry catalog T-425 cross-links |
 | T-427 | macOS CI proof `8daac5b0` (T-425–T-426); batched latest-green (**43** audits) |
+| T-428 | `GOVERNANCE_SSOT_MESHES` Sendable site budgets (**T-422** / **T-425**) |

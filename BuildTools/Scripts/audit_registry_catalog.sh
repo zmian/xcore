@@ -334,6 +334,11 @@ if ! rg -q 'T-400–T-415' "$MESH_HUB"; then
   exit 1
 fi
 
+if ! rg -q 'T-422' "$MESH_HUB" || ! rg -q 'T-425' "$MESH_HUB"; then
+  echo "GOVERNANCE_SSOT_MESHES.md must cite Sendable site budgets T-422 and T-425 (T-428)"
+  exit 1
+fi
+
 if ! rg -q 'COMPOSITE_REGISTRATION' "$AGENTS"; then
   echo "AGENTS.md must reference COMPOSITE_REGISTRATION.md (T-354)"
   exit 1

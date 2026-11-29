@@ -1199,6 +1199,11 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 378 — SSOT mesh Sendable site budgets (T-428)
+
+- **Docs:** `GOVERNANCE_SSOT_MESHES` cites **T-422** / **T-425** site audits.
+- **Enforce:** `audit_registry_catalog.sh`.
+
 ### Round 377 — macOS CI proof T-425–T-426 (T-427)
 
 - **CI:** [run 46281105163](https://github.com/zmian/xcore/actions/runs/46281105163) green on **`8daac5b0`** — **T-425–T-426**.
