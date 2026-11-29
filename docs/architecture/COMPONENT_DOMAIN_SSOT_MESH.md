@@ -8,17 +8,17 @@ Router: [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md). Maps **domain folders** 
 | --- | --- | --- |
 | `Analytics` | [ANALYTICS_COMPONENT.md](./ANALYTICS_COMPONENT.md) | Composite hub |
 | `AppError` | [APP_ERROR_COMPONENT.md](./APP_ERROR_COMPONENT.md) | Error hub (T-317) |
-| `Assets` | Index only | Catalog IDs |
+| `Assets` | [ASSETS_COMPONENT.md](./ASSETS_COMPONENT.md) | Symbol tables (T-318) |
 | `Cache` | [CACHE_COMPONENT.md](./CACHE_COMPONENT.md) | E-009 / delegate |
 | `Combine` | [COMBINE_COMPONENT.md](./COMBINE_COMPONENT.md) | E-006 |
-| `Concurrency` | Index only | Async utilities |
-| `Configuration` | Index only | `Appliable` |
+| `Concurrency` | [CONCURRENCY_COMPONENT.md](./CONCURRENCY_COMPONENT.md) | Async streams (T-318) |
+| `Configuration` | [CONFIGURATION_COMPONENT.md](./CONFIGURATION_COMPONENT.md) | `Appliable` (T-318) |
 | `DataStatus` | [DATA_STATUS_COMPONENT.md](./DATA_STATUS_COMPONENT.md) | Cross-layer Swift + SwiftUI (T-314) |
 | `DatesTimers` | [DATE_LEGACY_FORMAT.md](./DATE_LEGACY_FORMAT.md) (P-002) | Product gate |
-| `Encoding` | Index only | Hex/crypto helpers |
+| `Encoding` | [ENCODING_COMPONENT.md](./ENCODING_COMPONENT.md) | Hex/crypto (T-318) |
 | `FeatureFlag` | [FEATURE_FLAG_COMPONENT.md](./FEATURE_FLAG_COMPONENT.md) | Composite |
 | `Money` | [MONEY_COMPONENT.md](./MONEY_COMPONENT.md) | Appearance + [FORMATTING_DEFAULTS.md](./FORMATTING_DEFAULTS.md) (T-316) |
-| `Transformer` | Index only | Value transforms |
+| `Transformer` | [TRANSFORMER_COMPONENT.md](./TRANSFORMER_COMPONENT.md) | Sync/async transforms (T-318) |
 | `Validation` | [VALIDATION_COMPONENT.md](./VALIDATION_COMPONENT.md) | E-005 |
 
 Root primitives: [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md).

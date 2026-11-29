@@ -46,9 +46,9 @@ if ! rg -q 'DATA_STATUS_COMPONENT' "$INDEX"; then
   exit 1
 fi
 
-for domain_doc in MONEY_COMPONENT APP_ERROR_COMPONENT; do
+for domain_doc in MONEY_COMPONENT APP_ERROR_COMPONENT ASSETS_COMPONENT CONCURRENCY_COMPONENT CONFIGURATION_COMPONENT ENCODING_COMPONENT TRANSFORMER_COMPONENT; do
   if ! rg -q "$domain_doc" "$INDEX"; then
-    echo "COMPONENT_INDEX.md must link ${domain_doc}.md (T-316–T-317)"
+    echo "COMPONENT_INDEX.md must link ${domain_doc}.md"
     exit 1
   fi
 done

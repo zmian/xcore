@@ -47,6 +47,11 @@ Single entry point for architecture artifacts on [PR #153](https://github.com/zm
 | [DATA_STATUS_COMPONENT.md](./DATA_STATUS_COMPONENT.md) | Swift model + SwiftUI view (T-314) |
 | [MONEY_COMPONENT.md](./MONEY_COMPONENT.md) | Money appearance + formatting (T-316) |
 | [APP_ERROR_COMPONENT.md](./APP_ERROR_COMPONENT.md) | App error hub (T-317) |
+| [ASSETS_COMPONENT.md](./ASSETS_COMPONENT.md) | System asset identifiers (T-318) |
+| [CONCURRENCY_COMPONENT.md](./CONCURRENCY_COMPONENT.md) | Async stream helpers (T-318) |
+| [CONFIGURATION_COMPONENT.md](./CONFIGURATION_COMPONENT.md) | `Appliable` pattern (T-318) |
+| [ENCODING_COMPONENT.md](./ENCODING_COMPONENT.md) | Hex / Base64 / crypto (T-318) |
+| [TRANSFORMER_COMPONENT.md](./TRANSFORMER_COMPONENT.md) | Sync + async transformers (T-318) |
 | [COMPONENT_INDEX.md](./COMPONENT_INDEX.md) | 14 `Swift/Components` domains |
 | [CACHE_COMPONENT.md](./CACHE_COMPONENT.md) | `Cache` + `CacheNSCacheDelegate`; E-009 (T-297) |
 | [VALIDATION_COMPONENT.md](./VALIDATION_COMPONENT.md) | `RegexValidationPattern`; E-005 (T-298) |
