@@ -423,3 +423,5 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-401 | macOS CI proof pending head (T-399–T-400); batched latest-green |
 | T-402 | `VALIDATION_COMPONENT` regex call-site spike + audit (**37** audits) |
 | T-403 | macOS CI proof pending head (T-401–T-402); batched latest-green |
+| T-404 | `FORMATTER_CODING_FORMAT_STYLE` call-site spike + audit (**38** audits) |
+| T-405 | macOS CI proof pending head (T-403–T-404); batched latest-green |

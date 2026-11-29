@@ -38,6 +38,7 @@ Agent start: [GOVERNANCE_SUMMARY.md](./GOVERNANCE_SUMMARY.md) · [REGISTRY_CATAL
 | `BuildTools/Scripts/audit_date_legacy_format.sh` | `DATE_LEGACY_FORMAT.md` — single `.legacy` call site until P-002. |
 | `BuildTools/Scripts/audit_cache_call_sites.sh` | `CACHE_COMPONENT.md` — budgeted `Cache<…>` production sites (E-009 spike **T-400**). |
 | `BuildTools/Scripts/audit_validation_regex_call_sites.sh` | `VALIDATION_COMPONENT.md` — `regex` overload call sites (E-005 spike **T-402**). |
+| `BuildTools/Scripts/audit_formatter_coding_call_sites.sh` | `FORMATTER_CODING_FORMAT_STYLE.md` — `.formatter` coding sites (E-010 spike **T-404**). |
 | `BuildTools/Scripts/audit_coding_defaults.sh` | `CodingFormatStyleDefaults` SSOT; `JSONEncoder()` / `JSONDecoder()` instantiation allowlist (T-348). |
 | `BuildTools/Scripts/audit_composite_registration.sh` | FeatureFlag / ImageFetcher / Analytics composites dedupe by `id` (ADR 0004 only; not `EventsClient` — [COMPOSITE_REGISTRATION.md](./COMPOSITE_REGISTRATION.md) § Event bus, **T-385**; ImageTransform exempt). |
 | `BuildTools/Scripts/audit_registry_catalog.sh` | Pond variants: InMemory `applyWrite`; UserDefaults/Keychain `applyWriteTrappingSaveErrors`; `readValue` only on `get`; no JSON in variants — T-334–T-346. |

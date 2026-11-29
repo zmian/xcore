@@ -45,7 +45,7 @@ Resolved (Round 283 / **T-333**): removed duplicate DEBUG `fatalError` save path
 | Regex in validation rules | `RegexValidationPattern` holder | [VALIDATION_COMPONENT.md](./VALIDATION_COMPONENT.md) | `audit_validation_regex_call_sites.sh` (E-005 **T-402**), `audit_unchecked_sendable_ci_holds.sh` |
 | One-shot Combine subscriptions | `DoneSubscriberCancellables` | [COMBINE_COMPONENT.md](./COMBINE_COMPONENT.md) | `audit_unchecked_sendable_ci_holds.sh` (E-006) |
 | Popup style transitions | `TransitionStorage` | [POPUP_COMPONENT.md](./POPUP_COMPONENT.md) | `audit_unchecked_sendable_ci_holds.sh` (E-001, T-300) |
-| Formatter coding bridge | `FormatterCodingFormatStyle` | [FORMATTER_CODING_FORMAT_STYLE.md](./FORMATTER_CODING_FORMAT_STYLE.md) | `audit_unchecked_sendable_ci_holds.sh` (E-010) |
+| Formatter coding bridge | `FormatterCodingFormatStyle` | [FORMATTER_CODING_FORMAT_STYLE.md](./FORMATTER_CODING_FORMAT_STYLE.md) | `audit_formatter_coding_call_sites.sh` (E-010 **T-404**), `audit_unchecked_sendable_ci_holds.sh` |
 | Pond `UserDefaults` variant | `UserDefaultsPond` | [POND_STORAGE.md](./POND_STORAGE.md) § concurrency | `audit_unchecked_sendable_ci_holds.sh` (E-002) |
 | Sendable wrapper primitives | `ReferenceBox`, `Weak`, `ValuePublisher`, `AssociatedObjectKey` | [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md) | E-003–E-004 in `ci_holds` |
 | Push notification variant files | `+Noop` / `+Unimplemented` split (only `PushNotificationsClient`) | [VARIANT_SPLIT_CLIENTS.md](./VARIANT_SPLIT_CLIENTS.md) | `audit_dependency_layout.sh` (T-185) |

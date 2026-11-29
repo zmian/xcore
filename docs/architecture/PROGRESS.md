@@ -1199,6 +1199,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 353 — Formatter coding E-010 call-site spike (T-404)
+
+- **Docs:** `FORMATTER_CODING_FORMAT_STYLE` inventory (**0** production, **2** test `.formatter` sites).
+- **Enforce:** `audit_formatter_coding_call_sites.sh` (**38** audits).
+- **Verify:** `make audit-architecture`.
+
 ### Round 352 — macOS CI proof T-399–T-400 (T-401)
 
 - **CI:** green **`df816341`** ([run 46266069872](https://github.com/zmian/xcore/actions/runs/46266069872)).

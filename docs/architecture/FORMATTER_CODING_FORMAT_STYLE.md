@@ -18,6 +18,23 @@ The style **owns a `Formatter`**, which Foundation does not model as `Sendable`.
 
 Numeric JSON defaults remain in [CODING_DEFAULTS.md](./CODING_DEFAULTS.md); this doc covers only the Formatter bridge.
 
+## Call-site inventory (T-404 / E-010 spike)
+
+`audit_formatter_coding_call_sites.sh` budgets **0** production `format: .formatter(…)` uses and **2** test sites in `CodingFormatStyleTests.swift`.
+
+| Scope | Sites | Notes |
+| --- | --- | --- |
+| `Sources/Xcore` | **0** | Public API surface only; no in-package production wiring |
+| `CodingFormatStyleTests.swift` | **2** | `DateFormatter` round-trip (tests) |
+
+### Reduction options (do not retry E-010 `LockIsolated<Formatter>`)
+
+1. **Sendable formatter protocol** — new coding bridge over `Sendable` formatters only; migrate tests; remove or narrow `FormatterCodingFormatStyle`.
+2. **String-only coding path** — callers pass pattern/locale SSOT instead of `Formatter` instances (see [CODING_DEFAULTS.md](./CODING_DEFAULTS.md)).
+3. **Keep `@unchecked` + document** — budget unchanged until a breaking API change is approved and macOS CI proves removal/replace.
+
+Agent order: prefer `CodingFormatStyle` numeric/string SSOT defaults for new code; use `.formatter` only in tests until a redesign lands.
+
 ## Related
 
 - [EXTENSIONS_INDEX.md](./EXTENSIONS_INDEX.md) — `Codable/` domain
