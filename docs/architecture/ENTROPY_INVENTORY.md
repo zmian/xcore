@@ -28,7 +28,7 @@ Resolved (Round 13): removed stale Device macOS `#warning`s; `osName` / `family`
 | Address search client | Struct + live engine; nested `Client/` folder | Struct `AddressSearchClient` | **T-107** / **P-001** resolved (`ADDRESS_SEARCH_CLIENT.md`; layout T-187) |
 | Date formatting | Modern `FormatStyle` vs `Date.LegacyFormatStyle` | Modern APIs | P-002 (`DATE_LEGACY_FORMAT.md`) |
 | App phase dependency defaults | `testValue` / `previewValue` `.live` vs `.unimplemented` | Documented exception | P-003 (`APP_PHASE_CLIENT.md`; `@unchecked` on `AppPhase` is separate) |
-| Storage | `Pond` vs future Shared | Pond until migration | See tracked debt below |
+| Storage | `Pond` vs future Shared | [POND_STORAGE.md](./POND_STORAGE.md) | See tracked debt below |
 | Session count in Pond | `SessionCounterPondStorage` (`sessionCount` key) | [SESSION_COUNTER_POND_STORAGE.md](./SESSION_COUNTER_POND_STORAGE.md) | `audit_module_placement.sh` |
 | Push notification variant files | `+Noop` / `+Unimplemented` split (only `PushNotificationsClient`) | [VARIANT_SPLIT_CLIENTS.md](./VARIANT_SPLIT_CLIENTS.md) | `audit_dependency_layout.sh` (T-185) |
 | Date relative formatting on CI | `formatted_relative_until_era` / `until_month` | `@Test(.disabled(if: TestEnvironment.isCI))` | `TEST_CI_POLICY.md`, `audit_ci_test_policy.sh` (T-190–T-191) |
@@ -37,7 +37,7 @@ Resolved (Round 13): removed stale Device macOS `#warning`s; `osName` / `family`
 
 | Item | Notes |
 | --- | --- |
-| Pond → Point-Free Shared | Large migration; Pond stays canonical until deliberate replacement. |
+| Pond → Point-Free Shared | Large migration; [POND_STORAGE.md](./POND_STORAGE.md) is SSOT until deliberate replacement. |
 | AddressSearch stringsdict | Finer plural localization for region errors; current `Localized` paths are shippable. |
 
 ## Dependency client shapes

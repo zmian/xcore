@@ -14,7 +14,7 @@ Xcore uses folder conventions (`Swift/`, `SwiftUI/`, `Cocoa/`) without separate 
 
 - Any `DependencyKey` enum must live in:
   - `Sources/Xcore/Swift/Dependencies/**`, or
-  - The documented exception: `Sources/Xcore/SwiftUI/Components/Pond/Pond.swift` (storage tied to SwiftUI environment).
+  - The documented exception: `Sources/Xcore/SwiftUI/Components/Pond/Pond.swift` ([POND_STORAGE.md](../POND_STORAGE.md)).
 
 ### Dependency client files
 

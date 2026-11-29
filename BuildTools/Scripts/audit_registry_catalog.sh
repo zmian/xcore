@@ -130,6 +130,11 @@ if ! rg -q 'SESSION_COUNTER_POND_STORAGE' "$CATALOG"; then
   exit 1
 fi
 
+if ! rg -q 'POND_STORAGE' "$CATALOG"; then
+  echo "REGISTRY_CATALOG.md must document POND_STORAGE.md (T-222)"
+  exit 1
+fi
+
 if ! rg -q 'audit_dependency_client_tests' "$ENTROPY"; then
   echo "ENTROPY_INVENTORY.md must list dependency client tests audit (T-206)"
   exit 1

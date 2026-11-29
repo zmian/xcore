@@ -64,6 +64,13 @@ for path in "${UNIMPLEMENTED_STYLE_PATHS[@]}"; do
   fi
 done
 
+POND_DOC="$ROOT/docs/architecture/POND_STORAGE.md"
+if [[ ! -f "$POND_DOC" ]]; then
+  failures+=("Missing docs/architecture/POND_STORAGE.md")
+elif ! rg -q 'audit_module_placement' "$POND_DOC"; then
+  failures+=("POND_STORAGE.md must reference audit_module_placement.sh")
+fi
+
 POND_STORAGE_DOC="$ROOT/docs/architecture/SESSION_COUNTER_POND_STORAGE.md"
 if [[ ! -f "$POND_STORAGE_DOC" ]]; then
   failures+=("Missing docs/architecture/SESSION_COUNTER_POND_STORAGE.md")
