@@ -44,7 +44,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md) § Dependency layout sub-SSOT.
 | Legacy `*Client` folder suffix (2) | [LEGACY_DEPENDENCY_FOLDER_SUFFIX.md](./LEGACY_DEPENDENCY_FOLDER_SUFFIX.md) |
 | Supplemental tests (non-registry) | [DEPENDENCY_SUPPLEMENTAL_TESTS.md](./DEPENDENCY_SUPPLEMENTAL_TESTS.md) |
 | `+Live` sync vs async wiring | [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md) |
-| Pond-backed live storage (`sessionCounter`) | [SESSION_COUNTER_POND_STORAGE.md](./SESSION_COUNTER_POND_STORAGE.md) |
+| Session counter live + Pond storage | [SESSION_COUNTER_CLIENT.md](./SESSION_COUNTER_CLIENT.md) · [SESSION_COUNTER_POND_STORAGE.md](./SESSION_COUNTER_POND_STORAGE.md) |
 | `pond` dependency (SwiftUI placement) | [POND_STORAGE.md](./POND_STORAGE.md) |
 
 ## Patterns

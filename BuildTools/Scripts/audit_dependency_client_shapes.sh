@@ -13,6 +13,8 @@ PUSH_LIVE="$DEPS/PushNotificationsClient/PushNotificationsClient+Live.swift"
 AUDIO_PLAYER_DOC="$ROOT/docs/architecture/AUDIO_PLAYER_CLIENT.md"
 ADDRESS_SEARCH_LIVE="$DEPS/AddressSearch/Client/AddressSearchClient+Live.swift"
 AUDIO_LIVE="$DEPS/AudioPlayerClient/AudioPlayerClient+Live.swift"
+SESSION_COUNTER_DOC="$ROOT/docs/architecture/SESSION_COUNTER_CLIENT.md"
+SESSION_LIVE="$DEPS/SessionCounter/SessionCounterClient+Live.swift"
 
 expected_protocol=0
 expected_typealias=1
@@ -187,6 +189,21 @@ fi
 
 if ! rg -q 'class LiveAudioClient: @unchecked Sendable' "$AUDIO_LIVE"; then
   echo "LiveAudioClient must remain @unchecked Sendable (E-011)"
+  exit 1
+fi
+
+if [[ ! -f "$SESSION_COUNTER_DOC" ]]; then
+  echo "Missing docs/architecture/SESSION_COUNTER_CLIENT.md"
+  exit 1
+fi
+
+if ! rg -q 'audit_dependency_client_shapes' "$SESSION_COUNTER_DOC"; then
+  echo "SESSION_COUNTER_CLIENT.md must reference audit_dependency_client_shapes.sh"
+  exit 1
+fi
+
+if [[ ! -f "$SESSION_LIVE" ]] || ! rg -q 'struct LiveSessionCounterClient: Sendable' "$SESSION_LIVE"; then
+  echo "LiveSessionCounterClient must be Sendable struct (T-248)"
   exit 1
 fi
 

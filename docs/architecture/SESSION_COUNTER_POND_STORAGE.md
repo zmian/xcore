@@ -16,6 +16,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for persisting `sessionCo
 
 ## Related
 
+- [SESSION_COUNTER_CLIENT.md](./SESSION_COUNTER_CLIENT.md) — live engine + E-007 wiring
 - [POND_STORAGE.md](./POND_STORAGE.md) — `pond` dependency + placement rules
 - [DEPENDENCY_LAYOUT.md](./DEPENDENCY_LAYOUT.md) — `SessionCounter/` row
 - [adr/0002-dependency-client-template.md](./adr/0002-dependency-client-template.md)

@@ -561,6 +561,11 @@ if ! rg -q 'AUDIO_PLAYER_CLIENT' "$AGENTS"; then
   exit 1
 fi
 
+if ! rg -q 'SESSION_COUNTER_CLIENT' "$AGENTS"; then
+  echo "AGENTS.md must reference SESSION_COUNTER_CLIENT.md (T-281)"
+  exit 1
+fi
+
 if ! rg -q 'COMPONENT_INDEXES' "$AGENTS"; then
   echo "AGENTS.md must reference COMPONENT_INDEXES.md (T-227)"
   exit 1

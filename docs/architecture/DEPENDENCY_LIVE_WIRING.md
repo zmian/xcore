@@ -40,7 +40,7 @@ return .init(
 
 | Key | Pattern |
 | --- | --- |
-| `sessionCounter`, `audioPlayer` | Sync holder (`AUDIO_PLAYER_CLIENT.md` for audio) |
+| `sessionCounter`, `audioPlayer` | Sync holder ([SESSION_COUNTER_CLIENT.md](./SESSION_COUNTER_CLIENT.md) · [AUDIO_PLAYER_CLIENT.md](./AUDIO_PLAYER_CLIENT.md)) |
 | `pushNotifications`, `addressSearch` | Async direct capture |
 | `hapticFeedback` | Stateless `@MainActor` static engines — no `LockIsolated` (E-013) |
 | `requestReview` | Stateless `@MainActor` `Task` — no engine, no holder (E-013) |

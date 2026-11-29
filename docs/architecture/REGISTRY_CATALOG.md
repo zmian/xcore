@@ -25,6 +25,7 @@ Single entry point for architecture artifacts on [PR #153](https://github.com/zm
 | [ADDRESS_SEARCH_CLIENT.md](./ADDRESS_SEARCH_CLIENT.md) | Address search struct client |
 | [PUSH_NOTIFICATIONS_CLIENT.md](./PUSH_NOTIFICATIONS_CLIENT.md) | Push live engine + center delegate (T-276) |
 | [AUDIO_PLAYER_CLIENT.md](./AUDIO_PLAYER_CLIENT.md) | Audio sync holder + E-011 engine (T-280) |
+| [SESSION_COUNTER_CLIENT.md](./SESSION_COUNTER_CLIENT.md) | Session counter E-007 + Sendable struct (T-281) |
 | [APP_PHASE_CLIENT.md](./APP_PHASE_CLIENT.md) | App phase client test defaults (P-003) |
 | [DATE_LEGACY_FORMAT.md](./DATE_LEGACY_FORMAT.md) | Legacy `Date.LegacyFormatStyle` gate (P-002) |
 | [EXTENSION_INDEXES.md](./EXTENSION_INDEXES.md) | Hub: Swift / SwiftUI / Cocoa extension indexes |
