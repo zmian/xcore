@@ -1200,7 +1200,7 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 ### Round 240 — Push delegate split (T-276)
 
 - **Code:** `LivePushNotificationsClient: Sendable`; `LivePushNotificationsCenterDelegate` `@unchecked` (mirrors AddressSearch).
-- **Audit:** shape guards on push live file. Budget **18**; macOS CI required.
+- **Audit:** shape guards on push live file. Budget **18**; macOS CI **pending** on `4dfc9f51` (not `260c9f92` — cancelled).
 
 ### Round 239 — Stateless `.live` hold E-013 (T-275)
 
@@ -1270,6 +1270,9 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **CI:** green `3cb5269f` ([run 46225110246](https://github.com/zmian/xcore/actions/runs/46225110246)) — T-264–T-265 (revert Push holder; `DEPENDENCY_LIVE_WIRING` SSOT).
 - **CI:** green `d8dbde07` ([run 46225803700](https://github.com/zmian/xcore/actions/runs/46225803700)) — T-266–T-268 (E-012 audits; layout registry link).
 - **CI:** green `83e13552` ([run 46227708940](https://github.com/zmian/xcore/actions/runs/46227708940)) — T-270–T-272 (E-007 enforced holders; `AGENTS` + ADR 0009; **35** audits on macOS).
+- **CI:** cancelled `260c9f92` ([run 46228518336](https://github.com/zmian/xcore/actions/runs/46228518336)) — T-274–T-275 (doc/audit; superseded by T-276 push before completion).
+- **CI:** cancelled `559633a1` ([run 46228579641](https://github.com/zmian/xcore/actions/runs/46228579641)) — T-276 only (superseded by `4dfc9f51`).
+- **CI:** pending `4dfc9f51` ([run 46228694432](https://github.com/zmian/xcore/actions/runs/46228694432)) — T-276–T-277 (Push `Sendable` split + `PUSH_NOTIFICATIONS_CLIENT`; strict concurrency proof).
 
 ### Round 150 — SessionCounterPondStorage tests (T-173)
 
