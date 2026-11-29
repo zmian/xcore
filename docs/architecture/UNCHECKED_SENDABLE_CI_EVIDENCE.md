@@ -15,5 +15,6 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for reduction attempts th
 | E-009 | `Cache` | `LockIsolated<NSCache<…>>` + plain `Sendable` | `NSCache` not `Sendable`; `Value?` in `@Sendable` `withValue` | T-257 |
 | E-010 | `FormatterCodingFormatStyle` | `LockIsolated<Formatter>` | `Formatter` not `Sendable`; `Output` in `@Sendable` `withValue` | T-255 |
 | E-011 | `LiveAudioClient` | `Sendable` struct + `LockIsolated<AVAudioPlayer?>` | `AVAudioPlayer` capture in `@Sendable` `withValue` | T-254 |
+| E-012 | `PushNotificationsClient.live` | `LockIsolated` holder on async live client | async body in sync `withValue`; `events` type erasure | T-262 |
 
-**Enforced:** `audit_unchecked_sendable_ci_holds.sh` (ADR 0009; canonical holders / annotations for E-003–E-006, E-009–E-011). E-007 / E-008 are documentation-only (`LockIsolated` holder for `.live`; local `LockIsolated` lets in `init` `Task`s).
+**Enforced:** `audit_unchecked_sendable_ci_holds.sh` (ADR 0009; canonical holders / annotations for E-003–E-006, E-009–E-011). E-007 / E-008 are documentation-only (`LockIsolated` holder for `.live` when closures are **sync**; local `LockIsolated` lets in `init` `Task`s). E-012 is documentation-only for async `+Live` clients.

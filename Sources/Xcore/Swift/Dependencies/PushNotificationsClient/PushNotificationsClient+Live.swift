@@ -11,14 +11,14 @@ import UserNotifications
 extension PushNotificationsClient {
     /// Returns the live variant of `PushNotificationsClient`.
     public static var live: Self {
-        let state = LockIsolated(LivePushNotificationsClient())
+        let client = LivePushNotificationsClient()
 
         return .init(
-            authorizationStatus: { await state.withValue { await $0.authorizationStatus() } },
-            events: { state.withValue { $0.stream.eraseToAsyncSequence } },
-            register: { await state.withValue { await $0.register() } },
-            unregister: { state.withValue { $0.unregister() } },
-            openAppSettings: { state.withValue { $0.openAppSettings() } }
+            authorizationStatus: client.authorizationStatus,
+            events: client.stream.eraseToAsyncSequence,
+            register: client.register,
+            unregister: client.unregister,
+            openAppSettings: client.openAppSettings
         )
     }
 }

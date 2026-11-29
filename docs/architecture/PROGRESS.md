@@ -1193,9 +1193,9 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Code:** `LiveAddressSearchClient: Sendable`; budget **19→18**.
 - **Revert (T-255):** `FormatterCodingFormatStyle` `LockIsolated` — E-010 (`f9df3b6d`).
 
-### Round 231 — PushNotifications live holder (T-262)
+### Round 231 — Push live holder attempt (T-262–T-264)
 
-- **Code:** `PushNotificationsClient.live` uses `LockIsolated` holder (E-007).
+- **Revert:** `PushNotificationsClient.live` `LockIsolated` holder — macOS `076f218e` (E-012); async `+Live` keeps direct client capture.
 
 ### Round 230 — Cache Sendable attempt (T-257)
 
@@ -1224,6 +1224,7 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **CI:** failed `ee291f83` ([run 46221205700](https://github.com/zmian/xcore/actions/runs/46221205700)) — T-257 `Cache` `LockIsolated` (E-009).
 - **CI:** failed `f9df3b6d` / `79f104a6` — T-255 Formatter (E-010), T-254 Audio struct (E-011).
 - **CI:** green `cca9afc6` ([run 46222424943](https://github.com/zmian/xcore/actions/runs/46222424943)) — T-256–T-260 (`@unchecked` **18**; `LiveAddressSearchClient` Sendable; audio `.live` holder + `NSLock`).
+- **CI:** failed `076f218e` ([run 46223894004](https://github.com/zmian/xcore/actions/runs/46223894004)) — T-262 Push `.live` holder (E-012).
 
 ### Round 150 — SessionCounterPondStorage tests (T-173)
 

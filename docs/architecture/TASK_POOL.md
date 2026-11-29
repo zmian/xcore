@@ -278,4 +278,5 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-259 | Revert Formatter `LockIsolated`; record E-010 |
 | T-260 | Revert Audio `Sendable` struct; E-011 + holder `.live` |
 | T-261 | macOS CI evidence `cca9afc6` for T-256–T-260 |
-| T-262 | `PushNotificationsClient.live` `LockIsolated` holder |
+| T-262 | Push `.live` holder attempt (reverted E-012) |
+| T-264 | Revert T-262; document E-012 |
