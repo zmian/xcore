@@ -177,4 +177,9 @@ if ! rg -q 'LAYOUT_INDEXES' "$METRICS"; then
   exit 1
 fi
 
+if ! rg -q 'PRODUCT_GATES' "$METRICS" || ! rg -q 'T-446' "$METRICS"; then
+  echo "GOVERNANCE_METRICS.md must reference PRODUCT_GATES T-446 (T-474)"
+  exit 1
+fi
+
 echo "Governance metrics audit passed."

@@ -91,6 +91,11 @@ if ! rg -q 'T-439' "$ROADMAP" || ! rg -q '5\+5\+8' "$ROADMAP"; then
   exit 1
 fi
 
+if ! rg -q 'PRODUCT_GATES' "$ROADMAP" || ! rg -q 'T-446' "$ROADMAP"; then
+  echo "UNCHECKED_SENDABLE_ROADMAP must link product gates T-446 (T-474)"
+  exit 1
+fi
+
 if rg -q 'handlers \(6 sites\)' "$ROADMAP"; then
   echo "UNCHECKED_SENDABLE_ROADMAP must not cite 6 dependency sites (budget is 5; T-444)"
   exit 1

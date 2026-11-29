@@ -36,4 +36,6 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md) § Inventories and budgets. Hea
 | Cocoa→SwiftUI allowlist | 4 |
 | Swift/Components→UIKit allowlist | 3 |
 
-Sources: `AUDIT_INDEX.md`, `DEPENDENCY_REGISTRY.md`, `CONCURRENCY_INVENTORY.md`, `UNCHECKED_SENDABLE_INVENTORY.md`, `ENTROPY_INVENTORY.md`, `TEST_CI_POLICY.md`, component indexes, `LAYER_IMPORTS.md`.
+Sources: `AUDIT_INDEX.md`, `DEPENDENCY_REGISTRY.md`, `CONCURRENCY_INVENTORY.md`, `UNCHECKED_SENDABLE_INVENTORY.md`, `ENTROPY_INVENTORY.md`, `PRODUCT_GATES.md` (**T-446**), `TEST_CI_POLICY.md`, component indexes, `LAYER_IMPORTS.md`.
+
+Product gates (not counted above): pending **P-002**, **P-003** — [PRODUCT_GATES.md](./PRODUCT_GATES.md) (**T-446**).
