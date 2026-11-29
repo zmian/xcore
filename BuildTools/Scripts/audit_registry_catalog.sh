@@ -935,6 +935,17 @@ if ! rg -q 'PRODUCT_GATES' "$ADR0007" || ! rg -q 'T-446' "$ADR0007"; then
   exit 1
 fi
 
+ADR0009="$ROOT/docs/architecture/adr/0009-unchecked-sendable-ci-holds.md"
+if ! rg -q 'PRODUCT_GATES' "$ADR0009" || ! rg -q 'T-446' "$ADR0009"; then
+  echo "ADR 0009 must cite product gates T-446 (T-488)"
+  exit 1
+fi
+
+if ! rg -q 'PRODUCT_GATES' "$LIVE_WIRING" || ! rg -q 'T-446' "$LIVE_WIRING"; then
+  echo "DEPENDENCY_LIVE_WIRING must cite product gates T-446 (T-488)"
+  exit 1
+fi
+
 if ! rg -q 'serialized suites' "$CATALOG"; then
   echo "REGISTRY_CATALOG.md must document serialized suites on TEST_CI_POLICY row"
   exit 1

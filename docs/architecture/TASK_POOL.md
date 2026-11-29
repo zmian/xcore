@@ -507,3 +507,5 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-485 | macOS CI proof `adb97e92` (T-483–T-484); batched with **T-486** |
 | T-486 | `UNCHECKED_SENDABLE_CI_EVIDENCE` ↔ **P-002** (**T-446**) |
 | T-487 | macOS CI proof `9ecff13b` (T-485–T-486); latest-green |
+| T-488 | `DEPENDENCY_LIVE_WIRING` + ADR **0009** ↔ **PRODUCT_GATES** (**T-446**) |
+| T-489 | macOS CI proof `41e73d06` (T-487–T-488); batched latest-green |

@@ -1199,6 +1199,11 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 423 — Live wiring / ADR 0009 product gates (T-488 / T-489)
+
+- **CI:** [run 46318790424](https://github.com/zmian/xcore/actions/runs/46318790424) green on **`41e73d06`** (**T-487**).
+- **Docs:** `DEPENDENCY_LIVE_WIRING`, ADR **0009** **T-446**; latest-green batched.
+
 ### Round 422 — macOS CI proof (T-487)
 
 - **CI:** [run 46317613789](https://github.com/zmian/xcore/actions/runs/46317613789) green on **`9ecff13b`** (**T-485**–**T-486**).

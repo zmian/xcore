@@ -20,3 +20,4 @@ ADR 0007 allows removing `@unchecked` when types can be made properly `Sendable`
 - `UNCHECKED_SENDABLE_ROADMAP.md` links CI holds; reduction queue defers to evidence for listed sites.
 - Preference order in ADR 0007 still applies; this ADR documents **proven** exceptions to naive application of (a)–(c).
 - Platform delegate layout (engine vs `NSObject` delegate): [0010-platform-live-delegates.md](./0010-platform-live-delegates.md).
+- Product gates **P-002** / **P-003** may block budget reductions beyond CI holds — [PRODUCT_GATES.md](../PRODUCT_GATES.md) (**T-446**).
