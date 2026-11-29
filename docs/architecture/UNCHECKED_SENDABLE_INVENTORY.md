@@ -27,10 +27,10 @@ Agents: prefer `LockIsolated`, frozen `static let`, or `ReferenceBox` before add
 
 | Location | Role |
 | --- | --- |
-| `Popup.swift` | `TransitionStorage` (`AnyTransition`) |
-| `CodingFormatStyle+Formatter.swift` | `FormatterCodingFormatStyle` (`LockIsolated<Formatter>` reverted T-255 / E-010) |
+| `Popup.swift` | `TransitionStorage` — [POPUP_COMPONENT.md](./POPUP_COMPONENT.md) (E-001; plain `Sendable` reverted T-088) |
+| `CodingFormatStyle+Formatter.swift` | `FormatterCodingFormatStyle` — [FORMATTER_CODING_FORMAT_STYLE.md](./FORMATTER_CODING_FORMAT_STYLE.md) (E-010) |
 | `Cache.swift` | `Cache` + `CacheNSCacheDelegate` — [CACHE_COMPONENT.md](./CACHE_COMPONENT.md) (`LockIsolated` reverted T-257 / E-009; T-294–T-297) |
-| `Publisher+Extensions.swift` | `DoneSubscriberCancellables` (`AnyCancellable` set; `LockIsolated` reverted T-122) |
+| `Publisher+Extensions.swift` | `DoneSubscriberCancellables` — [COMBINE_COMPONENT.md](./COMBINE_COMPONENT.md) (E-006) |
 | `ValidationRule+Rules.swift` | `RegexValidationPattern` — [VALIDATION_COMPONENT.md](./VALIDATION_COMPONENT.md) (direct capture reverted T-121 / E-005) |
 | `PondKey.swift` / `Pond+UserDefaults.swift` | Pond storage variants |
 

@@ -37,4 +37,9 @@ if ! rg -q 'EXTENSION_INDEXES' "$INDEX"; then
   exit 1
 fi
 
+if ! rg -q 'FORMATTER_CODING_FORMAT_STYLE' "$INDEX"; then
+  echo "EXTENSIONS_INDEX.md must link FORMATTER_CODING_FORMAT_STYLE.md (Codable / T-301)"
+  exit 1
+fi
+
 echo "Extensions index audit passed ($live_domains domains, $live_root root files)."

@@ -27,7 +27,7 @@ Agent start: [GOVERNANCE_SUMMARY.md](./GOVERNANCE_SUMMARY.md) · [REGISTRY_CATAL
 | `BuildTools/Scripts/audit_dependency_supplemental_tests.sh` | `DEPENDENCY_SUPPLEMENTAL_TESTS.md` — non-registry dependency test paths. |
 | `BuildTools/Scripts/audit_concurrency_inventory.sh` | `nonisolated(unsafe)` count matches `CONCURRENCY_INVENTORY.md`. |
 | `BuildTools/Scripts/audit_unchecked_sendable_inventory.sh` | `@unchecked Sendable` count matches `UNCHECKED_SENDABLE_INVENTORY.md` (ADR 0007). |
-| `BuildTools/Scripts/audit_unchecked_sendable_ci_holds.sh` | CI holds E-001–E-013; live wiring + platform delegates (ADR 0010); budget holds `NotificationReceivedHandler` / `AppPhase` (T-290–T-291). |
+| `BuildTools/Scripts/audit_unchecked_sendable_ci_holds.sh` | CI holds E-001–E-013 (incl. `TransitionStorage` T-300); live wiring + platform delegates (ADR 0010); budget holds `NotificationReceivedHandler` / `AppPhase` (T-290–T-291). |
 | `BuildTools/Scripts/audit_associated_object_keys.sh` | No `nonisolated(unsafe)`; `AssociatedKey` uses `UInt8` tokens (ADR 0006). |
 | `BuildTools/Scripts/audit_module_placement.sh` | `DependencyKey` under `Swift/Dependencies/` (Pond excepted); no `IssueReporting`; canonical `Unimplemented:` strings (ADR 0003). |
 | `BuildTools/Scripts/audit_layer_imports.sh` | Cross-layer imports match `LAYER_IMPORTS.md` (Cocoa→SwiftUI, Swift/Components→UIKit; ADR 0003). |

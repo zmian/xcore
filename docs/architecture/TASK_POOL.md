@@ -314,3 +314,6 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-296 | macOS CI `7b834723` (T-294–T-295) |
 | T-297 | `CACHE_COMPONENT.md` + index/catalog guards |
 | T-298 | `VALIDATION_COMPONENT.md` + index/catalog guards |
+| T-299 | `COMBINE_COMPONENT.md` + index/catalog guards |
+| T-300 | `POPUP_COMPONENT.md` + E-001 `ci_holds` |
+| T-301 | `FORMATTER_CODING_FORMAT_STYLE.md` + extension index guard |

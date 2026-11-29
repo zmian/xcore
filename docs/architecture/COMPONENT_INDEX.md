@@ -11,7 +11,7 @@ Root-level Swift files in the same directory are shared primitives (not counted 
 | `AppError` | Typed errors, `AppResult`, user-facing messages |
 | `Assets` | `SystemAssetIdentifier` and symbol catalogs |
 | `Cache` | In-memory `NSCache` wrapper — [CACHE_COMPONENT.md](./CACHE_COMPONENT.md) |
-| `Combine` | Publisher helpers and schedulers |
+| `Combine` | Publisher helpers — [COMBINE_COMPONENT.md](./COMBINE_COMPONENT.md) |
 | `Concurrency` | Async sequence utilities |
 | `Configuration` | `Appliable` / configuration objects |
 | `DataStatus` | Loadable / reloadable UI state models |

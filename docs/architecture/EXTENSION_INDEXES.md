@@ -17,3 +17,9 @@ Add a folder row in the matching index when introducing a new **top-level extens
 Cocoa→SwiftUI and Swift/Components→UIKit allowlists: [LAYER_IMPORTS.md](./LAYER_IMPORTS.md) (`audit_layer_imports.sh`, ADR 0003).
 
 Domain logic: [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md). Shared primitives: [FOUNDATION_INDEXES.md](./FOUNDATION_INDEXES.md).
+
+## Cross-extension SSOT
+
+| Concern | Location | Doc |
+| --- | --- | --- |
+| Formatter `CodingFormatStyle` bridge | `Codable/FormatStyle/CodingFormatStyle+Formatter.swift` | [FORMATTER_CODING_FORMAT_STYLE.md](./FORMATTER_CODING_FORMAT_STYLE.md) (T-301) |

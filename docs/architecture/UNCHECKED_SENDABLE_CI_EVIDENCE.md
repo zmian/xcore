@@ -4,7 +4,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for reduction attempts th
 
 | ID | Site | Attempt | CI failure | Tasks |
 | --- | --- | --- | --- | --- |
-| E-001 | `Popup.TransitionStorage` | plain `Sendable` | `AnyTransition` not `Sendable` | T-088 |
+| E-001 | `Popup.TransitionStorage` | plain `Sendable` | `AnyTransition` not `Sendable` | T-088; hold T-300 |
 | E-002 | `UserDefaultsPond` | plain `Sendable` | `UserDefaults` not `Sendable` | T-115 |
 | E-003 | `AssociatedObjectKey` | plain `Sendable` | `UnsafeRawPointer` stored property | T-118 |
 | E-004 | `ValuePublisher` | conditional `Sendable` | `CurrentValueSubject` stored property | T-119 |

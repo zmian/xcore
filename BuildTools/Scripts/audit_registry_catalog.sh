@@ -173,6 +173,13 @@ if ! rg -q 'VALIDATION_COMPONENT' "$CATALOG"; then
   exit 1
 fi
 
+for component_doc in COMBINE_COMPONENT POPUP_COMPONENT FORMATTER_CODING_FORMAT_STYLE; do
+  if ! rg -q "$component_doc" "$CATALOG"; then
+    echo "REGISTRY_CATALOG.md must document ${component_doc}.md (T-299–T-301)"
+    exit 1
+  fi
+done
+
 if ! rg -q 'SESSION_COUNTER_POND_STORAGE' "$CATALOG"; then
   echo "REGISTRY_CATALOG.md must document SESSION_COUNTER_POND_STORAGE.md (T-220)"
   exit 1
@@ -236,6 +243,11 @@ done
 
 if ! rg -q 'LAYER_IMPORTS' "$EXTENSION_HUB"; then
   echo "EXTENSION_INDEXES.md must link LAYER_IMPORTS.md"
+  exit 1
+fi
+
+if ! rg -q 'FORMATTER_CODING_FORMAT_STYLE' "$EXTENSION_HUB"; then
+  echo "EXTENSION_INDEXES.md must link FORMATTER_CODING_FORMAT_STYLE.md (T-301)"
   exit 1
 fi
 

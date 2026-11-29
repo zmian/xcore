@@ -33,6 +33,12 @@ if rg -q 'LockIsolated\(Set<AnyCancellable>\)' "$SOURCES/Swift/Components/Combin
   fail=1
 fi
 
+POPUP="$SOURCES/SwiftUI/Components/Popup/Popup.swift"
+if [[ ! -f "$POPUP" ]] || ! rg -q 'struct TransitionStorage: @unchecked Sendable' "$POPUP"; then
+  echo "Popup.TransitionStorage must remain @unchecked Sendable (CI E-001; POPUP_COMPONENT.md)"
+  fail=1
+fi
+
 if ! rg -q 'struct AssociatedObjectKey: @unchecked Sendable' "$SOURCES/Cocoa/Protocols/ExtensibleByAssociatedObject.swift"; then
   echo "AssociatedObjectKey must remain @unchecked Sendable (CI E-003)"
   fail=1

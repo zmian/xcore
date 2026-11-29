@@ -34,6 +34,9 @@ Resolved (Round 222 / **T-246**): removed public `inout`-key associated-object o
 | Session count in Pond | `SessionCounterPondStorage` (`sessionCount` key) | [SESSION_COUNTER_POND_STORAGE.md](./SESSION_COUNTER_POND_STORAGE.md) | `audit_module_placement.sh` |
 | In-memory cache | `Cache` + `ReferenceBox` over `NSCache` | [CACHE_COMPONENT.md](./CACHE_COMPONENT.md) | `audit_unchecked_sendable_ci_holds.sh` (delegate), inventory budget |
 | Regex in validation rules | `RegexValidationPattern` holder | [VALIDATION_COMPONENT.md](./VALIDATION_COMPONENT.md) | `audit_unchecked_sendable_ci_holds.sh` (E-005) |
+| One-shot Combine subscriptions | `DoneSubscriberCancellables` | [COMBINE_COMPONENT.md](./COMBINE_COMPONENT.md) | `audit_unchecked_sendable_ci_holds.sh` (E-006) |
+| Popup style transitions | `TransitionStorage` | [POPUP_COMPONENT.md](./POPUP_COMPONENT.md) | `audit_unchecked_sendable_ci_holds.sh` (E-001, T-300) |
+| Formatter coding bridge | `FormatterCodingFormatStyle` | [FORMATTER_CODING_FORMAT_STYLE.md](./FORMATTER_CODING_FORMAT_STYLE.md) | `audit_unchecked_sendable_ci_holds.sh` (E-010) |
 | Push notification variant files | `+Noop` / `+Unimplemented` split (only `PushNotificationsClient`) | [VARIANT_SPLIT_CLIENTS.md](./VARIANT_SPLIT_CLIENTS.md) | `audit_dependency_layout.sh` (T-185) |
 | Subfolder `+Live` wiring (6 keys) | Sync holder vs async capture vs stateless | [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md) + per-key `*_CLIENT.md` / [STATELESS_LIVE_DEPENDENCY_CLIENTS.md](./STATELESS_LIVE_DEPENDENCY_CLIENTS.md) | `audit_dependency_client_shapes.sh`, `audit_unchecked_sendable_ci_holds.sh` (T-282) |
 | Date relative formatting on CI | `formatted_relative_until_era` / `until_month` | `@Test(.disabled(if: TestEnvironment.isCI))` | `TEST_CI_POLICY.md`, `audit_ci_test_policy.sh` (T-190–T-191) |

@@ -8,7 +8,7 @@ Domain components: [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md); primitives: [
 
 | Folder | Responsibility |
 | --- | --- |
-| `Codable/` | JSON/codable helpers, `Failable`, `CodingFormatStyle` family |
+| `Codable/` | JSON/codable helpers, `CodingFormatStyle` — [FORMATTER_CODING_FORMAT_STYLE.md](./FORMATTER_CODING_FORMAT_STYLE.md) (E-010) |
 | `Numbers/` | Decimal/double math, format styles, `NumberFormatter` |
 | `String/` | Parsing, formatting, localization, safe subscripts |
 | `URL/` | Redirect resolution, security-scoped resources, sensitive query items |

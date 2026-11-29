@@ -19,7 +19,7 @@ Loose files at the same level (e.g. `BoundedView.swift`, `Separator.swift`) are 
 | `List` | List row styles |
 | `PageView` | Paging / story views |
 | `Pond` | Typed storage — [POND_STORAGE.md](./POND_STORAGE.md) (`pond` dependency) |
-| `Popup` | Alerts, toasts, windows |
+| `Popup` | Alerts, toasts, windows — [POPUP_COMPONENT.md](./POPUP_COMPONENT.md) |
 | `ProgressViewStyle` | Progress indicators |
 | `Readers` | `EnvironmentReader` utilities |
 | `Shapes` | Custom shapes |
