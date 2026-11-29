@@ -268,3 +268,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-249 | SessionCounter `.live` `LockIsolated` holder (macOS concurrency) |
 | T-250 | macOS CI evidence `329fe434` for T-248–T-249 |
 | T-251 | `SessionAwareCache` `Sendable` struct (−1 `@unchecked`); E-007 doc |
+| T-252 | SessionAwareCache init Task capture fix |

@@ -4,6 +4,7 @@
 // MIT license, see LICENSE file for details
 //
 
+import Combine
 import Foundation
 
 /// A session-aware caching mechanism for tracking values during app activity.
@@ -35,21 +36,27 @@ import Foundation
 /// ```
 public struct SessionAwareCache<Value: Sendable & Hashable>: Sendable {
     private let inactivityDuration: Duration
-    private let storage = LockIsolated<Set<Value>>([])
+    private let storage: LockIsolated<Set<Value>>
+    private let sessionState: LockIsolated<SessionState>
+
     private struct SessionState {
         var lastActiveTime = ElapsedTime()
         var appPhaseTask: Task<Void, Never>?
     }
-
-    private let sessionState = LockIsolated(SessionState())
 
     /// Creates an instance of `SessionAwareCache`.
     ///
     /// - Parameter inactivityDuration: The duration after which the session expires
     ///   if the app remains in the background.
     public init(inactivityDuration: Duration = .seconds(30)) {
-        self.inactivityDuration = inactivityDuration
+        let storage = LockIsolated<Set<Value>>([])
+        let sessionState = LockIsolated(SessionState())
         let duration = inactivityDuration
+
+        self.inactivityDuration = inactivityDuration
+        self.storage = storage
+        self.sessionState = sessionState
+
         sessionState.withValue { state in
             state.appPhaseTask = Task {
                 @Dependency(\.appPhase) var appPhase

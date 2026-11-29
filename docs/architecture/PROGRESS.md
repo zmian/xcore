@@ -1177,6 +1177,11 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 ### Round 226 — SessionAwareCache Sendable struct (T-251)
 
 - **Code:** `SessionAwareCache` struct; `@unchecked` **20→19**; CI evidence E-007 (SessionCounter capture).
+- **CI:** failed `aa7ea48f` ([run 46219386287](https://github.com/zmian/xcore/actions/runs/46219386287)) — Task captured `self` in `init`; missing `Combine`.
+
+### Round 227 — SessionAwareCache observation capture (T-252)
+
+- **Fix:** Local `LockIsolated` refs in `init` `Task`; restore `import Combine`.
 
 ### macOS CI (client test batch)
 
