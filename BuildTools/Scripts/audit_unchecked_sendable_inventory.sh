@@ -111,6 +111,11 @@ if ! rg -q 'T-459' "$MESH"; then
   exit 1
 fi
 
+if ! rg -q 'T-451' "$MESH"; then
+  echo "UNCHECKED_SENDABLE_SSOT_MESH must cite dependency P-003 routing T-451 (T-464)"
+  exit 1
+fi
+
 if ! rg -q 'UNCHECKED_SENDABLE_SSOT_MESH' "$INVENTORY"; then
   echo "UNCHECKED_SENDABLE_INVENTORY.md must link UNCHECKED_SENDABLE_SSOT_MESH.md (T-307)"
   exit 1
