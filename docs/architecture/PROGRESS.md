@@ -1199,6 +1199,11 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 403 — Cache P-002 routing + CI proof (T-458 / T-459)
+
+- **CI:** [run 46298555313](https://github.com/zmian/xcore/actions/runs/46298555313) green on **`35bad48d`** (**T-457**).
+- **Docs:** `CACHE_COMPONENT` ↔ **PRODUCT_GATES**; latest-green.
+
 ### Round 402 — SSOT mesh hub product gates (T-456 / T-457)
 
 - **CI:** [run 46297353959](https://github.com/zmian/xcore/actions/runs/46297353959) green on **`69e40927`** (**T-454**–**T-455** + **T-456**).

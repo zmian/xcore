@@ -25,6 +25,11 @@ if ! rg -q 'audit_cache_call_sites' "$DOC"; then
   exit 1
 fi
 
+if ! rg -q 'PRODUCT_GATES' "$DOC" || ! rg -q 'T-446' "$DOC"; then
+  echo "CACHE_COMPONENT.md must link product gates for P-002 (T-459)"
+  exit 1
+fi
+
 cache_type_file="$SOURCES/Swift/Components/Cache/Cache.swift"
 
 live_production=0
