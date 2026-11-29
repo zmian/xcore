@@ -168,6 +168,34 @@ if ! rg -q 'COMPONENT_INDEXES' "$ARCH_MAP"; then
   exit 1
 fi
 
+if ! rg -q 'EXTENSION_INDEXES' "$CATALOG"; then
+  echo "REGISTRY_CATALOG.md must document EXTENSION_INDEXES.md (T-229)"
+  exit 1
+fi
+
+EXTENSION_HUB="$ROOT/docs/architecture/EXTENSION_INDEXES.md"
+if [[ ! -f "$EXTENSION_HUB" ]]; then
+  echo "Missing docs/architecture/EXTENSION_INDEXES.md"
+  exit 1
+fi
+
+for idx in EXTENSIONS_INDEX SWIFTUI_EXTENSIONS_INDEX COCOA_EXTENSIONS_INDEX; do
+  if ! rg -q "$idx" "$EXTENSION_HUB"; then
+    echo "EXTENSION_INDEXES.md must reference $idx"
+    exit 1
+  fi
+done
+
+if ! rg -q 'LAYER_IMPORTS' "$EXTENSION_HUB"; then
+  echo "EXTENSION_INDEXES.md must link LAYER_IMPORTS.md"
+  exit 1
+fi
+
+if ! rg -q 'EXTENSION_INDEXES' "$ARCH_MAP"; then
+  echo "ARCHITECTURE_MAP.md must reference EXTENSION_INDEXES.md (T-229)"
+  exit 1
+fi
+
 if ! rg -q 'audit_dependency_client_tests' "$ENTROPY"; then
   echo "ENTROPY_INVENTORY.md must list dependency client tests audit (T-206)"
   exit 1

@@ -21,6 +21,7 @@ Single entry point for architecture artifacts on [PR #153](https://github.com/zm
 | [ADDRESS_SEARCH_CLIENT.md](./ADDRESS_SEARCH_CLIENT.md) | Address search struct client |
 | [APP_PHASE_CLIENT.md](./APP_PHASE_CLIENT.md) | App phase client test defaults (P-003) |
 | [DATE_LEGACY_FORMAT.md](./DATE_LEGACY_FORMAT.md) | Legacy `Date.LegacyFormatStyle` gate (P-002) |
+| [EXTENSION_INDEXES.md](./EXTENSION_INDEXES.md) | Hub: Swift / SwiftUI / Cocoa extension indexes |
 | [EXTENSIONS_INDEX.md](./EXTENSIONS_INDEX.md) | Swift/Extensions folders and root files |
 | [COCOA_EXTENSIONS_INDEX.md](./COCOA_EXTENSIONS_INDEX.md) | Cocoa/Extensions layout |
 | [COCOA_SUPPORTING_INDEX.md](./COCOA_SUPPORTING_INDEX.md) | Cocoa/Blocks and Protocols |

@@ -243,3 +243,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Independent 
 | T-226 | SwiftUI index Pond/Theme SSOT links |
 | T-227 | `COMPONENT_INDEXES.md` hub + domain SSOT overlays |
 | T-228 | `HELPERS_INDEX` spacing + component hub links |
+| T-229 | `EXTENSION_INDEXES.md` hub + layer import links |

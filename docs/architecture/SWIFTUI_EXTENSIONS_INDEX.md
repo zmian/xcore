@@ -1,6 +1,6 @@
 # SwiftUI/Extensions index
 
-View and SwiftUI type extensions under `Sources/Xcore/SwiftUI/Extensions/`.  
+Hub: [EXTENSION_INDEXES.md](./EXTENSION_INDEXES.md). View extensions under `Sources/Xcore/SwiftUI/Extensions/`.  
 Components: [SWIFTUI_COMPONENT_INDEX.md](./SWIFTUI_COMPONENT_INDEX.md).
 
 **Total: 2** domain folders (`audit_swiftui_extensions_index.sh`).  

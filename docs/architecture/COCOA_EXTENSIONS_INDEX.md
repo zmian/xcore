@@ -1,7 +1,7 @@
 # Cocoa/Extensions index
 
-UIKit and related extensions under `Sources/Xcore/Cocoa/Extensions/`.  
-Domain components: [COCOA_COMPONENT_INDEX.md](./COCOA_COMPONENT_INDEX.md).
+Hub: [EXTENSION_INDEXES.md](./EXTENSION_INDEXES.md). UIKit extensions under `Sources/Xcore/Cocoa/Extensions/`.  
+Components: [COCOA_COMPONENT_INDEX.md](./COCOA_COMPONENT_INDEX.md). Layer imports: [LAYER_IMPORTS.md](./LAYER_IMPORTS.md).
 
 **Total: 1** domain folder (`audit_cocoa_extensions_index.sh`).  
 **Root files: 23** (`Cocoa/Extensions/*.swift`).

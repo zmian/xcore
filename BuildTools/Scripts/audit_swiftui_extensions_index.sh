@@ -27,4 +27,9 @@ if [[ "$table_rows" != "$doc_domains" ]]; then
   exit 1
 fi
 
+if ! rg -q 'EXTENSION_INDEXES' "$INDEX"; then
+  echo "SWIFTUI_EXTENSIONS_INDEX.md must link EXTENSION_INDEXES.md hub"
+  exit 1
+fi
+
 echo "SwiftUI extensions index audit passed ($live_domains folders, $live_root root files)."

@@ -5,6 +5,16 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 DOC="$ROOT/docs/architecture/LAYER_IMPORTS.md"
 
+if [[ ! -f "$DOC" ]]; then
+  echo "Missing docs/architecture/LAYER_IMPORTS.md"
+  exit 1
+fi
+
+if ! rg -q 'EXTENSION_INDEXES' "$DOC"; then
+  echo "LAYER_IMPORTS.md must link EXTENSION_INDEXES.md (T-229)"
+  exit 1
+fi
+
 check_allowlist() {
   local label="$1"
   local search_root="$2"

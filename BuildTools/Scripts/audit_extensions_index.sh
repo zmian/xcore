@@ -32,4 +32,9 @@ if [[ "$table_rows" != "$doc_domains" ]]; then
   exit 1
 fi
 
+if ! rg -q 'EXTENSION_INDEXES' "$INDEX"; then
+  echo "EXTENSIONS_INDEX.md must link EXTENSION_INDEXES.md hub"
+  exit 1
+fi
+
 echo "Extensions index audit passed ($live_domains domains, $live_root root files)."

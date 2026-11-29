@@ -1091,6 +1091,10 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Docs:** `HELPERS_INDEX` → `SPACING_SCALE` / `COMPONENT_INDEXES`; helpers audit.
 
+### Round 206 — Extension indexes hub (T-229)
+
+- **Docs:** `EXTENSION_INDEXES.md`; layer extension audits + `LAYER_IMPORTS` cross-links.
+
 ### macOS CI (client test batch)
 
 - **CI:** green `f619f129` ([run 46200780707](https://github.com/zmian/xcore/actions/runs/46200780707)) — build, test, lint, **34** architecture audits (T-197–T-203).

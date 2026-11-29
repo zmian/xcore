@@ -1,7 +1,7 @@
 # Swift/Extensions index
 
-**Foundation/stdlib extensions** under `Sources/Xcore/Swift/Extensions/`.  
-Domain components live in `COMPONENT_INDEX.md`; cross-cutting primitives in `HELPERS_INDEX.md`.
+Hub: [EXTENSION_INDEXES.md](./EXTENSION_INDEXES.md). **Foundation/stdlib extensions** under `Sources/Xcore/Swift/Extensions/`.  
+Domain components: [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md); primitives: [HELPERS_INDEX.md](./HELPERS_INDEX.md).
 
 **Total: 4** domain folders (`audit_extensions_index.sh`).  
 **Root files: 24** single-file extensions at the directory root (same audit).
