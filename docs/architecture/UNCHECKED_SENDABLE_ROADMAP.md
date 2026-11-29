@@ -10,20 +10,17 @@ Events/composites doc mesh **T-366–T-391** is closed ([TASK_POOL.md](./TASK_PO
 
 | Priority | Site | Requirement |
 | --- | --- | --- |
-| Design spike | `Cache` (E-009) | Call-site inventory + reduction options — [CACHE_COMPONENT.md](./CACHE_COMPONENT.md) (**T-400**) |
-| Design spike | `RegexValidationPattern` (E-005) | Call-site inventory + removal options — [VALIDATION_COMPONENT.md](./VALIDATION_COMPONENT.md) (**T-402**) |
-| Design spike | `FormatterCodingFormatStyle` (E-010) | Call-site inventory + bridge options — [FORMATTER_CODING_FORMAT_STYLE.md](./FORMATTER_CODING_FORMAT_STYLE.md) (**T-404**) |
+| Dependency | Live clients + handlers (6 sites) | Per-key SSOT + `ci_holds` — [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) (**T-419**) |
 | Product / API | `NotificationReceivedHandler`, `AppPhase` | Payload APIs (T-290, T-291; **P-003** is dependency defaults only) |
-| Design spike | `DoneSubscriberCancellables` (E-006) | Call-site inventory — [COMBINE_COMPONENT.md](./COMBINE_COMPONENT.md) (**T-408**) |
-| Design spike | `TransitionStorage` (E-001) | Call-site inventory — [POPUP_COMPONENT.md](./POPUP_COMPONENT.md) (**T-412**) |
-| Design spike | `UserDefaultsPond` (E-002) | Call-site inventory — [POND_STORAGE.md](./POND_STORAGE.md) (**T-415**) |
+| Product | `Date.LegacyFormatStyle` | Removal gate **P-002** blocks Cache `Value: Sendable` migration |
 | Keep | Primitives E-003–E-004 | Conditional `@unchecked` — [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md) |
+| Done | Component call-site spikes | **T-400–T-415** — [§ below](#component-call-site-spikes-closed-t-400t-415) |
 
 Budget changes require green macOS CI plus [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) and [GOVERNANCE_METRICS.md](./GOVERNANCE_METRICS.md).
 
 ## Component call-site spikes (closed **T-400–T-415**)
 
-Enforced inventories: [CACHE_COMPONENT.md](./CACHE_COMPONENT.md), [VALIDATION_COMPONENT.md](./VALIDATION_COMPONENT.md), [FORMATTER_CODING_FORMAT_STYLE.md](./FORMATTER_CODING_FORMAT_STYLE.md), [COMBINE_COMPONENT.md](./COMBINE_COMPONENT.md), [POPUP_COMPONENT.md](./POPUP_COMPONENT.md), [POND_STORAGE.md](./POND_STORAGE.md) — see [UNCHECKED_SENDABLE_SSOT_MESH.md](./UNCHECKED_SENDABLE_SSOT_MESH.md). **41** Linux audits; macOS proof per [TASK_POOL.md](./TASK_POOL.md).
+Enforced inventories: [CACHE_COMPONENT.md](./CACHE_COMPONENT.md), [VALIDATION_COMPONENT.md](./VALIDATION_COMPONENT.md), [FORMATTER_CODING_FORMAT_STYLE.md](./FORMATTER_CODING_FORMAT_STYLE.md), [COMBINE_COMPONENT.md](./COMBINE_COMPONENT.md), [POPUP_COMPONENT.md](./POPUP_COMPONENT.md), [POND_STORAGE.md](./POND_STORAGE.md) — see [UNCHECKED_SENDABLE_SSOT_MESH.md](./UNCHECKED_SENDABLE_SSOT_MESH.md). Tasks **T-400**, **T-402**, **T-404**, **T-408**, **T-412**, **T-415**. **41** Linux audits; macOS proof per [TASK_POOL.md](./TASK_POOL.md).
 
 ## Primitives (keep conditional `@unchecked`)
 

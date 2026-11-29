@@ -438,3 +438,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-416 | macOS CI proof pending head (T-414–T-415); batched latest-green |
 | T-417 | Extend component spike closure to **T-400–T-415** (mesh + audits) |
 | T-418 | macOS CI proof pending head (T-416–T-417); batched latest-green |
+| T-419 | Sendable roadmap dependency active track (`DEPENDENCY_UNCHECKED_SENDABLE`) |

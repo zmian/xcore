@@ -38,6 +38,14 @@ Platform delegate naming: [adr/0010-platform-live-delegates.md](./adr/0010-platf
 
 Do not change wiring or annotations here without updating the per-key SSOT doc and macOS CI evidence when applicable.
 
+## Active track (post T-415, T-419)
+
+Component `@unchecked` call-site audits are closed (**T-400–T-415**). Remaining **18** budget sites here are **platform delegates**, **handlers**, and **product-gated payloads** — not one-line annotation deletes. Agents:
+
+1. Read per-key SSOT before editing `+Live` or handler types.
+2. Do not re-apply E-007/E-011–E-013 patterns from [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md).
+3. Budget **17** requires macOS CI + inventory updates; **P-002** / **P-003** may block some levers.
+
 ## Related
 
 - [DEPENDENCY_REGISTRY.md](./DEPENDENCY_REGISTRY.md) — 14 keys, live wiring table

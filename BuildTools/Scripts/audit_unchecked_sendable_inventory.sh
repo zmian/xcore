@@ -71,6 +71,16 @@ if ! rg -q 'Component call-site spikes \(closed \*\*T-400–T-415\*\*\)' "$ROADM
   exit 1
 fi
 
+if ! rg -q 'Active track \(post T-415, T-419\)' "$ROOT/docs/architecture/DEPENDENCY_UNCHECKED_SENDABLE.md"; then
+  echo "DEPENDENCY_UNCHECKED_SENDABLE.md must document dependency active track (T-419)"
+  exit 1
+fi
+
+if ! rg -q 'DEPENDENCY_UNCHECKED_SENDABLE' "$ROADMAP" || ! rg -q 'T-419' "$ROADMAP"; then
+  echo "UNCHECKED_SENDABLE_ROADMAP active table must route dependency work (T-419)"
+  exit 1
+fi
+
 if ! rg -q 'UNCHECKED_SENDABLE_SSOT_MESH' "$INVENTORY"; then
   echo "UNCHECKED_SENDABLE_INVENTORY.md must link UNCHECKED_SENDABLE_SSOT_MESH.md (T-307)"
   exit 1
