@@ -145,6 +145,12 @@ if rg -q 'LockIsolated' "$SOURCES/Swift/Dependencies/RequestReview/RequestReview
   fail=1
 fi
 
+PUSH_CLIENT="$SOURCES/Swift/Dependencies/PushNotificationsClient/PushNotificationsClient.swift"
+if ! rg -q 'struct NotificationReceivedHandler: @unchecked Sendable' "$PUSH_CLIENT"; then
+  echo "NotificationReceivedHandler must remain @unchecked Sendable (T-290; UIKit storage)"
+  fail=1
+fi
+
 if [[ "$fail" -ne 0 ]]; then
   exit 1
 fi

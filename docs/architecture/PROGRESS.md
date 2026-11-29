@@ -1193,6 +1193,10 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Code:** `LiveAddressSearchClient: Sendable`; budget **19→18**.
 - **Revert (T-255):** `FormatterCodingFormatStyle` `LockIsolated` — E-010 (`f9df3b6d`).
 
+### Round 253 — Push handler hold (T-290)
+
+- **Audit:** keep `NotificationReceivedHandler` `@unchecked`; PUSH SSOT reduction lever doc.
+
 ### Round 252 — Shapes script cleanup (T-289)
 
 - **Delete:** unused `PUSH_LIVE` / `ADDRESS_SEARCH_LIVE` vars in shapes audit; `GOVERNANCE_SUMMARY` ADR 0010 row.

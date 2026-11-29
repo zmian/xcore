@@ -14,7 +14,9 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Canonical shape and live engin
 
 Closure fields: `authorizationStatus`, `events`, `register`, `unregister`, `openAppSettings`.
 
-`NotificationReceivedHandler` remains `@unchecked Sendable` — it stores `UNNotificationCenter`, `UNNotificationResponse`, and the UIKit completion handler.
+### `NotificationReceivedHandler` (`@unchecked`)
+
+Public struct on `events` → `.openedAppFromNotification(handler:)`. Holds `UNNotificationCenter`, `UNNotificationResponse`, and the system completion closure — not safely `Sendable` without a **breaking** public API (opaque notification identifiers + `@Sendable` completion only). Enforced in `audit_unchecked_sendable_ci_holds.sh` (T-290). Reduction: redesign event payload, then macOS CI proof (see [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md)).
 
 ## Live implementation (T-276)
 

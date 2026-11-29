@@ -305,3 +305,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-287 | ADR 0010 platform live delegates |
 | T-288 | Consolidate async live engine guards in `ci_holds` |
 | T-289 | Shapes audit dead vars + GOVERNANCE_SUMMARY ADR 0010 |
+| T-290 | `NotificationReceivedHandler` ci hold + PUSH SSOT |

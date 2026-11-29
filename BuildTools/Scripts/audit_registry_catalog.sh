@@ -97,6 +97,11 @@ if ! rg -q 'audit_dependency_layout' "$SUMMARY"; then
   exit 1
 fi
 
+if ! rg -q '0010 \+' "$SUMMARY"; then
+  echo "GOVERNANCE_SUMMARY.md must document ADR 0010 platform delegates (T-290)"
+  exit 1
+fi
+
 if ! rg -q 'live wiring|Live wiring' "$SUMMARY"; then
   echo "GOVERNANCE_SUMMARY.md must mention dependency live wiring SSOT (T-181)"
   exit 1
