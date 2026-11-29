@@ -23,6 +23,8 @@ Resolved (Round 222 / **T-246**): removed public `inout`-key associated-object o
 
 Resolved (Round 283 / **T-333**): removed duplicate DEBUG `fatalError` save path from `InMemoryPond` (canonical Pond error SSOT in [FATAL_ERROR_HELPERS.md](./FATAL_ERROR_HELPERS.md)).
 
+Resolved (Round 428 / **T-498**): `HapticFeedback+Live` `makeImpactFeedbackGenerator(style:)` ignored `style` and always used `.light` (non-light impact variants were incorrect).
+
 ## Multiple implementations (same semantics)
 
 | Semantics | Locations | Canonical | Action |

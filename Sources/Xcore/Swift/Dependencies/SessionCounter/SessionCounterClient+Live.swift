@@ -54,11 +54,12 @@ private struct LiveSessionCounterClient: Sendable {
         requestReview: RequestReviewClient
     ) {
         let multipleOfValue = FeatureFlag.reviewPromptVisitMultipleOf
+        let sessionCount = SessionCounterPondStorage.count(in: pond)
 
         guard
             multipleOfValue > 0,
-            SessionCounterPondStorage.count(in: pond) > 0,
-            SessionCounterPondStorage.count(in: pond).isMultiple(of: multipleOfValue)
+            sessionCount > 0,
+            sessionCount.isMultiple(of: multipleOfValue)
         else {
             return
         }
