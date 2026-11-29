@@ -1199,6 +1199,11 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 384 — Dependency registry Sendable site audit (T-434)
+
+- **Docs:** `DEPENDENCY_REGISTRY` cites **T-422** site inventory.
+- **Enforce:** `audit_dependency_registry.sh`.
+
 ### Round 383 — Foundation hub primitive site audit (T-433)
 
 - **Docs:** `FOUNDATION_INDEXES` cites **T-425** site audit.

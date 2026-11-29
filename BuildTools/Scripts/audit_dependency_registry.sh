@@ -136,4 +136,9 @@ if ! rg -q 'pushNotifications.*\+Noop|VARIANT_SPLIT|T-185' "$REGISTRY"; then
   exit 1
 fi
 
+if ! rg -q 'audit_dependency_unchecked_sendable_sites' "$REGISTRY" || ! rg -q 'T-422' "$REGISTRY"; then
+  echo "DEPENDENCY_REGISTRY must cite dependency Sendable site audit (T-434)"
+  exit 1
+fi
+
 echo "Dependency registry audit passed ($live_count production keys)."
