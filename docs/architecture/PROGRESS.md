@@ -1193,6 +1193,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Code:** `LiveAddressSearchClient: Sendable`; budget **19→18**.
 - **Revert (T-255):** `FormatterCodingFormatStyle` `LockIsolated` — E-010 (`f9df3b6d`).
 
+### Round 298 — JSON instantiation allowlist (T-348)
+
+- **Audit:** `audit_coding_defaults.sh` forbids ad-hoc `JSONEncoder()` (Pond SSOT only) and stray `JSONDecoder()`.
+- **Docs:** `CODING_DEFAULTS.md` allowlist; `POND_STORAGE` / entropy cross-link.
+- **Verify:** `make audit-architecture`.
+
 ### Round 297 — Pond mesh range sync (T-347)
 
 - **Docs:** governance mesh + ADR 0011 cite Pond Codable **T-334–T-346** (was stale T-343 cap).

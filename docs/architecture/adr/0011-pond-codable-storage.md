@@ -20,4 +20,5 @@ Accepted (PR #153, T-334–T-346).
 
 - New Pond persistence variants must use `PondCodableStorage` for Codable paths or extend it with an ADR amendment.
 - Pond → Point-Free Shared migration (product debt) may replace variants but should preserve or replace this SSOT explicitly.
+- Package `JSONEncoder()` is allowlisted to this module only (T-348, [CODING_DEFAULTS.md](../CODING_DEFAULTS.md)).
 - Related: ADR 0003 Pond placement; E-002 `UserDefaultsPond` Sendable hold.

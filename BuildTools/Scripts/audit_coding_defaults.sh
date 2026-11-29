@@ -40,4 +40,64 @@ for file in CodingFormatStyle+Decimal.swift CodingFormatStyle+Double.swift; do
   fi
 done
 
+SOURCES="$ROOT/Sources/Xcore"
+POND_CODABLE_REL="Sources/Xcore/SwiftUI/Components/Pond/Pond+CodableStorage.swift"
+POND_CODABLE="$ROOT/$POND_CODABLE_REL"
+STRING_CONVERTER_REL="Sources/Xcore/Swift/Components/StringConverter.swift"
+
+json_instantiation_sources() {
+  rg -n 'JSON(En|De)coder\(\)' "$SOURCES" --glob '*.swift' 2>/dev/null || true
+}
+
+is_doc_comment_line() {
+  local line="$1"
+  local trimmed
+  trimmed="$(printf '%s' "$line" | sed 's/^[[:space:]]*//')"
+  [[ "$trimmed" == ///* ]]
+}
+
+while IFS= read -r match; do
+  [[ -z "$match" ]] && continue
+  file="${match%%:*}"
+  rest="${match#*:}"
+  text="${rest#*:}"
+  if is_doc_comment_line "$text"; then
+    continue
+  fi
+  rel="${file#"$ROOT/"}"
+  if [[ "$rel" != "$POND_CODABLE_REL" ]]; then
+    echo "JSONEncoder() only allowed in Pond+CodableStorage.swift (T-348); found in $rel"
+    exit 1
+  fi
+done < <(json_instantiation_sources | rg 'JSONEncoder\(\)' || true)
+
+while IFS= read -r match; do
+  [[ -z "$match" ]] && continue
+  file="${match%%:*}"
+  rest="${match#*:}"
+  text="${rest#*:}"
+  if is_doc_comment_line "$text"; then
+    continue
+  fi
+  rel="${file#"$ROOT/"}"
+  case "$rel" in
+    "$POND_CODABLE_REL") ;;
+    "$STRING_CONVERTER_REL") ;;
+    *)
+      echo "JSONDecoder() only allowed in Pond+CodableStorage.swift and StringConverter.swift (T-348); found in $rel"
+      exit 1
+      ;;
+  esac
+done < <(json_instantiation_sources | rg 'JSONDecoder\(\)' || true)
+
+if ! rg -q 'JSONEncoder\(\)' "$POND_CODABLE"; then
+  echo "Pond+CodableStorage.swift must call JSONEncoder() for persistence encoding (T-348)"
+  exit 1
+fi
+
+if ! rg -q 'JSON instantiation allowlist' "$DOC"; then
+  echo "CODING_DEFAULTS.md must document JSON instantiation allowlist (T-348)"
+  exit 1
+fi
+
 echo "Coding defaults audit passed (SSOT on CodingFormatStyleDefaults)."
