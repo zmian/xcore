@@ -41,6 +41,7 @@ Layout hubs: [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md) · [EXTENSION_INDEXE
 | Zero `nonisolated(unsafe)`; `AssociatedObjectKey` tokens | 0006 + `audit_concurrency_inventory.sh`, `audit_associated_object_keys.sh` |
 | `@unchecked Sendable` inventory parity | 0007 + `audit_unchecked_sendable_inventory.sh` |
 | macOS CI `@unchecked` holds | 0009 + `audit_unchecked_sendable_ci_holds.sh` |
+| Platform `+Live` delegate split | 0010 + `DEPENDENCY_LIVE_WIRING.md` + `ci_holds` (push/address) |
 
 ## Inventories
 

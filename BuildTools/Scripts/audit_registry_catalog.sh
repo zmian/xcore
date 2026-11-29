@@ -604,6 +604,11 @@ if ! rg -q 'SESSION_COUNTER_CLIENT' "$AGENTS"; then
   exit 1
 fi
 
+if ! rg -q '0010-platform-live-delegates' "$AGENTS"; then
+  echo "AGENTS.md must reference ADR 0010 platform delegates (T-289)"
+  exit 1
+fi
+
 if ! rg -q 'COMPONENT_INDEXES' "$AGENTS"; then
   echo "AGENTS.md must reference COMPONENT_INDEXES.md (T-227)"
   exit 1
