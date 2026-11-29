@@ -1193,6 +1193,10 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Code:** `LiveAddressSearchClient: Sendable`; budget **19→18**.
 - **Revert (T-255):** `FormatterCodingFormatStyle` `LockIsolated` — E-010 (`f9df3b6d`).
 
+### Round 235 — Enforce E-007 sync holders (T-270)
+
+- **Audit:** require `LockIsolated` on `SessionCounter` / `AudioPlayer` `.live`.
+
 ### Round 234 — E-012 AddressSearch guard (T-268)
 
 - **Audit:** forbid `LockIsolated(LiveAddressSearchClient)`; registry ↔ live wiring link in layout audit.

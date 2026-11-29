@@ -285,3 +285,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-267 | Audit guard Push `.live` (E-012 enforced) |
 | T-268 | E-012 AddressSearch guard + layout audit link |
 | T-269 | macOS CI evidence `d8dbde07`; layout ↔ live wiring link |
+| T-270 | Audit require E-007 holders (SessionCounter, Audio) |

@@ -88,6 +88,16 @@ if rg -q 'LockIsolated\(LiveAddressSearchClient' "$SOURCES/Swift/Dependencies/Ad
   fail=1
 fi
 
+if ! rg -q 'LockIsolated\(LiveSessionCounterClient\)' "$SOURCES/Swift/Dependencies/SessionCounter/SessionCounterClient+Live.swift"; then
+  echo "SessionCounterClient.live must use LockIsolated holder (CI E-007)"
+  fail=1
+fi
+
+if ! rg -q 'LockIsolated\(LiveAudioClient\)' "$SOURCES/Swift/Dependencies/AudioPlayerClient/AudioPlayerClient+Live.swift"; then
+  echo "AudioPlayerClient.live must use LockIsolated holder (CI E-007)"
+  fail=1
+fi
+
 if [[ "$fail" -ne 0 ]]; then
   exit 1
 fi

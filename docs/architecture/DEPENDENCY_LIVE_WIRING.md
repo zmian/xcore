@@ -46,3 +46,5 @@ return .init(
 | `requestReview` | Stateless `@MainActor` `Task` (no engine) |
 
 Update this table when changing any `+Live.swift` wiring. Registry layout categories: [DEPENDENCY_REGISTRY.md](./DEPENDENCY_REGISTRY.md#live-wiring).
+
+`audit_unchecked_sendable_ci_holds.sh` enforces E-007 holders on `sessionCounter` / `audioPlayer` and forbids E-012 holders on `pushNotifications` / `addressSearch`.
