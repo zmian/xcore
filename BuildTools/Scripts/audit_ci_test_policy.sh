@@ -138,4 +138,9 @@ if rg -q 'formatted_relative_until_era' "$POLICY"; then
   fi
 fi
 
+if ! rg -q 'LAYOUT_INDEXES' "$POLICY"; then
+  echo "TEST_CI_POLICY.md must link LAYOUT_INDEXES.md (T-241)"
+  exit 1
+fi
+
 echo "CI test policy audit passed ($doc_compile compile-excluded, $doc_runtime runtime skips, $doc_serialized serialized suites, Theme reset documented)."

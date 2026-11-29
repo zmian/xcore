@@ -35,4 +35,9 @@ if [[ "$doc_rows" != "5" ]]; then
   exit 1
 fi
 
+if ! rg -q 'LAYOUT_INDEXES' "$DOC"; then
+  echo "FORMATTING_DEFAULTS.md must link LAYOUT_INDEXES.md (T-241)"
+  exit 1
+fi
+
 echo "Formatting defaults audit passed (frozen SSOT)."

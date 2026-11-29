@@ -3,8 +3,19 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+DOC="$ROOT/docs/architecture/CODING_DEFAULTS.md"
 FORMAT="$ROOT/Sources/Xcore/Swift/Extensions/Codable/FormatStyle"
 DEFAULTS="$FORMAT/CodingFormatStyle+Defaults.swift"
+
+if [[ ! -f "$DOC" ]]; then
+  echo "Missing docs/architecture/CODING_DEFAULTS.md"
+  exit 1
+fi
+
+if ! rg -q 'LAYOUT_INDEXES' "$DOC"; then
+  echo "CODING_DEFAULTS.md must link LAYOUT_INDEXES.md (T-241)"
+  exit 1
+fi
 
 if rg -q 'nonisolated\(unsafe\).*defaultEncodeAsString' "$FORMAT" --glob '*.swift' 2>/dev/null; then
   echo "defaultEncodeAsString must not use nonisolated(unsafe); use CodingFormatStyleDefaults + LockIsolated"

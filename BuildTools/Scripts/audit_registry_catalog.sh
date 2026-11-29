@@ -317,6 +317,13 @@ if ! rg -q 'APP_PHASE_CLIENT' "$LAYOUT_ROUTER"; then
   exit 1
 fi
 
+for token in FORMATTING_DEFAULTS CODING_DEFAULTS TEST_CI_POLICY; do
+  if ! rg -q "$token" "$LAYOUT_ROUTER"; then
+    echo "LAYOUT_INDEXES.md must reference $token (T-241)"
+    exit 1
+  fi
+done
+
 if ! rg -q 'LAYOUT_INDEXES' "$ROOT/docs/architecture/PRODUCT_GATES.md"; then
   echo "PRODUCT_GATES.md must link LAYOUT_INDEXES.md (T-235)"
   exit 1

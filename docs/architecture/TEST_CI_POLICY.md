@@ -1,6 +1,6 @@
 # CI test policy
 
-Hosted macOS CI (`make test` with `-DCI`) must not run integration tests that depend on live geocoding, external HTTP/WebKit redirects, or simulator timing.
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Hosted macOS CI (`make test` with `-DCI`) must not run integration tests that depend on live geocoding, external HTTP/WebKit redirects, or simulator timing.
 
 ## Summary
 

@@ -1,6 +1,6 @@
 # Formatting defaults (SSOT)
 
-Frozen numeric and masking defaults in `Constants.swift`. Apps that need different values should use explicit parameters at call sites, not mutate globals.
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Frozen numeric and masking defaults in `Constants.swift`. Apps that need different values should use explicit parameters at call sites, not mutate globals.
 
 | Symbol | Type | Value | Consumers |
 | --- | --- | --- | --- |

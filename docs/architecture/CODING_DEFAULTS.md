@@ -1,5 +1,7 @@
 # Coding format defaults (SSOT)
 
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md).
+
 | Symbol | Owner | Default |
 | --- | --- | --- |
 | `defaultEncodeAsString` | `CodingFormatStyleDefaults` | `false` |

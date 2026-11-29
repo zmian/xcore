@@ -17,6 +17,9 @@ Use this router before adding files under `Sources/Xcore/`. Layer map: [ARCHITEC
 | `pond` dependency (ADR 0003 exception) | [POND_STORAGE.md](./POND_STORAGE.md) | `audit_module_placement.sh` |
 | Legacy date formatting (**P-002**, do not extend) | [DATE_LEGACY_FORMAT.md](./DATE_LEGACY_FORMAT.md) | `audit_date_legacy_format.sh` |
 | App phase test defaults (**P-003**) | [APP_PHASE_CLIENT.md](./APP_PHASE_CLIENT.md) | `audit_product_gates.sh` |
+| Shared formatting / random bounds | [FORMATTING_DEFAULTS.md](./FORMATTING_DEFAULTS.md) | `audit_formatting_defaults.sh` |
+| JSON `encodeAsString` default | [CODING_DEFAULTS.md](./CODING_DEFAULTS.md) | `audit_coding_defaults.sh` |
+| CI test policy (skips, serialization) | [TEST_CI_POLICY.md](./TEST_CI_POLICY.md) | `audit_ci_test_policy.sh` |
 
 **Dependencies** otherwise live only under `Swift/Dependencies/` (see ADR 0003).  
 Gate index: [PRODUCT_GATES.md](./PRODUCT_GATES.md).
