@@ -1199,11 +1199,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
-### Round 427 — Product gates on architecture map + summary rules (T-496)
+### Round 427 — Product gates on architecture map + summary rules (T-496 / T-497)
 
+- **CI:** [run 46323997817](https://github.com/zmian/xcore/actions/runs/46323997817) green on **`6033972a`** (**T-494**–**T-496**).
 - **Docs:** `ARCHITECTURE_MAP` state ownership + `GOVERNANCE_SUMMARY` rules row for ADR **0008** / **T-446**.
 - **Enforce:** `audit_registry_catalog.sh` guards (**T-496**).
-- **Verify:** `make audit-architecture`.
+- **Verify:** `make audit-architecture`; latest-green.
 
 ### Round 426 — Registry catalog audit count + proof (T-494 / T-495)
 
