@@ -1193,6 +1193,10 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Code:** `LiveAddressSearchClient: Sendable`; budget **19→18**.
 - **Revert (T-255):** `FormatterCodingFormatStyle` `LockIsolated` — E-010 (`f9df3b6d`).
 
+### Round 245 — Stateless live SSOT (T-282)
+
+- **Docs:** `STATELESS_LIVE_DEPENDENCY_CLIENTS.md` (E-013); `GOVERNANCE_SUMMARY` live mesh + macOS proof pointer.
+
 ### Round 244 — Session counter client SSOT (T-281)
 
 - **Docs:** `SESSION_COUNTER_CLIENT.md` (E-007 + Sendable struct); pond storage cross-link; shapes audit.

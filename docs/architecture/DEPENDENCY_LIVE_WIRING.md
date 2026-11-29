@@ -42,8 +42,8 @@ return .init(
 | --- | --- |
 | `sessionCounter`, `audioPlayer` | Sync holder ([SESSION_COUNTER_CLIENT.md](./SESSION_COUNTER_CLIENT.md) · [AUDIO_PLAYER_CLIENT.md](./AUDIO_PLAYER_CLIENT.md)) |
 | `pushNotifications`, `addressSearch` | Async direct capture |
-| `hapticFeedback` | Stateless `@MainActor` static engines — no `LockIsolated` (E-013) |
-| `requestReview` | Stateless `@MainActor` `Task` — no engine, no holder (E-013) |
+| `hapticFeedback` | Stateless — [STATELESS_LIVE_DEPENDENCY_CLIENTS.md](./STATELESS_LIVE_DEPENDENCY_CLIENTS.md) (E-013) |
+| `requestReview` | Stateless — [STATELESS_LIVE_DEPENDENCY_CLIENTS.md](./STATELESS_LIVE_DEPENDENCY_CLIENTS.md) (E-013) |
 
 Update this table when changing any `+Live.swift` wiring. Registry layout categories: [DEPENDENCY_REGISTRY.md](./DEPENDENCY_REGISTRY.md#live-wiring).
 

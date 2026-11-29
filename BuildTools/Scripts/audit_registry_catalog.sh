@@ -581,6 +581,27 @@ if ! rg -q 'DEPENDENCY_LIVE_WIRING' "$AGENTS"; then
   exit 1
 fi
 
+STATELESS_DOC="$ROOT/docs/architecture/STATELESS_LIVE_DEPENDENCY_CLIENTS.md"
+if [[ ! -f "$STATELESS_DOC" ]]; then
+  echo "Missing STATELESS_LIVE_DEPENDENCY_CLIENTS.md (T-282)"
+  exit 1
+fi
+
+if ! rg -q 'audit_unchecked_sendable_ci_holds' "$STATELESS_DOC"; then
+  echo "STATELESS_LIVE_DEPENDENCY_CLIENTS.md must reference audit_unchecked_sendable_ci_holds.sh"
+  exit 1
+fi
+
+if ! rg -q 'STATELESS_LIVE_DEPENDENCY_CLIENTS' "$SUMMARY"; then
+  echo "GOVERNANCE_SUMMARY.md must reference STATELESS_LIVE_DEPENDENCY_CLIENTS.md (T-282)"
+  exit 1
+fi
+
+if ! rg -q 'PUSH_NOTIFICATIONS_CLIENT' "$SUMMARY"; then
+  echo "GOVERNANCE_SUMMARY.md must reference live client SSOT mesh (T-282)"
+  exit 1
+fi
+
 if ! rg -q 'VARIANT_SPLIT_CLIENTS' "$AGENTS"; then
   echo "AGENTS.md must reference VARIANT_SPLIT_CLIENTS.md (T-217)"
   exit 1
