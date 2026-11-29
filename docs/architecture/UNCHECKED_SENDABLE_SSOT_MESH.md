@@ -6,7 +6,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Single map from **live annotat
 
 | SSOT | Sites (count) | Enforcement |
 | --- | --- | --- |
-| [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) | Push handler, delegates, `AppPhase`, `LiveAudioClient` (5) | `ci_holds`, per-key `*_CLIENT.md` |
+| [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) | Push handler, delegates, `AppPhase`, `LiveAudioClient` (5) | `audit_dependency_unchecked_sendable_sites.sh` (**T-422**); `ci_holds`; per-key `*_CLIENT.md` |
 | [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md) | `AssociatedObjectKey`, `ReferenceBox`, `MutableReferenceBox`, `Weak`, `ValuePublisher` (5) | E-003, E-004 in `ci_holds` |
 | [CACHE_COMPONENT.md](./CACHE_COMPONENT.md) | `Cache`, `CacheNSCacheDelegate` (2) | E-009; `audit_cache_call_sites.sh` (**T-400**) |
 | [POND_STORAGE.md](./POND_STORAGE.md) | `UserDefaultsPond`, `PondKey.Storage` (2) | E-002 `audit_pond_userdefaults_call_sites.sh` (**T-415**); T-305 `ci_holds` |

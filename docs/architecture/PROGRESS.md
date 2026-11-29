@@ -1199,6 +1199,11 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 372 — Dependency Sendable site audit (T-422)
+
+- **Enforce:** `audit_dependency_unchecked_sendable_sites.sh` (**42** audits).
+- **Docs:** `DEPENDENCY_UNCHECKED_SENDABLE` site inventory (5 sites).
+
 ### Round 371 — macOS CI proof T-418–T-420 (T-421)
 
 - **CI:** [run 46278005139](https://github.com/zmian/xcore/actions/runs/46278005139) green on **`76fa7480`** — **T-418–T-420**.

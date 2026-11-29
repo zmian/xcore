@@ -2,7 +2,7 @@
 
 Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Hub for **Sendable erasure inside the 14 registry keys** and their `+Live` wiring (T-304). Package-wide budget: [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) (**18**). Component call-site spikes **T-400–T-415** are closed on non-dependency sites — [UNCHECKED_SENDABLE_SSOT_MESH.md](./UNCHECKED_SENDABLE_SSOT_MESH.md). Wiring patterns: [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md). Failed reductions: [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md).
 
-## Keys with `@unchecked` sites (6 of 14)
+## Keys with `@unchecked` sites (5 sites · 4 registry keys)
 
 | Key | Annotation | Role | Live wiring | Per-key SSOT |
 | --- | --- | --- | --- | --- |
@@ -37,6 +37,20 @@ Platform delegate naming: [adr/0010-platform-live-delegates.md](./adr/0010-platf
 | `AppPhase` | T-291 |
 
 Do not change wiring or annotations here without updating the per-key SSOT doc and macOS CI evidence when applicable.
+
+## Site inventory (**T-422**)
+
+`audit_dependency_unchecked_sendable_sites.sh` budgets **5** `@unchecked Sendable` annotations under `Sources/Xcore/Swift/Dependencies/`:
+
+| Symbol | File |
+| --- | --- |
+| `LiveAudioClient` | `AudioPlayerClient+Live.swift` |
+| `LivePushNotificationsCenterDelegate` | `PushNotificationsClient+Live.swift` |
+| `NotificationReceivedHandler` | `PushNotificationsClient.swift` |
+| `LiveAddressSearchCompleterDelegate` | `AddressSearchClient+Live.swift` |
+| `AppPhase` | `AppPhaseClient.swift` |
+
+Do not add dependency `@unchecked` sites without updating this table, per-key SSOT, and the audit.
 
 ## Active track (post T-415, T-419)
 

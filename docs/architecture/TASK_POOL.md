@@ -441,3 +441,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-419 | Sendable roadmap dependency active track (`DEPENDENCY_UNCHECKED_SENDABLE`) |
 | T-420 | `LAYOUT_INDEXES` post-mesh Sendable queue (**T-419**) |
 | T-421 | macOS CI proof `76fa7480` (T-418–T-420); batched latest-green |
+| T-422 | `DEPENDENCY_UNCHECKED_SENDABLE` site inventory audit (**42** audits) |
