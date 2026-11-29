@@ -1199,6 +1199,11 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 333 — macOS CI proof T-380–T-381 (T-382)
+
+- **CI:** green **`6a6be203`** ([run 46255377756](https://github.com/zmian/xcore/actions/runs/46255377756)).
+- **Docs:** `GOVERNANCE_SUMMARY` latest-green (batched push with **T-383**).
+
 ### Round 332 — Architecture map + mesh hub events (T-383)
 
 - **Docs:** `ARCHITECTURE_MAP` + `GOVERNANCE_SSOT_MESHES` route `EventsClient` as ADR 0002 (not 0004).
