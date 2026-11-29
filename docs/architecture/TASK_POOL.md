@@ -479,3 +479,5 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-457 | macOS CI proof `69e40927` (T-456); batched latest-green |
 | T-458 | macOS CI proof `35bad48d` (T-457 summary); batched latest-green |
 | T-459 | Cache component **P-002** / **PRODUCT_GATES** (**T-446**) |
+| T-460 | macOS CI proof `39c7041c` (T-458–T-459); batched latest-green |
+| T-461 | Sendable mesh Cache row cites **T-459** |

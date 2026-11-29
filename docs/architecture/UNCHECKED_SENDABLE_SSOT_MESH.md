@@ -8,7 +8,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Single map from **live annotat
 | --- | --- | --- |
 | [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) | Push handler, delegates, `AppPhase`, `LiveAudioClient` (5) | `audit_dependency_unchecked_sendable_sites.sh` (**T-422**); `ci_holds`; per-key `*_CLIENT.md` |
 | [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md) | `AssociatedObjectKey`, `ReferenceBox`, `MutableReferenceBox`, `Weak`, `ValuePublisher` (5) | `audit_sendable_primitives_sites.sh` (**T-425**); E-003, E-004 in `ci_holds` |
-| [CACHE_COMPONENT.md](./CACHE_COMPONENT.md) | `Cache`, `CacheNSCacheDelegate` (2) | E-009; `audit_cache_call_sites.sh` (**T-400**) |
+| [CACHE_COMPONENT.md](./CACHE_COMPONENT.md) | `Cache`, `CacheNSCacheDelegate` (2) | E-009; `audit_cache_call_sites.sh` (**T-400**); **P-002** **T-446** (**T-459**) |
 | [POND_STORAGE.md](./POND_STORAGE.md) | `UserDefaultsPond`, `PondKey.Storage` (2) | E-002 `audit_pond_userdefaults_call_sites.sh` (**T-415**); T-305 `ci_holds` |
 | [COMBINE_COMPONENT.md](./COMBINE_COMPONENT.md) | `DoneSubscriberCancellables` (1) | E-006; `audit_combine_done_call_sites.sh` (**T-408**) |
 | [VALIDATION_COMPONENT.md](./VALIDATION_COMPONENT.md) | `RegexValidationPattern` (1) | E-005; `audit_validation_regex_call_sites.sh` (**T-402**) |

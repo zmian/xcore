@@ -1199,10 +1199,20 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 405 — Sendable mesh Cache P-002 row (T-461)
+
+- **Docs:** `UNCHECKED_SENDABLE_SSOT_MESH` Cache row cites **T-459**.
+- **Enforce:** `audit_unchecked_sendable_inventory.sh`.
+
+### Round 404 — macOS CI proof (T-460)
+
+- **CI:** [run 46299731719](https://github.com/zmian/xcore/actions/runs/46299731719) green on **`39c7041c`** (**T-458**–**T-459**).
+- **Docs:** `GOVERNANCE_SUMMARY` latest-green.
+
 ### Round 403 — Cache P-002 routing + CI proof (T-458 / T-459)
 
 - **CI:** [run 46298555313](https://github.com/zmian/xcore/actions/runs/46298555313) green on **`35bad48d`** (**T-457**).
-- **Docs:** `CACHE_COMPONENT` ↔ **PRODUCT_GATES**; latest-green.
+- **Docs:** `CACHE_COMPONENT` ↔ **PRODUCT_GATES**.
 
 ### Round 402 — SSOT mesh hub product gates (T-456 / T-457)
 
