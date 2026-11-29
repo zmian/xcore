@@ -6,30 +6,34 @@
 
 import Foundation
 
-public struct FormatterCodingFormatStyle<Output>: CodingFormatStyle, @unchecked Sendable {
-    private let formatter: Formatter
+public struct FormatterCodingFormatStyle<Output>: CodingFormatStyle, Sendable {
+    private let formatter: LockIsolated<Formatter>
 
     fileprivate init(_ formatter: Formatter) {
-        self.formatter = formatter
+        self.formatter = LockIsolated(formatter)
     }
 
     public func decode(_ value: String) throws -> Output {
-        var obj: AnyObject?
-        formatter.getObjectValue(&obj, for: value, errorDescription: nil)
+        try formatter.withValue { formatter in
+            var obj: AnyObject?
+            formatter.getObjectValue(&obj, for: value, errorDescription: nil)
 
-        guard let value = obj as? Output else {
-            throw CodingFormatStyleError.invalidValue
+            guard let value = obj as? Output else {
+                throw CodingFormatStyleError.invalidValue
+            }
+
+            return value
         }
-
-        return value
     }
 
     public func encode(_ value: Output) throws -> String {
-        guard let value = formatter.string(for: value) else {
-            throw CodingFormatStyleError.invalidValue
-        }
+        try formatter.withValue { formatter in
+            guard let encoded = formatter.string(for: value) else {
+                throw CodingFormatStyleError.invalidValue
+            }
 
-        return value
+            return encoded
+        }
     }
 }
 

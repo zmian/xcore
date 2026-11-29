@@ -39,7 +39,7 @@ extension LiveAddressSearchClient {
 
 // MARK: - Implementation
 
-public final class LiveAddressSearchClient: @unchecked Sendable {
+public final class LiveAddressSearchClient: Sendable {
     private typealias L = Localized.PostalAddress
     private let delegates = LockIsolated([UUID: Delegate]())
 

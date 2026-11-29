@@ -271,3 +271,5 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-252 | SessionAwareCache init Task capture fix |
 | T-253 | macOS CI evidence `6f51c319` for T-251–T-252 |
 | T-254 | `LiveAudioClient` `Sendable` struct (−1 `@unchecked`) |
+| T-255 | `FormatterCodingFormatStyle` `LockIsolated<Formatter>` (−1) |
+| T-256 | `LiveAddressSearchClient` plain `Sendable` (−1) |

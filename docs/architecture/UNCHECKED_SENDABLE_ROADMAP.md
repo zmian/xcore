@@ -1,7 +1,7 @@
 # `@unchecked Sendable` reduction roadmap
 
 Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Agent queue for lowering the budget in [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) (ADR 0007).  
-**Open annotations: 18** (must match `make audit-architecture`).  
+**Open annotations: 16** (must match `make audit-architecture`).  
 **CI holds:** do not re-attempt patterns in [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) (`audit_unchecked_sendable_ci_holds.sh`).
 
 ## Primitives (keep conditional `@unchecked`)
@@ -17,7 +17,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Agent queue for lowering the b
 
 | File | Site | Next lever |
 | --- | --- | --- |
-| `AddressSearchClient+Live.swift` | `LiveAddressSearchClient`, `Delegate` | NSObject / MapKit; struct client wired |
+| `AddressSearchClient+Live.swift` | `Delegate` | `NSObject` + `MKLocalSearchCompleter` |
 | `PushNotificationsClient+Live.swift` | `LivePushNotificationsClient` | `UNUserNotificationCenterDelegate` |
 | `PushNotificationsClient.swift` | `NotificationReceivedHandler` | UIKit completion closures |
 | `AppPhaseClient.swift` | `AppPhase` enum | UIKit payload types (**P-003**) |
@@ -30,7 +30,6 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Agent queue for lowering the b
 | `Publisher+Extensions.swift` | `DoneSubscriberCancellables` | `AnyCancellable` set (`LockIsolated` reverted T-122) |
 | `ValidationRule+Rules.swift` | `RegexValidationPattern` | `Regex` holder (direct capture reverted T-121) |
 | `Popup.swift` | `TransitionStorage` | `AnyTransition` (plain `Sendable` reverted T-088) |
-| `CodingFormatStyle+Formatter.swift` | `FormatterCodingFormatStyle` | `Formatter` bridge |
 | `PondKey.swift` | `Storage` | `AuthenticationPolicy` |
 | `Pond+UserDefaults.swift` | `UserDefaultsPond` | `UserDefaults` not `Sendable` on macOS CI (T-115 reverted) |
 
@@ -39,5 +38,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Agent queue for lowering the b
 - `AddressSearchResult.swift` (T-113) — struct `Sendable`
 - `SessionAwareCache.swift` (T-251) — `Sendable` struct
 - `AudioPlayerClient+Live.swift` (T-254) — `LiveAudioClient` `Sendable` struct
+- `CodingFormatStyle+Formatter.swift` (T-255) — `LockIsolated<Formatter>`
+- `AddressSearchClient+Live.swift` (T-256) — `LiveAddressSearchClient` plain `Sendable`
 
 Update this file whenever the live count changes.
