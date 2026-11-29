@@ -271,6 +271,16 @@ if ! rg -q 'HOST_WIRED_DEPENDENCY_CLIENTS' "$AGENTS"; then
   exit 1
 fi
 
+if ! rg -q 'POND_STORAGE' "$AGENTS"; then
+  echo "AGENTS.md must reference POND_STORAGE.md (T-223)"
+  exit 1
+fi
+
+if ! rg -q 'ADDRESS_SEARCH_CLIENT' "$AGENTS"; then
+  echo "AGENTS.md must reference ADDRESS_SEARCH_CLIENT.md (T-223)"
+  exit 1
+fi
+
 if ! rg -q 'DEPENDENCY_SUPPLEMENTAL_TESTS' "$AGENTS"; then
   echo "AGENTS.md must reference DEPENDENCY_SUPPLEMENTAL_TESTS.md (T-218)"
   exit 1

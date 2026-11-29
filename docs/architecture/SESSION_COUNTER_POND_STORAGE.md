@@ -16,5 +16,6 @@ SSOT for persisting `sessionCounter` through `Pond` without `extension Pond` on 
 
 ## Related
 
+- [POND_STORAGE.md](./POND_STORAGE.md) — `pond` dependency + placement rules
 - [DEPENDENCY_LAYOUT.md](./DEPENDENCY_LAYOUT.md) — `SessionCounter/` row
 - [adr/0002-dependency-client-template.md](./adr/0002-dependency-client-template.md)

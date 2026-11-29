@@ -1067,6 +1067,10 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Docs:** `POND_STORAGE.md` (placement, Shared debt, client Pond rules).
 
+### Round 200 — Registry hub + agent Pond/Address links (T-223)
+
+- **Docs:** `ADDRESS_SEARCH_CLIENT` in layout sub-SSOT; `AGENTS` + cross-links.
+
 ### macOS CI (client test batch)
 
 - **CI:** green `f619f129` ([run 46200780707](https://github.com/zmian/xcore/actions/runs/46200780707)) — build, test, lint, **34** architecture audits (T-197–T-203).

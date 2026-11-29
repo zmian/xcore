@@ -31,6 +31,7 @@ Per-key behavioral tests: [DEPENDENCY_CLIENT_TESTS.md](./DEPENDENCY_CLIENT_TESTS
 | Pattern | Doc |
 | --- | --- |
 | Folder `+Live` / root inline / host-wired | [DEPENDENCY_LAYOUT.md](./DEPENDENCY_LAYOUT.md) |
+| Address search struct client (`Client/` nest) | [ADDRESS_SEARCH_CLIENT.md](./ADDRESS_SEARCH_CLIENT.md) (P-001) |
 | `EventsClient` template | [EVENTS_CLIENT.md](./EVENTS_CLIENT.md) |
 | Four root inline `live` files | [ROOT_DEPENDENCY_CLIENTS.md](./ROOT_DEPENDENCY_CLIENTS.md) |
 | Host `liveValue: .unimplemented` | [HOST_WIRED_DEPENDENCY_CLIENTS.md](./HOST_WIRED_DEPENDENCY_CLIENTS.md) |
