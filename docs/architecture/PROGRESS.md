@@ -1193,6 +1193,11 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Code:** `LiveAddressSearchClient: Sendable`; budget **19→18**.
 - **Revert (T-255):** `FormatterCodingFormatStyle` `LockIsolated` — E-010 (`f9df3b6d`).
 
+### Round 308 — macOS CI proof T-357 (T-358)
+
+- **CI:** green on **`2af879b6`** ([run 46240717391](https://github.com/zmian/xcore/actions/runs/46240717391)) — build, test, lint, `audit-architecture`; validates `REGISTRY_CATALOG` composite range audit.
+- **Docs:** `GOVERNANCE_SUMMARY` latest-green → branch head.
+
 ### Round 307 — Registry catalog composite range (T-357)
 
 - **Docs:** `REGISTRY_CATALOG` composite rows cite **T-349–T-354** / Analytics **T-349**.
