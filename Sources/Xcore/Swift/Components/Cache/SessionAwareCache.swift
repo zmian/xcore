@@ -5,7 +5,6 @@
 //
 
 import Foundation
-import Combine
 
 /// A session-aware caching mechanism for tracking values during app activity.
 ///
@@ -34,8 +33,7 @@ import Combine
 ///     analytics.track(event)
 /// }
 /// ```
-public final class SessionAwareCache<Value: Sendable & Hashable>: @unchecked Sendable {
-    @Dependency(\.appPhase) private var appPhase
+public struct SessionAwareCache<Value: Sendable & Hashable>: Sendable {
     private let inactivityDuration: Duration
     private let storage = LockIsolated<Set<Value>>([])
     private struct SessionState {
@@ -51,28 +49,18 @@ public final class SessionAwareCache<Value: Sendable & Hashable>: @unchecked Sen
     ///   if the app remains in the background.
     public init(inactivityDuration: Duration = .seconds(30)) {
         self.inactivityDuration = inactivityDuration
-        addAppPhaseObserver()
-    }
-
-    deinit {
-        sessionState.withValue { $0.appPhaseTask?.cancel() }
-    }
-
-    /// Observes app lifecycle events to manage session activity.
-    ///
-    /// When the app enters the background, the `lastActiveTime` is recorded. When
-    /// the app returns to the foreground, the last active time is checked. If the
-    /// session has expired, the cached values are cleared.
-    private func addAppPhaseObserver() {
+        let duration = inactivityDuration
         sessionState.withValue { state in
             state.appPhaseTask = Task {
-                for await appPhase in appPhase.receive.values {
-                    switch appPhase {
+                @Dependency(\.appPhase) var appPhase
+
+                for await phase in appPhase.receive.values {
+                    switch phase {
                         case .background:
                             sessionState.withValue { $0.lastActiveTime.reset() }
                         case .willEnterForeground:
                             let expired = sessionState.withValue {
-                                $0.lastActiveTime.hasElapsed(inactivityDuration)
+                                $0.lastActiveTime.hasElapsed(duration)
                             }
                             if expired {
                                 storage.withValue { $0.removeAll() }

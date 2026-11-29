@@ -10,5 +10,6 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for reduction attempts th
 | E-004 | `ValuePublisher` | conditional `Sendable` | `CurrentValueSubject` stored property | T-119 |
 | E-005 | `ValidationRule.regex(Regex)` | delete `RegexValidationPattern` | `Regex<Output>` capture in `@Sendable` closure | T-116, T-121 |
 | E-006 | `Publisher.done` | `LockIsolated<Set<AnyCancellable>>` | `AnyCancellable` not `Sendable` in `@Sendable` closure | T-117, T-122 |
+| E-007 | `SessionCounterClient.live` | capture `var` live struct in `@Sendable` closures | reference to captured var in concurrently-executing code | T-248, T-249 |
 
-**Enforced:** `audit_unchecked_sendable_ci_holds.sh` (ADR 0009; canonical holders / annotations for E-003–E-006).
+**Enforced:** `audit_unchecked_sendable_ci_holds.sh` (ADR 0009; canonical holders / annotations for E-003–E-006). E-007 is documentation-only (use `LockIsolated` holder for `.live` wiring).

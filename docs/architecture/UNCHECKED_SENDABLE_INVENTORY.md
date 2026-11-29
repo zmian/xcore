@@ -1,6 +1,6 @@
 # `@unchecked Sendable` inventory
 
-Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Living snapshot of deliberate Sendable erasure in `Sources/Xcore`. **Total: 20 annotations** (regenerate with `make audit-architecture`).
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Living snapshot of deliberate Sendable erasure in `Sources/Xcore`. **Total: 19 annotations** (regenerate with `make audit-architecture`).
 
 Agents: prefer `LockIsolated`, frozen `static let`, or `ReferenceBox` before adding new `@unchecked Sendable`. Never combine with `nonisolated(unsafe)` (ADR 0006). Reduction queue: [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md). macOS CI failures: [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md).
 
@@ -30,7 +30,6 @@ Agents: prefer `LockIsolated`, frozen `static let`, or `ReferenceBox` before add
 | `Popup.swift` | `TransitionStorage` (`AnyTransition`) |
 | `CodingFormatStyle+Formatter.swift` | `FormatterCodingFormatStyle` bridges `Formatter` |
 | `Cache.swift` | `Cache` + `DelegateWrapper` (`NSCache`) |
-| `SessionAwareCache.swift` | observation `Task` + `@Dependency` |
 | `Publisher+Extensions.swift` | `DoneSubscriberCancellables` (`AnyCancellable` set; `LockIsolated` reverted T-122) |
 | `ValidationRule+Rules.swift` | `RegexValidationPattern` (`Regex` holder; direct capture reverted T-121) |
 | `PondKey.swift` / `Pond+UserDefaults.swift` | Pond storage variants |
@@ -58,6 +57,8 @@ Agents: prefer `LockIsolated`, frozen `static let`, or `ReferenceBox` before add
 **Resolved (Round 71):** `LiveSessionCounterClient` observation task in `LockIsolated` (T-086).
 
 **Resolved (Round 224 / T-248–T-249):** `LiveSessionCounterClient` is a `Sendable` struct; `.live` wires through `LockIsolated` for `@Sendable` closures; observation uses `@Dependency` in `Task` (budget **21→20**).
+
+**Resolved (Round 226 / T-251):** `SessionAwareCache` is a `Sendable` struct; app-phase observation via `Task` + `@Dependency(\.appPhase)` (budget **20→19**).
 
 **Resolved (Round 72):** `Money.Appearance` global styling via `LockIsolated` (T-087).
 
