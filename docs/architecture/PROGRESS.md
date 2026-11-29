@@ -1199,6 +1199,11 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 329 — macOS CI proof T-376–T-377 (T-378)
+
+- **CI:** green **`b60239b7`** ([run 46253379358](https://github.com/zmian/xcore/actions/runs/46253379358)).
+- **Docs:** `GOVERNANCE_SUMMARY` latest-green (batched push with **T-379**).
+
 ### Round 328 — Agent quick-start events vs composite (T-379)
 
 - **Docs:** `AGENTS` + `GOVERNANCE_SUMMARY` rules distinguish `EventsClient` from ADR 0004 lists (**T-377**).
