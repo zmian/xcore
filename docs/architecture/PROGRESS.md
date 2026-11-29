@@ -1199,6 +1199,11 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 397 — Entropy product/Sendable gate row (T-448)
+
+- **Docs:** `ENTROPY_INVENTORY` + `DEPENDENCY_UNCHECKED_SENDABLE` cite **T-446**.
+- **Enforce:** `audit_registry_catalog.sh`.
+
 ### Round 396 — macOS CI proof batch (T-445 / T-447)
 
 - **CI:** [run 46293134986](https://github.com/zmian/xcore/actions/runs/46293134986) green on **`cbab73b1`** (**T-444**–**T-446**).

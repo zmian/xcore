@@ -760,6 +760,16 @@ if ! rg -q 'LAYOUT_INDEXES' "$ROOT/docs/architecture/PRODUCT_GATES.md"; then
   exit 1
 fi
 
+if ! rg -q 'T-439' "$ROOT/docs/architecture/PRODUCT_GATES.md"; then
+  echo "PRODUCT_GATES.md must cite Sendable budget T-439 (T-448)"
+  exit 1
+fi
+
+if ! rg -q 'T-446' "$ENTROPY"; then
+  echo "ENTROPY_INVENTORY.md must cite product gates ↔ Sendable T-446 (T-448)"
+  exit 1
+fi
+
 if ! rg -q 'LAYOUT_INDEXES' "$ARCH_MAP"; then
   echo "ARCHITECTURE_MAP.md must reference LAYOUT_INDEXES.md (T-232)"
   exit 1

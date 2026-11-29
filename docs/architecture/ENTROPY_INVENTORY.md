@@ -49,6 +49,7 @@ Resolved (Round 283 / **T-333**): removed duplicate DEBUG `fatalError` save path
 | Pond `UserDefaults` variant | `UserDefaultsPond` | [POND_STORAGE.md](./POND_STORAGE.md) § concurrency | `audit_pond_userdefaults_call_sites.sh` (E-002 **T-415**), `ci_holds` |
 | Sendable wrapper primitives | `ReferenceBox`, `Weak`, `ValuePublisher`, `AssociatedObjectKey` | [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md) | `audit_sendable_primitives_sites.sh` (**T-425**); E-003–E-004 in `ci_holds` |
 | `@unchecked Sendable` site budget | **18** = **5** dependency + **5** primitive + **8** component | [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) § Enforced site inventories (**T-439**) | `audit_unchecked_sendable_inventory.sh`, spikes **T-400–T-415** |
+| Sendable reductions vs product gates | **P-002** (`.legacy` / Cache `Value`) · **P-003** (`AppPhase` defaults) | [PRODUCT_GATES.md](./PRODUCT_GATES.md) → [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md) (**T-446**) | `audit_product_gates.sh` |
 | Push notification variant files | `+Noop` / `+Unimplemented` split (only `PushNotificationsClient`) | [VARIANT_SPLIT_CLIENTS.md](./VARIANT_SPLIT_CLIENTS.md) | `audit_dependency_layout.sh` (T-185) |
 | Subfolder `+Live` wiring (6 keys) | Sync holder vs async capture vs stateless | [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md) + [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) | `audit_dependency_client_shapes.sh`, `audit_dependency_unchecked_sendable_sites.sh`, `audit_unchecked_sendable_ci_holds.sh` (T-282, T-304, **T-422**) |
 | Date relative formatting on CI | `formatted_relative_until_era` / `until_month` | `@Test(.disabled(if: TestEnvironment.isCI))` | `TEST_CI_POLICY.md`, `audit_ci_test_policy.sh` (T-190–T-191) |
@@ -88,6 +89,7 @@ Resolved (Round 283 / **T-333**): removed duplicate DEBUG `fatalError` save path
 | Layer import allowlists | `audit_layer_imports.sh` |
 | `nonisolated(unsafe)` count | `audit_concurrency_inventory.sh` |
 | `@unchecked Sendable` count | `audit_unchecked_sendable_inventory.sh` (ADR 0007) |
+| Product gates ↔ Sendable budget | `audit_product_gates.sh` (**T-446**) |
 | `@unchecked` CI-proven holds | `audit_unchecked_sendable_ci_holds.sh` (ADR 0009, `UNCHECKED_SENDABLE_CI_EVIDENCE.md`) |
 | Associated-object keys | `audit_associated_object_keys.sh` (ADR 0006) |
 | `#warning` count | `audit_compiler_warnings.sh` |
