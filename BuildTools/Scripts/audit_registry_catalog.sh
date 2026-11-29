@@ -61,6 +61,23 @@ if ! rg -q 'UNCHECKED_SENDABLE_CI_EVIDENCE\.md' "$CATALOG"; then
   exit 1
 fi
 
+ADR_INDEX="$ROOT/docs/architecture/adr/README.md"
+ADR_0010="$ROOT/docs/architecture/adr/0010-platform-live-delegates.md"
+if [[ ! -f "$ADR_0010" ]]; then
+  echo "Missing adr/0010-platform-live-delegates.md (T-287)"
+  exit 1
+fi
+
+if ! rg -q '0010-platform-live-delegates' "$ADR_INDEX"; then
+  echo "adr/README.md must list ADR 0010 (T-287)"
+  exit 1
+fi
+
+if ! rg -q 'audit_unchecked_sendable_ci_holds' "$ADR_0010"; then
+  echo "ADR 0010 must reference audit_unchecked_sendable_ci_holds.sh"
+  exit 1
+fi
+
 SUMMARY="$ROOT/docs/architecture/GOVERNANCE_SUMMARY.md"
 ARCH_MAP="$ROOT/docs/architecture/ARCHITECTURE_MAP.md"
 AGENTS="$ROOT/AGENTS.md"

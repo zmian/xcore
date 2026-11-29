@@ -1193,6 +1193,10 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Code:** `LiveAddressSearchClient: Sendable`; budget **19→18**.
 - **Revert (T-255):** `FormatterCodingFormatStyle` `LockIsolated` — E-010 (`f9df3b6d`).
 
+### Round 250 — ADR 0010 platform delegates (T-287)
+
+- **ADR:** [0010-platform-live-delegates.md](./adr/0010-platform-live-delegates.md); index + catalog guard.
+
 ### Round 249 — Delegate guards in CI holds (T-286)
 
 - **Audit:** platform delegate shapes in `audit_unchecked_sendable_ci_holds.sh`; dedupe shapes audit.

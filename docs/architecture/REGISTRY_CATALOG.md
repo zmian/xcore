@@ -77,7 +77,8 @@ Single entry point for architecture artifacts on [PR #153](https://github.com/zm
 | [ARCHITECTURE_MAP.md](./ARCHITECTURE_MAP.md) | Layers and boundaries |
 | [LAYER_IMPORTS.md](./LAYER_IMPORTS.md) | Cocoa→SwiftUI (4), Swift/Components→UIKit (3) |
 | [AUDIT_INDEX.md](./AUDIT_INDEX.md) | All `make audit-architecture` scripts |
-| [adr/README.md](./adr/README.md) | Accepted decisions |
+| [adr/README.md](./adr/README.md) | Accepted decisions (0001–0010) |
+| [adr/0010-platform-live-delegates.md](./adr/0010-platform-live-delegates.md) | Sendable engines + platform delegates (T-287) |
 
 ## Commands
 

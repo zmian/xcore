@@ -1,0 +1,22 @@
+# ADR 0010: Platform `+Live` delegates
+
+## Status
+
+Accepted (PR #153, T-285–T-286).
+
+## Context
+
+UIKit and MapKit require `NSObject` subclasses for several delegates. Dependency `+Live` engines were made `Sendable` where possible (T-256, T-276), leaving `@unchecked Sendable` on small delegate types. Nested `Delegate` classes inside engines obscured ownership and complicated agent refactors.
+
+## Decision
+
+1. **Split:** Live **engines** are `Sendable` classes/structs; platform **delegates** are file-private `final class Live…Delegate: NSObject, …, @unchecked Sendable` in the same `+Live.swift` file.
+2. **Names:** `LivePushNotificationsCenterDelegate`, `LiveAddressSearchCompleterDelegate` (no nested `Delegate`).
+3. **SSOT:** [DEPENDENCY_LIVE_WIRING.md](../DEPENDENCY_LIVE_WIRING.md) § Platform delegates; per-key [PUSH_NOTIFICATIONS_CLIENT.md](../PUSH_NOTIFICATIONS_CLIENT.md), [ADDRESS_SEARCH_CLIENT.md](../ADDRESS_SEARCH_CLIENT.md).
+4. **Enforcement:** `audit_unchecked_sendable_ci_holds.sh` (T-276, T-284, T-286).
+
+## Consequences
+
+- `@unchecked Sendable` budget unchanged (delegate site moves off engine; not removed).
+- New platform delegates must follow the naming and file-private pattern before macOS CI proof.
+- Related: ADR 0007 reduction queue; ADR 0009 CI holds for async `.live` (E-012).
