@@ -1199,6 +1199,10 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 390 — Registry catalog inventory buckets (T-441)
+
+- **Enforce:** `audit_registry_catalog` T-439 guard on inventory + catalog.
+
 ### Round 389 — Sendable inventory site buckets (T-439)
 
 - **Docs:** `UNCHECKED_SENDABLE_INVENTORY` enforced **5+5+8** split; catalog cross-link.
