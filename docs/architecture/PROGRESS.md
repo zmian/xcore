@@ -1199,6 +1199,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 351 — Validation regex E-005 call-site spike (T-402)
+
+- **Docs:** `VALIDATION_COMPONENT` overload inventory + reduction options (**0** typed-regex callers).
+- **Enforce:** `audit_validation_regex_call_sites.sh` (**37** audits).
+- **Verify:** `make audit-architecture`.
+
 ### Round 350 — macOS CI proof T-396–T-397 (T-398)
 
 - **CI:** green **`36ee71c4`** ([run 46264725823](https://github.com/zmian/xcore/actions/runs/46264725823)).

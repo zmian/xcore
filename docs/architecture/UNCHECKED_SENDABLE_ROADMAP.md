@@ -11,7 +11,7 @@ Events/composites doc mesh **T-366–T-391** is closed ([TASK_POOL.md](./TASK_PO
 | Priority | Site | Requirement |
 | --- | --- | --- |
 | Design spike | `Cache` (E-009) | Call-site inventory + reduction options — [CACHE_COMPONENT.md](./CACHE_COMPONENT.md) (**T-400**) |
-| Design spike | `RegexValidationPattern` (E-005) | Keep `Regex` off `@Sendable` validation paths — [VALIDATION_COMPONENT.md](./VALIDATION_COMPONENT.md) |
+| Design spike | `RegexValidationPattern` (E-005) | Call-site inventory + removal options — [VALIDATION_COMPONENT.md](./VALIDATION_COMPONENT.md) (**T-402**) |
 | Design spike | `FormatterCodingFormatStyle` (E-010) | `Formatter` bridge redesign — [FORMATTER_CODING_FORMAT_STYLE.md](./FORMATTER_CODING_FORMAT_STYLE.md) |
 | Product / API | `NotificationReceivedHandler`, `AppPhase` | Payload APIs (T-290, T-291; **P-003** is dependency defaults only) |
 | Keep | Primitives E-003–E-004 | Conditional `@unchecked` — [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md) |

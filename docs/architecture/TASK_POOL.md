@@ -421,3 +421,5 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-399 | `UNCHECKED_SENDABLE_ROADMAP` active code track (post events mesh) |
 | T-400 | `CACHE_COMPONENT` call-site inventory + `audit_cache_call_sites.sh` (**36** audits) |
 | T-401 | macOS CI proof pending head (T-399–T-400); batched latest-green |
+| T-402 | `VALIDATION_COMPONENT` regex call-site spike + audit (**37** audits) |
+| T-403 | macOS CI proof pending head (T-401–T-402); batched latest-green |
