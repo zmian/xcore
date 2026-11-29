@@ -12,6 +12,8 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 
 **Active code track:** `@unchecked Sendable` reduction per [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md) after green macOS CI; respect [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md). Still gated by **P-002–P-003** for product removals; audits/docs/hub links only when a new SSOT doc or audit gap appears.
 
+**CI discipline:** Batch macOS latest-green proof commits with substantive work; avoid chaining doc-only proof pushes (see T-356–T-359) that cancel in-flight macOS runs.
+
 ## Pending confirmation
 
 | ID | Task | Question |
@@ -374,3 +376,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-356 | macOS CI proof `3340968a` (T-355 doc commit); summary latest-green |
 | T-357 | `REGISTRY_CATALOG` composite range T-349–T-354 + audit |
 | T-358 | macOS CI proof `2af879b6` (T-357); summary latest-green |
+| T-359 | macOS CI proof `1d8647e4` (T-358); summary latest-green + batching note |

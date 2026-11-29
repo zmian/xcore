@@ -1193,6 +1193,11 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Code:** `LiveAddressSearchClient: Sendable`; budget **19→18**.
 - **Revert (T-255):** `FormatterCodingFormatStyle` `LockIsolated` — E-010 (`f9df3b6d`).
 
+### Round 309 — Branch-head CI proof (T-359)
+
+- **CI:** green on **`1d8647e4`** ([run 46241689634](https://github.com/zmian/xcore/actions/runs/46241689634)) — validates T-358 doc commit.
+- **Docs:** `GOVERNANCE_SUMMARY` latest-green → **`1d8647e4`**; `TASK_POOL` CI batching note.
+
 ### Round 308 — macOS CI proof T-357 (T-358)
 
 - **CI:** green on **`2af879b6`** ([run 46240717391](https://github.com/zmian/xcore/actions/runs/46240717391)) — build, test, lint, `audit-architecture`; validates `REGISTRY_CATALOG` composite range audit.
