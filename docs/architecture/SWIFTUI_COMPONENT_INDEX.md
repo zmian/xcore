@@ -10,13 +10,13 @@ Loose files at the same level (e.g. `BoundedView.swift`, `Separator.swift`) are 
 | `Button` | Button styles, timer/mail/filter controls |
 | `CoverViews` | Full-screen cover placeholders |
 | `DataStatusView` | Presentation for `DataStatus` — [DATA_STATUS_COMPONENT.md](./DATA_STATUS_COMPONENT.md) |
-| `Device` | Environment device metadata |
+| `Device` | Device environment — [DEVICE_COMPONENT.md](./DEVICE_COMPONENT.md) |
 | `DynamicTextField` | Formattable fields and styles |
 | `Environment` | Package environment keys — [ENVIRONMENT_COMPONENT.md](./ENVIRONMENT_COMPONENT.md) |
 | `InternalViews` | Package-private view helpers |
 | `Label` | Label styles |
 | `LabeledContent` | Settings-style labeled rows |
-| `List` | List row styles |
+| `List` | Row insets / separators — [LIST_COMPONENT.md](./LIST_COMPONENT.md) |
 | `PageView` | Paging / story views |
 | `Pond` | Typed storage — [POND_STORAGE.md](./POND_STORAGE.md) (`pond` dependency) |
 | `Popup` | Alerts, toasts, windows — [POPUP_COMPONENT.md](./POPUP_COMPONENT.md) |
