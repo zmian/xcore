@@ -98,8 +98,18 @@ if ! rg -q 'LockIsolated\(LiveAudioClient' "$SOURCES/Swift/Dependencies/AudioPla
   fail=1
 fi
 
+if rg -q 'LockIsolated' "$SOURCES/Swift/Dependencies/HapticFeedback/HapticFeedback+Live.swift"; then
+  echo "HapticFeedbackClient.live must stay stateless (no LockIsolated; CI E-013)"
+  fail=1
+fi
+
+if rg -q 'LockIsolated' "$SOURCES/Swift/Dependencies/RequestReview/RequestReviewClient+Live.swift"; then
+  echo "RequestReviewClient.live must stay stateless (no LockIsolated; CI E-013)"
+  fail=1
+fi
+
 if [[ "$fail" -ne 0 ]]; then
   exit 1
 fi
 
-echo "Unchecked Sendable CI holds audit passed (12 evidence rows enforced)."
+echo "Unchecked Sendable CI holds audit passed (13 evidence rows enforced)."

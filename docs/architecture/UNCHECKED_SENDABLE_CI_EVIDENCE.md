@@ -16,5 +16,6 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for reduction attempts th
 | E-010 | `FormatterCodingFormatStyle` | `LockIsolated<Formatter>` | `Formatter` not `Sendable`; `Output` in `@Sendable` `withValue` | T-255 |
 | E-011 | `LiveAudioClient` | `Sendable` struct + `LockIsolated<AVAudioPlayer?>` | `AVAudioPlayer` capture in `@Sendable` `withValue` | T-254 |
 | E-012 | `PushNotificationsClient.live` | `LockIsolated` holder on async live client | async body in sync `withValue`; `events` type erasure | T-262 |
+| E-013 | `HapticFeedbackClient.live`, `RequestReviewClient.live` | `LockIsolated` holder on stateless `@MainActor` live | Preventive (no engine; mirrors E-012 misuse) | T-275 |
 
-**Enforced:** `audit_unchecked_sendable_ci_holds.sh` (ADR 0009; E-003–E-012). E-007: require `LockIsolated` holders on sync `SessionCounter` / `AudioPlayer` `.live`. E-008: doc-only (`LockIsolated` lets in `init` `Task`s). See [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md).
+**Enforced:** `audit_unchecked_sendable_ci_holds.sh` (ADR 0009; E-003–E-013). E-007: require `LockIsolated` holders on sync `SessionCounter` / `AudioPlayer` `.live`. E-008 / E-013: doc-only (`LockIsolated` in `init` `Task`s; stateless lives). See [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md).

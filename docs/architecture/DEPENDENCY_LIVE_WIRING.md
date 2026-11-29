@@ -42,8 +42,8 @@ return .init(
 | --- | --- |
 | `sessionCounter`, `audioPlayer` | Sync holder |
 | `pushNotifications`, `addressSearch` | Async direct capture |
-| `hapticFeedback` | See `HapticFeedback+Live.swift` (sync) |
-| `requestReview` | Stateless `@MainActor` `Task` (no engine) |
+| `hapticFeedback` | Stateless `@MainActor` static engines — no `LockIsolated` (E-013) |
+| `requestReview` | Stateless `@MainActor` `Task` — no engine, no holder (E-013) |
 
 Update this table when changing any `+Live.swift` wiring. Registry layout categories: [DEPENDENCY_REGISTRY.md](./DEPENDENCY_REGISTRY.md#live-wiring).
 

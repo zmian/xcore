@@ -10,9 +10,9 @@ ADR 0007 allows removing `@unchecked` when types can be made properly `Sendable`
 
 ## Decision
 
-1. **Evidence SSOT:** `UNCHECKED_SENDABLE_CI_EVIDENCE.md` records each failed pattern (E-001–E-012) with task IDs and failing type messages.
-2. **Enforcement:** `audit_unchecked_sendable_ci_holds.sh` asserts canonical code for E-003–E-012 (holders, banned `LockIsolated` bridges, required sync `.live` holders). Dependency `.live` patterns: [DEPENDENCY_LIVE_WIRING.md](../DEPENDENCY_LIVE_WIRING.md).
-3. **Agent rule:** Do not delete `RegexValidationPattern`, `DoneSubscriberCancellables`, or downgrade listed `@unchecked` sites; do not re-apply E-009–E-011 `LockIsolated` bridges or E-012 async holders without a **new** lever and green macOS CI proof (new evidence row).
+1. **Evidence SSOT:** `UNCHECKED_SENDABLE_CI_EVIDENCE.md` records each failed or forbidden pattern (E-001–E-013) with task IDs and failing type messages.
+2. **Enforcement:** `audit_unchecked_sendable_ci_holds.sh` asserts canonical code for E-003–E-013 (holders, banned `LockIsolated` bridges, required sync `.live` holders, stateless lives). Dependency `.live` patterns: [DEPENDENCY_LIVE_WIRING.md](../DEPENDENCY_LIVE_WIRING.md).
+3. **Agent rule:** Do not delete `RegexValidationPattern`, `DoneSubscriberCancellables`, or downgrade listed `@unchecked` sites; do not re-apply E-009–E-011 `LockIsolated` bridges, E-012 async holders, or E-013 stateless holders without a **new** lever and green macOS CI proof (new evidence row).
 
 ## Consequences
 

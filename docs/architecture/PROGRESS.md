@@ -1193,6 +1193,11 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Code:** `LiveAddressSearchClient: Sendable`; budget **19→18**.
 - **Revert (T-255):** `FormatterCodingFormatStyle` `LockIsolated` — E-010 (`f9df3b6d`).
 
+### Round 239 — Stateless `.live` hold E-013 (T-275)
+
+- **Audit:** forbid `LockIsolated` on `HapticFeedback` / `RequestReview` `.live` (13 CI rows).
+- **Docs:** `DEPENDENCY_LIVE_WIRING`, ADR 0009, evidence table.
+
 ### Round 238 — AUDIT_INDEX live wiring (T-274)
 
 - **Docs:** `AUDIT_INDEX` describes E-007/E-012 + `DEPENDENCY_LIVE_WIRING`.
