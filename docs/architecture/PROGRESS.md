@@ -1079,6 +1079,10 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Docs:** `COMPONENT_INDEX` / `COCOA_COMPONENT_INDEX` link `COMPOSITE_REGISTRATION`; index audits.
 
+### Round 203 — SwiftUI index Pond/Theme SSOT (T-226)
+
+- **Docs:** `SWIFTUI_COMPONENT_INDEX` → `POND_STORAGE`, `SPACING_SCALE`; audit guards.
+
 ### macOS CI (client test batch)
 
 - **CI:** green `f619f129` ([run 46200780707](https://github.com/zmian/xcore/actions/runs/46200780707)) — build, test, lint, **34** architecture audits (T-197–T-203).

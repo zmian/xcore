@@ -25,4 +25,14 @@ if [[ "$table_rows" != "$doc_count" ]]; then
   exit 1
 fi
 
+if ! rg -q 'POND_STORAGE' "$INDEX"; then
+  echo "SWIFTUI_COMPONENT_INDEX.md must link POND_STORAGE.md (Pond domain)"
+  exit 1
+fi
+
+if ! rg -q 'SPACING_SCALE' "$INDEX"; then
+  echo "SWIFTUI_COMPONENT_INDEX.md must link SPACING_SCALE.md (Theme domain)"
+  exit 1
+fi
+
 echo "SwiftUI component index audit passed ($live_count domains)."

@@ -18,13 +18,13 @@ Loose files at the same level (e.g. `BoundedView.swift`, `Separator.swift`) are 
 | `LabeledContent` | Settings-style labeled rows |
 | `List` | List row styles |
 | `PageView` | Paging / story views |
-| `Pond` | Typed storage (`@Dependency` allowlisted) |
+| `Pond` | Typed storage — [POND_STORAGE.md](./POND_STORAGE.md) (`pond` dependency) |
 | `Popup` | Alerts, toasts, windows |
 | `ProgressViewStyle` | Progress indicators |
 | `Readers` | `EnvironmentReader` utilities |
 | `Shapes` | Custom shapes |
 | `Sheets` | Fitted sheet content |
-| `Theme` | `Theme` model and defaults (ADR 0005) |
+| `Theme` | Layout defaults — [SPACING_SCALE.md](./SPACING_SCALE.md) (ADR 0005) |
 | `Toggle` | Toggle/checkbox styles |
 | `ToolbarContent` | Toolbar helpers |
 | `WebView` | `WKWebView` wrapper |
