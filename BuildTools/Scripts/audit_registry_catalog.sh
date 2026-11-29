@@ -879,6 +879,17 @@ if ! rg -q 'audit_dependency_supplemental_tests' "$ENTROPY"; then
   exit 1
 fi
 
+if ! rg -q 'T-439' "$ENTROPY" || ! rg -q '8 component' "$ENTROPY"; then
+  echo "ENTROPY_INVENTORY.md must document Sendable site budget buckets (T-442)"
+  exit 1
+fi
+
+ADR0007="$ROOT/docs/architecture/adr/0007-unchecked-sendable-inventory.md"
+if ! rg -q 'T-439' "$ADR0007" || ! rg -q 'audit_dependency_unchecked_sendable_sites' "$ADR0007"; then
+  echo "ADR 0007 must document Sendable site inventory audits (T-442)"
+  exit 1
+fi
+
 if ! rg -q 'serialized suites' "$CATALOG"; then
   echo "REGISTRY_CATALOG.md must document serialized suites on TEST_CI_POLICY row"
   exit 1
