@@ -1199,6 +1199,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 326 — Layout router + ADR 0004 event boundary (T-377)
+
+- **Docs:** `LAYOUT_INDEXES` events row cites ADR 0002 (not 0004); ADR 0004 links `EVENTS_CLIENT` + **T-366**.
+- **Audit:** `audit_registry_catalog.sh`.
+- **Verify:** `make audit-architecture`.
+
 ### Round 325 — macOS CI proof T-372–T-373 (T-374)
 
 - **CI:** green **`076fa9b7`** ([run 46251161028](https://github.com/zmian/xcore/actions/runs/46251161028)).

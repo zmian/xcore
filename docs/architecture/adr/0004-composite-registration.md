@@ -19,7 +19,7 @@ Composites that register types with `id: String`:
 
 `Analytics` is instance-scoped rather than static; same duplicate-id rules apply via `register` / `finalProviders`.
 
-Event multiplexing for app lifecycle uses `EventsClient<Event>` with `AppPhaseClient` as a typealias — not a second event bus implementation.
+Event multiplexing for app lifecycle uses `EventsClient<Event>` with `AppPhaseClient` as a typealias — not a second event bus implementation. SSOT: [EVENTS_CLIENT.md](../EVENTS_CLIENT.md) (ADR 0002). DI vs component list boundary: [DEPENDENCY_REGISTRY.md](../DEPENDENCY_REGISTRY.md) (**T-366**; mesh **T-349–T-354**).
 
 ## Exceptions
 

@@ -648,6 +648,22 @@ if ! rg -q 'EVENTS_CLIENT' "$LAYOUT_ROUTER"; then
   exit 1
 fi
 
+layout_events_row=$(rg 'Event pub/sub' "$LAYOUT_ROUTER" || true)
+if [[ -z "$layout_events_row" ]] || ! echo "$layout_events_row" | rg -q 'ADR 0002'; then
+  echo "LAYOUT_INDEXES.md Event pub/sub row must cite ADR 0002 (T-377)"
+  exit 1
+fi
+if ! echo "$layout_events_row" | rg -q 'not ADR 0004'; then
+  echo "LAYOUT_INDEXES.md Event pub/sub row must distinguish from ADR 0004 (T-377)"
+  exit 1
+fi
+
+ADR0004="$ROOT/docs/architecture/adr/0004-composite-registration.md"
+if ! rg -q 'EVENTS_CLIENT' "$ADR0004" || ! rg -q 'T-366' "$ADR0004"; then
+  echo "ADR 0004 must link EVENTS_CLIENT and dependency boundary T-366 (T-377)"
+  exit 1
+fi
+
 if ! rg -q 'DATE_LEGACY_FORMAT' "$LAYOUT_ROUTER"; then
   echo "LAYOUT_INDEXES.md must reference DATE_LEGACY_FORMAT.md (T-239)"
   exit 1
