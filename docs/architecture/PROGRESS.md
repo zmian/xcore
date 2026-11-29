@@ -1199,6 +1199,16 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 380 — macOS CI proof T-428 (T-429) + inventory wiring (T-430)
+
+- **CI:** [run 46282293697](https://github.com/zmian/xcore/actions/runs/46282293697) green on **`b431532b`** — **T-428**.
+- **Enforce:** `audit_unchecked_sendable_inventory` T-422/T-425 guards.
+- **Docs:** `GOVERNANCE_SUMMARY` latest-green.
+
+### Round 379 — Sendable inventory site audit wiring (T-430)
+
+- **Enforce:** `audit_unchecked_sendable_inventory.sh` requires T-422/T-425 in roadmap + mesh.
+
 ### Round 378 — SSOT mesh Sendable site budgets (T-428)
 
 - **Docs:** `GOVERNANCE_SSOT_MESHES` cites **T-422** / **T-425** site audits.

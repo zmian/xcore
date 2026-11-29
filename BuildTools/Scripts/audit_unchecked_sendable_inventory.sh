@@ -81,6 +81,16 @@ if ! rg -q 'DEPENDENCY_UNCHECKED_SENDABLE' "$ROADMAP" || ! rg -q 'T-419' "$ROADM
   exit 1
 fi
 
+if ! rg -q 'T-422' "$ROADMAP" || ! rg -q 'T-425' "$ROADMAP"; then
+  echo "UNCHECKED_SENDABLE_ROADMAP must cite site inventory audits T-422 and T-425 (T-430)"
+  exit 1
+fi
+
+if ! rg -q 'audit_dependency_unchecked_sendable_sites' "$MESH" || ! rg -q 'audit_sendable_primitives_sites' "$MESH"; then
+  echo "UNCHECKED_SENDABLE_SSOT_MESH must wire site inventory audits (T-430)"
+  exit 1
+fi
+
 if ! rg -q 'UNCHECKED_SENDABLE_SSOT_MESH' "$INVENTORY"; then
   echo "UNCHECKED_SENDABLE_INVENTORY.md must link UNCHECKED_SENDABLE_SSOT_MESH.md (T-307)"
   exit 1
