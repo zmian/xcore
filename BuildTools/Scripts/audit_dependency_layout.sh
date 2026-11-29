@@ -33,6 +33,11 @@ if ! rg -q 'EVENTS_CLIENT' "$LAYOUT"; then
   exit 1
 fi
 
+if ! rg -q 'T-366' "$LAYOUT" || ! rg -q 'not ADR 0004' "$LAYOUT"; then
+  echo "DEPENDENCY_LAYOUT.md must distinguish EventsClient from ADR 0004 composites (T-371)"
+  exit 1
+fi
+
 if ! rg -q 'live wiring|Live wiring' "$LAYOUT"; then
   echo "DEPENDENCY_LAYOUT.md must reference DEPENDENCY_REGISTRY live wiring (T-180)"
   exit 1

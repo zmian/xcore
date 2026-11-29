@@ -759,6 +759,20 @@ if ! rg -q 'COMPOSITE_REGISTRATION' "$EVENTS_DOC" || ! rg -q 'T-349–T-354' "$E
   exit 1
 fi
 
+event_row=$(rg '^\| Event client \|' "$ENTROPY" || true)
+if [[ -z "$event_row" ]]; then
+  echo "ENTROPY_INVENTORY.md must contain Event client row"
+  exit 1
+fi
+if echo "$event_row" | rg -q 'ADR 0004' && ! echo "$event_row" | rg -q 'not ADR 0004'; then
+  echo "ENTROPY_INVENTORY Event client row must not cite ADR 0004 alone (T-371)"
+  exit 1
+fi
+if ! echo "$event_row" | rg -q 'ADR 0002'; then
+  echo "ENTROPY_INVENTORY Event client row must cite ADR 0002 (T-371)"
+  exit 1
+fi
+
 if ! rg -q 'audit_dependency_client_tests' "$ENTROPY"; then
   echo "ENTROPY_INVENTORY.md must list dependency client tests audit (T-206)"
   exit 1

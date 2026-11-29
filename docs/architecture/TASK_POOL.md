@@ -387,3 +387,5 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-367 | `EVENTS_CLIENT` ↔ composite policy mesh closure **T-349–T-354** + audits |
 | T-368 | macOS CI proof `a4d1a238` (T-366–T-367); batched latest-green |
 | T-369 | `REGISTRY_CATALOG` + `APP_PHASE_CLIENT` composite/DI boundary citations |
+| T-370 | macOS CI proof `dbbfe874` (T-368–T-369); batched latest-green |
+| T-371 | Fix entropy event-client ADR ref; `DEPENDENCY_LAYOUT` composite boundary |

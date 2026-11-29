@@ -1199,6 +1199,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 320 — Entropy ADR accuracy + layout boundary (T-371)
+
+- **Docs:** `ENTROPY_INVENTORY` event-client row → ADR 0002 (not ADR 0004); `DEPENDENCY_LAYOUT` templates cite **T-366** boundary.
+- **Audit:** `audit_registry_catalog.sh`, `audit_dependency_layout.sh`.
+- **Verify:** `make audit-architecture`.
+
 ### Round 319 — macOS CI proof T-366–T-367 (T-368)
 
 - **CI:** green **`a4d1a238`** ([run 46248249573](https://github.com/zmian/xcore/actions/runs/46248249573)).
