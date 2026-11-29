@@ -16,10 +16,7 @@ public struct KeychainPond: Pond {
     }
 
     public func get<T: Codable>(_ type: T.Type, _ key: Key) throws -> T? {
-        if PondCodableStorage.storesDataDirectly(type) {
-            return try keychain.getData(key.id) as? T
-        }
-        return try PondCodableStorage.readValue(
+        try PondCodableStorage.readValue(
             type,
             storedData: try keychain.getData(key.id),
             storedString: keychain[key.id]

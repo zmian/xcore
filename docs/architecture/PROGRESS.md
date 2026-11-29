@@ -1193,6 +1193,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Code:** `LiveAddressSearchClient: Sendable`; budget **19→18**.
 - **Revert (T-255):** `FormatterCodingFormatStyle` `LockIsolated` — E-010 (`f9df3b6d`).
 
+### Round 292 — Pond `get` delegates `readValue` only (T-342)
+
+- **Code:** removed variant `storesDataDirectly` branches; `readValue` owns Data fast path.
+- **Audit:** forbid `storesDataDirectly` in variant files.
+- **Verify:** `make audit-architecture` (macOS CI pending).
+
 ### Round 291 — Pond `applyWrite` set-path dedupe (T-341)
 
 - **Code:** `PondCodableStorage.applyWrite`; variants use hooks only.

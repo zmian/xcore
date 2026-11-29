@@ -357,3 +357,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-339 | Pond variant audit: no duplicate Data checks |
 | T-340 | Pond Codable SSOT doc mesh (entropy / audit index / fatal-error link) |
 | T-341 | Pond `applyWrite` dedupes variant `set` switch |
+| T-342 | Pond `get` uses `readValue` only (no variant `storesDataDirectly`) |
