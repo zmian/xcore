@@ -32,4 +32,26 @@ if ! rg -q 'EXTENSION_INDEXES' "$INDEX"; then
   exit 1
 fi
 
+for ext_doc in SWIFTUI_EXTENSIONS_SSOT_MESH GESTURE_EXTENSIONS SIZE_EXTENSIONS SWIFTUI_VIEW_EXTENSIONS_ROUTING; do
+  if ! rg -q "$ext_doc" "$INDEX"; then
+    echo "SWIFTUI_EXTENSIONS_INDEX.md must link ${ext_doc}.md (T-327)"
+    exit 1
+  fi
+done
+
+ROUTING="$ROOT/docs/architecture/SWIFTUI_VIEW_EXTENSIONS_ROUTING.md"
+while IFS= read -r swift_file; do
+  base="$(basename "$swift_file" .swift)"
+  if ! rg -qF "\`${base}\`" "$ROUTING"; then
+    echo "SWIFTUI_VIEW_EXTENSIONS_ROUTING.md must list \`${base}\` (T-327)"
+    exit 1
+  fi
+done < <(find "$EXTENSIONS" -maxdepth 1 -name '*.swift' | sort)
+
+MESH="$ROOT/docs/architecture/SWIFTUI_EXTENSIONS_SSOT_MESH.md"
+if ! rg -q 'GESTURE_EXTENSIONS' "$MESH" || ! rg -q 'SWIFTUI_VIEW_EXTENSIONS_ROUTING' "$MESH"; then
+  echo "SWIFTUI_EXTENSIONS_SSOT_MESH.md must link Gesture and root routing docs (T-327)"
+  exit 1
+fi
+
 echo "SwiftUI extensions index audit passed ($live_domains folders, $live_root root files)."

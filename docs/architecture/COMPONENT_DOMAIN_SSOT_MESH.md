@@ -49,7 +49,8 @@ Root primitives: [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md).
 | `Shapes` | [SHAPES_COMPONENT.md](./SHAPES_COMPONENT.md) | Custom shapes (T-325) |
 | `ToolbarContent` | [TOOLBAR_CONTENT_COMPONENT.md](./TOOLBAR_CONTENT_COMPONENT.md) | Shared toolbar (T-325) |
 
-**Deep docs: 21/21** — full SwiftUI component SSOT (minimum enforced in `audit_swiftui_component_index.sh`, T-325).
+**Deep docs: 21/21** — full SwiftUI component SSOT (minimum enforced in `audit_swiftui_component_index.sh`, T-325).  
+Root single-file views: [SWIFTUI_COMPONENT_ROOT_PRIMITIVES.md](./SWIFTUI_COMPONENT_ROOT_PRIMITIVES.md) (T-326).
 
 ## Cocoa (`Cocoa/Components/`) — 3 domains
 

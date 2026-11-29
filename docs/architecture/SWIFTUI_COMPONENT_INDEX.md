@@ -1,7 +1,7 @@
 # SwiftUI/Components index
 
 Hub: [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md). Domain folders under `Sources/Xcore/SwiftUI/Components/`.  
-Loose files at the same level (e.g. `BoundedView.swift`, `Separator.swift`) are shared UI primitives.
+Root primitives — [SWIFTUI_COMPONENT_ROOT_PRIMITIVES.md](./SWIFTUI_COMPONENT_ROOT_PRIMITIVES.md) (`audit_swiftui_component_index.sh`).
 
 **Total: 21** (`audit_swiftui_component_index.sh`).
 
@@ -28,5 +28,11 @@ Loose files at the same level (e.g. `BoundedView.swift`, `Separator.swift`) are 
 | `Toggle` | Checkbox / switch styles — [TOGGLE_COMPONENT.md](./TOGGLE_COMPONENT.md) |
 | `ToolbarContent` | Toolbar items — [TOOLBAR_CONTENT_COMPONENT.md](./TOOLBAR_CONTENT_COMPONENT.md) |
 | `WebView` | `WKWebView` wrapper — [WEBVIEW_COMPONENT.md](./WEBVIEW_COMPONENT.md) |
+
+## Root primitives (same directory)
+
+**Total: 12** single-file views: `BoundedView`, `CapsuleView`, `Divided`, `EmptyWidget`, `FillView`, `HideableLoadingView`, `LazyView`, `PageControl`, `Separator`, `SimplePhotoPicker`, `Spacer`, `Wrap`.
+
+Place new **domain** UI under a folder + `*_COMPONENT.md`. Shared one-file views stay here and in the primitives doc.
 
 Add a row before landing substantial new UI domains.
