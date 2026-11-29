@@ -57,7 +57,7 @@ Agents: prefer `LockIsolated`, frozen `static let`, or `ReferenceBox` before add
 
 **Resolved (Round 71):** `LiveSessionCounterClient` observation task in `LockIsolated` (T-086).
 
-**Resolved (Round 224 / T-248):** `LiveSessionCounterClient` is a `Sendable` struct; observation uses `@Dependency` in `Task` (budget **21→20**).
+**Resolved (Round 224 / T-248–T-249):** `LiveSessionCounterClient` is a `Sendable` struct; `.live` wires through `LockIsolated` for `@Sendable` closures; observation uses `@Dependency` in `Task` (budget **21→20**).
 
 **Resolved (Round 72):** `Money.Appearance` global styling via `LockIsolated` (T-087).
 

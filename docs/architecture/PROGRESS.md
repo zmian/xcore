@@ -1168,6 +1168,11 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Code:** `LiveSessionCounterClient` struct; `@unchecked` budget **21→20**.
 - **Docs:** inventory, roadmap, metrics, layout hub.
+- **CI:** failed `7ebd4a7f` ([run 46217648646](https://github.com/zmian/xcore/actions/runs/46217648646)) — captured `var client` in `@Sendable` closures.
+
+### Round 225 — SessionCounter live capture fix (T-249)
+
+- **Fix:** `LockIsolated` holder for `.live` closures; observation starts in struct `init`.
 
 ### macOS CI (client test batch)
 

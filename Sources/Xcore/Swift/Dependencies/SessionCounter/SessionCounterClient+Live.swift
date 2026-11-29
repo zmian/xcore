@@ -10,13 +10,12 @@ import Combine
 extension SessionCounterClient {
     /// Returns the live variant of `SessionCounterClient`.
     public static var live: Self {
-        var client = LiveSessionCounterClient()
-        client.startObserving()
+        let state = LockIsolated(LiveSessionCounterClient())
 
         return .init {
-            client.count
+            state.withValue { $0.count }
         } increment: {
-            client.increment()
+            state.withValue { $0.increment() }
         }
     }
 }
@@ -25,13 +24,10 @@ extension SessionCounterClient {
 
 private struct LiveSessionCounterClient: Sendable {
     @Dependency(\.pond) private var pond
-    @Dependency(\.appStatus) private var appStatus
     @Dependency(\.requestReview) private var requestReview
     private let appStatusTask = LockIsolated<Task<Void, Never>?>(nil)
 
-    fileprivate init() {}
-
-    fileprivate func startObserving() {
+    fileprivate init() {
         appStatusTask.setValue(Task {
             @Dependency(\.appStatus) var appStatus
             @Dependency(\.pond) var pond
