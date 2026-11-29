@@ -1,6 +1,6 @@
 # Source layout routing (where new code goes)
 
-Use this router before adding files under `Sources/Xcore/`. Layer map: [ARCHITECTURE_MAP.md](./ARCHITECTURE_MAP.md).
+Use this router before adding files under `Sources/Xcore/`. Layer map: [ARCHITECTURE_MAP.md](./ARCHITECTURE_MAP.md). Module boundaries: [adr/0003-module-boundaries.md](./adr/0003-module-boundaries.md).
 
 | You are adding… | Hub | Audit(s) |
 | --- | --- | --- |

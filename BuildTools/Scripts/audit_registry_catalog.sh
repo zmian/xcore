@@ -346,6 +346,17 @@ if ! rg -q 'LAYOUT_INDEXES' "$ARCH_MAP"; then
   exit 1
 fi
 
+ADR0003="$ROOT/docs/architecture/adr/0003-module-boundaries.md"
+if ! rg -q 'LAYOUT_INDEXES' "$ADR0003"; then
+  echo "adr/0003-module-boundaries.md must link LAYOUT_INDEXES.md (T-243)"
+  exit 1
+fi
+
+if ! rg -q '0003-module-boundaries' "$LAYOUT_ROUTER"; then
+  echo "LAYOUT_INDEXES.md must reference adr/0003-module-boundaries.md (T-243)"
+  exit 1
+fi
+
 if ! rg -q 'LAYOUT_INDEXES' "$INDEX"; then
   echo "AUDIT_INDEX.md must reference LAYOUT_INDEXES.md (T-233)"
   exit 1

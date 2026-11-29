@@ -6,7 +6,7 @@ Accepted (2026-11-27)
 
 ## Context
 
-Xcore uses folder conventions (`Swift/`, `SwiftUI/`, `Cocoa/`) without separate SPM targets. Without enforcement, dependency registration and UI coupling drift across folders and confuse parallel agent work.
+Xcore uses folder conventions (`Swift/`, `SwiftUI/`, `Cocoa/`) without separate SPM targets. Without enforcement, dependency registration and UI coupling drift across folders and confuse parallel agent work. Placement router: [LAYOUT_INDEXES.md](../LAYOUT_INDEXES.md).
 
 ## Decision
 
@@ -38,8 +38,8 @@ Xcore uses folder conventions (`Swift/`, `SwiftUI/`, `Cocoa/`) without separate 
 - `audit_module_placement.sh` runs under `make audit-architecture`.
 - Pond-backed live clients use a dedicated storage helper file ([SESSION_COUNTER_POND_STORAGE.md](../SESSION_COUNTER_POND_STORAGE.md); canonical example: `SessionCounterPondStorage`).
 - New `DependencyKey` types in `Swift/Components` fail CI.
-- Agents adding clients follow a single directory rule.
+- Agents adding clients follow a single directory rule and [LAYOUT_INDEXES.md](../LAYOUT_INDEXES.md).
 
 ## Compliance
 
-Automated: `BuildTools/Scripts/audit_module_placement.sh`
+Automated: `BuildTools/Scripts/audit_module_placement.sh` · placement [LAYOUT_INDEXES.md](../LAYOUT_INDEXES.md)

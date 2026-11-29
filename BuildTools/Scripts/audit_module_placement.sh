@@ -4,6 +4,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 SOURCES="$ROOT/Sources/Xcore"
+ADR0003="$ROOT/docs/architecture/adr/0003-module-boundaries.md"
 
 DEPENDENCY_KEY_ALLOWLIST=(
   "Sources/Xcore/SwiftUI/Components/Pond/Pond.swift"
@@ -15,6 +16,12 @@ UNIMPLEMENTED_STYLE_PATHS=(
 )
 
 failures=()
+
+if [[ ! -f "$ADR0003" ]]; then
+  failures+=("Missing docs/architecture/adr/0003-module-boundaries.md")
+elif ! rg -q 'LAYOUT_INDEXES' "$ADR0003"; then
+  failures+=("adr/0003-module-boundaries.md must link LAYOUT_INDEXES.md (T-243)")
+fi
 
 key_files=()
 while IFS= read -r line; do
