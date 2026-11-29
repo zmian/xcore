@@ -1193,6 +1193,10 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Code:** `LiveAddressSearchClient: Sendable`; budget **19→18**.
 - **Revert (T-255):** `FormatterCodingFormatStyle` `LockIsolated` — E-010 (`f9df3b6d`).
 
+### Round 258 — macOS CI record (T-296)
+
+- **Verify:** green `7b834723` — Cache rename + audit script on macOS.
+
 ### Round 257 — Cache delegate audit (T-295)
 
 - **Audit:** `CacheNSCacheDelegate` shape in `ci_holds`; ADR 0010 component note.
@@ -1341,6 +1345,7 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **CI:** cancelled `4dfc9f51` ([run 46228694432](https://github.com/zmian/xcore/actions/runs/46228694432)) — superseded by doc commit before finish.
 - **CI:** green `534abea7` ([run 46229067216](https://github.com/zmian/xcore/actions/runs/46229067216)) — T-276–T-277 (Push `Sendable` split + `PUSH_NOTIFICATIONS_CLIENT`; **35** audits; budget **18**).
 - **CI:** green `c3216f7f` ([run 46230298778](https://github.com/zmian/xcore/actions/runs/46230298778)) — T-284 (`LiveAddressSearchCompleterDelegate`; budget **18**).
+- **CI:** green `7b834723` ([run 46231533800](https://github.com/zmian/xcore/actions/runs/46231533800)) — T-294–T-295 (`CacheNSCacheDelegate` + `ci_holds`; budget **18**).
 
 ### Round 150 — SessionCounterPondStorage tests (T-173)
 
