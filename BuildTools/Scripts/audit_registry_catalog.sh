@@ -556,6 +556,11 @@ if ! rg -q 'PUSH_NOTIFICATIONS_CLIENT' "$AGENTS"; then
   exit 1
 fi
 
+if ! rg -q 'AUDIO_PLAYER_CLIENT' "$AGENTS"; then
+  echo "AGENTS.md must reference AUDIO_PLAYER_CLIENT.md (T-280)"
+  exit 1
+fi
+
 if ! rg -q 'COMPONENT_INDEXES' "$AGENTS"; then
   echo "AGENTS.md must reference COMPONENT_INDEXES.md (T-227)"
   exit 1

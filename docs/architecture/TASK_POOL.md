@@ -295,3 +295,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-277 | `PUSH_NOTIFICATIONS_CLIENT.md` + layout audits |
 | T-278 | macOS CI `534abea7` (T-276–T-277) |
 | T-279 | `AGENTS` → `PUSH_NOTIFICATIONS_CLIENT` |
+| T-280 | `AUDIO_PLAYER_CLIENT.md` + live shape audits |

@@ -10,6 +10,9 @@ PUSH_NOTIFICATIONS_DOC="$ROOT/docs/architecture/PUSH_NOTIFICATIONS_CLIENT.md"
 EVENTS_CLIENT_DOC="$ROOT/docs/architecture/EVENTS_CLIENT.md"
 ADDRESS_SEARCH_DIR="$DEPS/AddressSearch"
 PUSH_LIVE="$DEPS/PushNotificationsClient/PushNotificationsClient+Live.swift"
+AUDIO_PLAYER_DOC="$ROOT/docs/architecture/AUDIO_PLAYER_CLIENT.md"
+ADDRESS_SEARCH_LIVE="$DEPS/AddressSearch/Client/AddressSearchClient+Live.swift"
+AUDIO_LIVE="$DEPS/AudioPlayerClient/AudioPlayerClient+Live.swift"
 
 expected_protocol=0
 expected_typealias=1
@@ -159,6 +162,31 @@ fi
 
 if [[ ! -f "$PUSH_LIVE" ]] || ! rg -q 'class LivePushNotificationsClient: Sendable' "$PUSH_LIVE"; then
   echo "Push live engine must be LivePushNotificationsClient: Sendable (T-276)"
+  exit 1
+fi
+
+if [[ ! -f "$ADDRESS_SEARCH_LIVE" ]] || ! rg -q 'class LiveAddressSearchClient: Sendable' "$ADDRESS_SEARCH_LIVE"; then
+  echo "Address search live engine must be LiveAddressSearchClient: Sendable (T-256)"
+  exit 1
+fi
+
+if [[ ! -f "$AUDIO_PLAYER_DOC" ]]; then
+  echo "Missing docs/architecture/AUDIO_PLAYER_CLIENT.md"
+  exit 1
+fi
+
+if ! rg -q 'audit_dependency_client_shapes' "$AUDIO_PLAYER_DOC"; then
+  echo "AUDIO_PLAYER_CLIENT.md must reference audit_dependency_client_shapes.sh"
+  exit 1
+fi
+
+if ! rg -q 'LockIsolated\(LiveAudioClient' "$AUDIO_LIVE"; then
+  echo "AudioPlayerClient.live must use LockIsolated holder (E-007)"
+  exit 1
+fi
+
+if ! rg -q 'class LiveAudioClient: @unchecked Sendable' "$AUDIO_LIVE"; then
+  echo "LiveAudioClient must remain @unchecked Sendable (E-011)"
   exit 1
 fi
 

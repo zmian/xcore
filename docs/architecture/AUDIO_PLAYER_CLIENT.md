@@ -1,0 +1,36 @@
+# Audio player client
+
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Canonical shape and live engine layout for `AudioPlayerClient` (struct client per ADR 0002).
+
+## Public API
+
+| Item | Value |
+| --- | --- |
+| Type | `struct AudioPlayerClient: Sendable` |
+| Dependency key | `audioPlayer` |
+| Location | `Swift/Dependencies/AudioPlayerClient/` |
+| Variants | `.live`, `.noop`, `.unimplemented` (folder split) |
+
+Closure field: `play` (`AudioFile`).
+
+## Live implementation
+
+| Type | Role |
+| --- | --- |
+| `LiveAudioClient` | `@unchecked Sendable` engine — `AVAudioPlayer` behind `NSLock` (**E-011**) |
+| `AudioPlayerClient.live` | Sync **E-007** — `LockIsolated(LiveAudioClient())` + `withValue { $0.play($1) }` |
+
+Do not mark `LiveAudioClient` plain `Sendable` or bridge `AVAudioPlayer` with `LockIsolated` alone (E-011).
+
+Wiring: [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md).
+
+## Enforcement
+
+- `audit_unchecked_sendable_ci_holds.sh` — E-007 holder on `.live`; E-011 engine shape.
+- `audit_dependency_client_shapes.sh` — this doc + struct client.
+- `audit_dependency_layout.sh` — `+Live` in `AudioPlayerClient+Live.swift`.
+
+## Related
+
+- `AGENTS.md` · [DEPENDENCY_REGISTRY.md](./DEPENDENCY_REGISTRY.md) (`audioPlayer`)
+- [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) (E-011)
