@@ -967,6 +967,11 @@ if ! rg -q 'UNCHECKED_SENDABLE_ROADMAP' "$SUMMARY"; then
   exit 1
 fi
 
+if ! rg -q 'T-400–T-408' "$SUMMARY"; then
+  echo "GOVERNANCE_SUMMARY.md must cite Sendable call-site spikes T-400–T-408 (T-410)"
+  exit 1
+fi
+
 for needle in 'SPACING_SCALE.md' 'TEST_CI_POLICY' '0005-metadata-and-theme-globals' 'GOVERNANCE_METRICS.md'; do
   if ! rg -q "$needle" "$AGENTS"; then
     echo "AGENTS.md must reference $needle (layout spacing SSOT; T-145)"

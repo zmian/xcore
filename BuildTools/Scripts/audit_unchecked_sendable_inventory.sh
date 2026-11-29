@@ -55,6 +55,11 @@ for spike in T-400 T-402 T-404 T-408; do
   fi
 done
 
+if ! rg -q 'Component call-site spikes' "$ROADMAP" || ! rg -q 'T-400–T-408' "$ROADMAP"; then
+  echo "UNCHECKED_SENDABLE_ROADMAP.md must document closed component spike batch (T-410)"
+  exit 1
+fi
+
 MESH="$ROOT/docs/architecture/UNCHECKED_SENDABLE_SSOT_MESH.md"
 if [[ ! -f "$MESH" ]]; then
   echo "Missing UNCHECKED_SENDABLE_SSOT_MESH.md (T-307)"
