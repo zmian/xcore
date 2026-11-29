@@ -1193,6 +1193,11 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Code:** `LiveAddressSearchClient: Sendable`; budget **19→18**.
 - **Revert (T-255):** `FormatterCodingFormatStyle` `LockIsolated` — E-010 (`f9df3b6d`).
 
+### Round 284 — Pond canonical `set` encoding (T-334)
+
+- **Code:** `Pond+CodableStorage.swift`; UserDefaults / Keychain / InMemory use `writePayload`.
+- **Verify:** `make audit-architecture`; macOS `make test TEST_ONLY=…/PondTests`.
+
 ### Round 283 — Pond error SSOT + InMemory cleanup (T-333)
 
 - **Code:** deleted unreachable DEBUG `fatalError` in `Pond+InMemory.swift`.

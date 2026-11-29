@@ -383,6 +383,25 @@ if ! rg -q 'FATAL_ERROR_HELPERS' "$ROOT/docs/architecture/POND_STORAGE.md"; then
   exit 1
 fi
 
+if ! rg -q 'PondCodableStorage' "$POND_DOC"; then
+  echo "POND_STORAGE.md must document PondCodableStorage.writePayload (T-334)"
+  exit 1
+fi
+
+POND_CODABLE="$ROOT/Sources/Xcore/SwiftUI/Components/Pond/Pond+CodableStorage.swift"
+if [[ ! -f "$POND_CODABLE" ]]; then
+  echo "Missing Pond+CodableStorage.swift (T-334)"
+  exit 1
+fi
+
+for pond_variant in Pond+InMemory Pond+UserDefaults Pond+Keychain; do
+  variant_path="$ROOT/Sources/Xcore/SwiftUI/Components/Pond/Variants/${pond_variant}.swift"
+  if ! rg -q 'PondCodableStorage.writePayload' "$variant_path"; then
+    echo "${pond_variant}.swift must use PondCodableStorage.writePayload (T-334)"
+    exit 1
+  fi
+done
+
 if ! rg -q 'FOUNDATION_INDEXES' "$ARCH_MAP"; then
   echo "ARCHITECTURE_MAP.md must reference FOUNDATION_INDEXES.md (T-231)"
   exit 1

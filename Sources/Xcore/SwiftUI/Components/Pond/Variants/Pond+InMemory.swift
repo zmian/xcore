@@ -30,15 +30,13 @@ public struct InMemoryPond: Pond, Sendable {
     }
 
     public func set<T: Codable>(_ key: Key, value: T?) throws {
-        if value == nil {
-            remove(key)
-        } else if let value = value as? Data {
-            storage[key.id] = value
-        } else if let value = StringConverter(value)?.get(String.self) {
-            storage[key.id] = value
-        } else if let value {
-            let data = try JSONEncoder().encode(value)
-            storage[key.id] = data
+        switch try PondCodableStorage.writePayload(key: key, value: value) {
+            case .remove:
+                remove(key)
+            case .data(let data), .json(let data):
+                storage[key.id] = data
+            case .string(let string):
+                storage[key.id] = string
         }
     }
 

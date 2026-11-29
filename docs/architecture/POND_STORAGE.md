@@ -33,9 +33,9 @@ Pond backs several persistence variants; two public surfaces erase Sendable for 
 
 Reduction for `Storage` enum is tied to [product debt](#product-debt-not-a-product-gate) (Point-Free Shared), not a one-line annotation change.
 
-## Canonical `set` failure
+## Canonical `set` encoding
 
-All Pond variants use the same save branches (`nil` → remove, `Data`, `StringConverter`, JSON encode). Persisting variants throw **`PondError.saveFailure`** on the impossible save path; **`InMemoryPond`** relies on encode-throws only (removed duplicate DEBUG `fatalError`, T-333). UserDefaults / Keychain wrap `catch` with DEBUG debugger trap — see [FATAL_ERROR_HELPERS.md](./FATAL_ERROR_HELPERS.md).
+**SSOT:** `Pond+CodableStorage.swift` — `PondCodableStorage.writePayload` is the only place that chooses remove / `Data` / string / JSON encode; variants only apply the payload to their backend (T-334). Failures use **`PondError.saveFailure`**; UserDefaults / Keychain use `Pond.debugTrapOnSaveErrorIfNeeded` — [FATAL_ERROR_HELPERS.md](./FATAL_ERROR_HELPERS.md).
 
 ## Enforcement
 

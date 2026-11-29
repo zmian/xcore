@@ -7,7 +7,7 @@ Router: [FOUNDATION_INDEXES.md](./FOUNDATION_INDEXES.md). SSOT for when to use `
 | `fatalError(because: FatalReason, …)` | `FatalReason.swift` | Exhaustive `switch` on framework enums (`unknownCaseDetected`) |
 | `PondError.saveFailure` | `PondError.swift` | Pond `set` could not persist a value ([POND_STORAGE.md](./POND_STORAGE.md)) |
 | Raw `fatalError()` in `@ViewBuilder` | SwiftUI components | Unreachable placeholder closures in type-erased previews only |
-| `fatalError(String(describing: error))` in Pond `catch` | `Pond+UserDefaults`, `Pond+Keychain` | DEBUG + debugger attached after a thrown storage error |
+| `Pond.debugTrapOnSaveErrorIfNeeded` | `Pond+CodableStorage.swift` | DEBUG + debugger attached after a thrown storage error (UserDefaults / Keychain) |
 
 ## Rules
 

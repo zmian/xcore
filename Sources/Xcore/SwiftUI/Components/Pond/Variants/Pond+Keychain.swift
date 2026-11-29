@@ -34,26 +34,16 @@ public struct KeychainPond: Pond {
 
     public func set<T: Codable>(_ key: Key, value: T?) throws {
         do {
-            if value == nil {
-                remove(key)
-            } else if let value = value as? Data {
-                try keychain.set(value, key: key.id)
-            } else if let value = StringConverter(value)?.get(String.self) {
-                try keychain.set(value, key: key.id)
-            } else if let value {
-                let data = try JSONEncoder().encode(value)
-                try keychain.set(data, key: key.id)
-            } else {
-                throw PondError.saveFailure(id: key.id, value: value)
+            switch try PondCodableStorage.writePayload(key: key, value: value) {
+                case .remove:
+                    remove(key)
+                case .data(let data), .json(let data):
+                    try keychain.set(data, key: key.id)
+                case .string(let string):
+                    try keychain.set(string, key: key.id)
             }
         } catch {
-            #if DEBUG
-            if AppInfo.isDebuggerAttached {
-                fatalError(String(describing: error))
-            }
-            #endif
-
-            throw error
+            try Self.debugTrapOnSaveErrorIfNeeded(error)
         }
     }
 

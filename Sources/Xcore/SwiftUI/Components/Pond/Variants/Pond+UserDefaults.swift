@@ -33,26 +33,16 @@ public struct UserDefaultsPond: Pond, @unchecked Sendable {
 
     public func set<T: Codable>(_ key: Key, value: T?) throws {
         do {
-            if value == nil {
-                remove(key)
-            } else if let value = value as? Data {
-                userDefaults.set(value, forKey: key.id)
-            } else if let value = StringConverter(value)?.get(String.self) {
-                userDefaults.set(value, forKey: key.id)
-            } else if let value {
-                let data = try JSONEncoder().encode(value)
-                userDefaults.set(data, forKey: key.id)
-            } else {
-                throw PondError.saveFailure(id: key.id, value: value)
+            switch try PondCodableStorage.writePayload(key: key, value: value) {
+                case .remove:
+                    remove(key)
+                case .data(let data), .json(let data):
+                    userDefaults.set(data, forKey: key.id)
+                case .string(let string):
+                    userDefaults.set(string, forKey: key.id)
             }
         } catch {
-            #if DEBUG
-            if AppInfo.isDebuggerAttached {
-                fatalError(String(describing: error))
-            }
-            #endif
-
-            throw error
+            try Self.debugTrapOnSaveErrorIfNeeded(error)
         }
     }
 
