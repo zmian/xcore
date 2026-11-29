@@ -1199,6 +1199,11 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 421 — CI evidence product gate + proof (T-485 / T-486)
+
+- **CI:** [run 46316460567](https://github.com/zmian/xcore/actions/runs/46316460567) green on **`adb97e92`** (**T-483**–**T-484**).
+- **Docs:** `UNCHECKED_SENDABLE_CI_EVIDENCE` **T-446**; latest-green.
+
 ### Round 420 — adr index + macOS proof (T-483 / T-484)
 
 - **CI:** [run 46315183577](https://github.com/zmian/xcore/actions/runs/46315183577) green on **`35c873f2`** (**T-481**–**T-482**).

@@ -16,6 +16,11 @@ if ! rg -q 'LAYOUT_INDEXES' "$EVIDENCE"; then
   exit 1
 fi
 
+if ! rg -q 'PRODUCT_GATES' "$EVIDENCE" || ! rg -q 'T-446' "$EVIDENCE"; then
+  echo "UNCHECKED_SENDABLE_CI_EVIDENCE.md must link product gates T-446 (T-486)"
+  exit 1
+fi
+
 fail=0
 
 if ! rg -q 'RegexValidationPattern' "$SOURCES/Swift/Components/Validation/ValidationRule+Rules.swift"; then
