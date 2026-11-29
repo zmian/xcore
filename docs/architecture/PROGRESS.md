@@ -1199,6 +1199,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 312 — Architecture map composite SSOT (T-362)
+
+- **Docs:** `ARCHITECTURE_MAP` links composite policy **T-349–T-354**; entropy row → ADR 0004 SSOT; `COMPONENT_DOMAIN_SSOT_MESH` Analytics/FeatureFlag composite cues.
+- **Audit:** `audit_registry_catalog.sh` enforces composite citations on map + domain mesh.
+- **Verify:** `make audit-architecture` (push after green macOS CI on T-361 batch).
+
 ### Round 311 — Batched macOS CI proof (T-361)
 
 - **CI:** green on **`7c4084c6`** ([run 46243426608](https://github.com/zmian/xcore/actions/runs/46243426608)) — validates T-360 layout/entropy composite range audits.

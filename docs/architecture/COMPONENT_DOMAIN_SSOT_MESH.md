@@ -6,7 +6,7 @@ Router: [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md). Maps **domain folders** 
 
 | Folder | SSOT | Trigger |
 | --- | --- | --- |
-| `Analytics` | [ANALYTICS_COMPONENT.md](./ANALYTICS_COMPONENT.md) | Composite hub |
+| `Analytics` | [ANALYTICS_COMPONENT.md](./ANALYTICS_COMPONENT.md) | Composite hub (init dedupe T-349) |
 | `AppError` | [APP_ERROR_COMPONENT.md](./APP_ERROR_COMPONENT.md) | Error hub (T-317) |
 | `Assets` | [ASSETS_COMPONENT.md](./ASSETS_COMPONENT.md) | Symbol tables (T-318) |
 | `Cache` | [CACHE_COMPONENT.md](./CACHE_COMPONENT.md) | E-009 / delegate |
@@ -16,7 +16,7 @@ Router: [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md). Maps **domain folders** 
 | `DataStatus` | [DATA_STATUS_COMPONENT.md](./DATA_STATUS_COMPONENT.md) | Cross-layer Swift + SwiftUI (T-314) |
 | `DatesTimers` | [DATE_LEGACY_FORMAT.md](./DATE_LEGACY_FORMAT.md) (P-002) | Product gate |
 | `Encoding` | [ENCODING_COMPONENT.md](./ENCODING_COMPONENT.md) | Hex/crypto (T-318) |
-| `FeatureFlag` | [FEATURE_FLAG_COMPONENT.md](./FEATURE_FLAG_COMPONENT.md) | Composite |
+| `FeatureFlag` | [FEATURE_FLAG_COMPONENT.md](./FEATURE_FLAG_COMPONENT.md) | Composite ([COMPOSITE_SSOT_MESH.md](./COMPOSITE_SSOT_MESH.md); **T-349–T-354**) |
 | `Money` | [MONEY_COMPONENT.md](./MONEY_COMPONENT.md) | Appearance + [FORMATTING_DEFAULTS.md](./FORMATTING_DEFAULTS.md) (T-316) |
 | `Transformer` | [TRANSFORMER_COMPONENT.md](./TRANSFORMER_COMPONENT.md) | Sync/async transforms (T-318) |
 | `Validation` | [VALIDATION_COMPONENT.md](./VALIDATION_COMPONENT.md) | E-005 |

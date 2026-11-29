@@ -681,6 +681,17 @@ if ! rg -q 'LAYOUT_INDEXES' "$ARCH_MAP"; then
   exit 1
 fi
 
+if ! rg -q 'COMPOSITE_REGISTRATION' "$ARCH_MAP" || ! rg -q 'T-349–T-354' "$ARCH_MAP"; then
+  echo "ARCHITECTURE_MAP.md must link COMPOSITE_REGISTRATION.md and range T-349–T-354 (T-362)"
+  exit 1
+fi
+
+MESH_DOMAIN="$ROOT/docs/architecture/COMPONENT_DOMAIN_SSOT_MESH.md"
+if ! rg -q 'T-349' "$MESH_DOMAIN"; then
+  echo "COMPONENT_DOMAIN_SSOT_MESH.md must cite Analytics composite dedupe T-349 (T-362)"
+  exit 1
+fi
+
 ADR0003="$ROOT/docs/architecture/adr/0003-module-boundaries.md"
 if ! rg -q 'LAYOUT_INDEXES' "$ADR0003"; then
   echo "adr/0003-module-boundaries.md must link LAYOUT_INDEXES.md (T-243)"

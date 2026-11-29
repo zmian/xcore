@@ -32,7 +32,7 @@ flowchart TB
 | Layer | Directory | Depends on | Notes |
 | --- | --- | --- | --- |
 | Foundation helpers | `Swift/Extensions`, `Swift/Helpers`, `Swift/Protocols`, `Swift/PropertyWrappers` | Foundation, re-exported deps | [FOUNDATION_INDEXES.md](./FOUNDATION_INDEXES.md) · [EXTENSION_INDEXES.md](./EXTENSION_INDEXES.md) · [EXTENSION_SSOT_MESHES.md](./EXTENSION_SSOT_MESHES.md) |
-| Components | `Swift/Components/*` | Helpers | [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md) · [COMPONENT_INDEX.md](./COMPONENT_INDEX.md) · [COMPONENT_DOMAIN_SSOT_MESH.md](./COMPONENT_DOMAIN_SSOT_MESH.md) · [COMPOSITE_SSOT_MESH.md](./COMPOSITE_SSOT_MESH.md) |
+| Components | `Swift/Components/*` | Helpers | [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md) · [COMPONENT_INDEX.md](./COMPONENT_INDEX.md) · [COMPONENT_DOMAIN_SSOT_MESH.md](./COMPONENT_DOMAIN_SSOT_MESH.md) · [COMPOSITE_SSOT_MESH.md](./COMPOSITE_SSOT_MESH.md) · [COMPOSITE_REGISTRATION.md](./COMPOSITE_REGISTRATION.md) (**T-349–T-354**) |
 | DI clients | `Swift/Dependencies/*` | Components + Cocoa/SwiftUI as needed | [DEPENDENCY_REGISTRY.md](./DEPENDENCY_REGISTRY.md) § layout sub-SSOT; [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md); [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md); [ROOT_DEPENDENCY_CLIENTS.md](./ROOT_DEPENDENCY_CLIENTS.md); [HOST_WIRED_DEPENDENCY_CLIENTS.md](./HOST_WIRED_DEPENDENCY_CLIENTS.md); [POND_STORAGE.md](./POND_STORAGE.md); tests [DEPENDENCY_CLIENT_TESTS.md](./DEPENDENCY_CLIENT_TESTS.md) |
 | UIKit | `Cocoa/*` | Swift components | [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md) · [COCOA_COMPONENT_INDEX.md](./COCOA_COMPONENT_INDEX.md), [COCOA_EXTENSIONS_INDEX.md](./COCOA_EXTENSIONS_INDEX.md), [COCOA_SUPPORTING_INDEX.md](./COCOA_SUPPORTING_INDEX.md) |
 | SwiftUI | `SwiftUI/*` | Swift + Cocoa | [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md) · [SWIFTUI_COMPONENT_INDEX.md](./SWIFTUI_COMPONENT_INDEX.md) (+ [SWIFTUI_COMPONENT_ROOT_PRIMITIVES.md](./SWIFTUI_COMPONENT_ROOT_PRIMITIVES.md)), [SWIFTUI_EXTENSIONS_INDEX.md](./SWIFTUI_EXTENSIONS_INDEX.md) · [EXTENSION_SSOT_MESHES.md](./EXTENSION_SSOT_MESHES.md) |
@@ -71,7 +71,7 @@ Hub: [EXTENSION_SSOT_MESHES.md](./EXTENSION_SSOT_MESHES.md). Component roots: [C
 | Localized copy | Generated `LocalizableStrings` | SwiftGen + `Resources/` |
 | Typed metadata bags | `UserInfoContainer` | `UserInfoKey.swift` (ADR 0005) |
 | Layout / theme defaults | `Theme.default` (spacing via `s5`/`s3` at init); frozen scale on `CGFloat`; forwarders in `AppConstants` | [THEME_COMPONENT.md](./THEME_COMPONENT.md), `SPACING_SCALE.md` (ADR 0005; `audit_layout_ssot.sh`, `audit_spacing_scale.sh`, `audit_theme_test_isolation.sh`) |
-| Analytics provider hub | `Analytics` instance registration | [ANALYTICS_COMPONENT.md](./ANALYTICS_COMPONENT.md) (`COMPOSITE_REGISTRATION.md`) |
+| Analytics provider hub | `Analytics` init `uniqued(\.id)` (T-349) | [ANALYTICS_COMPONENT.md](./ANALYTICS_COMPONENT.md) · [COMPOSITE_REGISTRATION.md](./COMPOSITE_REGISTRATION.md) |
 | CI test isolation | 5 runtime skips, `#if !CI` suites, `@Suite(.serialized)` catalog | `TEST_CI_POLICY.md` (`audit_ci_test_policy.sh`, `audit_governance_metrics.sh`) |
 | `@unchecked Sendable` (18) | Layer SSOT mesh | [UNCHECKED_SENDABLE_SSOT_MESH.md](./UNCHECKED_SENDABLE_SSOT_MESH.md) (`audit_unchecked_sendable_inventory.sh`, `audit_unchecked_sendable_ci_holds.sh`) |
 
@@ -80,7 +80,7 @@ Hub: [EXTENSION_SSOT_MESHES.md](./EXTENSION_SSOT_MESHES.md). Component roots: [C
 | Semantics | Implementations | Verdict |
 | --- | --- | --- |
 | Unique elements by key | `Collection.uniqued`, `uniqued(_:)` | **Canonical** — single helper |
-| Composite provider registration | Analytics, FeatureFlagProvider, ImageFetcher | **Parallel by design** — different protocols |
+| Composite provider registration | Analytics, FeatureFlagProvider, ImageFetcher | **Shared dedupe SSOT** — ADR 0004 [COMPOSITE_REGISTRATION.md](./COMPOSITE_REGISTRATION.md) · `audit_composite_registration.sh` (**T-349–T-354**) |
 | Address search | Struct `AddressSearchClient` + `LiveAddressSearchClient` engine | **Canonical** (T-107) |
 | Top view controller | `UIApplication.topViewController` + `UIWindow.topViewController` | **Layered** — window delegates to application helper |
 
