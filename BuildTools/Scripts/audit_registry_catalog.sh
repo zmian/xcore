@@ -690,6 +690,16 @@ if ! rg -q 'PRODUCT_GATES' "$LAYOUT_ROUTER"; then
   exit 1
 fi
 
+if ! rg -q 'T-492' "$LAYOUT_ROUTER" || ! rg -q 'documentation mesh is closed' "$LAYOUT_ROUTER"; then
+  echo "LAYOUT_INDEXES.md must declare T-446 doc mesh closed (T-492)"
+  exit 1
+fi
+
+if ! rg -q 'T-492' "$SUMMARY"; then
+  echo "GOVERNANCE_SUMMARY.md must declare T-446 doc mesh closed (T-492)"
+  exit 1
+fi
+
 if ! rg -q 'LAYOUT_INDEXES' "$ROOT/docs/architecture/DEPENDENCY_LAYOUT.md"; then
   echo "DEPENDENCY_LAYOUT.md must link LAYOUT_INDEXES.md (T-236)"
   exit 1

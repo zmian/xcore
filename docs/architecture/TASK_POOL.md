@@ -10,7 +10,7 @@ Dependency **client test SSOT** is enforced (**T-198–T-208**): all **14** regi
 
 Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement router mesh is **done** (**T-224–T-244**; [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md)).
 
-**Active code track:** `@unchecked Sendable` reduction per [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md) after green macOS CI; respect [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md). Still gated by **P-002–P-003** for product removals; audits/docs/hub links only when a new SSOT doc or audit gap appears.
+**Active code track:** `@unchecked Sendable` reduction per [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md) after green macOS CI; respect [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md). Still gated by **P-002–P-003** for product removals. **T-446** product/Sendable **doc mesh closed** (**T-492**); do not add gate-routing docs without a new ADR.
 
 **CI discipline:** Batch macOS latest-green proof commits with substantive work; avoid chaining doc-only proof pushes (see T-356–T-359) that cancel in-flight macOS runs.
 
@@ -511,3 +511,5 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-489 | macOS CI proof `41e73d06` (T-487–T-488); batched latest-green |
 | T-490 | `PRODUCT_GATES` ↔ ADR **0009** / CI evidence |
 | T-491 | macOS CI proof `e1eeb2de` (T-489–T-490); latest-green |
+| T-492 | Declare **T-446** product/Sendable doc mesh **closed** |
+| T-493 | macOS CI proof `3583d079` (T-491–T-492); latest-green |

@@ -1199,6 +1199,11 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 425 — T-446 doc mesh closed + proof (T-492 / T-493)
+
+- **CI:** [run 46320923636](https://github.com/zmian/xcore/actions/runs/46320923636) green on **`3583d079`** (**T-490**–**T-491**).
+- **Docs:** **T-446** closed in `LAYOUT_INDEXES` + summary; latest-green.
+
 ### Round 424 — PRODUCT_GATES CI evidence hub + proof (T-490 / T-491)
 
 - **CI:** [run 46319838213](https://github.com/zmian/xcore/actions/runs/46319838213) green on **`e1eeb2de`** (**T-488**–**T-489**).
