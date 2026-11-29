@@ -426,3 +426,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-404 | `FORMATTER_CODING_FORMAT_STYLE` call-site spike + audit (**38** audits) |
 | T-405 | macOS CI proof pending head (T-403–T-404); batched latest-green |
 | T-406 | `UNCHECKED_SENDABLE_SSOT_MESH` call-site spike wiring (**T-400–T-404**) |
+| T-407 | macOS CI proof pending head (T-405–T-406); batched latest-green |
