@@ -407,3 +407,5 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-387 | Dependency client test SSOT events vs ADR 0004 |
 | T-388 | macOS CI proof `f5727648` (T-386–T-387); batched latest-green |
 | T-389 | `AUDIT_INDEX` dependency vs composite audit scope |
+| T-390 | macOS CI proof `5faccac0` (T-388–T-389); batched latest-green |
+| T-391 | `ENTROPY_INVENTORY` enforcement ADR 0002 vs 0004 rows |

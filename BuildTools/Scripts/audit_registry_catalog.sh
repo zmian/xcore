@@ -814,6 +814,15 @@ if ! echo "$event_row" | rg -q 'ADR 0002'; then
   exit 1
 fi
 
+if ! rg 'Dependency client shapes' "$ENTROPY" | rg -q 'not ADR 0004'; then
+  echo "ENTROPY_INVENTORY enforcement must distinguish EventsClient from ADR 0004 (T-391)"
+  exit 1
+fi
+if ! rg 'Composite dedupe' "$ENTROPY" | rg -q 'not.*EventsClient'; then
+  echo "ENTROPY_INVENTORY enforcement must exclude EventsClient from composite dedupe (T-391)"
+  exit 1
+fi
+
 if ! rg -q 'audit_dependency_client_tests' "$ENTROPY"; then
   echo "ENTROPY_INVENTORY.md must list dependency client tests audit (T-206)"
   exit 1

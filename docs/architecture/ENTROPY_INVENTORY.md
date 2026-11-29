@@ -77,7 +77,7 @@ Resolved (Round 283 / **T-333**): removed duplicate DEBUG `fatalError` save path
 | Extension routing (all layers) | [EXTENSION_SSOT_MESHES.md](./EXTENSION_SSOT_MESHES.md) + `audit_{extensions,swiftui_extensions,cocoa_extensions}_index.sh` |
 | Dependency keys | `audit_dependency_keys.sh` |
 | Dependency folder layout (+Live / root / host-wired) | `audit_dependency_layout.sh` (`DEPENDENCY_LAYOUT.md`) |
-| Dependency client shapes | `audit_dependency_client_shapes.sh` (P-001, host-wired count T-178, live engine guards T-276–T-281) |
+| Dependency client shapes | `audit_dependency_client_shapes.sh` — one `EventsClient` typealias (ADR 0002; not ADR 0004, **T-389**); P-001; host-wired T-178; live guards T-276–T-281 |
 | Live client SSOT mesh | `GOVERNANCE_SUMMARY.md` + `audit_registry_catalog.sh` (T-282) |
 | Dependency client tests | `audit_dependency_client_tests.sh` (`DEPENDENCY_CLIENT_TESTS.md`, T-198+) |
 | Supplemental dependency tests | `audit_dependency_supplemental_tests.sh` (`DEPENDENCY_SUPPLEMENTAL_TESTS.md`, T-216) |
@@ -95,5 +95,5 @@ Resolved (Round 283 / **T-333**): removed duplicate DEBUG `fatalError` save path
 | Formatting defaults | `audit_formatting_defaults.sh` |
 | Legacy date format | `audit_date_legacy_format.sh` (P-002) |
 | Coding numeric defaults | `audit_coding_defaults.sh` |
-| Composite dedupe | `audit_composite_registration.sh` |
+| Composite dedupe | `audit_composite_registration.sh` (ADR 0004 provider lists; not `EventsClient`, **T-389**) |
 | Product gates | `audit_product_gates.sh` (ADR 0008) |
