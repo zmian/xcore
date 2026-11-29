@@ -36,6 +36,11 @@ if ! rg -q 'DATE_LEGACY_FORMAT' "$INDEX"; then
   exit 1
 fi
 
+if ! rg -q 'CACHE_COMPONENT' "$INDEX"; then
+  echo "COMPONENT_INDEX.md must link CACHE_COMPONENT.md (Cache domain / T-297)"
+  exit 1
+fi
+
 if ! rg -q 'COMPONENT_INDEXES' "$INDEX"; then
   echo "COMPONENT_INDEX.md must link COMPONENT_INDEXES.md hub"
   exit 1

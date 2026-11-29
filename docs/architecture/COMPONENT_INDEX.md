@@ -10,7 +10,7 @@ Root-level Swift files in the same directory are shared primitives (not counted 
 | `Analytics` | Provider stack — [COMPOSITE_REGISTRATION.md](./COMPOSITE_REGISTRATION.md) |
 | `AppError` | Typed errors, `AppResult`, user-facing messages |
 | `Assets` | `SystemAssetIdentifier` and symbol catalogs |
-| `Cache` | In-memory / session-aware caching |
+| `Cache` | In-memory `NSCache` wrapper — [CACHE_COMPONENT.md](./CACHE_COMPONENT.md) |
 | `Combine` | Publisher helpers and schedulers |
 | `Concurrency` | Async sequence utilities |
 | `Configuration` | `Appliable` / configuration objects |

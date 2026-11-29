@@ -29,7 +29,7 @@ Agents: prefer `LockIsolated`, frozen `static let`, or `ReferenceBox` before add
 | --- | --- |
 | `Popup.swift` | `TransitionStorage` (`AnyTransition`) |
 | `CodingFormatStyle+Formatter.swift` | `FormatterCodingFormatStyle` (`LockIsolated<Formatter>` reverted T-255 / E-010) |
-| `Cache.swift` | `Cache` + `CacheNSCacheDelegate` (`NSCache`; `LockIsolated` reverted T-257 / E-009; T-294) |
+| `Cache.swift` | `Cache` + `CacheNSCacheDelegate` — [CACHE_COMPONENT.md](./CACHE_COMPONENT.md) (`LockIsolated` reverted T-257 / E-009; T-294–T-297) |
 | `Publisher+Extensions.swift` | `DoneSubscriberCancellables` (`AnyCancellable` set; `LockIsolated` reverted T-122) |
 | `ValidationRule+Rules.swift` | `RegexValidationPattern` (`Regex` holder; direct capture reverted T-121) |
 | `PondKey.swift` / `Pond+UserDefaults.swift` | Pond storage variants |

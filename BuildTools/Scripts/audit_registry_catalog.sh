@@ -163,6 +163,11 @@ if ! rg -q 'DEPENDENCY_LIVE_WIRING' "$CATALOG"; then
   exit 1
 fi
 
+if ! rg -q 'CACHE_COMPONENT' "$CATALOG"; then
+  echo "REGISTRY_CATALOG.md must document CACHE_COMPONENT.md (T-297)"
+  exit 1
+fi
+
 if ! rg -q 'SESSION_COUNTER_POND_STORAGE' "$CATALOG"; then
   echo "REGISTRY_CATALOG.md must document SESSION_COUNTER_POND_STORAGE.md (T-220)"
   exit 1

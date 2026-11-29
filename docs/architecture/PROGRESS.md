@@ -1193,6 +1193,11 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Code:** `LiveAddressSearchClient: Sendable`; budget **19→18**.
 - **Revert (T-255):** `FormatterCodingFormatStyle` `LockIsolated` — E-010 (`f9df3b6d`).
 
+### Round 259 — Cache component SSOT (T-297)
+
+- **Docs:** `CACHE_COMPONENT.md`; index / catalog / entropy / inventory links; `audit_component_index` guard.
+- **Verify:** `make audit-architecture` (doc-only; budget **18**).
+
 ### Round 258 — macOS CI record (T-296)
 
 - **Verify:** green `7b834723` — Cache rename + audit script on macOS.

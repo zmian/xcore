@@ -312,3 +312,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-294 | `CacheNSCacheDelegate` rename |
 | T-295 | Cache delegate `ci_holds` + ADR 0010 |
 | T-296 | macOS CI `7b834723` (T-294–T-295) |
+| T-297 | `CACHE_COMPONENT.md` + index/catalog guards |

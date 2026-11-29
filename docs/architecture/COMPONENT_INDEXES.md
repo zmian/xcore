@@ -20,6 +20,7 @@ Add a table row in the matching index **before** merging substantial new domains
 | Typed storage (`pond`) | SwiftUI `Pond` | [POND_STORAGE.md](./POND_STORAGE.md) |
 | Layout spacing scale | SwiftUI `Theme`; forwards from `Constants.swift` | [SPACING_SCALE.md](./SPACING_SCALE.md) |
 | Legacy date formatting | Swift `DatesTimers` | [DATE_LEGACY_FORMAT.md](./DATE_LEGACY_FORMAT.md) (P-002) |
+| NSCache wrapper + delegate | Swift `Cache` | [CACHE_COMPONENT.md](./CACHE_COMPONENT.md) (T-297) |
 
 **Foundation** primitives — [FOUNDATION_INDEXES.md](./FOUNDATION_INDEXES.md).  
 **Extensions** per layer — [EXTENSION_INDEXES.md](./EXTENSION_INDEXES.md).
