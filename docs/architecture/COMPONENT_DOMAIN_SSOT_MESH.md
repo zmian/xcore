@@ -41,9 +41,15 @@ Root primitives: [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md).
 | `Label` | [LABEL_COMPONENT.md](./LABEL_COMPONENT.md) | Settings icon label (T-323) |
 | `Toggle` | [TOGGLE_COMPONENT.md](./TOGGLE_COMPONENT.md) | Theme-colored toggles (T-323) |
 | `Readers` | [READERS_COMPONENT.md](./READERS_COMPONENT.md) | `EnvironmentReader` (T-323) |
-| *Other 7* | [SWIFTUI_COMPONENT_INDEX.md](./SWIFTUI_COMPONENT_INDEX.md) | Add `*_COMPONENT.md` when domain gains gates or cross-layer rules |
+| `DynamicTextField` | [DYNAMIC_TEXTFIELD_COMPONENT.md](./DYNAMIC_TEXTFIELD_COMPONENT.md) | Config + formatter SSOT (T-324) |
+| `LabeledContent` | [LABELED_CONTENT_COMPONENT.md](./LABELED_CONTENT_COMPONENT.md) | Settings rows (T-324) |
+| `ProgressViewStyle` | [PROGRESSVIEW_STYLE_COMPONENT.md](./PROGRESSVIEW_STYLE_COMPONENT.md) | Line progress (T-324) |
+| `CoverViews` | [COVER_VIEWS_COMPONENT.md](./COVER_VIEWS_COMPONENT.md) | System covers (T-325) |
+| `InternalViews` | [INTERNAL_VIEWS_COMPONENT.md](./INTERNAL_VIEWS_COMPONENT.md) | Style implementation glue (T-325) |
+| `Shapes` | [SHAPES_COMPONENT.md](./SHAPES_COMPONENT.md) | Custom shapes (T-325) |
+| `ToolbarContent` | [TOOLBAR_CONTENT_COMPONENT.md](./TOOLBAR_CONTENT_COMPONENT.md) | Shared toolbar (T-325) |
 
-**Deep docs: 14/21** (minimum enforced in `audit_swiftui_component_index.sh`, T-323).
+**Deep docs: 21/21** — full SwiftUI component SSOT (minimum enforced in `audit_swiftui_component_index.sh`, T-325).
 
 ## Cocoa (`Cocoa/Components/`) — 3 domains
 

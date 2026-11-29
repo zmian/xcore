@@ -64,6 +64,13 @@ Single entry point for architecture artifacts on [PR #153](https://github.com/zm
 | [LABEL_COMPONENT.md](./LABEL_COMPONENT.md) | Label styles (T-323) |
 | [TOGGLE_COMPONENT.md](./TOGGLE_COMPONENT.md) | Toggle styles (T-323) |
 | [READERS_COMPONENT.md](./READERS_COMPONENT.md) | Reader utilities (T-323) |
+| [DYNAMIC_TEXTFIELD_COMPONENT.md](./DYNAMIC_TEXTFIELD_COMPONENT.md) | Dynamic text fields (T-324) |
+| [LABELED_CONTENT_COMPONENT.md](./LABELED_CONTENT_COMPONENT.md) | Labeled content (T-324) |
+| [PROGRESSVIEW_STYLE_COMPONENT.md](./PROGRESSVIEW_STYLE_COMPONENT.md) | Progress styles (T-324) |
+| [COVER_VIEWS_COMPONENT.md](./COVER_VIEWS_COMPONENT.md) | Cover views (T-325) |
+| [INTERNAL_VIEWS_COMPONENT.md](./INTERNAL_VIEWS_COMPONENT.md) | Internal views (T-325) |
+| [SHAPES_COMPONENT.md](./SHAPES_COMPONENT.md) | Shapes (T-325) |
+| [TOOLBAR_CONTENT_COMPONENT.md](./TOOLBAR_CONTENT_COMPONENT.md) | Toolbar content (T-325) |
 | [COMPONENT_INDEX.md](./COMPONENT_INDEX.md) | 14 `Swift/Components` domains |
 | [CACHE_COMPONENT.md](./CACHE_COMPONENT.md) | `Cache` + `CacheNSCacheDelegate`; E-009 (T-297) |
 | [VALIDATION_COMPONENT.md](./VALIDATION_COMPONENT.md) | `RegexValidationPattern`; E-005 (T-298) |

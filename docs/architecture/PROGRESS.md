@@ -1193,6 +1193,16 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Code:** `LiveAddressSearchClient: Sendable`; budget **19→18**.
 - **Revert (T-255):** `FormatterCodingFormatStyle` `LockIsolated` — E-010 (`f9df3b6d`).
 
+### Round 277 — SwiftUI component SSOT complete 21/21 (T-325)
+
+- **Docs:** `COVER_VIEWS`, `INTERNAL_VIEWS`, `SHAPES`, `TOOLBAR_CONTENT`; mesh has no `*Other`; audit min 21.
+- **Verify:** `make audit-architecture`.
+
+### Round 276 — DynamicTextField + LabeledContent + ProgressView SSOT (T-324)
+
+- **Docs:** three more SwiftUI domains; deep-doc minimum 17/21 (4 index-only remain).
+- **Verify:** `make audit-architecture`.
+
 ### Round 275 — Label + Toggle + Readers SwiftUI SSOT (T-323)
 
 - **Docs:** `LABEL_COMPONENT`, `TOGGLE_COMPONENT`, `READERS_COMPONENT`; deep-doc minimum 14/21.

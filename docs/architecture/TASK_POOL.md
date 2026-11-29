@@ -339,3 +339,5 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-321 | `DEVICE_COMPONENT` + `LIST_COMPONENT` + SwiftUI deep-doc floor |
 | T-322 | `BUTTON_COMPONENT` + `PAGEVIEW_COMPONENT` |
 | T-323 | `LABEL` + `TOGGLE` + `READERS` SwiftUI SSOT |
+| T-324 | `DynamicTextField` + `LabeledContent` + `ProgressViewStyle` |
+| T-325 | SwiftUI domains **21/21** deep SSOT |
