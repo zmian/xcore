@@ -28,8 +28,8 @@ public final class Cache<Key: Sendable & Hashable, Value>: @unchecked Sendable {
     /// [thread safe]: https://developer.apple.com/documentation/foundation/nscache
     private let storage = NSCache<ReferenceBox<Key>, ReferenceBox<Value>>()
 
-    /// A delegate wrapper that handles eviction callbacks.
-    private let delegate: DelegateWrapper<Value>
+    /// NSObject delegate for `NSCache` eviction callbacks.
+    private let delegate: CacheNSCacheDelegate<Value>
 
     /// Creates an instance of `Cache`.
     ///
@@ -119,9 +119,9 @@ public final class Cache<Key: Sendable & Hashable, Value>: @unchecked Sendable {
     }
 }
 
-// MARK: - DelegateWrapper
+// MARK: - NSCache delegate
 
-private final class DelegateWrapper<Value>: NSObject, NSCacheDelegate, @unchecked Sendable {
+private final class CacheNSCacheDelegate<Value>: NSObject, NSCacheDelegate, @unchecked Sendable {
     let willEvictValue: (@Sendable (Value) -> Void)?
 
     init(willEvictValue: (@Sendable (Value) -> Void)?) {

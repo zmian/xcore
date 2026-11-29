@@ -1193,6 +1193,11 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Code:** `LiveAddressSearchClient: Sendable`; budget **19→18**.
 - **Revert (T-255):** `FormatterCodingFormatStyle` `LockIsolated` — E-010 (`f9df3b6d`).
 
+### Round 256 — Cache delegate naming (T-294)
+
+- **Code:** `CacheNSCacheDelegate` (ADR 0010 naming); roadmap budget-holds section (T-293).
+- **Verify:** macOS CI required; budget **18**.
+
 ### Round 255 — Audit index + P-003 gate (T-292)
 
 - **Docs:** `AUDIT_INDEX` / ADR 0009 / inventory; `audit_product_gates` → `ci_holds` for P-003.

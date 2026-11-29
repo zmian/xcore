@@ -28,7 +28,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Agent queue for lowering the b
 
 | File | Site | Next lever |
 | --- | --- | --- |
-| `Cache.swift` | `Cache`, `DelegateWrapper` | `NSCache` not `Sendable` (E-009); need `Value: Sendable` or redesign |
+| `Cache.swift` | `Cache`, `CacheNSCacheDelegate` | `NSCache` not `Sendable` (E-009); need `Value: Sendable` or redesign |
 | `Publisher+Extensions.swift` | `DoneSubscriberCancellables` | `AnyCancellable` set (`LockIsolated` reverted T-122) |
 | `ValidationRule+Rules.swift` | `RegexValidationPattern` | `Regex` holder (direct capture reverted T-121) |
 | `Popup.swift` | `TransitionStorage` | `AnyTransition` (plain `Sendable` reverted T-088) |
@@ -41,5 +41,12 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Agent queue for lowering the b
 - `SessionAwareCache.swift` (T-251) — `Sendable` struct
 - `AddressSearchClient+Live.swift` (T-256) — `LiveAddressSearchClient` plain `Sendable`
 - `PushNotificationsClient+Live.swift` (T-276) — `LivePushNotificationsClient` plain `Sendable`; delegate split (budget unchanged)
+
+## Budget holds (enforced, not E-rows)
+
+| Site | Guard | Lever |
+| --- | --- | --- |
+| `NotificationReceivedHandler` | T-290 `ci_holds` | Public event API redesign |
+| `AppPhase` | T-291 `ci_holds` | UIKit payload redesign (**P-003** is test defaults only) |
 
 Update this file whenever the live count changes.
