@@ -1193,6 +1193,11 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Code:** `LiveAddressSearchClient: Sendable`; budget **19→18**.
 - **Revert (T-255):** `FormatterCodingFormatStyle` `LockIsolated` — E-010 (`f9df3b6d`).
 
+### Round 296 — macOS CI proof Pond closure (T-344)
+
+- **CI:** green on **`a3a9e6c4`** ([run 46235028985](https://github.com/zmian/xcore/actions/runs/46235028985)) — build, test, lint, `audit-architecture`; covers Pond **T-338–T-346**.
+- **Docs:** `GOVERNANCE_SUMMARY` macOS section.
+
 ### Round 295 — Pond variant JSON anti-regression (T-346)
 
 - **Audit:** forbid `JSONEncoder` / `JSONDecoder` in persisting variant files.
@@ -1201,7 +1206,7 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 ### Round 294 — Pond variant contract + mesh hub (T-345)
 
 - **Docs:** `POND_STORAGE` variant contract table; `GOVERNANCE_SSOT_MESHES` + catalog guards.
-- **Verify:** `make audit-architecture` (macOS CI pending on `d57a9b32`).
+- **Verify:** `make audit-architecture`.
 
 ### Round 293 — Pond save trap SSOT (T-343)
 

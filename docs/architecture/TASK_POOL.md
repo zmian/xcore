@@ -353,12 +353,12 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-335 | `PondCodableStorage.readValue` shared `get` decode |
 | T-336 | ADR 0011 Pond Codable SSOT |
 | T-337 | macOS CI proof `ec630e25` (Pond refactor) |
+| T-344 | macOS CI proof `a3a9e6c4` (Pond T-338–T-346) |
 | T-338 | `storesDataDirectly` + AGENTS ADR 0011 |
 | T-339 | Pond variant audit: no duplicate Data checks |
 | T-340 | Pond Codable SSOT doc mesh (entropy / audit index / fatal-error link) |
 | T-341 | Pond `applyWrite` dedupes variant `set` switch |
 | T-342 | Pond `get` uses `readValue` only (no variant `storesDataDirectly`) |
 | T-343 | Pond `applyWriteTrappingSaveErrors` for UserDefaults / Keychain |
-| T-344 | macOS CI proof for T-338–T-343 (pending run on `d57a9b32`) |
 | T-345 | Pond variant contract + `GOVERNANCE_SSOT_MESHES` link |
 | T-346 | Pond variant audit: no JSONEncoder/JSONDecoder |
