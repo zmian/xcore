@@ -27,7 +27,7 @@ Wiring: [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md).
 ## Enforcement
 
 - `audit_unchecked_sendable_ci_holds.sh` — E-007 holder on `.live`; E-011 engine shape.
-- `audit_dependency_client_shapes.sh` — this doc + struct client.
+- `audit_dependency_client_shapes.sh` — this doc + struct client (live engine shape: `ci_holds` for E-007/E-011).
 - `audit_dependency_layout.sh` — `+Live` in `AudioPlayerClient+Live.swift`.
 
 ## Related

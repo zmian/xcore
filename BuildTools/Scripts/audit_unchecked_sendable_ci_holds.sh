@@ -105,6 +105,11 @@ fi
 
 ADDRESS_LIVE="$SOURCES/Swift/Dependencies/AddressSearch/Client/AddressSearchClient+Live.swift"
 
+if ! rg -q 'class LiveAddressSearchClient: Sendable' "$ADDRESS_LIVE"; then
+  echo "LiveAddressSearchClient must be Sendable with NSObject delegate split (T-256)"
+  fail=1
+fi
+
 if ! rg -q 'class LiveAddressSearchCompleterDelegate: NSObject, MKLocalSearchCompleterDelegate, @unchecked Sendable' "$ADDRESS_LIVE"; then
   echo "LiveAddressSearchCompleterDelegate must be @unchecked NSObject (T-284)"
   fail=1

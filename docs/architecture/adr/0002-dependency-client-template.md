@@ -76,6 +76,10 @@ extension DependencyValues {
 
 When `live` reads or writes through `Pond` (or similar), use a small dedicated file in the client folder (e.g. `SessionCounterPondStorage.swift`, T-170). Do **not** add `extension Pond` on `*+Live.swift`; enforced by `audit_module_placement.sh`.
 
+### Platform live delegates
+
+When `live` needs UIKit/MapKit `NSObject` delegates, split a `Sendable` engine from a file-private `Live…Delegate` type (ADR [0010](./0010-platform-live-delegates.md)). Wiring patterns: [DEPENDENCY_LIVE_WIRING.md](../DEPENDENCY_LIVE_WIRING.md); enforced by `audit_unchecked_sendable_ci_holds.sh`.
+
 ### `EventsClient` (pub/sub template)
 
 When many senders and subscribers share an event enum, use `EventsClient<Event>` (`send` + `receive` publisher) instead of a closure struct. The package registers **one** production key: `AppPhaseClient` = `EventsClient<AppPhase>` (`appPhase`). SSOT: [EVENTS_CLIENT.md](../EVENTS_CLIENT.md). Generic behavior: `EventsClientTests`; production key: `AppPhaseClientTests`.

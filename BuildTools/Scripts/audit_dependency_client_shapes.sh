@@ -162,16 +162,6 @@ if ! rg -q 'public struct PushNotificationsClient: Sendable' "$DEPS/PushNotifica
   exit 1
 fi
 
-if [[ ! -f "$PUSH_LIVE" ]] || ! rg -q 'class LivePushNotificationsClient: Sendable' "$PUSH_LIVE"; then
-  echo "Push live engine must be LivePushNotificationsClient: Sendable (T-276)"
-  exit 1
-fi
-
-if [[ ! -f "$ADDRESS_SEARCH_LIVE" ]] || ! rg -q 'class LiveAddressSearchClient: Sendable' "$ADDRESS_SEARCH_LIVE"; then
-  echo "Address search live engine must be LiveAddressSearchClient: Sendable (T-256)"
-  exit 1
-fi
-
 if [[ ! -f "$AUDIO_PLAYER_DOC" ]]; then
   echo "Missing docs/architecture/AUDIO_PLAYER_CLIENT.md"
   exit 1

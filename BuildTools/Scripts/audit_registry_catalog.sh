@@ -517,6 +517,11 @@ if ! rg -q 'HOST_WIRED_DEPENDENCY_CLIENTS' "$ADR0002"; then
   exit 1
 fi
 
+if ! rg -q '0010-platform-live-delegates' "$ADR0002"; then
+  echo "ADR 0002 must link ADR 0010 platform delegates (T-288)"
+  exit 1
+fi
+
 if ! rg -q 'LAYOUT_INDEXES' "$ADR0002"; then
   echo "ADR 0002 must link LAYOUT_INDEXES.md (T-244)"
   exit 1
