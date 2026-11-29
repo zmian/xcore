@@ -1199,6 +1199,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 346 — Governance summary events mesh pointer (T-397)
+
+- **Docs:** `GOVERNANCE_SUMMARY` § Before you edit cites catalog **T-366–T-391** routing.
+- **Audit:** `audit_registry_catalog.sh`.
+- **Verify:** `make audit-architecture`.
+
 ### Round 345 — macOS CI proof T-392–T-393 (T-394)
 
 - **CI:** green **`3a99bbd3`** ([run 46262831120](https://github.com/zmian/xcore/actions/runs/46262831120)).

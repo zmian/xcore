@@ -415,3 +415,5 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-393 | `REGISTRY_CATALOG` events vs composites agent rule (**T-366–T-391**) |
 | T-394 | macOS CI proof `3a99bbd3` (T-392–T-393); batched latest-green |
 | T-395 | `adr/README` ADR 0002 vs 0004 index routing |
+| T-396 | macOS CI proof `08087a94` (T-394–T-395); batched latest-green |
+| T-397 | `GOVERNANCE_SUMMARY` catalog ADR 0002 vs 0004 pointer (**T-366–T-391**) |

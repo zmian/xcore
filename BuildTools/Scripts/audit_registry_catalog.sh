@@ -134,6 +134,11 @@ if ! rg -q 'T-349–T-354' "$SUMMARY"; then
   exit 1
 fi
 
+if ! rg -q 'T-366–T-391' "$SUMMARY" || ! rg -q '0002 vs 0004' "$SUMMARY"; then
+  echo "GOVERNANCE_SUMMARY.md must cite events vs composites mesh T-366–T-391 (T-397)"
+  exit 1
+fi
+
 if ! rg -q 'live wiring|host-wired|\+Live' "$CATALOG"; then
   echo "REGISTRY_CATALOG.md must document dependency live wiring on registry/layout rows (T-181)"
   exit 1
