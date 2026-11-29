@@ -31,7 +31,7 @@ Agents: prefer `LockIsolated`, frozen `static let`, or `ReferenceBox` before add
 | `CodingFormatStyle+Formatter.swift` | `FormatterCodingFormatStyle` (`LockIsolated<Formatter>` reverted T-255 / E-010) |
 | `Cache.swift` | `Cache` + `CacheNSCacheDelegate` — [CACHE_COMPONENT.md](./CACHE_COMPONENT.md) (`LockIsolated` reverted T-257 / E-009; T-294–T-297) |
 | `Publisher+Extensions.swift` | `DoneSubscriberCancellables` (`AnyCancellable` set; `LockIsolated` reverted T-122) |
-| `ValidationRule+Rules.swift` | `RegexValidationPattern` (`Regex` holder; direct capture reverted T-121) |
+| `ValidationRule+Rules.swift` | `RegexValidationPattern` — [VALIDATION_COMPONENT.md](./VALIDATION_COMPONENT.md) (direct capture reverted T-121 / E-005) |
 | `PondKey.swift` / `Pond+UserDefaults.swift` | Pond storage variants |
 
 **Resolved (Round 86):** `AddressSearchClient` is a struct client; live engine marked `@unchecked Sendable` for closure wiring (T-107). Deletes public protocol + conformer types.

@@ -41,6 +41,11 @@ if ! rg -q 'CACHE_COMPONENT' "$INDEX"; then
   exit 1
 fi
 
+if ! rg -q 'VALIDATION_COMPONENT' "$INDEX"; then
+  echo "COMPONENT_INDEX.md must link VALIDATION_COMPONENT.md (Validation domain / T-298)"
+  exit 1
+fi
+
 if ! rg -q 'COMPONENT_INDEXES' "$INDEX"; then
   echo "COMPONENT_INDEX.md must link COMPONENT_INDEXES.md hub"
   exit 1

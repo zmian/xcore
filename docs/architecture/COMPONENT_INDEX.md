@@ -20,7 +20,7 @@ Root-level Swift files in the same directory are shared primitives (not counted 
 | `FeatureFlag` | Provider composite, flag keys — [COMPOSITE_REGISTRATION.md](./COMPOSITE_REGISTRATION.md) |
 | `Money` | Currency formatting and SwiftUI styles |
 | `Transformer` | Sync/async value transformers |
-| `Validation` | `ValidationRule` builders |
+| `Validation` | `ValidationRule` builders — [VALIDATION_COMPONENT.md](./VALIDATION_COMPONENT.md) |
 
 ## Root primitives (same directory)
 

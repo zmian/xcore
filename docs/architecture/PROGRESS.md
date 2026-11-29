@@ -1193,6 +1193,11 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Code:** `LiveAddressSearchClient: Sendable`; budget **19→18**.
 - **Revert (T-255):** `FormatterCodingFormatStyle` `LockIsolated` — E-010 (`f9df3b6d`).
 
+### Round 260 — Validation component SSOT (T-298)
+
+- **Docs:** `VALIDATION_COMPONENT.md` (`RegexValidationPattern` / E-005); same mesh as T-297.
+- **Verify:** `make audit-architecture` (doc-only; budget **18**).
+
 ### Round 259 — Cache component SSOT (T-297)
 
 - **Docs:** `CACHE_COMPONENT.md`; index / catalog / entropy / inventory links; `audit_component_index` guard.

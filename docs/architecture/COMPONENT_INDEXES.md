@@ -21,6 +21,7 @@ Add a table row in the matching index **before** merging substantial new domains
 | Layout spacing scale | SwiftUI `Theme`; forwards from `Constants.swift` | [SPACING_SCALE.md](./SPACING_SCALE.md) |
 | Legacy date formatting | Swift `DatesTimers` | [DATE_LEGACY_FORMAT.md](./DATE_LEGACY_FORMAT.md) (P-002) |
 | NSCache wrapper + delegate | Swift `Cache` | [CACHE_COMPONENT.md](./CACHE_COMPONENT.md) (T-297) |
+| Regex validation holder | Swift `Validation` | [VALIDATION_COMPONENT.md](./VALIDATION_COMPONENT.md) (T-298) |
 
 **Foundation** primitives — [FOUNDATION_INDEXES.md](./FOUNDATION_INDEXES.md).  
 **Extensions** per layer — [EXTENSION_INDEXES.md](./EXTENSION_INDEXES.md).

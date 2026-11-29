@@ -168,6 +168,11 @@ if ! rg -q 'CACHE_COMPONENT' "$CATALOG"; then
   exit 1
 fi
 
+if ! rg -q 'VALIDATION_COMPONENT' "$CATALOG"; then
+  echo "REGISTRY_CATALOG.md must document VALIDATION_COMPONENT.md (T-298)"
+  exit 1
+fi
+
 if ! rg -q 'SESSION_COUNTER_POND_STORAGE' "$CATALOG"; then
   echo "REGISTRY_CATALOG.md must document SESSION_COUNTER_POND_STORAGE.md (T-220)"
   exit 1
