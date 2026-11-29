@@ -40,6 +40,8 @@ Single entry point for architecture artifacts on [PR #153](https://github.com/zm
 | [SWIFTUI_EXTENSIONS_INDEX.md](./SWIFTUI_EXTENSIONS_INDEX.md) | SwiftUI/Extensions layout |
 | [SWIFTUI_EXTENSIONS_SSOT_MESH.md](./SWIFTUI_EXTENSIONS_SSOT_MESH.md) | Gesture/Size + View+ routing (T-327) |
 | [SWIFTUI_COMPONENT_ROOT_PRIMITIVES.md](./SWIFTUI_COMPONENT_ROOT_PRIMITIVES.md) | SwiftUI/Components root views (T-326) |
+| [SWIFT_COMPONENT_ROOT_PRIMITIVES.md](./SWIFT_COMPONENT_ROOT_PRIMITIVES.md) | Swift/Components root types (T-331) |
+| [COCOA_COMPONENT_ROOT_PRIMITIVES.md](./COCOA_COMPONENT_ROOT_PRIMITIVES.md) | Cocoa/Components root UIKit (T-331) |
 | [SWIFTUI_VIEW_EXTENSIONS_ROUTING.md](./SWIFTUI_VIEW_EXTENSIONS_ROUTING.md) | 35 root extension files (T-327) |
 | [EXTENSION_SSOT_MESHES.md](./EXTENSION_SSOT_MESHES.md) | Extension mesh hub (T-328–T-329) |
 | [SWIFT_EXTENSIONS_SSOT_MESH.md](./SWIFT_EXTENSIONS_SSOT_MESH.md) | Swift/Extensions (T-329) |

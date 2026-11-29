@@ -1193,6 +1193,11 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Code:** `LiveAddressSearchClient: Sendable`; budget **19→18**.
 - **Revert (T-255):** `FormatterCodingFormatStyle` `LockIsolated` — E-010 (`f9df3b6d`).
 
+### Round 281 — Swift + Cocoa component root primitives (T-331)
+
+- **Docs:** `SWIFT_COMPONENT_ROOT_PRIMITIVES` (18), `COCOA_COMPONENT_ROOT_PRIMITIVES` (7); audits + metrics.
+- **Verify:** `make audit-architecture`.
+
 ### Round 280 — Placement SSOT closure (T-330)
 
 - **Docs:** `ARCHITECTURE_MAP` placement table; `ENTROPY_INVENTORY` extension mesh enforcement; `GOVERNANCE_METRICS` SwiftUI root + SSOT minimum.

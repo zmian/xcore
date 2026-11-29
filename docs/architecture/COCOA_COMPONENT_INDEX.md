@@ -13,7 +13,7 @@ Sibling areas (`Blocks/`, `Extensions/`, `Protocols/`) are documented below but 
 
 ## Root primitives (`Components/`)
 
-`AnimationRunLoop`, `PassthroughView`, `SpacerView`, `UIAccessibility+ReturnFocus`, `UIAnimator`, `WKWeakDelegate`, `XCView`.
+**Total: 7** — [COCOA_COMPONENT_ROOT_PRIMITIVES.md](./COCOA_COMPONENT_ROOT_PRIMITIVES.md): `AnimationRunLoop`, `PassthroughView`, `SpacerView`, `UIAccessibility+ReturnFocus`, `UIAnimator`, `WKWeakDelegate`, `XCView`.
 
 ## Sibling areas
 

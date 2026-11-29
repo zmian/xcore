@@ -1,7 +1,7 @@
 # Swift/Components domain index
 
 Hub: [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md). Domain SSOT mesh: [COMPONENT_DOMAIN_SSOT_MESH.md](./COMPONENT_DOMAIN_SSOT_MESH.md). Authoritative map of **domain folders** under `Sources/Xcore/Swift/Components/`.  
-Root-level Swift files in the same directory are shared primitives (not counted in **Total**).
+Root primitives — [SWIFT_COMPONENT_ROOT_PRIMITIVES.md](./SWIFT_COMPONENT_ROOT_PRIMITIVES.md) (`audit_component_index.sh`).
 
 **Total: 14** domain folders (`audit_component_index.sh`).
 
@@ -24,8 +24,8 @@ Root-level Swift files in the same directory are shared primitives (not counted 
 
 ## Root primitives (same directory)
 
-Single-file types: `Identifier`, `UserInfoKey`, `StringConverter`, `Version`, `Percentage`, `Observer`, `Weak`, `ReferenceBox`, `Empty`, `Either`, `Count`, `CycledCollection`, `Frequency`, `ElementPosition`, `SelectionType`, `KeyPathRepresentation`, `JSONHelpers`, `URLDescriptor`.
+**Total: 18** single-file types: `Identifier`, `UserInfoKey`, `StringConverter`, `Version`, `Percentage`, `Observer`, `Weak`, `ReferenceBox`, `Empty`, `Either`, `Count`, `CycledCollection`, `Frequency`, `ElementPosition`, `SelectionType`, `KeyPathRepresentation`, `JSONHelpers`, `URLDescriptor`.
 
-Conditional `@unchecked Sendable` on `ReferenceBox`, `Weak`, and `ValuePublisher` — [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md) (T-303).
+`ValuePublisher` (`Combine/`) shares sendable rules with `ReferenceBox` / `Weak` — [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md) (T-303).
 
 Place new **domain** code in a folder; add a row here before merging substantial features.

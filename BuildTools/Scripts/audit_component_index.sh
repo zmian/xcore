@@ -88,4 +88,26 @@ if ! rg -q 'COMPONENT_DOMAIN_SSOT_MESH' "$INDEX"; then
   exit 1
 fi
 
-echo "Component index audit passed ($live_count domains)."
+if ! rg -q 'SWIFT_COMPONENT_ROOT_PRIMITIVES' "$INDEX"; then
+  echo "COMPONENT_INDEX.md must link SWIFT_COMPONENT_ROOT_PRIMITIVES.md (T-331)"
+  exit 1
+fi
+
+PRIMITIVES_DOC="$ROOT/docs/architecture/SWIFT_COMPONENT_ROOT_PRIMITIVES.md"
+live_root="$(find "$COMPONENTS" -maxdepth 1 -name '*.swift' | wc -l | tr -d ' ')"
+doc_root="$(awk '/^## Root primitives/,/^Place new/' "$INDEX" | rg -o 'Total: [0-9]+' | head -1 | rg -o '[0-9]+' || true)"
+
+if [[ -z "$doc_root" || "$live_root" != "$doc_root" ]]; then
+  echo "Swift component root primitives out of date: $live_root file(s), index says ${doc_root:-?} (T-331)"
+  exit 1
+fi
+
+while IFS= read -r swift_file; do
+  base="$(basename "$swift_file" .swift)"
+  if ! rg -qF "\`${base}\`" "$PRIMITIVES_DOC"; then
+    echo "SWIFT_COMPONENT_ROOT_PRIMITIVES.md must list \`${base}\` (T-331)"
+    exit 1
+  fi
+done < <(find "$COMPONENTS" -maxdepth 1 -name '*.swift' | sort)
+
+echo "Component index audit passed ($live_count domains, $live_root root primitives)."

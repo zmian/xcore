@@ -21,7 +21,7 @@ Router: [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md). Maps **domain folders** 
 | `Transformer` | [TRANSFORMER_COMPONENT.md](./TRANSFORMER_COMPONENT.md) | Sync/async transforms (T-318) |
 | `Validation` | [VALIDATION_COMPONENT.md](./VALIDATION_COMPONENT.md) | E-005 |
 
-Root primitives: [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md).
+Root primitives: [SWIFT_COMPONENT_ROOT_PRIMITIVES.md](./SWIFT_COMPONENT_ROOT_PRIMITIVES.md); sendable subset — [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md).
 
 ## SwiftUI (`SwiftUI/Components/`) — 21 domains
 
@@ -59,6 +59,8 @@ Root single-file views: [SWIFTUI_COMPONENT_ROOT_PRIMITIVES.md](./SWIFTUI_COMPONE
 | `UIImage` | [UIImage_COMPONENT.md](./UIImage_COMPONENT.md) | Composite fetcher/transform |
 | `HUD` | [HUD_COMPONENT.md](./HUD_COMPONENT.md) | Layer import allowlist (T-319) |
 | `Swizzle` | [SWIZZLE_COMPONENT.md](./SWIZZLE_COMPONENT.md) | Launch `SwizzleManager` (T-319) |
+
+Root primitives: [COCOA_COMPONENT_ROOT_PRIMITIVES.md](./COCOA_COMPONENT_ROOT_PRIMITIVES.md) (T-331).
 
 ## Related meshes
 

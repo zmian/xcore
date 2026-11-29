@@ -63,7 +63,9 @@ for pair in \
   "Swift/Dependencies subfolders:DEPENDENCY_LAYOUT.md:Total subfolders:" \
   "Cocoa/Extensions folders:COCOA_EXTENSIONS_INDEX.md:Total:" \
   "SwiftUI/Extensions folders:SWIFTUI_EXTENSIONS_INDEX.md:Total:" \
-  "SwiftUI/Components root primitives:SWIFTUI_COMPONENT_INDEX.md:Root:"; do
+  "Swift/Components root primitives:COMPONENT_INDEX.md:Root:" \
+  "SwiftUI/Components root primitives:SWIFTUI_COMPONENT_INDEX.md:Root:" \
+  "Cocoa/Components root primitives:COCOA_COMPONENT_INDEX.md:Root:"; do
   IFS=':' read -r label file marker <<< "$pair"
   doc_path="$ROOT/docs/architecture/$file"
   if [[ "$marker" == "Total subfolders" ]]; then
