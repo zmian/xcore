@@ -15,6 +15,10 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Maps each **dedupe-by-id** com
 
 Before adding a new “list of providers/fetchers”, extend [COMPOSITE_REGISTRATION.md](./COMPOSITE_REGISTRATION.md) and either reuse an existing composite type or add an ADR 0004 amendment — do not ship silent parallel dedupe logic.
 
+## Regression tests
+
+Documented in [COMPOSITE_REGISTRATION.md](./COMPOSITE_REGISTRATION.md) § Regression tests — each layer component doc cites its test name (T-352).
+
 ## Related
 
 - [COMPOSITE_REGISTRATION.md](./COMPOSITE_REGISTRATION.md) · [ENTROPY_INVENTORY.md](./ENTROPY_INVENTORY.md)

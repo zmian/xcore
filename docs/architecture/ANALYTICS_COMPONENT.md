@@ -6,7 +6,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for `Swift/Components/Ana
 | --- | --- |
 | `Analytics/Analytics.swift` | Open class; `LockIsolated<State>` for providers + traits |
 | `Analytics/Providers/*` | `AnalyticsProvider` conformers; mocks use `LockIsolated` |
-| `Tests/.../AnalyticsTests.swift` | Registration dedupe, tracking |
+| `Tests/XcoreTests/AnalyticsTests.swift` | Registration dedupe, tracking; `initDeduplicatesProvidersWithSameId` (T-349) |
 
 ## Composite registration
 

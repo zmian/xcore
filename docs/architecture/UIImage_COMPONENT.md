@@ -7,6 +7,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for `Cocoa/Components/UII
 | `ImageFetcher/ImageFetcher+Composite.swift` | `CompositeImageFetcher` — dedupe by `id` (ADR 0004) |
 | `ImageTransform/ImageTransform+Composite.swift` | `CompositeImageTransform` — **no** init dedupe (pipeline exception) |
 | SDWebImage integration | Fetcher implementations under `ImageFetcher/` |
+| `Tests/XcoreTests/ImageFetcherCompositeTests.swift` | `initDeduplicatesFetchersWithSameId` (ADR 0004) |
 
 ## Composite registration
 

@@ -98,4 +98,26 @@ if [[ -f "$FEATURE_FLAG_DOC" ]] && rg -q 'Manual `id` check in `register`' "$FEA
   exit 1
 fi
 
+declare -a component_test_docs=(
+  "FEATURE_FLAG_COMPONENT.md:compositeInitDeduplicatesProvidersWithSameId"
+  "ANALYTICS_COMPONENT.md:initDeduplicatesProvidersWithSameId"
+  "UIImage_COMPONENT.md:initDeduplicatesFetchersWithSameId"
+)
+
+for entry in "${component_test_docs[@]}"; do
+  doc_name="${entry%%:*}"
+  test_name="${entry#*:}"
+  doc_path="$ROOT/docs/architecture/$doc_name"
+  if [[ ! -f "$doc_path" ]] || ! rg -q "$test_name" "$doc_path"; then
+    echo "${doc_name} must cite init dedupe test ${test_name} (T-352)"
+    exit 1
+  fi
+done
+
+MESH="$ROOT/docs/architecture/COMPOSITE_SSOT_MESH.md"
+if [[ -f "$MESH" ]] && ! rg -q 'Regression tests' "$MESH"; then
+  echo "COMPOSITE_SSOT_MESH.md must document regression test cross-links (T-352)"
+  exit 1
+fi
+
 echo "Composite registration audit passed (ADR 0004)."
