@@ -1193,6 +1193,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Code:** `LiveAddressSearchClient: Sendable`; budget **19→18**.
 - **Revert (T-255):** `FormatterCodingFormatStyle` `LockIsolated` — E-010 (`f9df3b6d`).
 
+### Round 304 — Composite AGENTS + mesh hub (T-354)
+
+- **Docs:** `AGENTS.md` composite registration routing; `GOVERNANCE_SSOT_MESHES` links policy + **T-349–T-353**.
+- **Audit:** `audit_registry_catalog.sh` enforces AGENTS + mesh composite citations.
+- **Verify:** `make audit-architecture`.
+
 ### Round 303 — GOVERNANCE_SUMMARY composite rule dedupe (T-353)
 
 - **Docs:** single ADR 0004 composite rule row (**T-349–T-352**); removed duplicate table entry.

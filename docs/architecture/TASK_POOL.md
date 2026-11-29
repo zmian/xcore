@@ -369,3 +369,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-351 | macOS CI proof `366c9bff` (composite T-349–T-350) + component cross-links |
 | T-352 | Composite layer docs cite init-dedupe regression tests |
 | T-353 | `GOVERNANCE_SUMMARY` single composite dedupe rule (T-349–T-352) |
+| T-354 | `AGENTS` + `GOVERNANCE_SSOT_MESHES` composite policy links |
