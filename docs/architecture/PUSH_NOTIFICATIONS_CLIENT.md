@@ -27,7 +27,7 @@ Wiring: [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md) (async direct c
 
 ## Enforcement
 
-- `audit_unchecked_sendable_ci_holds.sh` — `LivePushNotificationsClient: Sendable`; delegate type; forbid `NSObject` on engine (T-276).
+- `audit_unchecked_sendable_ci_holds.sh` — `LivePushNotificationsClient: Sendable`; `LivePushNotificationsCenterDelegate`; forbid `NSObject` on engine (T-276, T-285).
 - `audit_dependency_client_shapes.sh` — this doc + struct client under `PushNotificationsClient/`.
 - `audit_dependency_layout.sh` — `+Live` in `PushNotificationsClient+Live.swift`.
 

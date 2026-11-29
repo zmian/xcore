@@ -103,6 +103,23 @@ if rg -q 'LockIsolated\(LiveAddressSearchClient' "$SOURCES/Swift/Dependencies/Ad
   fail=1
 fi
 
+ADDRESS_LIVE="$SOURCES/Swift/Dependencies/AddressSearch/Client/AddressSearchClient+Live.swift"
+
+if ! rg -q 'class LiveAddressSearchCompleterDelegate: NSObject, MKLocalSearchCompleterDelegate, @unchecked Sendable' "$ADDRESS_LIVE"; then
+  echo "LiveAddressSearchCompleterDelegate must be @unchecked NSObject (T-284)"
+  fail=1
+fi
+
+if rg -q 'class Delegate: NSObject' "$ADDRESS_LIVE"; then
+  echo "Address search must not use nested Delegate type (T-285)"
+  fail=1
+fi
+
+if rg -q 'class LiveAddressSearchClient: NSObject' "$ADDRESS_LIVE"; then
+  echo "LiveAddressSearchClient must not subclass NSObject (T-284)"
+  fail=1
+fi
+
 if ! rg -q 'LockIsolated\(LiveSessionCounterClient' "$SOURCES/Swift/Dependencies/SessionCounter/SessionCounterClient+Live.swift"; then
   echo "SessionCounterClient.live must use LockIsolated holder (CI E-007)"
   fail=1

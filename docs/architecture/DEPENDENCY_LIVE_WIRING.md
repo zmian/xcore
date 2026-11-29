@@ -40,7 +40,7 @@ When UIKit/MapKit requires an `NSObject` delegate, use a **named** file-private 
 | `pushNotifications` | `LivePushNotificationsCenterDelegate` |
 | `addressSearch` | `LiveAddressSearchCompleterDelegate` |
 
-Shape guards: `audit_dependency_client_shapes.sh` (T-276, T-284). Per-key SSOT: [PUSH_NOTIFICATIONS_CLIENT.md](./PUSH_NOTIFICATIONS_CLIENT.md), [ADDRESS_SEARCH_CLIENT.md](./ADDRESS_SEARCH_CLIENT.md).
+Shape guards: `audit_unchecked_sendable_ci_holds.sh` (push/address engine + delegate; T-276, T-284). Per-key SSOT: [PUSH_NOTIFICATIONS_CLIENT.md](./PUSH_NOTIFICATIONS_CLIENT.md), [ADDRESS_SEARCH_CLIENT.md](./ADDRESS_SEARCH_CLIENT.md).
 
 ## Do not
 

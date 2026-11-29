@@ -301,3 +301,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-283 | `ENTROPY_INVENTORY` live wiring row + audits |
 | T-284 | Address search completer delegate extract + audit |
 | T-285 | Platform delegate naming SSOT + macOS CI `c3216f7f` |
+| T-286 | Platform delegate enforcement in `ci_holds` |
