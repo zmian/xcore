@@ -250,3 +250,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Independent 
 | T-233 | Layout router linked from audit/entropy/hubs |
 | T-234 | Cocoa supporting index in placement router |
 | T-235 | `PRODUCT_GATES` in `LAYOUT_INDEXES` |
+| T-236 | `DEPENDENCY_LAYOUT` links placement router |

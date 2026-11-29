@@ -1115,6 +1115,10 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Docs:** `LAYOUT_INDEXES` ↔ `PRODUCT_GATES`; gate/product audits.
 
+### Round 212 — Dependency layout router link (T-236)
+
+- **Docs:** `DEPENDENCY_LAYOUT` → `LAYOUT_INDEXES`; layout audit guard.
+
 ### macOS CI (client test batch)
 
 - **CI:** green `f619f129` ([run 46200780707](https://github.com/zmian/xcore/actions/runs/46200780707)) — build, test, lint, **34** architecture audits (T-197–T-203).
@@ -1123,6 +1127,7 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **CI:** green `aabbad23` ([run 46203786410](https://github.com/zmian/xcore/actions/runs/46203786410)) — T-216–T-221 (35 audits, supplemental/variant/legacy/Pond SSOT).
 - **CI:** green `bab29d56` ([run 46205288091](https://github.com/zmian/xcore/actions/runs/46205288091)) — T-224–T-233 (layout hubs, `LAYOUT_INDEXES`, **35** audits; build-test-lint).
 - **CI:** green `41621488` ([run 46206196995](https://github.com/zmian/xcore/actions/runs/46206196995)) — T-234 (`COCOA_SUPPORTING` in placement router).
+- **CI:** green `2f2ea5d7` ([run 46207322405](https://github.com/zmian/xcore/actions/runs/46207322405)) — T-235 (`PRODUCT_GATES` in placement router).
 
 ### Round 150 — SessionCounterPondStorage tests (T-173)
 

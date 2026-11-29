@@ -23,6 +23,11 @@ if ! rg -q 'DEPENDENCY_REGISTRY' "$LAYOUT"; then
   exit 1
 fi
 
+if ! rg -q 'LAYOUT_INDEXES' "$LAYOUT"; then
+  echo "DEPENDENCY_LAYOUT.md must link LAYOUT_INDEXES.md (T-236)"
+  exit 1
+fi
+
 if ! rg -q 'EVENTS_CLIENT' "$LAYOUT"; then
   echo "DEPENDENCY_LAYOUT.md must link EVENTS_CLIENT.md (T-211)"
   exit 1

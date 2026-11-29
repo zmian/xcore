@@ -1,6 +1,6 @@
 # Swift/Dependencies layout
 
-All production `@Dependency` keys (except `pond`) live under `Sources/Xcore/Swift/Dependencies/`.  
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). All production `@Dependency` keys (except `pond`) live under `Sources/Xcore/Swift/Dependencies/`.  
 Canonical key list: [DEPENDENCY_REGISTRY.md](./DEPENDENCY_REGISTRY.md) (per-key paths + [live wiring](./DEPENDENCY_REGISTRY.md#live-wiring) table, T-179).
 
 **Total subfolders: 9** · **Total production root clients: 4** (`audit_dependency_layout.sh`). Subfolder struct clients with a dedicated `+Live` file must not define `static var live` in the main client file (T-175).

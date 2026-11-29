@@ -287,6 +287,11 @@ if ! rg -q 'PRODUCT_GATES' "$LAYOUT_ROUTER"; then
   exit 1
 fi
 
+if ! rg -q 'LAYOUT_INDEXES' "$ROOT/docs/architecture/DEPENDENCY_LAYOUT.md"; then
+  echo "DEPENDENCY_LAYOUT.md must link LAYOUT_INDEXES.md (T-236)"
+  exit 1
+fi
+
 if ! rg -q 'LAYOUT_INDEXES' "$ROOT/docs/architecture/PRODUCT_GATES.md"; then
   echo "PRODUCT_GATES.md must link LAYOUT_INDEXES.md (T-235)"
   exit 1
