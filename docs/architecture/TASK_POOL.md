@@ -399,3 +399,5 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-379 | `AGENTS` + `GOVERNANCE_SUMMARY` events vs ADR 0004 rule rows |
 | T-380 | macOS CI proof `5f53097f` (T-378–T-379); batched latest-green |
 | T-381 | `COMPOSITE_SSOT_MESH` + `REGISTRY_CATALOG` events ADR accuracy |
+| T-382 | macOS CI proof `6a6be203` (T-380–T-381); batched latest-green |
+| T-383 | `ARCHITECTURE_MAP` + `GOVERNANCE_SSOT_MESHES` events vs composite |

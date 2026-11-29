@@ -7,6 +7,7 @@ Router: [GOVERNANCE_SUMMARY.md](./GOVERNANCE_SUMMARY.md). Entry point for **mult
 | [COMPONENT_DOMAIN_SSOT_MESH.md](./COMPONENT_DOMAIN_SSOT_MESH.md) | 14+21+3 component folders → deep docs | New domain folder or `*_COMPONENT.md` |
 | [UNCHECKED_SENDABLE_SSOT_MESH.md](./UNCHECKED_SENDABLE_SSOT_MESH.md) | 18 `@unchecked` → layer SSOT | Sendable / concurrency edit |
 | [COMPOSITE_SSOT_MESH.md](./COMPOSITE_SSOT_MESH.md) · [COMPOSITE_REGISTRATION.md](./COMPOSITE_REGISTRATION.md) | ADR 0004 provider/fetcher dedupe (**T-349–T-354**) | Registration list / composite `init` edit |
+| [EVENTS_CLIENT.md](./EVENTS_CLIENT.md) · [APP_PHASE_CLIENT.md](./APP_PHASE_CLIENT.md) | ADR 0002 event hub (`appPhase`); not ADR 0004 lists (**T-381**) | `EventsClient` / lifecycle dependency edit |
 | [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) | 14 `@Dependency` keys + `@unchecked` | `+Live` or handler edit |
 | [EXTENSION_SSOT_MESHES.md](./EXTENSION_SSOT_MESHES.md) | Swift / SwiftUI / Cocoa extension routing | `View+` or `UI*+` edit |
 | [POND_STORAGE.md](./POND_STORAGE.md) | Pond Codable + variant contract (ADR 0011) | `Pond+*.swift` or persistence variant edit |

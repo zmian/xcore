@@ -33,7 +33,7 @@ flowchart TB
 | --- | --- | --- | --- |
 | Foundation helpers | `Swift/Extensions`, `Swift/Helpers`, `Swift/Protocols`, `Swift/PropertyWrappers` | Foundation, re-exported deps | [FOUNDATION_INDEXES.md](./FOUNDATION_INDEXES.md) · [EXTENSION_INDEXES.md](./EXTENSION_INDEXES.md) · [EXTENSION_SSOT_MESHES.md](./EXTENSION_SSOT_MESHES.md) |
 | Components | `Swift/Components/*` | Helpers | [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md) · [COMPONENT_INDEX.md](./COMPONENT_INDEX.md) · [COMPONENT_DOMAIN_SSOT_MESH.md](./COMPONENT_DOMAIN_SSOT_MESH.md) · [COMPOSITE_SSOT_MESH.md](./COMPOSITE_SSOT_MESH.md) · [COMPOSITE_REGISTRATION.md](./COMPOSITE_REGISTRATION.md) (**T-349–T-354**) |
-| DI clients | `Swift/Dependencies/*` | Components + Cocoa/SwiftUI as needed | [DEPENDENCY_REGISTRY.md](./DEPENDENCY_REGISTRY.md) § layout sub-SSOT; [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md); [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md); [ROOT_DEPENDENCY_CLIENTS.md](./ROOT_DEPENDENCY_CLIENTS.md); [HOST_WIRED_DEPENDENCY_CLIENTS.md](./HOST_WIRED_DEPENDENCY_CLIENTS.md); [POND_STORAGE.md](./POND_STORAGE.md); tests [DEPENDENCY_CLIENT_TESTS.md](./DEPENDENCY_CLIENT_TESTS.md) |
+| DI clients | `Swift/Dependencies/*` | Components + Cocoa/SwiftUI as needed | [DEPENDENCY_REGISTRY.md](./DEPENDENCY_REGISTRY.md) § layout + § Composite registration (**T-366**); [EVENTS_CLIENT.md](./EVENTS_CLIENT.md) (ADR 0002); [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md); [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md); [ROOT_DEPENDENCY_CLIENTS.md](./ROOT_DEPENDENCY_CLIENTS.md); [HOST_WIRED_DEPENDENCY_CLIENTS.md](./HOST_WIRED_DEPENDENCY_CLIENTS.md); [POND_STORAGE.md](./POND_STORAGE.md); tests [DEPENDENCY_CLIENT_TESTS.md](./DEPENDENCY_CLIENT_TESTS.md) |
 | UIKit | `Cocoa/*` | Swift components | [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md) · [COCOA_COMPONENT_INDEX.md](./COCOA_COMPONENT_INDEX.md), [COCOA_EXTENSIONS_INDEX.md](./COCOA_EXTENSIONS_INDEX.md), [COCOA_SUPPORTING_INDEX.md](./COCOA_SUPPORTING_INDEX.md) |
 | SwiftUI | `SwiftUI/*` | Swift + Cocoa | [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md) · [SWIFTUI_COMPONENT_INDEX.md](./SWIFTUI_COMPONENT_INDEX.md) (+ [SWIFTUI_COMPONENT_ROOT_PRIMITIVES.md](./SWIFTUI_COMPONENT_ROOT_PRIMITIVES.md)), [SWIFTUI_EXTENSIONS_INDEX.md](./SWIFTUI_EXTENSIONS_INDEX.md) · [EXTENSION_SSOT_MESHES.md](./EXTENSION_SSOT_MESHES.md) |
 
@@ -81,6 +81,7 @@ Hub: [EXTENSION_SSOT_MESHES.md](./EXTENSION_SSOT_MESHES.md). Component roots: [C
 | --- | --- | --- |
 | Unique elements by key | `Collection.uniqued`, `uniqued(_:)` | **Canonical** — single helper |
 | Composite provider registration | Analytics, FeatureFlagProvider, ImageFetcher | **Shared dedupe SSOT** — ADR 0004 [COMPOSITE_REGISTRATION.md](./COMPOSITE_REGISTRATION.md) · `audit_composite_registration.sh` (**T-349–T-354**) |
+| Lifecycle event hub | `EventsClient` / `AppPhaseClient` | **Canonical** — ADR 0002 [EVENTS_CLIENT.md](./EVENTS_CLIENT.md); not ADR 0004 composite (**T-381**) |
 | Address search | Struct `AddressSearchClient` + `LiveAddressSearchClient` engine | **Canonical** (T-107) |
 | Top view controller | `UIApplication.topViewController` + `UIWindow.topViewController` | **Layered** — window delegates to application helper |
 

@@ -724,6 +724,16 @@ if ! rg -q 'COMPOSITE_REGISTRATION' "$ARCH_MAP" || ! rg -q 'T-349–T-354' "$ARC
   exit 1
 fi
 
+if ! rg -q 'EVENTS_CLIENT' "$ARCH_MAP" || ! rg -q 'not ADR 0004' "$ARCH_MAP"; then
+  echo "ARCHITECTURE_MAP.md must distinguish EventsClient from ADR 0004 composites (T-383)"
+  exit 1
+fi
+
+if ! rg -q 'EVENTS_CLIENT' "$MESH_HUB" || ! rg -q 'not ADR 0004' "$MESH_HUB"; then
+  echo "GOVERNANCE_SSOT_MESHES.md must list EventsClient mesh (ADR 0002 vs 0004) (T-383)"
+  exit 1
+fi
+
 MESH_DOMAIN="$ROOT/docs/architecture/COMPONENT_DOMAIN_SSOT_MESH.md"
 if ! rg -q 'T-349' "$MESH_DOMAIN"; then
   echo "COMPONENT_DOMAIN_SSOT_MESH.md must cite Analytics composite dedupe T-349 (T-362)"
