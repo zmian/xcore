@@ -1193,6 +1193,11 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Code:** `LiveAddressSearchClient: Sendable`; budget **19→18**.
 - **Revert (T-255):** `FormatterCodingFormatStyle` `LockIsolated` — E-010 (`f9df3b6d`).
 
+### Round 274 — Button + PageView SwiftUI SSOT (T-322)
+
+- **Docs:** `BUTTON_COMPONENT`, `PAGEVIEW_COMPONENT`; SwiftUI deep-doc minimum 11.
+- **Verify:** `make audit-architecture`.
+
 ### Round 273 — Device + List SwiftUI SSOT (T-321)
 
 - **Docs:** `DEVICE_COMPONENT`, `LIST_COMPONENT`; SwiftUI index minimum 9 deep-doc links.

@@ -36,9 +36,11 @@ Root primitives: [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md).
 | `WebView` | [WEBVIEW_COMPONENT.md](./WEBVIEW_COMPONENT.md) | WebKit bridge (T-320) |
 | `Device` | [DEVICE_COMPONENT.md](./DEVICE_COMPONENT.md) | `Environment(\.device)` (T-321) |
 | `List` | [LIST_COMPONENT.md](./LIST_COMPONENT.md) | Row insets / Theme SSOT (T-321) |
-| *Other 12* | [SWIFTUI_COMPONENT_INDEX.md](./SWIFTUI_COMPONENT_INDEX.md) | Add `*_COMPONENT.md` when domain gains gates or cross-layer rules |
+| `Button` | [BUTTON_COMPONENT.md](./BUTTON_COMPONENT.md) | Theme-driven styles (T-322) |
+| `PageView` | [PAGEVIEW_COMPONENT.md](./PAGEVIEW_COMPONENT.md) | Story pager env keys (T-322) |
+| *Other 10* | [SWIFTUI_COMPONENT_INDEX.md](./SWIFTUI_COMPONENT_INDEX.md) | Add `*_COMPONENT.md` when domain gains gates or cross-layer rules |
 
-**Deep docs: 9/21** (minimum enforced in `audit_swiftui_component_index.sh`, T-321).
+**Deep docs: 11/21** (minimum enforced in `audit_swiftui_component_index.sh`, T-322).
 
 ## Cocoa (`Cocoa/Components/`) — 3 domains
 

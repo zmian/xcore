@@ -7,7 +7,7 @@ Loose files at the same level (e.g. `BoundedView.swift`, `Separator.swift`) are 
 
 | Folder | Responsibility |
 | --- | --- |
-| `Button` | Button styles, timer/mail/filter controls |
+| `Button` | Shared styles / chrome — [BUTTON_COMPONENT.md](./BUTTON_COMPONENT.md) |
 | `CoverViews` | Full-screen cover placeholders |
 | `DataStatusView` | Presentation for `DataStatus` — [DATA_STATUS_COMPONENT.md](./DATA_STATUS_COMPONENT.md) |
 | `Device` | Device environment — [DEVICE_COMPONENT.md](./DEVICE_COMPONENT.md) |
@@ -17,7 +17,7 @@ Loose files at the same level (e.g. `BoundedView.swift`, `Separator.swift`) are 
 | `Label` | Label styles |
 | `LabeledContent` | Settings-style labeled rows |
 | `List` | Row insets / separators — [LIST_COMPONENT.md](./LIST_COMPONENT.md) |
-| `PageView` | Paging / story views |
+| `PageView` | Story pager — [PAGEVIEW_COMPONENT.md](./PAGEVIEW_COMPONENT.md) |
 | `Pond` | Typed storage — [POND_STORAGE.md](./POND_STORAGE.md) (`pond` dependency) |
 | `Popup` | Alerts, toasts, windows — [POPUP_COMPONENT.md](./POPUP_COMPONENT.md) |
 | `ProgressViewStyle` | Progress indicators |

@@ -59,6 +59,8 @@ Single entry point for architecture artifacts on [PR #153](https://github.com/zm
 | [WEBVIEW_COMPONENT.md](./WEBVIEW_COMPONENT.md) | `WKWebView` representable (T-320) |
 | [DEVICE_COMPONENT.md](./DEVICE_COMPONENT.md) | Device environment (T-321) |
 | [LIST_COMPONENT.md](./LIST_COMPONENT.md) | List row layout (T-321) |
+| [BUTTON_COMPONENT.md](./BUTTON_COMPONENT.md) | Button styles (T-322) |
+| [PAGEVIEW_COMPONENT.md](./PAGEVIEW_COMPONENT.md) | Story pager (T-322) |
 | [COMPONENT_INDEX.md](./COMPONENT_INDEX.md) | 14 `Swift/Components` domains |
 | [CACHE_COMPONENT.md](./CACHE_COMPONENT.md) | `Cache` + `CacheNSCacheDelegate`; E-009 (T-297) |
 | [VALIDATION_COMPONENT.md](./VALIDATION_COMPONENT.md) | `RegexValidationPattern`; E-005 (T-298) |
