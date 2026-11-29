@@ -31,6 +31,17 @@ return .init(
 
 **Proven:** `PushNotificationsClient.live`, `AddressSearchClient.live` (live engine is `Sendable`; `UNUserNotificationCenter` / MapKit `Delegate` types stay `@unchecked NSObject`; capture is method/closure reference — contrast E-007 session counter).
 
+## Platform delegates (file-private)
+
+When UIKit/MapKit requires an `NSObject` delegate, use a **named** file-private type on the `+Live.swift` file — not a nested `Delegate` inside the engine type:
+
+| Key | Delegate type |
+| --- | --- |
+| `pushNotifications` | `LivePushNotificationsCenterDelegate` |
+| `addressSearch` | `LiveAddressSearchCompleterDelegate` |
+
+Shape guards: `audit_dependency_client_shapes.sh` (T-276, T-284). Per-key SSOT: [PUSH_NOTIFICATIONS_CLIENT.md](./PUSH_NOTIFICATIONS_CLIENT.md), [ADDRESS_SEARCH_CLIENT.md](./ADDRESS_SEARCH_CLIENT.md).
+
 ## Do not
 
 - Wrap `NSCache`, `Formatter`, or `AVAudioPlayer` in `LockIsolated` only to drop `@unchecked` (E-009–E-011).

@@ -55,4 +55,4 @@ Layout hubs: [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md) · [EXTENSION_INDEXE
 
 ## macOS verification
 
-`make build` · `make test` · `make lint` (Xcode required). Latest strict-concurrency proof on this branch: **`534abea7`** ([run 46229067216](https://github.com/zmian/xcore/actions/runs/46229067216)) — push `Sendable` split (T-276); see [PROGRESS.md](./PROGRESS.md).
+`make build` · `make test` · `make lint` (Xcode required). Latest strict-concurrency proof on this branch: **`c3216f7f`** ([run 46230298778](https://github.com/zmian/xcore/actions/runs/46230298778)) — address search + push delegate layout (T-276, T-284); see [PROGRESS.md](./PROGRESS.md).

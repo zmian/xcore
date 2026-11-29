@@ -1193,10 +1193,14 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Code:** `LiveAddressSearchClient: Sendable`; budget **19→18**.
 - **Revert (T-255):** `FormatterCodingFormatStyle` `LockIsolated` — E-010 (`f9df3b6d`).
 
+### Round 248 — Platform delegate SSOT (T-285)
+
+- **Docs:** `DEPENDENCY_LIVE_WIRING` delegate table; catalog audit; macOS baseline → `c3216f7f`.
+
 ### Round 247 — Address search delegate name (T-284)
 
 - **Code:** `LiveAddressSearchCompleterDelegate` (mirrors push center delegate naming).
-- **Verify:** macOS CI required after push; budget **18**.
+- **Verify:** macOS CI **green** on `c3216f7f` ([run 46230298778](https://github.com/zmian/xcore/actions/runs/46230298778)); budget **18**.
 
 ### Round 246 — Entropy live mesh (T-283)
 
@@ -1299,6 +1303,7 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **CI:** cancelled `559633a1` ([run 46228579641](https://github.com/zmian/xcore/actions/runs/46228579641)) — T-276 only (superseded by `4dfc9f51`).
 - **CI:** cancelled `4dfc9f51` ([run 46228694432](https://github.com/zmian/xcore/actions/runs/46228694432)) — superseded by doc commit before finish.
 - **CI:** green `534abea7` ([run 46229067216](https://github.com/zmian/xcore/actions/runs/46229067216)) — T-276–T-277 (Push `Sendable` split + `PUSH_NOTIFICATIONS_CLIENT`; **35** audits; budget **18**).
+- **CI:** green `c3216f7f` ([run 46230298778](https://github.com/zmian/xcore/actions/runs/46230298778)) — T-284 (`LiveAddressSearchCompleterDelegate`; budget **18**).
 
 ### Round 150 — SessionCounterPondStorage tests (T-173)
 
