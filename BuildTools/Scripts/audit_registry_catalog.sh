@@ -1280,6 +1280,11 @@ if ! rg -q 'T-446' "$ADR0008" || ! rg -q 'T-439' "$ADR0008"; then
   exit 1
 fi
 
+if ! rg -q 'PRODUCT_GATES' "$AGENTS" || ! rg -q 'T-446' "$AGENTS"; then
+  echo "AGENTS.md must reference PRODUCT_GATES Sendable routing T-446 (T-482)"
+  exit 1
+fi
+
 if ! rg -q 'HOST_WIRED|ROOT_INLINE_LIVE' "$INDEX"; then
   echo "AUDIT_INDEX.md must document dependency layout enforcement (+Live, root, host-wired; T-184)"
   exit 1

@@ -1199,6 +1199,11 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 419 — AGENTS product gates + macOS proof (T-481 / T-482)
+
+- **CI:** [run 46314051015](https://github.com/zmian/xcore/actions/runs/46314051015) green on **`dafb655b`** (**T-479**–**T-480**).
+- **Docs:** `AGENTS.md` **T-446**; latest-green.
+
 ### Round 418 — Catalog ADR 0008 + macOS proof (T-479 / T-480)
 
 - **CI:** [run 46312906036](https://github.com/zmian/xcore/actions/runs/46312906036) green on **`70235c71`** (**T-477**).
