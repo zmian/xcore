@@ -51,6 +51,11 @@ if ! rg -q 'COMBINE_COMPONENT' "$INDEX"; then
   exit 1
 fi
 
+if ! rg -q 'SENDABLE_PRIMITIVES' "$INDEX"; then
+  echo "COMPONENT_INDEX.md must link SENDABLE_PRIMITIVES.md (root primitives / T-303)"
+  exit 1
+fi
+
 if ! rg -q 'COMPONENT_INDEXES' "$INDEX"; then
   echo "COMPONENT_INDEX.md must link COMPONENT_INDEXES.md hub"
   exit 1

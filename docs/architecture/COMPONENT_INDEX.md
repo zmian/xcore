@@ -26,4 +26,6 @@ Root-level Swift files in the same directory are shared primitives (not counted 
 
 Single-file types: `Identifier`, `UserInfoKey`, `StringConverter`, `Version`, `Percentage`, `Observer`, `Weak`, `ReferenceBox`, `Empty`, `Either`, `Count`, `CycledCollection`, `Frequency`, `ElementPosition`, `SelectionType`, `KeyPathRepresentation`, `JSONHelpers`, `URLDescriptor`.
 
+Conditional `@unchecked Sendable` on `ReferenceBox`, `Weak`, and `ValuePublisher` — [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md) (T-303).
+
 Place new **domain** code in a folder; add a row here before merging substantial features.

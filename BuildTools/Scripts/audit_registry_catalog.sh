@@ -185,6 +185,17 @@ if ! rg -q 'SESSION_COUNTER_POND_STORAGE' "$CATALOG"; then
   exit 1
 fi
 
+POND_DOC="$ROOT/docs/architecture/POND_STORAGE.md"
+if [[ ! -f "$POND_DOC" ]] || ! rg -q 'UserDefaultsPond' "$POND_DOC" || ! rg -q 'E-002' "$POND_DOC"; then
+  echo "POND_STORAGE.md must document UserDefaultsPond / E-002 (T-302)"
+  exit 1
+fi
+
+if ! rg -q 'SENDABLE_PRIMITIVES' "$CATALOG"; then
+  echo "REGISTRY_CATALOG.md must document SENDABLE_PRIMITIVES.md (T-303)"
+  exit 1
+fi
+
 if ! rg -q 'POND_STORAGE' "$CATALOG"; then
   echo "REGISTRY_CATALOG.md must document POND_STORAGE.md (T-222)"
   exit 1
@@ -273,6 +284,11 @@ for idx in HELPERS_INDEX SWIFT_PROTOCOLS_INDEX SWIFT_PROPERTY_WRAPPERS_INDEX; do
     exit 1
   fi
 done
+
+if ! rg -q 'SENDABLE_PRIMITIVES' "$FOUNDATION_HUB"; then
+  echo "FOUNDATION_INDEXES.md must link SENDABLE_PRIMITIVES.md (T-303)"
+  exit 1
+fi
 
 if ! rg -q 'FOUNDATION_INDEXES' "$ARCH_MAP"; then
   echo "ARCHITECTURE_MAP.md must reference FOUNDATION_INDEXES.md (T-231)"

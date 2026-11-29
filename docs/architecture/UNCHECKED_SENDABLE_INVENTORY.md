@@ -6,12 +6,14 @@ Agents: prefer `LockIsolated`, frozen `static let`, or `ReferenceBox` before add
 
 ## Canonical primitives (conditional conformance)
 
+See [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md) (T-303).
+
 | Location | Role |
 | --- | --- |
-| `ExtensibleByAssociatedObject.swift` | `AssociatedObjectKey` (stable `UnsafeRawPointer` token) |
+| `ExtensibleByAssociatedObject.swift` | `AssociatedObjectKey` (E-003) |
 | `ReferenceBox.swift` | `ReferenceBox` / `MutableReferenceBox` when `Value: Sendable` |
 | `Weak.swift` | `Weak` when `Value: Sendable` |
-| `ValuePublisher.swift` | `ValuePublisher` when `Output: Sendable` (`CurrentValueSubject` holder) |
+| `ValuePublisher.swift` | `ValuePublisher` when `Output: Sendable` (E-004) |
 
 ## Dependency clients (live + handlers)
 
@@ -32,7 +34,7 @@ Agents: prefer `LockIsolated`, frozen `static let`, or `ReferenceBox` before add
 | `Cache.swift` | `Cache` + `CacheNSCacheDelegate` — [CACHE_COMPONENT.md](./CACHE_COMPONENT.md) (`LockIsolated` reverted T-257 / E-009; T-294–T-297) |
 | `Publisher+Extensions.swift` | `DoneSubscriberCancellables` — [COMBINE_COMPONENT.md](./COMBINE_COMPONENT.md) (E-006) |
 | `ValidationRule+Rules.swift` | `RegexValidationPattern` — [VALIDATION_COMPONENT.md](./VALIDATION_COMPONENT.md) (direct capture reverted T-121 / E-005) |
-| `PondKey.swift` / `Pond+UserDefaults.swift` | Pond storage variants |
+| `PondKey.swift` / `Pond+UserDefaults.swift` | Pond storage — [POND_STORAGE.md](./POND_STORAGE.md) (E-002; T-302) |
 
 **Resolved (Round 86):** `AddressSearchClient` is a struct client; live engine marked `@unchecked Sendable` for closure wiring (T-107). Deletes public protocol + conformer types.
 

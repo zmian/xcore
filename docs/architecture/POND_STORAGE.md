@@ -20,7 +20,21 @@ Do not add `extension Pond` on `*+Live.swift`. Use a folder-local storage helper
 
 **Pond → Point-Free [Shared](https://github.com/pointfreeco/swift-sharing)** is tracked as large, deliberate migration debt ([ENTROPY_INVENTORY.md](./ENTROPY_INVENTORY.md)). Pond remains canonical until product approves replacement. Agents must not start a Shared migration in passing; expand audits/docs only unless explicitly tasked.
 
+## `@unchecked Sendable` (concurrency)
+
+Pond backs several persistence variants; two public surfaces erase Sendable for Foundation/Security types.
+
+| Site | File | Reason | CI |
+| --- | --- | --- | --- |
+| `UserDefaultsPond` | `Pond+UserDefaults.swift` | Owns `UserDefaults` (not `Sendable` on macOS CI) | **E-002** (`ci_holds`) |
+| `PondKey.Storage` | `PondKey.swift` | `keychain(policy:)` carries `AuthenticationPolicy` | Inventory; Shared migration may redesign |
+
+**E-002:** Plain `Sendable` on `UserDefaultsPond` reverted (T-115). Do not retry without Pond→Shared or a sendable storage protocol.
+
+Reduction for `Storage` enum is tied to [product debt](#product-debt-not-a-product-gate) (Point-Free Shared), not a one-line annotation change.
+
 ## Enforcement
 
 - `audit_module_placement.sh` — single Pond `DependencyKey` allowlist.
 - `DEPENDENCY_CLIENT_TESTS.md` — `pond` test path.
+- `audit_unchecked_sendable_ci_holds.sh` — **E-002** `UserDefaultsPond`.

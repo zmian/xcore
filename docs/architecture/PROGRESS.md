@@ -1193,6 +1193,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Code:** `LiveAddressSearchClient: Sendable`; budget **19→18**.
 - **Revert (T-255):** `FormatterCodingFormatStyle` `LockIsolated` — E-010 (`f9df3b6d`).
 
+### Round 262 — Pond + sendable primitives SSOT (T-302–T-303)
+
+- **Docs:** `POND_STORAGE` concurrency section (E-002); `SENDABLE_PRIMITIVES` (E-003–E-004).
+- **Audit:** registry guards on Pond doc + `FOUNDATION_INDEXES` link.
+- **Verify:** `make audit-architecture` (budget **18**).
+
 ### Round 261 — Combine / Popup / Formatter SSOT (T-299–T-301)
 
 - **Docs:** `COMBINE_COMPONENT`, `POPUP_COMPONENT`, `FORMATTER_CODING_FORMAT_STYLE`; index/catalog/entropy mesh.

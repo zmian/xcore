@@ -17,7 +17,7 @@ Add a table row in the matching index **before** merging substantial new domains
 | Concern | Domains | Doc |
 | --- | --- | --- |
 | Id dedupe registration | `FeatureFlag`, `UIImage` fetcher, `Analytics` | [COMPOSITE_REGISTRATION.md](./COMPOSITE_REGISTRATION.md) |
-| Typed storage (`pond`) | SwiftUI `Pond` | [POND_STORAGE.md](./POND_STORAGE.md) |
+| Typed storage (`pond`) | SwiftUI `Pond` | [POND_STORAGE.md](./POND_STORAGE.md) (E-002; T-302) |
 | Layout spacing scale | SwiftUI `Theme`; forwards from `Constants.swift` | [SPACING_SCALE.md](./SPACING_SCALE.md) |
 | Legacy date formatting | Swift `DatesTimers` | [DATE_LEGACY_FORMAT.md](./DATE_LEGACY_FORMAT.md) (P-002) |
 | NSCache wrapper + delegate | Swift `Cache` | [CACHE_COMPONENT.md](./CACHE_COMPONENT.md) (T-297) |

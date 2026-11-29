@@ -6,12 +6,14 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Agent queue for lowering the b
 
 ## Primitives (keep conditional `@unchecked`)
 
+Doc: [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md) (T-303).
+
 | File | Site |
 | --- | --- |
 | `ReferenceBox.swift` | `ReferenceBox` / `MutableReferenceBox` extensions |
 | `Weak.swift` | `Weak` extension |
-| `ValuePublisher.swift` | `ValuePublisher` extension (`CurrentValueSubject`) |
-| `ExtensibleByAssociatedObject.swift` | `AssociatedObjectKey` (`UnsafeRawPointer`; plain `Sendable` reverted T-118) |
+| `ValuePublisher.swift` | `ValuePublisher` (E-004) |
+| `ExtensibleByAssociatedObject.swift` | `AssociatedObjectKey` (E-003) |
 
 ## Dependency / live clients
 
@@ -32,8 +34,8 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Agent queue for lowering the b
 | `Publisher+Extensions.swift` | `DoneSubscriberCancellables` | `AnyCancellable` set (`LockIsolated` reverted T-122) |
 | `ValidationRule+Rules.swift` | `RegexValidationPattern` | `Regex` holder (direct capture reverted T-121) |
 | `Popup.swift` | `TransitionStorage` | `AnyTransition` (plain `Sendable` reverted T-088) |
-| `PondKey.swift` | `Storage` | `AuthenticationPolicy` |
-| `Pond+UserDefaults.swift` | `UserDefaultsPond` | `UserDefaults` not `Sendable` on macOS CI (T-115 reverted) |
+| `PondKey.swift` | `Storage` | `AuthenticationPolicy` — [POND_STORAGE.md](./POND_STORAGE.md) |
+| `Pond+UserDefaults.swift` | `UserDefaultsPond` | E-002 — [POND_STORAGE.md](./POND_STORAGE.md) (T-302) |
 
 ## Resolved in this PR
 
