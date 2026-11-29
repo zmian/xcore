@@ -153,6 +153,7 @@ audit-architecture: ## Run architecture governance checks (no Xcode required)
 	@bash BuildTools/Scripts/audit_cache_call_sites.sh
 	@bash BuildTools/Scripts/audit_validation_regex_call_sites.sh
 	@bash BuildTools/Scripts/audit_formatter_coding_call_sites.sh
+	@bash BuildTools/Scripts/audit_combine_done_call_sites.sh
 	@bash BuildTools/Scripts/audit_coding_defaults.sh
 	@bash BuildTools/Scripts/audit_composite_registration.sh
 	@bash BuildTools/Scripts/audit_registry_catalog.sh

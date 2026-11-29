@@ -1199,6 +1199,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 357 — Combine done E-006 call-site spike (T-408)
+
+- **Docs:** `COMBINE_COMPONENT` inventory (**0** in-package `Publisher.done` callers).
+- **Enforce:** `audit_combine_done_call_sites.sh` (**39** audits).
+- **Verify:** `make audit-architecture`.
+
 ### Round 356 — macOS CI proof T-403–T-404 (T-405)
 
 - **CI:** green **`44105ff1`** ([run 46268283849](https://github.com/zmian/xcore/actions/runs/46268283849)).

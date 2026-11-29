@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# Budgets Publisher.done(_:) usage for E-006 design spike (T-408).
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+DOC="$ROOT/docs/architecture/COMBINE_COMPONENT.md"
+SOURCES="$ROOT/Sources/Xcore"
+publisher_file="$SOURCES/Swift/Components/Combine/Publisher+Extensions.swift"
+
+expected_production=0
+
+if [[ ! -f "$DOC" || ! -f "$publisher_file" ]]; then
+  echo "COMBINE_COMPONENT.md or Publisher+Extensions.swift missing"
+  exit 1
+fi
+
+for token in 'Call-site inventory' T-408; do
+  if ! rg -q "$token" "$DOC"; then
+    echo "COMBINE_COMPONENT.md must document $token (T-408)"
+    exit 1
+  fi
+done
+
+if ! rg -q 'audit_combine_done_call_sites' "$DOC"; then
+  echo "COMBINE_COMPONENT.md must reference audit_combine_done_call_sites.sh"
+  exit 1
+fi
+
+if ! rg -q 'class DoneSubscriberCancellables: @unchecked Sendable' "$publisher_file"; then
+  echo "DoneSubscriberCancellables must remain @unchecked Sendable (E-006)"
+  exit 1
+fi
+
+live_production=0
+while IFS= read -r file; do
+  [[ "$file" == *"/Swift/Components/Combine/"* ]] && continue
+  count="$(rg -c '\.done\s*\{' "$file" 2>/dev/null | awk -F: '{print $NF}' || echo 0)"
+  live_production=$((live_production + count))
+done < <(rg -l '\.done\s*\{' "$SOURCES" --glob '*.swift' 2>/dev/null || true)
+
+[[ "$live_production" == "$expected_production" ]] || {
+  echo "Expected $expected_production Publisher.done { … } site(s) outside Combine/; found $live_production"
+  exit 1
+}
+
+echo "Combine done call-site audit passed ($live_production production site(s); E-006 spike)."

@@ -17,6 +17,21 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for `Swift/Components/Com
 
 **Do not** delete the holder or switch to `LockIsolated` without a new evidence row and green macOS CI.
 
+## Call-site inventory (T-408 / E-006 spike)
+
+`audit_combine_done_call_sites.sh` budgets **0** production `Publisher.done { … }` calls outside `Swift/Components/Combine/` (Example `Button.done` is unrelated).
+
+| API | In-package callers | Notes |
+| --- | --- | --- |
+| `Publisher.done(_:)` | **0** | Holder kept for public API; doc-only references in `AnyPublisher+Extensions.swift` |
+| `DoneSubscriberCancellables` | Definition only | `audit_unchecked_sendable_ci_holds.sh` |
+
+### Reduction options (do not retry E-006 `LockIsolated`)
+
+1. **Require explicit `AnyCancellable` storage** — deprecate `done`; budget **18→17** if holder deleted and proven on macOS CI.
+2. **`@MainActor` one-shot helper** — new API without global cancellable set; migration path for external adopters.
+3. **Keep holder** — budget unchanged; this audit prevents silent spread until a redesign ships.
+
 ## Related
 
 - [COMPONENT_INDEX.md](./COMPONENT_INDEX.md) — `Combine` domain row

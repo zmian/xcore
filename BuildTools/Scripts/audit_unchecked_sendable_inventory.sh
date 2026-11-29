@@ -48,7 +48,7 @@ if ! rg -q 'Active code track' "$ROADMAP" || ! rg -q 'T-366–T-391' "$ROADMAP";
   exit 1
 fi
 
-for spike in T-400 T-402 T-404; do
+for spike in T-400 T-402 T-404 T-408; do
   if ! rg -q "$spike" "$ROADMAP"; then
     echo "UNCHECKED_SENDABLE_ROADMAP.md must cite design spike $spike"
     exit 1
@@ -61,8 +61,8 @@ if [[ ! -f "$MESH" ]]; then
   exit 1
 fi
 
-if ! rg -q 'Design spikes \(call-site audits, T-400–T-404\)' "$MESH"; then
-  echo "UNCHECKED_SENDABLE_SSOT_MESH.md must document T-400–T-404 call-site spike track"
+if ! rg -q 'Design spikes \(call-site audits, T-400–T-408\)' "$MESH"; then
+  echo "UNCHECKED_SENDABLE_SSOT_MESH.md must document T-400–T-408 call-site spike track"
   exit 1
 fi
 

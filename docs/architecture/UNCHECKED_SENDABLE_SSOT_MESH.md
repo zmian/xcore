@@ -10,16 +10,16 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Single map from **live annotat
 | [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md) | `AssociatedObjectKey`, `ReferenceBox`, `MutableReferenceBox`, `Weak`, `ValuePublisher` (5) | E-003, E-004 in `ci_holds` |
 | [CACHE_COMPONENT.md](./CACHE_COMPONENT.md) | `Cache`, `CacheNSCacheDelegate` (2) | E-009; `audit_cache_call_sites.sh` (**T-400**) |
 | [POND_STORAGE.md](./POND_STORAGE.md) | `UserDefaultsPond`, `PondKey.Storage` (2) | E-002, T-305 in `ci_holds` |
-| [COMBINE_COMPONENT.md](./COMBINE_COMPONENT.md) | `DoneSubscriberCancellables` (1) | E-006 |
+| [COMBINE_COMPONENT.md](./COMBINE_COMPONENT.md) | `DoneSubscriberCancellables` (1) | E-006; `audit_combine_done_call_sites.sh` (**T-408**) |
 | [VALIDATION_COMPONENT.md](./VALIDATION_COMPONENT.md) | `RegexValidationPattern` (1) | E-005; `audit_validation_regex_call_sites.sh` (**T-402**) |
 | [POPUP_COMPONENT.md](./POPUP_COMPONENT.md) | `TransitionStorage` (1) | E-001 |
 | [FORMATTER_CODING_FORMAT_STYLE.md](./FORMATTER_CODING_FORMAT_STYLE.md) | `FormatterCodingFormatStyle` (1) | E-010; `audit_formatter_coding_call_sites.sh` (**T-404**) |
 
 **Total: 18** — every site must appear in exactly one row above.
 
-## Design spikes (call-site audits, T-400–T-404)
+## Design spikes (call-site audits, T-400–T-408)
 
-Component / extension budget holders **Cache**, **Regex**, and **Formatter** bridges have enforced production call-site inventories. Next component spike in queue: [COMBINE_COMPONENT.md](./COMBINE_COMPONENT.md) (`DoneSubscriberCancellables`, E-006). Dependency and product/API levers remain in [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md).
+Component / extension budget holders **Cache**, **Regex**, **Formatter**, and **Combine `done`** have enforced production call-site inventories. Dependency and product/API levers remain in [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md).
 
 ## Agent workflow
 
