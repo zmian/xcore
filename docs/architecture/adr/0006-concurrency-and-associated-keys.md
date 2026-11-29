@@ -18,5 +18,5 @@ Swift 6 strict concurrency required widespread `nonisolated(unsafe)` across glob
 ## Consequences
 
 - `audit_associated_object_keys.sh` rejects `nonisolated(unsafe)` and string-literal keys in `AssociatedKey` enums.
-- New associated values must follow `ExtensibleByAssociatedObject` documentation in `ExtensibleByAssociatedObject.swift`.
+- New associated values must follow `ExtensibleByAssociatedObject` documentation in `ExtensibleByAssociatedObject.swift` (`AssociatedObjectKey` only; inout-key overloads removed T-246).
 - Product/breaking refactors (e.g. `AddressSearchClient` shape) remain in `TASK_POOL.md` under **Pending confirmation**.

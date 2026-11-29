@@ -33,4 +33,10 @@ for file in "${key_files[@]}"; do
   fi
 done
 
+PROTOCOL="$ROOT/Sources/Xcore/Cocoa/Protocols/ExtensibleByAssociatedObject.swift"
+if rg -q 'associatedObject<.*\(_ key: inout' "$PROTOCOL" 2>/dev/null; then
+  echo "ExtensibleByAssociatedObject must not expose inout-key associatedObject overloads (T-246)"
+  exit 1
+fi
+
 echo "Associated object key audit passed (ADR 0006)."

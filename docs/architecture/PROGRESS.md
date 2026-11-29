@@ -1155,6 +1155,11 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Docs:** `LAYOUT_INDEXES` post-mesh queue; `TASK_POOL` + `GOVERNANCE_SUMMARY` → `UNCHECKED_SENDABLE_ROADMAP`; `audit_registry_catalog` T-245 guards.
 
+### Round 222 — Remove inout associated-object overloads (T-246)
+
+- **Delete:** `ExtensibleByAssociatedObject` `inout` key APIs (unused; ADR 0006 `AssociatedObjectKey` only).
+- **Enforce:** `audit_associated_object_keys.sh` anti-regression.
+
 ### macOS CI (client test batch)
 
 - **CI:** green `f619f129` ([run 46200780707](https://github.com/zmian/xcore/actions/runs/46200780707)) — build, test, lint, **34** architecture audits (T-197–T-203).

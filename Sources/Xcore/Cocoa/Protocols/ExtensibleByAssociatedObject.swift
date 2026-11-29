@@ -73,63 +73,6 @@ extension ExtensibleByAssociatedObject {
     ) {
         objc_setAssociatedObject(self, key.pointer, value, associationPolicy.rawValue)
     }
-
-    // MARK: - UInt8 key (deprecated pattern)
-    /// Returns the value associated with a given object for a given key.
-    ///
-    /// - Parameter key: The key for the association.
-    /// - Returns: The value associated with the key for object.
-    public func associatedObject<T, Result>(_ key: inout T) -> Result? {
-        withUnsafePointer(to: &key) {
-            objc_getAssociatedObject(self, $0) as? Result
-        }
-    }
-
-    /// Returns the value associated with a given object for a given key.
-    ///
-    /// - Parameters:
-    ///   - key: The key for the association.
-    ///   - defaultValue: The default value to return if there is no associated
-    ///     value.
-    ///   - defaultValueAssociationPolicy: An optional value to save the
-    ///     `defaultValue` so the next call will have the associated object.
-    /// - Returns: The value associated with the key for object.
-    public func associatedObject<T, Result>(
-        _ key: inout T,
-        default defaultValue: @autoclosure () -> Result,
-        policy defaultValueAssociationPolicy: AssociationPolicy? = nil
-    ) -> Result {
-        if let value: Result = associatedObject(&key) {
-            return value
-        }
-
-        let defaultValue = defaultValue()
-
-        if let associationPolicy = defaultValueAssociationPolicy {
-            setAssociatedObject(&key, value: defaultValue, policy: associationPolicy)
-        }
-
-        return defaultValue
-    }
-
-    /// Sets an associated value for a given object using a given key and
-    /// association policy.
-    ///
-    /// - Parameters:
-    ///   - key: The key for the association.
-    ///   - value: The value to associate with the key for object. Pass `nil` to
-    ///     remove an existing association.
-    ///   - associationPolicy: The policy for the association. The default value is
-    ///     `.strong`.
-    public func setAssociatedObject<T, Result>(
-        _ key: inout T,
-        value: Result?,
-        policy associationPolicy: AssociationPolicy = .strong
-    ) {
-        withUnsafePointer(to: &key) {
-            objc_setAssociatedObject(self, $0, value, associationPolicy.rawValue)
-        }
-    }
 }
 
 // MARK: - AssociationPolicy
