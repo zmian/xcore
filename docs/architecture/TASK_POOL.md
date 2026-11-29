@@ -450,3 +450,5 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-428 | `GOVERNANCE_SSOT_MESHES` Sendable site budgets (**T-422** / **T-425**) |
 | T-429 | macOS CI proof `b431532b` (T-428); batched latest-green |
 | T-430 | Sendable inventory audit wires T-422/T-425 site audits |
+| T-431 | `AGENTS.md` + `GOVERNANCE_SUMMARY` site inventory routing |
+| T-432 | macOS CI proof pending head (`5b57b95f` / T-429–T-430); latest-green |

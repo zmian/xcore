@@ -998,6 +998,11 @@ if ! rg -q 'T-400–T-415' "$SUMMARY"; then
   exit 1
 fi
 
+if ! rg -q 'T-422' "$SUMMARY" || ! rg -q 'T-425' "$SUMMARY"; then
+  echo "GOVERNANCE_SUMMARY.md must cite Sendable site inventories T-422/T-425 (T-431)"
+  exit 1
+fi
+
 for needle in 'SPACING_SCALE.md' 'TEST_CI_POLICY' '0005-metadata-and-theme-globals' 'GOVERNANCE_METRICS.md'; do
   if ! rg -q "$needle" "$AGENTS"; then
     echo "AGENTS.md must reference $needle (layout spacing SSOT; T-145)"
@@ -1108,6 +1113,16 @@ fi
 
 if ! rg -q 'DEPENDENCY_UNCHECKED_SENDABLE' "$AGENTS"; then
   echo "AGENTS.md must reference DEPENDENCY_UNCHECKED_SENDABLE.md (T-306)"
+  exit 1
+fi
+
+if ! rg -q 'audit_dependency_unchecked_sendable_sites' "$AGENTS" || ! rg -q 'audit_sendable_primitives_sites' "$AGENTS"; then
+  echo "AGENTS.md must reference Sendable site inventory audits (T-431)"
+  exit 1
+fi
+
+if ! rg -q '\*\*43\*\* checks' "$AGENTS"; then
+  echo "AGENTS.md must cite 43 architecture audits (T-431)"
   exit 1
 fi
 

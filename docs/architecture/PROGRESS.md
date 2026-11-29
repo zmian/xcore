@@ -1199,6 +1199,11 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 381 — Agent quick start Sendable site audits (T-431)
+
+- **Docs:** `AGENTS.md` (**43** checks) + `GOVERNANCE_SUMMARY` step 6 cite **T-422** / **T-425**.
+- **Enforce:** `audit_registry_catalog.sh`.
+
 ### Round 380 — macOS CI proof T-428 (T-429) + inventory wiring (T-430)
 
 - **CI:** [run 46282293697](https://github.com/zmian/xcore/actions/runs/46282293697) green on **`b431532b`** — **T-428**.

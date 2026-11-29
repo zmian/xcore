@@ -58,11 +58,11 @@ Dependency test map: `docs/architecture/DEPENDENCY_CLIENT_TESTS.md` (`audit_depe
 Supplemental tests: `docs/architecture/DEPENDENCY_SUPPLEMENTAL_TESTS.md`. Variant split: `docs/architecture/VARIANT_SPLIT_CLIENTS.md`.
 Registration composites (FeatureFlag, ImageFetcher, Analytics): `docs/architecture/COMPOSITE_REGISTRATION.md` (`adr/0004-composite-registration.md`; `audit_composite_registration.sh`; layer mesh `COMPOSITE_SSOT_MESH.md`).
 Pond: `docs/architecture/POND_STORAGE.md`. Address search: `docs/architecture/ADDRESS_SEARCH_CLIENT.md`. Push notifications: `docs/architecture/PUSH_NOTIFICATIONS_CLIENT.md`. Audio player: `docs/architecture/AUDIO_PLAYER_CLIENT.md`. Session counter: `docs/architecture/SESSION_COUNTER_CLIENT.md` (Pond: `SESSION_COUNTER_POND_STORAGE.md`).
-Concurrency: no `nonisolated(unsafe)` in `Sources/Xcore`; associated keys use `AssociatedObjectKey` (`adr/0006-concurrency-and-associated-keys.md`). New `@unchecked Sendable` requires `UNCHECKED_SENDABLE_INVENTORY.md` (`adr/0007-unchecked-sendable-inventory.md`). Dependency keys: `DEPENDENCY_UNCHECKED_SENDABLE.md`. Do not re-apply macOS-failed reductions listed in `UNCHECKED_SENDABLE_CI_EVIDENCE.md` (`adr/0009-unchecked-sendable-ci-holds.md`). Platform `NSObject` delegates: `adr/0010-platform-live-delegates.md`. Pond Codable read/write: `adr/0011-pond-codable-storage.md` (`Pond+CodableStorage.swift`).
+Concurrency: no `nonisolated(unsafe)` in `Sources/Xcore`; associated keys use `AssociatedObjectKey` (`adr/0006-concurrency-and-associated-keys.md`). New `@unchecked Sendable` requires `UNCHECKED_SENDABLE_INVENTORY.md` (`adr/0007-unchecked-sendable-inventory.md`). Dependency keys: `DEPENDENCY_UNCHECKED_SENDABLE.md` (`audit_dependency_unchecked_sendable_sites.sh`, **T-422**). Primitives: `SENDABLE_PRIMITIVES.md` (`audit_sendable_primitives_sites.sh`, **T-425**). Do not re-apply macOS-failed reductions listed in `UNCHECKED_SENDABLE_CI_EVIDENCE.md` (`adr/0009-unchecked-sendable-ci-holds.md`). Platform `NSObject` delegates: `adr/0010-platform-live-delegates.md`. Pond Codable read/write: `adr/0011-pond-codable-storage.md` (`Pond+CodableStorage.swift`).
 Layout spacing: `SPACING_SCALE.md` (`Theme.init` defaults `.s5`/`.s3`; parallel CI resets in `TEST_CI_POLICY.md`; `adr/0005-metadata-and-theme-globals.md`).
 CI tests: `TEST_CI_POLICY.md` (5 runtime skips incl. Date relative formatting, `#if !CI` live suites, `@Suite(.serialized)` catalog; headline counts in `GOVERNANCE_METRICS.md`).
 
-Verification without Xcode: `make audit-architecture` (**41** checks; see
+Verification without Xcode: `make audit-architecture` (**43** checks; see
 `docs/architecture/AUDIT_INDEX.md`). macOS CI needs Homebrew `ripgrep`; audit shell scripts
 target Bash 3.2 (no `mapfile` / `declare -A`).
 
