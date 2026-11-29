@@ -1193,6 +1193,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Code:** `LiveAddressSearchClient: Sendable`; budget **19→18**.
 - **Revert (T-255):** `FormatterCodingFormatStyle` `LockIsolated` — E-010 (`f9df3b6d`).
 
+### Round 303 — GOVERNANCE_SUMMARY composite rule dedupe (T-353)
+
+- **Docs:** single ADR 0004 composite rule row (**T-349–T-352**); removed duplicate table entry.
+- **Audit:** `audit_registry_catalog.sh` — one composite dedupe rule + task range in summary.
+- **Verify:** `make audit-architecture`.
+
 ### Round 302 — Composite component test SSOT (T-352)
 
 - **Docs:** Analytics / UIImage component docs cite init-dedupe tests; `COMPOSITE_SSOT_MESH` regression section.

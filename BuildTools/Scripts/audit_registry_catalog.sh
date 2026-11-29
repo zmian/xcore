@@ -118,6 +118,17 @@ if ! rg -q 'live wiring|Live wiring' "$SUMMARY"; then
   exit 1
 fi
 
+composite_rule_count="$(rg -c 'composites dedupe by|Composite dedupe by' "$SUMMARY" 2>/dev/null || echo 0)"
+if [[ "$composite_rule_count" -ne 1 ]]; then
+  echo "GOVERNANCE_SUMMARY.md must have exactly one composite dedupe rules row (T-353); found $composite_rule_count"
+  exit 1
+fi
+
+if ! rg -q 'T-349–T-352' "$SUMMARY"; then
+  echo "GOVERNANCE_SUMMARY.md must cite composite task range T-349–T-352 (T-353)"
+  exit 1
+fi
+
 if ! rg -q 'live wiring|host-wired|\+Live' "$CATALOG"; then
   echo "REGISTRY_CATALOG.md must document dependency live wiring on registry/layout rows (T-181)"
   exit 1
