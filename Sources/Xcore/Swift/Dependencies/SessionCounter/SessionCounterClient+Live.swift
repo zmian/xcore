@@ -10,7 +10,8 @@ import Combine
 extension SessionCounterClient {
     /// Returns the live variant of `SessionCounterClient`.
     public static var live: Self {
-        let client = LiveSessionCounterClient()
+        var client = LiveSessionCounterClient()
+        client.startObserving()
 
         return .init {
             client.count
@@ -22,44 +23,46 @@ extension SessionCounterClient {
 
 // MARK: - Implementation
 
-private final class LiveSessionCounterClient: @unchecked Sendable {
+private struct LiveSessionCounterClient: Sendable {
     @Dependency(\.pond) private var pond
     @Dependency(\.appStatus) private var appStatus
     @Dependency(\.requestReview) private var requestReview
     private let appStatusTask = LockIsolated<Task<Void, Never>?>(nil)
 
-    fileprivate init() {
-        addObserver()
-    }
+    fileprivate init() {}
 
-    deinit {
-        appStatusTask.withValue { $0?.cancel() }
-    }
-
-    private func addObserver() {
+    fileprivate func startObserving() {
         appStatusTask.setValue(Task {
-            for await appStatus in appStatus.receive.values where appStatus == .session(.unlocked) {
-                increment()
+            @Dependency(\.appStatus) var appStatus
+            @Dependency(\.pond) var pond
+            @Dependency(\.requestReview) var requestReview
+
+            for await status in appStatus.receive.values where status == .session(.unlocked) {
+                SessionCounterPondStorage.increment(in: pond)
+                Self.requestReviewIfNeeded(pond: pond, requestReview: requestReview)
             }
         })
     }
 
-    public var count: Int {
+    fileprivate var count: Int {
         SessionCounterPondStorage.count(in: pond)
     }
 
-    public func increment() {
+    fileprivate func increment() {
         SessionCounterPondStorage.increment(in: pond)
-        requestReviewIfNeeded()
+        Self.requestReviewIfNeeded(pond: pond, requestReview: requestReview)
     }
 
-    private func requestReviewIfNeeded() {
+    private static func requestReviewIfNeeded(
+        pond: Pond,
+        requestReview: RequestReviewClient
+    ) {
         let multipleOfValue = FeatureFlag.reviewPromptVisitMultipleOf
 
         guard
             multipleOfValue > 0,
-            count > 0,
-            count.isMultiple(of: multipleOfValue)
+            SessionCounterPondStorage.count(in: pond) > 0,
+            SessionCounterPondStorage.count(in: pond).isMultiple(of: multipleOfValue)
         else {
             return
         }

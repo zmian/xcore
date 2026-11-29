@@ -1,6 +1,6 @@
 # `@unchecked Sendable` inventory
 
-Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Living snapshot of deliberate Sendable erasure in `Sources/Xcore`. **Total: 21 annotations** (regenerate with `make audit-architecture`).
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Living snapshot of deliberate Sendable erasure in `Sources/Xcore`. **Total: 20 annotations** (regenerate with `make audit-architecture`).
 
 Agents: prefer `LockIsolated`, frozen `static let`, or `ReferenceBox` before adding new `@unchecked Sendable`. Never combine with `nonisolated(unsafe)` (ADR 0006). Reduction queue: [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md). macOS CI failures: [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md).
 
@@ -19,7 +19,6 @@ Agents: prefer `LockIsolated`, frozen `static let`, or `ReferenceBox` before add
 | --- | --- |
 | `AddressSearchClient+Live.swift` | `LiveAddressSearchClient` (`@Sendable` `.live` capture); `Delegate` (`NSObject` + `MKLocalSearchCompleter`) |
 | `AudioPlayerClient+Live.swift` | `LiveAudioClient` (`AVAudioPlayer` behind `NSLock`) |
-| `SessionCounterClient+Live.swift` | `LiveSessionCounterClient` (`@Dependency` + observation task) |
 | `PushNotificationsClient+Live.swift` | `NSObject` live client |
 | `PushNotificationsClient.swift` | `NotificationReceivedHandler` (non-Sendable closure storage) |
 | `AppPhaseClient.swift` | `AppPhase` enum payloads |
@@ -57,6 +56,8 @@ Agents: prefer `LockIsolated`, frozen `static let`, or `ReferenceBox` before add
 **Resolved (Round 70):** `Analytics` hub state behind `LockIsolated` (T-085).
 
 **Resolved (Round 71):** `LiveSessionCounterClient` observation task in `LockIsolated` (T-086).
+
+**Resolved (Round 224 / T-248):** `LiveSessionCounterClient` is a `Sendable` struct; observation uses `@Dependency` in `Task` (budget **21→20**).
 
 **Resolved (Round 72):** `Money.Appearance` global styling via `LockIsolated` (T-087).
 

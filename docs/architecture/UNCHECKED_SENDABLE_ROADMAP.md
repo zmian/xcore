@@ -1,7 +1,7 @@
 # `@unchecked Sendable` reduction roadmap
 
 Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Agent queue for lowering the budget in [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) (ADR 0007).  
-**Open annotations: 21** (must match `make audit-architecture`).  
+**Open annotations: 20** (must match `make audit-architecture`).  
 **CI holds:** do not re-attempt patterns in [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) (`audit_unchecked_sendable_ci_holds.sh`).
 
 ## Primitives (keep conditional `@unchecked`)
@@ -19,7 +19,6 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Agent queue for lowering the b
 | --- | --- | --- |
 | `AddressSearchClient+Live.swift` | `LiveAddressSearchClient`, `Delegate` | NSObject / MapKit; struct client wired |
 | `AudioPlayerClient+Live.swift` | `LiveAudioClient` | `AVAudioPlayer` + `NSLock` |
-| `SessionCounterClient+Live.swift` | `LiveSessionCounterClient` | `@Dependency` observation holder |
 | `PushNotificationsClient+Live.swift` | `LivePushNotificationsClient` | `UNUserNotificationCenterDelegate` |
 | `PushNotificationsClient.swift` | `NotificationReceivedHandler` | UIKit completion closures |
 | `AppPhaseClient.swift` | `AppPhase` enum | UIKit payload types (**P-003**) |

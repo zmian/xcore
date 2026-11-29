@@ -264,3 +264,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-245 | Post-mesh agent queue; Sendable roadmap as active track |
 | T-246 | Delete inout associated-object overloads; audit guard |
 | T-247 | ENTROPY + Cocoa index ↔ T-246 |
+| T-248 | `LiveSessionCounterClient` `Sendable` struct (−1 `@unchecked`) |
