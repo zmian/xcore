@@ -5,6 +5,8 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Maps each production `Dependen
 
 **Total: 14** (must match dependency registry)
 
+`appPhase` is the sole in-package `EventsClient` key — [EVENTS_CLIENT.md](./EVENTS_CLIENT.md) (ADR 0002; not ADR 0004 composite; [COMPOSITE_REGISTRATION.md](./COMPOSITE_REGISTRATION.md) § Event bus, **T-385**). Generic hub tests: [DEPENDENCY_SUPPLEMENTAL_TESTS.md](./DEPENDENCY_SUPPLEMENTAL_TESTS.md).
+
 | Key | Test file | Notes |
 | --- | --- | --- |
 | `addressSearch` | `Tests/XcoreTests/Clients/LiveAddressSearchClientTests.swift` | Live MapKit; `#if !CI` (see `TEST_CI_POLICY.md`) |

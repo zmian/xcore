@@ -1199,6 +1199,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 336 — Dependency test SSOT events ADR (T-387)
+
+- **Docs:** `DEPENDENCY_CLIENT_TESTS` + `DEPENDENCY_SUPPLEMENTAL_TESTS` cite ADR 0002 vs 0004.
+- **Audit:** `audit_dependency_client_tests.sh`, `audit_dependency_supplemental_tests.sh`.
+- **Verify:** `make audit-architecture`.
+
 ### Round 335 — macOS CI proof T-382–T-383 (T-384)
 
 - **CI:** green **`7bc094d0`** ([run 46256446800](https://github.com/zmian/xcore/actions/runs/46256446800)).

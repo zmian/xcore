@@ -403,3 +403,5 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-383 | `ARCHITECTURE_MAP` + `GOVERNANCE_SSOT_MESHES` events vs composite |
 | T-384 | macOS CI proof `7bc094d0` (T-382–T-383); batched latest-green |
 | T-385 | `COMPOSITE_REGISTRATION` event bus ADR 0002 vs 0004 |
+| T-386 | macOS CI proof `5e429851` (T-384–T-385); batched latest-green |
+| T-387 | Dependency client test SSOT events vs ADR 0004 |

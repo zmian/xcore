@@ -15,6 +15,11 @@ if ! rg -q 'DEPENDENCY_CLIENT_TESTS' "$DOC"; then
   exit 1
 fi
 
+if ! rg 'EventsClientTests' "$DOC" | rg -q 'ADR 0002' || ! rg 'EventsClientTests' "$DOC" | rg -q 'not ADR 0004'; then
+  echo "DEPENDENCY_SUPPLEMENTAL_TESTS.md EventsClientTests row must cite ADR 0002 vs 0004 (T-387)"
+  exit 1
+fi
+
 errors=0
 while IFS='|' read -r _ path _; do
   path="$(echo "$path" | tr -d '`' | sed 's/^ *//;s/ *$//')"

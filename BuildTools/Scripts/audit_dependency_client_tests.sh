@@ -19,6 +19,11 @@ if [[ "$doc_total" != "$registry_total" ]]; then
   exit 1
 fi
 
+if ! rg -q 'EVENTS_CLIENT' "$DOC" || ! rg -q 'ADR 0002' "$DOC" || ! rg -q 'not ADR 0004' "$DOC"; then
+  echo "DEPENDENCY_CLIENT_TESTS.md must distinguish EventsClient from ADR 0004 (T-387)"
+  exit 1
+fi
+
 table_rows=0
 errors=0
 
