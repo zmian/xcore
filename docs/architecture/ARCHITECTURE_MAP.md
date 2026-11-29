@@ -33,7 +33,7 @@ flowchart TB
 | --- | --- | --- | --- |
 | Foundation helpers | `Swift/Extensions`, `Swift/Helpers`, `Swift/Protocols`, `Swift/PropertyWrappers` | Foundation, re-exported deps | [FOUNDATION_INDEXES.md](./FOUNDATION_INDEXES.md) · [EXTENSION_INDEXES.md](./EXTENSION_INDEXES.md) |
 | Components | `Swift/Components/*` | Helpers | [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md) · [COMPONENT_INDEX.md](./COMPONENT_INDEX.md) · [COMPOSITE_REGISTRATION.md](./COMPOSITE_REGISTRATION.md) |
-| DI clients | `Swift/Dependencies/*` | Components + Cocoa/SwiftUI as needed | [DEPENDENCY_REGISTRY.md](./DEPENDENCY_REGISTRY.md) § layout sub-SSOT; [ROOT_DEPENDENCY_CLIENTS.md](./ROOT_DEPENDENCY_CLIENTS.md); [HOST_WIRED_DEPENDENCY_CLIENTS.md](./HOST_WIRED_DEPENDENCY_CLIENTS.md); [POND_STORAGE.md](./POND_STORAGE.md); tests [DEPENDENCY_CLIENT_TESTS.md](./DEPENDENCY_CLIENT_TESTS.md) |
+| DI clients | `Swift/Dependencies/*` | Components + Cocoa/SwiftUI as needed | [DEPENDENCY_REGISTRY.md](./DEPENDENCY_REGISTRY.md) § layout sub-SSOT; [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md); [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md); [ROOT_DEPENDENCY_CLIENTS.md](./ROOT_DEPENDENCY_CLIENTS.md); [HOST_WIRED_DEPENDENCY_CLIENTS.md](./HOST_WIRED_DEPENDENCY_CLIENTS.md); [POND_STORAGE.md](./POND_STORAGE.md); tests [DEPENDENCY_CLIENT_TESTS.md](./DEPENDENCY_CLIENT_TESTS.md) |
 | UIKit | `Cocoa/*` | Swift components | [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md) · [COCOA_COMPONENT_INDEX.md](./COCOA_COMPONENT_INDEX.md), [COCOA_EXTENSIONS_INDEX.md](./COCOA_EXTENSIONS_INDEX.md), [COCOA_SUPPORTING_INDEX.md](./COCOA_SUPPORTING_INDEX.md) |
 | SwiftUI | `SwiftUI/*` | Swift + Cocoa | [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md) · [SWIFTUI_COMPONENT_INDEX.md](./SWIFTUI_COMPONENT_INDEX.md), [SWIFTUI_EXTENSIONS_INDEX.md](./SWIFTUI_EXTENSIONS_INDEX.md) |
 
@@ -62,6 +62,7 @@ flowchart TB
 | Typed metadata bags | `UserInfoContainer` | `UserInfoKey.swift` (ADR 0005) |
 | Layout / theme defaults | `Theme.default` (spacing via `s5`/`s3` at init); frozen scale on `CGFloat`; forwarders in `AppConstants` | `Theme.swift`, `Constants.swift` (ADR 0005; `audit_layout_ssot.sh`, `audit_spacing_scale.sh`, `audit_theme_test_isolation.sh`) |
 | CI test isolation | 5 runtime skips, `#if !CI` suites, `@Suite(.serialized)` catalog | `TEST_CI_POLICY.md` (`audit_ci_test_policy.sh`, `audit_governance_metrics.sh`) |
+| `@unchecked Sendable` (18) | Layer SSOT mesh | [UNCHECKED_SENDABLE_SSOT_MESH.md](./UNCHECKED_SENDABLE_SSOT_MESH.md) (`audit_unchecked_sendable_inventory.sh`, `audit_unchecked_sendable_ci_holds.sh`) |
 
 ## Duplicate / parallel implementations
 

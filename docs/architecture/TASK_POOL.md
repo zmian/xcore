@@ -321,3 +321,5 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-303 | `SENDABLE_PRIMITIVES.md` + foundation/component links |
 | T-304 | `DEPENDENCY_UNCHECKED_SENDABLE.md` hub + registry guards |
 | T-305 | `PondKey.Storage` `ci_holds` + POND_STORAGE note |
+| T-306 | `AGENTS` audit guard for `DEPENDENCY_UNCHECKED_SENDABLE` |
+| T-307 | `UNCHECKED_SENDABLE_SSOT_MESH.md` + inventory audit guards |

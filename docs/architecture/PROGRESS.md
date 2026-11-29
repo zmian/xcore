@@ -1193,6 +1193,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Code:** `LiveAddressSearchClient: Sendable`; budget **19→18**.
 - **Revert (T-255):** `FormatterCodingFormatStyle` `LockIsolated` — E-010 (`f9df3b6d`).
 
+### Round 264 — Unchecked Sendable doc mesh (T-306–T-307)
+
+- **Docs:** `UNCHECKED_SENDABLE_SSOT_MESH.md`; `ARCHITECTURE_MAP` concurrency row.
+- **Audit:** inventory mesh guards; `AGENTS` → `DEPENDENCY_UNCHECKED_SENDABLE` (T-306).
+- **Verify:** `make audit-architecture` (budget **18**).
+
 ### Round 263 — Dependency Sendable hub (T-304–T-305)
 
 - **Docs:** `DEPENDENCY_UNCHECKED_SENDABLE.md`; router/registry/live-wiring links.

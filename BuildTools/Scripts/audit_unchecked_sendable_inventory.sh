@@ -43,4 +43,33 @@ for path in "$INVENTORY" "$ROADMAP"; do
   fi
 done
 
+MESH="$ROOT/docs/architecture/UNCHECKED_SENDABLE_SSOT_MESH.md"
+if [[ ! -f "$MESH" ]]; then
+  echo "Missing UNCHECKED_SENDABLE_SSOT_MESH.md (T-307)"
+  exit 1
+fi
+
+if ! rg -q 'UNCHECKED_SENDABLE_SSOT_MESH' "$INVENTORY"; then
+  echo "UNCHECKED_SENDABLE_INVENTORY.md must link UNCHECKED_SENDABLE_SSOT_MESH.md (T-307)"
+  exit 1
+fi
+
+mesh_total="$(rg -o '\*\*Total: 18\*\*' "$MESH" | wc -l | tr -d ' ')"
+if [[ "$mesh_total" -lt 1 ]]; then
+  echo "UNCHECKED_SENDABLE_SSOT_MESH.md must state Total: 18 (T-307)"
+  exit 1
+fi
+
+if [[ "$live_count" != 18 ]]; then
+  echo "Update UNCHECKED_SENDABLE_SSOT_MESH.md site counts when budget is not 18 (live=$live_count)"
+  exit 1
+fi
+
+for hub in DEPENDENCY_UNCHECKED_SENDABLE SENDABLE_PRIMITIVES CACHE_COMPONENT POND_STORAGE COMBINE_COMPONENT VALIDATION_COMPONENT POPUP_COMPONENT FORMATTER_CODING_FORMAT_STYLE; do
+  if ! rg -q "$hub" "$MESH"; then
+    echo "UNCHECKED_SENDABLE_SSOT_MESH.md must reference $hub (T-307)"
+    exit 1
+  fi
+done
+
 echo "Unchecked Sendable inventory audit passed ($live_count annotations)."
