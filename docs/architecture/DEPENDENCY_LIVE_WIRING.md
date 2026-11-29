@@ -1,6 +1,6 @@
 # Package `*.live` wiring patterns
 
-Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for how subfolder `*+Live.swift` files wire `static var live` in macOS CI (strict concurrency). Evidence table: [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md).
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for how subfolder `*+Live.swift` files wire `static var live` in macOS CI (strict concurrency). Evidence table: [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md). Per-key `@unchecked` map: [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md).
 
 ## Sync closures — `LockIsolated` holder (E-007)
 

@@ -40,7 +40,7 @@ Resolved (Round 222 / **T-246**): removed public `inout`-key associated-object o
 | Pond `UserDefaults` variant | `UserDefaultsPond` | [POND_STORAGE.md](./POND_STORAGE.md) § concurrency | `audit_unchecked_sendable_ci_holds.sh` (E-002) |
 | Sendable wrapper primitives | `ReferenceBox`, `Weak`, `ValuePublisher`, `AssociatedObjectKey` | [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md) | E-003–E-004 in `ci_holds` |
 | Push notification variant files | `+Noop` / `+Unimplemented` split (only `PushNotificationsClient`) | [VARIANT_SPLIT_CLIENTS.md](./VARIANT_SPLIT_CLIENTS.md) | `audit_dependency_layout.sh` (T-185) |
-| Subfolder `+Live` wiring (6 keys) | Sync holder vs async capture vs stateless | [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md) + per-key `*_CLIENT.md` / [STATELESS_LIVE_DEPENDENCY_CLIENTS.md](./STATELESS_LIVE_DEPENDENCY_CLIENTS.md) | `audit_dependency_client_shapes.sh`, `audit_unchecked_sendable_ci_holds.sh` (T-282) |
+| Subfolder `+Live` wiring (6 keys) | Sync holder vs async capture vs stateless | [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md) + [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) | `audit_dependency_client_shapes.sh`, `audit_unchecked_sendable_ci_holds.sh` (T-282, T-304) |
 | Date relative formatting on CI | `formatted_relative_until_era` / `until_month` | `@Test(.disabled(if: TestEnvironment.isCI))` | `TEST_CI_POLICY.md`, `audit_ci_test_policy.sh` (T-190–T-191) |
 
 ## Tracked product debt (no `#warning`)

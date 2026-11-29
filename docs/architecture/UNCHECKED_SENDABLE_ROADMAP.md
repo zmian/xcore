@@ -17,6 +17,8 @@ Doc: [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md) (T-303).
 
 ## Dependency / live clients
 
+Index: [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md).
+
 | File | Site | Next lever |
 | --- | --- | --- |
 | `AddressSearchClient+Live.swift` | `LiveAddressSearchCompleterDelegate` | `NSObject` + `MKLocalSearchCompleter` (T-284) |

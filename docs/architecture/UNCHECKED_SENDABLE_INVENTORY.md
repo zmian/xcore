@@ -17,6 +17,8 @@ See [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md) (T-303).
 
 ## Dependency clients (live + handlers)
 
+Hub: [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) (T-304).
+
 | Location | Role |
 | --- | --- |
 | `AddressSearchClient+Live.swift` | `LiveAddressSearchCompleterDelegate` (`NSObject` + `MKLocalSearchCompleter`, T-284) |

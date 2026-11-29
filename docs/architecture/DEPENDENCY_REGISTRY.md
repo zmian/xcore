@@ -44,6 +44,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md) § Dependency layout sub-SSOT.
 | Legacy `*Client` folder suffix (2) | [LEGACY_DEPENDENCY_FOLDER_SUFFIX.md](./LEGACY_DEPENDENCY_FOLDER_SUFFIX.md) |
 | Supplemental tests (non-registry) | [DEPENDENCY_SUPPLEMENTAL_TESTS.md](./DEPENDENCY_SUPPLEMENTAL_TESTS.md) |
 | `+Live` sync vs async wiring | [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md) |
+| Sendable erasure on live keys | [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) (T-304) |
 | Stateless `+Live` (haptic, review) | [STATELESS_LIVE_DEPENDENCY_CLIENTS.md](./STATELESS_LIVE_DEPENDENCY_CLIENTS.md) (E-013) |
 | Session counter live + Pond storage | [SESSION_COUNTER_CLIENT.md](./SESSION_COUNTER_CLIENT.md) · [SESSION_COUNTER_POND_STORAGE.md](./SESSION_COUNTER_POND_STORAGE.md) |
 | `pond` dependency (SwiftUI placement) | [POND_STORAGE.md](./POND_STORAGE.md) |

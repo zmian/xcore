@@ -49,6 +49,12 @@ if ! rg -q 'struct UserDefaultsPond: Pond, @unchecked Sendable' "$SOURCES/SwiftU
   fail=1
 fi
 
+POND_KEY="$SOURCES/SwiftUI/Components/Pond/PondKey.swift"
+if [[ ! -f "$POND_KEY" ]] || ! rg -q 'enum Storage: Hashable, @unchecked Sendable' "$POND_KEY"; then
+  echo "PondKey.Storage must remain @unchecked Sendable (T-305; POND_STORAGE.md)"
+  fail=1
+fi
+
 if ! rg -q 'extension ValuePublisher: @unchecked Sendable' "$SOURCES/Swift/Components/Combine/ValuePublisher.swift"; then
   echo "ValuePublisher must keep @unchecked conditional Sendable (CI E-004)"
   fail=1

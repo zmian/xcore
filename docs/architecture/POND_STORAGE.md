@@ -37,4 +37,4 @@ Reduction for `Storage` enum is tied to [product debt](#product-debt-not-a-produ
 
 - `audit_module_placement.sh` — single Pond `DependencyKey` allowlist.
 - `DEPENDENCY_CLIENT_TESTS.md` — `pond` test path.
-- `audit_unchecked_sendable_ci_holds.sh` — **E-002** `UserDefaultsPond`.
+- `audit_unchecked_sendable_ci_holds.sh` — **E-002** `UserDefaultsPond`; **T-305** `PondKey.Storage`.

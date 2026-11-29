@@ -1,0 +1,44 @@
+# Dependency `@unchecked Sendable` index
+
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Hub for **Sendable erasure inside the 14 registry keys** and their `+Live` wiring (T-304). Package-wide budget: [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) (**18**). Wiring patterns: [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md). Failed reductions: [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md).
+
+## Keys with `@unchecked` sites (6 of 14)
+
+| Key | Annotation | Role | Live wiring | Per-key SSOT |
+| --- | --- | --- | --- | --- |
+| `audioPlayer` | `LiveAudioClient` | `AVAudioPlayer` + `NSLock` | E-007 `LockIsolated` holder | [AUDIO_PLAYER_CLIENT.md](./AUDIO_PLAYER_CLIENT.md) (E-011) |
+| `pushNotifications` | `LivePushNotificationsCenterDelegate` | `UNUserNotificationCenterDelegate` | E-012 async capture; engine `Sendable` | [PUSH_NOTIFICATIONS_CLIENT.md](./PUSH_NOTIFICATIONS_CLIENT.md) (T-276) |
+| `pushNotifications` | `NotificationReceivedHandler` | UIKit notification + completion | Public on `events` payload | [PUSH_NOTIFICATIONS_CLIENT.md](./PUSH_NOTIFICATIONS_CLIENT.md) (T-290) |
+| `addressSearch` | `LiveAddressSearchCompleterDelegate` | `MKLocalSearchCompleterDelegate` | E-012 async capture; engine `Sendable` | [ADDRESS_SEARCH_CLIENT.md](./ADDRESS_SEARCH_CLIENT.md) (T-284) |
+| `appPhase` | `AppPhase` | UIKit launch-option payloads | `.live` on `EventsClient` | [APP_PHASE_CLIENT.md](./APP_PHASE_CLIENT.md) (T-291; **P-003** defaults only) |
+
+## Keys with **no** package `@unchecked` (live engines)
+
+| Key | Live engine | Notes |
+| --- | --- | --- |
+| `sessionCounter` | `LiveSessionCounterClient: Sendable` | E-007 holder only ([SESSION_COUNTER_CLIENT.md](./SESSION_COUNTER_CLIENT.md)) |
+| `hapticFeedback`, `requestReview` | Stateless `@MainActor` | E-013 ([STATELESS_LIVE_DEPENDENCY_CLIENTS.md](./STATELESS_LIVE_DEPENDENCY_CLIENTS.md)) |
+| `imageColor`, `openURL`, `pasteboard`, `qrCode` | Inline `live` on root client | [ROOT_DEPENDENCY_CLIENTS.md](./ROOT_DEPENDENCY_CLIENTS.md) |
+| `appMonitoring`, `appStatus` | `.unimplemented` in package | [HOST_WIRED_DEPENDENCY_CLIENTS.md](./HOST_WIRED_DEPENDENCY_CLIENTS.md) |
+| `pond` | SwiftUI component | `@unchecked` on Pond variants — [POND_STORAGE.md](./POND_STORAGE.md) (not a `Swift/Dependencies/` file) |
+
+Platform delegate naming: [adr/0010-platform-live-delegates.md](./adr/0010-platform-live-delegates.md) (`audit_unchecked_sendable_ci_holds.sh`).
+
+## Enforcement map (`audit_unchecked_sendable_ci_holds.sh`)
+
+| Site | CI / task |
+| --- | --- |
+| `LiveAudioClient` class `@unchecked` | E-011 |
+| `LiveAudioClient` / `sessionCounter` `.live` `LockIsolated` | E-007 |
+| Push/address **no** `LockIsolated` live holder | E-012 |
+| Push/address engine `Sendable` + named delegates | T-276, T-284, T-285 |
+| Haptic/review **no** `LockIsolated` | E-013 |
+| `NotificationReceivedHandler` | T-290 |
+| `AppPhase` | T-291 |
+
+Do not change wiring or annotations here without updating the per-key SSOT doc and macOS CI evidence when applicable.
+
+## Related
+
+- [DEPENDENCY_REGISTRY.md](./DEPENDENCY_REGISTRY.md) — 14 keys, live wiring table
+- [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md) — reduction levers

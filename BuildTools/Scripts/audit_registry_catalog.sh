@@ -158,6 +158,22 @@ if ! rg -q 'LiveAddressSearchCompleterDelegate' "$LIVE_WIRING"; then
   exit 1
 fi
 
+DEP_UNCHECKED="$ROOT/docs/architecture/DEPENDENCY_UNCHECKED_SENDABLE.md"
+if [[ ! -f "$DEP_UNCHECKED" ]] || ! rg -q 'NotificationReceivedHandler' "$DEP_UNCHECKED" || ! rg -q 'LiveAudioClient' "$DEP_UNCHECKED"; then
+  echo "DEPENDENCY_UNCHECKED_SENDABLE.md must map live @unchecked sites (T-304)"
+  exit 1
+fi
+
+if ! rg -q 'DEPENDENCY_UNCHECKED_SENDABLE' "$ROOT/docs/architecture/DEPENDENCY_REGISTRY.md"; then
+  echo "DEPENDENCY_REGISTRY.md must link DEPENDENCY_UNCHECKED_SENDABLE.md (T-304)"
+  exit 1
+fi
+
+if ! rg -q 'DEPENDENCY_UNCHECKED_SENDABLE' "$CATALOG"; then
+  echo "REGISTRY_CATALOG.md must document DEPENDENCY_UNCHECKED_SENDABLE.md (T-304)"
+  exit 1
+fi
+
 if ! rg -q 'DEPENDENCY_LIVE_WIRING' "$CATALOG"; then
   echo "REGISTRY_CATALOG.md must document DEPENDENCY_LIVE_WIRING.md (T-265)"
   exit 1

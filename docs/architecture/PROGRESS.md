@@ -1193,6 +1193,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Code:** `LiveAddressSearchClient: Sendable`; budget **19→18**.
 - **Revert (T-255):** `FormatterCodingFormatStyle` `LockIsolated` — E-010 (`f9df3b6d`).
 
+### Round 263 — Dependency Sendable hub (T-304–T-305)
+
+- **Docs:** `DEPENDENCY_UNCHECKED_SENDABLE.md`; router/registry/live-wiring links.
+- **Audit:** `PondKey.Storage` hold in `ci_holds` (T-305).
+- **Verify:** `make audit-architecture` (budget **18**).
+
 ### Round 262 — Pond + sendable primitives SSOT (T-302–T-303)
 
 - **Docs:** `POND_STORAGE` concurrency section (E-002); `SENDABLE_PRIMITIVES` (E-003–E-004).

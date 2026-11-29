@@ -319,3 +319,5 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-301 | `FORMATTER_CODING_FORMAT_STYLE.md` + extension index guard |
 | T-302 | `POND_STORAGE` E-002 concurrency section + registry guard |
 | T-303 | `SENDABLE_PRIMITIVES.md` + foundation/component links |
+| T-304 | `DEPENDENCY_UNCHECKED_SENDABLE.md` hub + registry guards |
+| T-305 | `PondKey.Storage` `ci_holds` + POND_STORAGE note |
