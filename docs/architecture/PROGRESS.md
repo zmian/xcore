@@ -1197,7 +1197,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Docs:** `LAYOUT_INDEXES` + `ENTROPY_INVENTORY` cite composite track **T-349–T-354**.
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
-- **Verify:** `make audit-architecture` (pending push after green macOS CI on T-359).
+- **Verify:** `make audit-architecture`.
+
+### Round 311 — Batched macOS CI proof (T-361)
+
+- **CI:** green on **`7c4084c6`** ([run 46243426608](https://github.com/zmian/xcore/actions/runs/46243426608)) — validates T-360 layout/entropy composite range audits.
+- **Docs:** `GOVERNANCE_SUMMARY` latest-green → branch head (single proof after substantive batch).
 
 ### Round 309 — Branch-head CI proof (T-359)
 
