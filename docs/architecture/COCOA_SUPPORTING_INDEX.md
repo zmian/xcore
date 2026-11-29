@@ -1,7 +1,7 @@
 # Cocoa supporting areas (Blocks & Protocols)
 
-UIKit integration primitives outside `Cocoa/Components/`.  
-Components: [COCOA_COMPONENT_INDEX.md](./COCOA_COMPONENT_INDEX.md).
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). UIKit integration primitives outside `Cocoa/Components/`.  
+Components: [COCOA_COMPONENT_INDEX.md](./COCOA_COMPONENT_INDEX.md) via [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md).
 
 **Blocks files: 4** · **Protocols files: 1** (`audit_cocoa_supporting_index.sh`).
 

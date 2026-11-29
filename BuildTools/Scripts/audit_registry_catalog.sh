@@ -277,6 +277,11 @@ if ! rg -q 'COMPOSITE_REGISTRATION' "$LAYOUT_ROUTER"; then
   exit 1
 fi
 
+if ! rg -q 'COCOA_SUPPORTING_INDEX' "$LAYOUT_ROUTER"; then
+  echo "LAYOUT_INDEXES.md must reference COCOA_SUPPORTING_INDEX.md (T-234)"
+  exit 1
+fi
+
 if ! rg -q 'LAYOUT_INDEXES' "$ARCH_MAP"; then
   echo "ARCHITECTURE_MAP.md must reference LAYOUT_INDEXES.md (T-232)"
   exit 1

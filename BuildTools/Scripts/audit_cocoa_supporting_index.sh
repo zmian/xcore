@@ -30,4 +30,9 @@ if [[ "$blocks_rows" != "$doc_blocks" || "$protocol_rows" != "$doc_protocols" ]]
   exit 1
 fi
 
+if ! rg -q 'LAYOUT_INDEXES' "$INDEX"; then
+  echo "COCOA_SUPPORTING_INDEX.md must link LAYOUT_INDEXES.md hub"
+  exit 1
+fi
+
 echo "Cocoa supporting index audit passed ($live_blocks blocks, $live_protocols protocols)."
