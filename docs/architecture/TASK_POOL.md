@@ -395,3 +395,5 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-375 | ADR 0002 `EventsClient` vs ADR 0004 composite boundary (**T-366**) |
 | T-376 | macOS CI proof `100fbe97` (T-374–T-375); batched latest-green |
 | T-377 | ADR 0004 + `LAYOUT_INDEXES` events vs composite routing |
+| T-378 | macOS CI proof `b60239b7` (T-376–T-377); batched latest-green |
+| T-379 | `AGENTS` + `GOVERNANCE_SUMMARY` events vs ADR 0004 rule rows |

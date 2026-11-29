@@ -949,6 +949,17 @@ if ! rg -q 'EVENTS_CLIENT' "$AGENTS"; then
   exit 1
 fi
 
+if ! rg -q 'not ADR 0004' "$AGENTS"; then
+  echo "AGENTS.md must distinguish EventsClient from ADR 0004 composites (T-379)"
+  exit 1
+fi
+
+summary_events_row=$(rg 'EventsClient' "$SUMMARY" | rg 'typealias' || true)
+if [[ -z "$summary_events_row" ]] || ! echo "$summary_events_row" | rg -q 'not ADR 0004'; then
+  echo "GOVERNANCE_SUMMARY EventsClient rule must cite not ADR 0004 composite (T-379)"
+  exit 1
+fi
+
 if ! rg -q 'DEPENDENCY_CLIENT_TESTS' "$AGENTS"; then
   echo "AGENTS.md must reference DEPENDENCY_CLIENT_TESTS.md (T-210)"
   exit 1
