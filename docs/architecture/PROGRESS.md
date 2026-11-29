@@ -1199,6 +1199,17 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 316 — macOS CI proof T-364 (T-365)
+
+- **CI:** green **`d23889b0`** ([run 46247064044](https://github.com/zmian/xcore/actions/runs/46247064044)).
+- **Docs:** `GOVERNANCE_SUMMARY` latest-green → branch head (batched with **T-366**; no proof-only push for T-364 alone).
+
+### Round 315 — Dependency registry composite boundary (T-366)
+
+- **Docs:** `DEPENDENCY_REGISTRY` distinguishes DI keys from ADR 0004 composites; links event-bus vs composite SSOT (**T-349–T-354**).
+- **Audit:** `audit_registry_catalog.sh` enforces composite range on dependency registry.
+- **Verify:** `make audit-architecture`.
+
 ### Round 314 — Component hub composite SSOT (T-364)
 
 - **Docs:** `COMPONENT_INDEXES` cross-domain composite row cites **T-349–T-354** + policy doc.

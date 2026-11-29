@@ -55,6 +55,10 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md) § Dependency layout sub-SSOT.
 - **Typealias client:** `appPhase` over `EventsClient` ([EVENTS_CLIENT.md](./EVENTS_CLIENT.md), ADR 0004).
 - **Template:** `EventsClient<Event>` — host apps register their own keys (documented in source).
 
+## Composite registration (components, not DI keys)
+
+Production registry keys are **not** ADR 0004 composite provider lists (`uniqued(\.id)` on init/`add`). Lifecycle hub `appPhase` is an **event bus** over `EventsClient` — contrast [COMPOSITE_REGISTRATION.md](./COMPOSITE_REGISTRATION.md) § Event bus (not a composite). Component-side dedupe policy: [COMPOSITE_SSOT_MESH.md](./COMPOSITE_SSOT_MESH.md) (**T-349–T-354**; `audit_composite_registration.sh`).
+
 ## Live wiring
 
 Folder vs root placement and where `live` is defined: [DEPENDENCY_LAYOUT.md](./DEPENDENCY_LAYOUT.md) (`audit_dependency_layout.sh`).  

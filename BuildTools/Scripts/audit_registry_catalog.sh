@@ -736,6 +736,12 @@ if ! rg -q 'LAYOUT_INDEXES' "$ROOT/docs/architecture/DEPENDENCY_REGISTRY.md"; th
   exit 1
 fi
 
+DEP_REGISTRY="$ROOT/docs/architecture/DEPENDENCY_REGISTRY.md"
+if ! rg -q 'COMPOSITE_REGISTRATION' "$DEP_REGISTRY" || ! rg -q 'T-349–T-354' "$DEP_REGISTRY"; then
+  echo "DEPENDENCY_REGISTRY.md must link COMPOSITE_REGISTRATION.md and range T-349–T-354 (T-366)"
+  exit 1
+fi
+
 if ! rg -q 'audit_dependency_client_tests' "$ENTROPY"; then
   echo "ENTROPY_INVENTORY.md must list dependency client tests audit (T-206)"
   exit 1
