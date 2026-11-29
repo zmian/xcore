@@ -1199,6 +1199,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 334 — Composite policy event bus ADR (T-385)
+
+- **Docs:** `COMPOSITE_REGISTRATION` § Event bus cites ADR 0002 vs ADR 0004; links mesh **T-383**.
+- **Audit:** `audit_composite_registration.sh`.
+- **Verify:** `make audit-architecture`.
+
 ### Round 333 — macOS CI proof T-380–T-381 (T-382)
 
 - **CI:** green **`6a6be203`** ([run 46255377756](https://github.com/zmian/xcore/actions/runs/46255377756)).

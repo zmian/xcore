@@ -18,7 +18,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for duplicate-id registra
 
 ## Event bus (not a composite)
 
-Lifecycle events use `EventsClient` / `AppPhaseClient` — see [EVENTS_CLIENT.md](./EVENTS_CLIENT.md), not a parallel registration list. DI registry boundary: [DEPENDENCY_REGISTRY.md](./DEPENDENCY_REGISTRY.md) § Composite registration (components, not DI keys) (**T-366**).
+Lifecycle events use `EventsClient` / `AppPhaseClient` — see [EVENTS_CLIENT.md](./EVENTS_CLIENT.md) (ADR 0002), not ADR 0004 provider/fetcher lists. DI registry boundary: [DEPENDENCY_REGISTRY.md](./DEPENDENCY_REGISTRY.md) § Composite registration (components, not DI keys) (**T-366**). Mesh index: [GOVERNANCE_SSOT_MESHES.md](./GOVERNANCE_SSOT_MESHES.md) (**T-383**).
 
 ## Enforcement
 

@@ -35,6 +35,15 @@ if ! rg -q 'DEPENDENCY_REGISTRY' "$DOC"; then
   exit 1
 fi
 
+if ! awk '/^## Event bus/,/^## Enforcement/' "$DOC" | rg -q 'ADR 0002'; then
+  echo "COMPOSITE_REGISTRATION.md Event bus section must cite ADR 0002 (T-385)"
+  exit 1
+fi
+if ! awk '/^## Event bus/,/^## Enforcement/' "$DOC" | rg -q 'not ADR 0004'; then
+  echo "COMPOSITE_REGISTRATION.md Event bus section must distinguish from ADR 0004 (T-385)"
+  exit 1
+fi
+
 for layer_doc in FEATURE_FLAG_COMPONENT ANALYTICS_COMPONENT UIImage_COMPONENT; do
   if ! rg -q "$layer_doc" "$DOC"; then
     echo "COMPOSITE_REGISTRATION.md must link ${layer_doc}.md (T-310–T-312)"
