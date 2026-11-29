@@ -28,6 +28,10 @@ Removal is allowed only when:
 2. The relative+time path is replaced with a Foundation API that matches output, or a behavior change is accepted.
 3. `Date+LegacyFormatStyle.swift` is deleted and `ENTROPY_INVENTORY` + this doc are updated.
 
+## Sendable coupling (P-002)
+
+While `.legacy` remains, **Cache** `Value: Sendable` cannot land — budget stays **18** until product sign-off. Index: [PRODUCT_GATES.md](./PRODUCT_GATES.md) (**T-446**); [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md).
+
 ## Related
 
 - [ENTROPY_INVENTORY.md](./ENTROPY_INVENTORY.md) — modern vs legacy formatting row

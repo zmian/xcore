@@ -468,3 +468,5 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-446 | Product gates ↔ Sendable budget **T-439** |
 | T-447 | macOS CI proof `cbab73b1` (T-445 summary); batched latest-green |
 | T-448 | Entropy inventory product gates ↔ Sendable **T-446** |
+| T-449 | macOS CI proof `83bb8bd3` (T-448); batched latest-green |
+| T-450 | P-002 SSOT Sendable coupling (**T-446**) |

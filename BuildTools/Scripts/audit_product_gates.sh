@@ -79,6 +79,10 @@ for entry in "${required_pending[@]}"; do
       echo "DATE_LEGACY_FORMAT.md must reference audit_date_legacy_format.sh"
       exit 1
     fi
+    if ! rg -q 'PRODUCT_GATES' "$ARCH/$doc" || ! rg -q 'UNCHECKED_SENDABLE_ROADMAP' "$ARCH/$doc"; then
+      echo "DATE_LEGACY_FORMAT.md must link Sendable gate routing (T-450)"
+      exit 1
+    fi
   fi
 done
 
