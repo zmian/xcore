@@ -1199,6 +1199,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 355 — Sendable mesh call-site spikes (T-406)
+
+- **Docs:** `UNCHECKED_SENDABLE_SSOT_MESH` links Cache/Regex/Formatter audits; spike track **T-400–T-404**.
+- **Audit:** `audit_unchecked_sendable_inventory.sh`.
+- **Verify:** `make audit-architecture`.
+
 ### Round 354 — macOS CI proof T-401–T-402 (T-403)
 
 - **CI:** green **`8322e375`** ([run 46267291183](https://github.com/zmian/xcore/actions/runs/46267291183)).
