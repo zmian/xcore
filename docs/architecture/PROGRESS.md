@@ -1111,6 +1111,10 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Docs:** `COCOA_SUPPORTING_INDEX` + `LAYOUT_INDEXES` row; supporting index audit.
 
+### Round 211 — Product gates in placement router (T-235)
+
+- **Docs:** `LAYOUT_INDEXES` ↔ `PRODUCT_GATES`; gate/product audits.
+
 ### macOS CI (client test batch)
 
 - **CI:** green `f619f129` ([run 46200780707](https://github.com/zmian/xcore/actions/runs/46200780707)) — build, test, lint, **34** architecture audits (T-197–T-203).
@@ -1118,6 +1122,7 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **CI:** green `f22d0f4f` ([run 46202868386](https://github.com/zmian/xcore/actions/runs/46202868386)) — T-210–T-215 (`EventsClientTests`, layout SSOT docs, 34 audits).
 - **CI:** green `aabbad23` ([run 46203786410](https://github.com/zmian/xcore/actions/runs/46203786410)) — T-216–T-221 (35 audits, supplemental/variant/legacy/Pond SSOT).
 - **CI:** green `bab29d56` ([run 46205288091](https://github.com/zmian/xcore/actions/runs/46205288091)) — T-224–T-233 (layout hubs, `LAYOUT_INDEXES`, **35** audits; build-test-lint).
+- **CI:** green `41621488` ([run 46206196995](https://github.com/zmian/xcore/actions/runs/46206196995)) — T-234 (`COCOA_SUPPORTING` in placement router).
 
 ### Round 150 — SessionCounterPondStorage tests (T-173)
 

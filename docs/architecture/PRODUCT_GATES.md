@@ -1,6 +1,7 @@
 # Product gates (pending confirmation)
 
-Central index for architecture work that needs product input before code removal or behavior change. Agents may expand audits/docs independently; **do not** close a gate without updating this file and the linked SSOT.
+Central index for architecture work that needs product input before code removal or behavior change. Agents may expand audits/docs independently; **do not** close a gate without updating this file and the linked SSOT.  
+Placement router (non-gate doc work): [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md).
 
 | ID | Topic | SSOT | Status |
 | --- | --- | --- | --- |

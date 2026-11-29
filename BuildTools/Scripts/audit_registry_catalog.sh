@@ -282,6 +282,16 @@ if ! rg -q 'COCOA_SUPPORTING_INDEX' "$LAYOUT_ROUTER"; then
   exit 1
 fi
 
+if ! rg -q 'PRODUCT_GATES' "$LAYOUT_ROUTER"; then
+  echo "LAYOUT_INDEXES.md must reference PRODUCT_GATES.md (T-235)"
+  exit 1
+fi
+
+if ! rg -q 'LAYOUT_INDEXES' "$ROOT/docs/architecture/PRODUCT_GATES.md"; then
+  echo "PRODUCT_GATES.md must link LAYOUT_INDEXES.md (T-235)"
+  exit 1
+fi
+
 if ! rg -q 'LAYOUT_INDEXES' "$ARCH_MAP"; then
   echo "ARCHITECTURE_MAP.md must reference LAYOUT_INDEXES.md (T-232)"
   exit 1

@@ -19,6 +19,11 @@ if [[ ! -f "$GATES" ]]; then
   exit 1
 fi
 
+if ! rg -q 'LAYOUT_INDEXES' "$GATES"; then
+  echo "PRODUCT_GATES.md must link LAYOUT_INDEXES.md (T-235)"
+  exit 1
+fi
+
 for entry in "${required_pending[@]}"; do
   id="${entry%%:*}"
   doc="${entry#*:}"
