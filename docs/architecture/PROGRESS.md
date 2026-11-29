@@ -1199,6 +1199,11 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 399 — P-003 Sendable coupling + CI proof (T-451 / T-452)
+
+- **CI:** [run 46295535351](https://github.com/zmian/xcore/actions/runs/46295535351) green on **`12fc7826`** (**T-450**).
+- **Docs:** `APP_PHASE_CLIENT` ↔ **T-446**; `GOVERNANCE_SUMMARY` latest-green.
+
 ### Round 398 — macOS CI proof + P-002 Sendable coupling (T-449 / T-450)
 
 - **CI:** [run 46294285721](https://github.com/zmian/xcore/actions/runs/46294285721) green on **`83bb8bd3`** (**T-448**).
