@@ -232,6 +232,17 @@ if ! rg -q 'COMPOSITE_REGISTRATION' "$ENTROPY"; then
   exit 1
 fi
 
+MESH_COMPONENT="$ROOT/docs/architecture/COMPONENT_DOMAIN_SSOT_MESH.md"
+if [[ ! -f "$MESH_COMPONENT" ]] || ! rg -q 'UNCHECKED_SENDABLE_SSOT_MESH' "$MESH_COMPONENT" || ! rg -q 'COMPOSITE_SSOT_MESH' "$MESH_COMPONENT"; then
+  echo "COMPONENT_DOMAIN_SSOT_MESH.md must link concurrency/composite meshes (T-313)"
+  exit 1
+fi
+
+if ! rg -q 'COMPONENT_DOMAIN_SSOT_MESH' "$CATALOG"; then
+  echo "REGISTRY_CATALOG.md must document COMPONENT_DOMAIN_SSOT_MESH.md (T-313)"
+  exit 1
+fi
+
 if ! rg -q 'COMPONENT_INDEXES' "$CATALOG"; then
   echo "REGISTRY_CATALOG.md must document COMPONENT_INDEXES.md (T-227)"
   exit 1
@@ -249,6 +260,11 @@ for idx in COMPONENT_INDEX SWIFTUI_COMPONENT_INDEX COCOA_COMPONENT_INDEX; do
     exit 1
   fi
 done
+
+if ! rg -q 'COMPONENT_DOMAIN_SSOT_MESH' "$COMPONENT_HUB"; then
+  echo "COMPONENT_INDEXES.md must link COMPONENT_DOMAIN_SSOT_MESH.md (T-313)"
+  exit 1
+fi
 
 if ! rg -q 'COMPONENT_INDEXES' "$ARCH_MAP"; then
   echo "ARCHITECTURE_MAP.md must reference COMPONENT_INDEXES.md (T-227)"
@@ -670,6 +686,11 @@ fi
 
 if ! rg -q '0010-platform-live-delegates' "$AGENTS"; then
   echo "AGENTS.md must reference ADR 0010 platform delegates (T-289)"
+  exit 1
+fi
+
+if ! rg -q 'COMPONENT_DOMAIN_SSOT_MESH' "$AGENTS"; then
+  echo "AGENTS.md must reference COMPONENT_DOMAIN_SSOT_MESH.md (T-313)"
   exit 1
 fi
 

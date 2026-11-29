@@ -4,7 +4,7 @@ Use this router before adding files under `Sources/Xcore/`. Layer map: [ARCHITEC
 
 | You are adding… | Hub | Audit(s) |
 | --- | --- | --- |
-| Domain logic (feature area) | [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md) → layer index | `audit_*_component_index.sh` |
+| Domain logic (feature area) | [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md) → [COMPONENT_DOMAIN_SSOT_MESH.md](./COMPONENT_DOMAIN_SSOT_MESH.md) | `audit_*_component_index.sh` |
 | Extension on stdlib / Apple types | [EXTENSION_INDEXES.md](./EXTENSION_INDEXES.md) → layer index | `audit_*_extensions_index.sh` |
 | Cross-cutting helper, protocol, or `@propertyWrapper` | [FOUNDATION_INDEXES.md](./FOUNDATION_INDEXES.md) | `audit_helpers_index.sh`, etc. |
 | `@Dependency` client | [DEPENDENCY_REGISTRY.md](./DEPENDENCY_REGISTRY.md) + [DEPENDENCY_LAYOUT.md](./DEPENDENCY_LAYOUT.md) · [adr/0002](./adr/0002-dependency-client-template.md) | `audit_dependency_layout.sh` |

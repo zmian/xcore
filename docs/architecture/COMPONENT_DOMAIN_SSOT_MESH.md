@@ -1,0 +1,52 @@
+# Component domain SSOT mesh
+
+Router: [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md). Maps **domain folders** to deep SSOT docs (T-313). Not every domain needs a `*_COMPONENT.md` on day one; concurrency, composite, or product gates trigger one.
+
+## Swift (`Swift/Components/`) — 14 domains
+
+| Folder | SSOT | Trigger |
+| --- | --- | --- |
+| `Analytics` | [ANALYTICS_COMPONENT.md](./ANALYTICS_COMPONENT.md) | Composite hub |
+| `AppError` | Index only — [COMPONENT_INDEX.md](./COMPONENT_INDEX.md) | Typed errors; add doc if public API grows |
+| `Assets` | Index only | Catalog IDs |
+| `Cache` | [CACHE_COMPONENT.md](./CACHE_COMPONENT.md) | E-009 / delegate |
+| `Combine` | [COMBINE_COMPONENT.md](./COMBINE_COMPONENT.md) | E-006 |
+| `Concurrency` | Index only | Async utilities |
+| `Configuration` | Index only | `Appliable` |
+| `DataStatus` | Index only | Pairs with SwiftUI `DataStatusView` |
+| `DatesTimers` | [DATE_LEGACY_FORMAT.md](./DATE_LEGACY_FORMAT.md) (P-002) | Product gate |
+| `Encoding` | Index only | Hex/crypto helpers |
+| `FeatureFlag` | [FEATURE_FLAG_COMPONENT.md](./FEATURE_FLAG_COMPONENT.md) | Composite |
+| `Money` | Index only | Format styles |
+| `Transformer` | Index only | Value transforms |
+| `Validation` | [VALIDATION_COMPONENT.md](./VALIDATION_COMPONENT.md) | E-005 |
+
+Root primitives: [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md).
+
+## SwiftUI (`SwiftUI/Components/`) — 21 domains
+
+| Folder | SSOT | Notes |
+| --- | --- | --- |
+| `Pond` | [POND_STORAGE.md](./POND_STORAGE.md) | Dependency placement + E-002 |
+| `Popup` | [POPUP_COMPONENT.md](./POPUP_COMPONENT.md) | E-001 |
+| `Theme` | [THEME_COMPONENT.md](./THEME_COMPONENT.md) | [SPACING_SCALE.md](./SPACING_SCALE.md) |
+| *Other 18* | [SWIFTUI_COMPONENT_INDEX.md](./SWIFTUI_COMPONENT_INDEX.md) | Add `*_COMPONENT.md` when domain gains gates or cross-layer rules |
+
+## Cocoa (`Cocoa/Components/`) — 3 domains
+
+| Folder | SSOT | Notes |
+| --- | --- | --- |
+| `UIImage` | [UIImage_COMPONENT.md](./UIImage_COMPONENT.md) | Composite fetcher/transform |
+| `HUD`, `Swizzle` | [COCOA_COMPONENT_INDEX.md](./COCOA_COMPONENT_INDEX.md) | Add doc when swizzle/HUD policies need enforcement |
+
+## Related meshes
+
+| Concern | Mesh |
+| --- | --- |
+| `@unchecked Sendable` (18) | [UNCHECKED_SENDABLE_SSOT_MESH.md](./UNCHECKED_SENDABLE_SSOT_MESH.md) |
+| Id dedupe composites | [COMPOSITE_SSOT_MESH.md](./COMPOSITE_SSOT_MESH.md) |
+| `@Dependency` live / Sendable | [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) |
+
+## Agent rule
+
+Substantial new behavior in an **index-only** domain → add a row to the matching layer index, then add `*_COMPONENT.md` (or cross-domain SSOT) **in the same PR** if the change introduces inventory budget, composite registration, product gate, or CI hold.

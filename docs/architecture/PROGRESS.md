@@ -1193,6 +1193,11 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Code:** `LiveAddressSearchClient: Sendable`; budget **19→18**.
 - **Revert (T-255):** `FormatterCodingFormatStyle` `LockIsolated` — E-010 (`f9df3b6d`).
 
+### Round 267 — Component domain SSOT mesh (T-313)
+
+- **Docs:** `COMPONENT_DOMAIN_SSOT_MESH.md`; index/catalog/router links; index-only vs deep SSOT policy.
+- **Verify:** `make audit-architecture`.
+
 ### Round 266 — Composite SSOT mesh (T-310–T-312)
 
 - **Docs:** `FEATURE_FLAG_COMPONENT`, `UIImage_COMPONENT`, `COMPOSITE_SSOT_MESH`; audits on composite + cocoa indexes.

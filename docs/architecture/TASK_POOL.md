@@ -328,3 +328,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-310 | `FEATURE_FLAG_COMPONENT.md` + component index guard |
 | T-311 | `UIImage_COMPONENT.md` + Cocoa index guard |
 | T-312 | `COMPOSITE_SSOT_MESH.md` + composite registration guards |
+| T-313 | `COMPONENT_DOMAIN_SSOT_MESH.md` + component index guards |

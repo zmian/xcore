@@ -1,6 +1,6 @@
 # Swift/Components domain index
 
-Hub: [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md). Authoritative map of **domain folders** under `Sources/Xcore/Swift/Components/`.  
+Hub: [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md). Domain SSOT mesh: [COMPONENT_DOMAIN_SSOT_MESH.md](./COMPONENT_DOMAIN_SSOT_MESH.md). Authoritative map of **domain folders** under `Sources/Xcore/Swift/Components/`.  
 Root-level Swift files in the same directory are shared primitives (not counted in **Total**).
 
 **Total: 14** domain folders (`audit_component_index.sh`).

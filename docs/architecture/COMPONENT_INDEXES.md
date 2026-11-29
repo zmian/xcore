@@ -10,7 +10,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). **Domain folders** under each 
 | SwiftUI | `Sources/Xcore/SwiftUI/Components/` | [SWIFTUI_COMPONENT_INDEX.md](./SWIFTUI_COMPONENT_INDEX.md) | `audit_swiftui_component_index.sh` |
 | Cocoa | `Sources/Xcore/Cocoa/Components/` | [COCOA_COMPONENT_INDEX.md](./COCOA_COMPONENT_INDEX.md) | `audit_cocoa_component_index.sh` |
 
-Add a table row in the matching index **before** merging substantial new domains.
+Add a table row in the matching index **before** merging substantial new domains. Domain → deep doc map: [COMPONENT_DOMAIN_SSOT_MESH.md](./COMPONENT_DOMAIN_SSOT_MESH.md) (T-313).
 
 ## Cross-domain SSOT (not separate indexes)
 

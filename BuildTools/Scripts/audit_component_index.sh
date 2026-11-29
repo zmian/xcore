@@ -71,4 +71,9 @@ if ! rg -q 'COMPONENT_INDEXES' "$INDEX"; then
   exit 1
 fi
 
+if ! rg -q 'COMPONENT_DOMAIN_SSOT_MESH' "$INDEX"; then
+  echo "COMPONENT_INDEX.md must link COMPONENT_DOMAIN_SSOT_MESH.md (T-313)"
+  exit 1
+fi
+
 echo "Component index audit passed ($live_count domains)."
