@@ -485,3 +485,5 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-463 | macOS CI proof `fdce8cd8` (T-462 summary); latest-green pointer |
 | T-464 | Sendable mesh dependency row cites **T-451** / **P-003** |
 | T-465 | macOS CI proof `6fe477c3` (T-463–T-464); batched latest-green |
+| T-466 | macOS CI proof `e46307ca` (T-465 summary); latest-green pointer |
+| T-467 | Entropy P-002/P-003 rows cite **T-446** Sendable |

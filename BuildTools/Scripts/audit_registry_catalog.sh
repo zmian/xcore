@@ -775,6 +775,11 @@ if ! rg -q 'T-446' "$ENTROPY"; then
   exit 1
 fi
 
+if ! rg -q 'blocks Cache Sendable' "$ENTROPY"; then
+  echo "ENTROPY_INVENTORY date row must cite P-002 Sendable coupling (T-467)"
+  exit 1
+fi
+
 if ! rg -q 'T-446' "$CATALOG" || ! rg -q 'T-439' "$CATALOG"; then
   echo "REGISTRY_CATALOG.md product gates row must cite Sendable T-446 (T-453)"
   exit 1
