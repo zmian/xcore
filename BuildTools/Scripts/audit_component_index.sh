@@ -26,4 +26,9 @@ if [[ "$table_rows" != "$doc_count" ]]; then
   exit 1
 fi
 
+if ! rg -q 'COMPOSITE_REGISTRATION' "$INDEX"; then
+  echo "COMPONENT_INDEX.md must link COMPOSITE_REGISTRATION.md (FeatureFlag composite)"
+  exit 1
+fi
+
 echo "Component index audit passed ($live_count domains)."

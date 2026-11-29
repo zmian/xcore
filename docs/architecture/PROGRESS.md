@@ -1075,6 +1075,10 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Docs:** `COMPOSITE_REGISTRATION.md`; catalog + composite audit doc guard.
 
+### Round 202 — Component index → composite links (T-225)
+
+- **Docs:** `COMPONENT_INDEX` / `COCOA_COMPONENT_INDEX` link `COMPOSITE_REGISTRATION`; index audits.
+
 ### macOS CI (client test batch)
 
 - **CI:** green `f619f129` ([run 46200780707](https://github.com/zmian/xcore/actions/runs/46200780707)) — build, test, lint, **34** architecture audits (T-197–T-203).

@@ -26,4 +26,9 @@ if [[ "$table_rows" != "$doc_count" ]]; then
   exit 1
 fi
 
+if ! rg -q 'COMPOSITE_REGISTRATION' "$INDEX"; then
+  echo "COCOA_COMPONENT_INDEX.md must link COMPOSITE_REGISTRATION.md (UIImage composites)"
+  exit 1
+fi
+
 echo "Cocoa component index audit passed ($live_count domains)."

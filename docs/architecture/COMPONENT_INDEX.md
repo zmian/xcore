@@ -17,7 +17,7 @@ Root-level Swift files in the same directory are shared primitives (not counted 
 | `DataStatus` | Loadable / reloadable UI state models |
 | `DatesTimers` | Date, timer, inactivity; includes legacy format (P-002) |
 | `Encoding` | Hex, Base64, crypto helpers |
-| `FeatureFlag` | Provider composite, flag keys (ADR 0004) |
+| `FeatureFlag` | Provider composite, flag keys — [COMPOSITE_REGISTRATION.md](./COMPOSITE_REGISTRATION.md) |
 | `Money` | Currency formatting and SwiftUI styles |
 | `Transformer` | Sync/async value transformers |
 | `Validation` | `ValidationRule` builders |

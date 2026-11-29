@@ -239,3 +239,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Independent 
 | T-222 | `POND_STORAGE.md` + registry/module placement guards |
 | T-223 | Registry hub `ADDRESS_SEARCH`; AGENTS Pond/Address links |
 | T-224 | `COMPOSITE_REGISTRATION.md` + composite/entropy audits |
+| T-225 | Component indexes link composite SSOT |
