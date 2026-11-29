@@ -44,8 +44,10 @@ and uses `Xcore.xcworkspace` + the `Example` scheme. That is the supported path.
 ## Architecture governance
 
 Ongoing entropy reduction is tracked under `docs/architecture/` — start with
-`docs/architecture/GOVERNANCE_SUMMARY.md` and `docs/architecture/REGISTRY_CATALOG.md`.
-Registries: `DEPENDENCY_REGISTRY.md`, `COMPONENT_INDEXES.md` (Swift/SwiftUI/Cocoa domain folders).
+`docs/architecture/GOVERNANCE_SUMMARY.md`, `docs/architecture/REGISTRY_CATALOG.md`, and
+`docs/architecture/LAYOUT_INDEXES.md` (where to put new source files).
+Layout hubs: `COMPONENT_INDEXES.md`, `EXTENSION_INDEXES.md`, `FOUNDATION_INDEXES.md`.
+Registries: `DEPENDENCY_REGISTRY.md` (14 `@Dependency` keys).
 Before adding a `@Dependency` client, read `docs/architecture/adr/0002-dependency-client-template.md`,
 then place it per `docs/architecture/DEPENDENCY_LAYOUT.md` (subfolder `*+Live.swift`, root inline `live`,
 or host-wired `liveValue: .unimplemented` — see live wiring table in `DEPENDENCY_REGISTRY.md`;

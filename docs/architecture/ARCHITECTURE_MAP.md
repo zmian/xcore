@@ -1,5 +1,7 @@
 # Xcore architecture map
 
+Placement router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md).
+
 ## Packaging
 
 ```mermaid

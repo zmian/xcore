@@ -1,6 +1,6 @@
 # Component domain indexes (hub)
 
-**Domain folders** under each layer’s `Components/` tree are listed in layer-specific indexes. Counts and table rows are enforced by `audit_*_component_index.sh`.
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). **Domain folders** under each layer’s `Components/` tree are listed in layer-specific indexes. Counts and table rows are enforced by `audit_*_component_index.sh`.
 
 ## Layer indexes
 

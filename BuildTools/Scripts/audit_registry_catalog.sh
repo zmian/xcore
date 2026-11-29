@@ -234,6 +234,54 @@ if ! rg -q 'FOUNDATION_INDEXES' "$SUMMARY"; then
   exit 1
 fi
 
+LAYOUT_ROUTER="$ROOT/docs/architecture/LAYOUT_INDEXES.md"
+if [[ ! -f "$LAYOUT_ROUTER" ]]; then
+  echo "Missing docs/architecture/LAYOUT_INDEXES.md"
+  exit 1
+fi
+
+if ! rg -q 'LAYOUT_INDEXES' "$CATALOG"; then
+  echo "REGISTRY_CATALOG.md must document LAYOUT_INDEXES.md (T-232)"
+  exit 1
+fi
+
+for hub in COMPONENT_INDEXES EXTENSION_INDEXES FOUNDATION_INDEXES DEPENDENCY_REGISTRY LAYER_IMPORTS; do
+  if ! rg -q "$hub" "$LAYOUT_ROUTER"; then
+    echo "LAYOUT_INDEXES.md must reference $hub"
+    exit 1
+  fi
+done
+
+if ! rg -q 'LAYOUT_INDEXES' "$SUMMARY"; then
+  echo "GOVERNANCE_SUMMARY.md must reference LAYOUT_INDEXES.md (T-232)"
+  exit 1
+fi
+
+if ! rg -q 'LAYOUT_INDEXES' "$AGENTS"; then
+  echo "AGENTS.md must reference LAYOUT_INDEXES.md (T-232)"
+  exit 1
+fi
+
+if ! rg -q 'EXTENSION_INDEXES' "$AGENTS"; then
+  echo "AGENTS.md must reference EXTENSION_INDEXES.md (T-232)"
+  exit 1
+fi
+
+if ! rg -q 'FOUNDATION_INDEXES' "$AGENTS"; then
+  echo "AGENTS.md must reference FOUNDATION_INDEXES.md (T-232)"
+  exit 1
+fi
+
+if ! rg -q 'COMPOSITE_REGISTRATION' "$LAYOUT_ROUTER"; then
+  echo "LAYOUT_INDEXES.md must reference COMPOSITE_REGISTRATION.md"
+  exit 1
+fi
+
+if ! rg -q 'LAYOUT_INDEXES' "$ARCH_MAP"; then
+  echo "ARCHITECTURE_MAP.md must reference LAYOUT_INDEXES.md (T-232)"
+  exit 1
+fi
+
 if ! rg -q 'audit_dependency_client_tests' "$ENTROPY"; then
   echo "ENTROPY_INVENTORY.md must list dependency client tests audit (T-206)"
   exit 1

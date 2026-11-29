@@ -2,10 +2,13 @@
 
 Single entry point for architecture artifacts on [PR #153](https://github.com/zmian/xcore/pull/153).
 
+**Where to put new code:** [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md) → [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md) · [EXTENSION_INDEXES.md](./EXTENSION_INDEXES.md) · [FOUNDATION_INDEXES.md](./FOUNDATION_INDEXES.md).
+
 ## Registries (counts enforced in CI)
 
 | Doc | What |
 | --- | --- |
+| [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md) | Agent router: component / extension / foundation / dependency placement |
 | [DEPENDENCY_REGISTRY.md](./DEPENDENCY_REGISTRY.md) | 14 production `@Dependency` keys + live wiring table (T-179) |
 | [DEPENDENCY_LAYOUT.md](./DEPENDENCY_LAYOUT.md) | Folder layout; +Live / root inline / host-wired rules (`audit_dependency_layout.sh`) |
 | [ROOT_DEPENDENCY_CLIENTS.md](./ROOT_DEPENDENCY_CLIENTS.md) | Four root inline `live` clients; `OpenURLClient.live` naming (T-176) |

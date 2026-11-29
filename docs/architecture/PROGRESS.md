@@ -1099,6 +1099,10 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Docs:** `FOUNDATION_INDEXES.md`; `GOVERNANCE_SUMMARY` layout hubs; foundation index audits.
 
+### Round 208 — Layout placement router (T-232)
+
+- **Docs:** `LAYOUT_INDEXES.md`; `AGENTS` / catalog / summary; registry audit guards.
+
 ### macOS CI (client test batch)
 
 - **CI:** green `f619f129` ([run 46200780707](https://github.com/zmian/xcore/actions/runs/46200780707)) — build, test, lint, **34** architecture audits (T-197–T-203).
