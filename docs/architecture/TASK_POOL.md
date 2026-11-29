@@ -475,3 +475,5 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-453 | Concurrency + catalog ↔ product/Sendable **T-446** |
 | T-454 | Sendable SSOT mesh ↔ **PRODUCT_GATES** (**T-446**) |
 | T-455 | macOS CI proof `f563d3bc` (T-453–T-454); batched latest-green |
+| T-456 | Governance SSOT mesh hub lists **PRODUCT_GATES** (**T-446**) |
+| T-457 | macOS CI proof `69e40927` (T-456); batched latest-green |

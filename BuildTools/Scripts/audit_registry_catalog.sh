@@ -344,6 +344,11 @@ if ! rg -q 'T-422' "$MESH_HUB" || ! rg -q 'T-425' "$MESH_HUB"; then
   exit 1
 fi
 
+if ! rg -q 'PRODUCT_GATES' "$MESH_HUB" || ! rg -q 'T-446' "$MESH_HUB"; then
+  echo "GOVERNANCE_SSOT_MESHES.md must list PRODUCT_GATES Sendable routing (T-456)"
+  exit 1
+fi
+
 if ! rg -q 'COMPOSITE_REGISTRATION' "$AGENTS"; then
   echo "AGENTS.md must reference COMPOSITE_REGISTRATION.md (T-354)"
   exit 1

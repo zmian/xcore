@@ -1199,6 +1199,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 402 — SSOT mesh hub product gates (T-456 / T-457)
+
+- **CI:** [run 46297353959](https://github.com/zmian/xcore/actions/runs/46297353959) green on **`69e40927`** (**T-454**–**T-455** + **T-456**).
+- **Docs:** `GOVERNANCE_SSOT_MESHES` lists **PRODUCT_GATES** (**T-446**); latest-green.
+- **Enforce:** `audit_registry_catalog.sh`.
+
 ### Round 401 — Sendable mesh product gates + macOS proof (T-454 / T-455)
 
 - **CI:** [run 46296393839](https://github.com/zmian/xcore/actions/runs/46296393839) green on **`f563d3bc`** (**T-453** + **T-454**).
