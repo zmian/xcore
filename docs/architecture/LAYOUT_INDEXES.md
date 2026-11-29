@@ -39,7 +39,7 @@ Before adding `nonisolated(unsafe)`, `#warning`, or `@unchecked Sendable`, updat
 | Headline snapshot | [GOVERNANCE_METRICS.md](./GOVERNANCE_METRICS.md) | `audit_governance_metrics.sh` |
 | Parallel implementations / `#warning` | [ENTROPY_INVENTORY.md](./ENTROPY_INVENTORY.md) | `audit_compiler_warnings.sh` |
 | `nonisolated(unsafe)` (budget **0**) | [CONCURRENCY_INVENTORY.md](./CONCURRENCY_INVENTORY.md) | `audit_concurrency_inventory.sh` |
-| `@unchecked Sendable` (budget **19**) | [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) | `audit_unchecked_sendable_inventory.sh` |
+| `@unchecked Sendable` (budget **18**) | [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) | `audit_unchecked_sendable_inventory.sh` |
 | Sendable reduction queue | [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md) | (paired with inventory audit) |
 | macOS CI failed reductions | [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) | `audit_unchecked_sendable_ci_holds.sh` |
 
@@ -47,6 +47,6 @@ Before adding `nonisolated(unsafe)`, `#warning`, or `@unchecked Sendable`, updat
 
 The placement router mesh (**T-224–T-244**) is complete: hubs, dependency sub-SSOT rows, inventories, and ADR 0002/0003 links are enforced by `audit_registry_catalog.sh` and related audits.
 
-Independent **code** work should follow [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md) (budget **19**; green **macOS** CI required). Do not repeat patterns in [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md).
+Independent **code** work should follow [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md) (budget **18**; green **macOS** CI required). Do not repeat patterns in [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md).
 
 Product sign-off still gates **P-002** / **P-003** ([PRODUCT_GATES.md](./PRODUCT_GATES.md)); document only unless product approves removal.

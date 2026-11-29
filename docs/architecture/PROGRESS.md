@@ -1183,6 +1183,10 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Fix:** Local `LockIsolated` refs in `init` `Task`; restore `import Combine`.
 
+### Round 228 — LiveAudioClient Sendable struct (T-254)
+
+- **Code:** `LockIsolated<AVAudioPlayer?>`; `.live` holder pattern; budget **19→18**.
+
 ### macOS CI (client test batch)
 
 - **CI:** green `f619f129` ([run 46200780707](https://github.com/zmian/xcore/actions/runs/46200780707)) — build, test, lint, **34** architecture audits (T-197–T-203).
@@ -1217,4 +1221,4 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 ## Next scheduled work (task pool excerpt)
 
-See [TASK_POOL.md](./TASK_POOL.md). Dependency live layout batch **T-174–T-195** is merged on this branch; next independent levers: **P-002** / **P-003**, `@unchecked Sendable` roadmap (19), and deeper module refactors outside product gates.
+See [TASK_POOL.md](./TASK_POOL.md). Dependency live layout batch **T-174–T-195** is merged on this branch; next independent levers: **P-002** / **P-003**, `@unchecked Sendable` roadmap (18), and deeper module refactors outside product gates.

@@ -1,6 +1,6 @@
 # `@unchecked Sendable` inventory
 
-Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Living snapshot of deliberate Sendable erasure in `Sources/Xcore`. **Total: 19 annotations** (regenerate with `make audit-architecture`).
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Living snapshot of deliberate Sendable erasure in `Sources/Xcore`. **Total: 18 annotations** (regenerate with `make audit-architecture`).
 
 Agents: prefer `LockIsolated`, frozen `static let`, or `ReferenceBox` before adding new `@unchecked Sendable`. Never combine with `nonisolated(unsafe)` (ADR 0006). Reduction queue: [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md). macOS CI failures: [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md).
 
@@ -18,7 +18,6 @@ Agents: prefer `LockIsolated`, frozen `static let`, or `ReferenceBox` before add
 | Location | Role |
 | --- | --- |
 | `AddressSearchClient+Live.swift` | `LiveAddressSearchClient` (`@Sendable` `.live` capture); `Delegate` (`NSObject` + `MKLocalSearchCompleter`) |
-| `AudioPlayerClient+Live.swift` | `LiveAudioClient` (`AVAudioPlayer` behind `NSLock`) |
 | `PushNotificationsClient+Live.swift` | `NSObject` live client |
 | `PushNotificationsClient.swift` | `NotificationReceivedHandler` (non-Sendable closure storage) |
 | `AppPhaseClient.swift` | `AppPhase` enum payloads |
@@ -59,6 +58,8 @@ Agents: prefer `LockIsolated`, frozen `static let`, or `ReferenceBox` before add
 **Resolved (Round 224 / T-248–T-249):** `LiveSessionCounterClient` is a `Sendable` struct; `.live` wires through `LockIsolated` for `@Sendable` closures; observation uses `@Dependency` in `Task` (budget **21→20**).
 
 **Resolved (Round 226 / T-251):** `SessionAwareCache` is a `Sendable` struct; app-phase observation via `Task` + `@Dependency(\.appPhase)` (budget **20→19**).
+
+**Resolved (Round 228 / T-254):** `LiveAudioClient` is a `Sendable` struct; `AVAudioPlayer` in `LockIsolated`; `.live` uses holder (budget **19→18**).
 
 **Resolved (Round 72):** `Money.Appearance` global styling via `LockIsolated` (T-087).
 

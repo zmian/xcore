@@ -1,7 +1,7 @@
 # `@unchecked Sendable` reduction roadmap
 
 Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Agent queue for lowering the budget in [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) (ADR 0007).  
-**Open annotations: 19** (must match `make audit-architecture`).  
+**Open annotations: 18** (must match `make audit-architecture`).  
 **CI holds:** do not re-attempt patterns in [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) (`audit_unchecked_sendable_ci_holds.sh`).
 
 ## Primitives (keep conditional `@unchecked`)
@@ -18,7 +18,6 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Agent queue for lowering the b
 | File | Site | Next lever |
 | --- | --- | --- |
 | `AddressSearchClient+Live.swift` | `LiveAddressSearchClient`, `Delegate` | NSObject / MapKit; struct client wired |
-| `AudioPlayerClient+Live.swift` | `LiveAudioClient` | `AVAudioPlayer` + `NSLock` |
 | `PushNotificationsClient+Live.swift` | `LivePushNotificationsClient` | `UNUserNotificationCenterDelegate` |
 | `PushNotificationsClient.swift` | `NotificationReceivedHandler` | UIKit completion closures |
 | `AppPhaseClient.swift` | `AppPhase` enum | UIKit payload types (**P-003**) |
@@ -39,5 +38,6 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Agent queue for lowering the b
 
 - `AddressSearchResult.swift` (T-113) — struct `Sendable`
 - `SessionAwareCache.swift` (T-251) — `Sendable` struct
+- `AudioPlayerClient+Live.swift` (T-254) — `LiveAudioClient` `Sendable` struct
 
 Update this file whenever the live count changes.
