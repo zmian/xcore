@@ -19,6 +19,8 @@ Resolved (Round 10): removed stale `ProminentButtonStyle` `#warning` (iOS 26 tar
 
 Resolved (Round 13): removed stale Device macOS `#warning`s; `osName` / `family` already return macOS values.
 
+Resolved (Round 222 / **T-246**): removed public `inout`-key associated-object overloads on `ExtensibleByAssociatedObject`; `AssociatedObjectKey` only (ADR 0006; `audit_associated_object_keys.sh`).
+
 ## Multiple implementations (same semantics)
 
 | Semantics | Locations | Canonical | Action |

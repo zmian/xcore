@@ -20,4 +20,4 @@ Block-based target/action wiring for controls, gestures, and mail compose.
 
 | File | Role |
 | --- | --- |
-| `ExtensibleByAssociatedObject.swift` | Associated-object key pattern for extensions |
+| `ExtensibleByAssociatedObject.swift` | `AssociatedObjectKey` associated-object API (inout-key overloads removed T-246; ADR 0006) |

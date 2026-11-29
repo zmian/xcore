@@ -1160,6 +1160,10 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Delete:** `ExtensibleByAssociatedObject` `inout` key APIs (unused; ADR 0006 `AssociatedObjectKey` only).
 - **Enforce:** `audit_associated_object_keys.sh` anti-regression.
 
+### Round 223 — Entropy catalog T-246 (T-247)
+
+- **Docs:** `ENTROPY_INVENTORY` + `COCOA_SUPPORTING_INDEX` record inout-key removal.
+
 ### macOS CI (client test batch)
 
 - **CI:** green `f619f129` ([run 46200780707](https://github.com/zmian/xcore/actions/runs/46200780707)) — build, test, lint, **34** architecture audits (T-197–T-203).
@@ -1177,6 +1181,7 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **CI:** green `b6b541ab` ([run 46213298502](https://github.com/zmian/xcore/actions/runs/46213298502)) — T-241 (defaults + CI policy router).
 - **CI:** green `9d6d1f24` ([run 46214087266](https://github.com/zmian/xcore/actions/runs/46214087266)) — T-242 (inventory budgets router).
 - **CI:** green `7f468da0` ([run 46215114995](https://github.com/zmian/xcore/actions/runs/46215114995)) — T-243 (ADR 0003 router).
+- **CI:** green `ea0a2c8a` ([run 46216560654](https://github.com/zmian/xcore/actions/runs/46216560654)) — T-245–T-246 (post-mesh queue; inout associated-object deletion; build-test-lint).
 
 ### Round 150 — SessionCounterPondStorage tests (T-173)
 

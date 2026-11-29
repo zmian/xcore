@@ -263,3 +263,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-244 | ADR 0002 ↔ placement router |
 | T-245 | Post-mesh agent queue; Sendable roadmap as active track |
 | T-246 | Delete inout associated-object overloads; audit guard |
+| T-247 | ENTROPY + Cocoa index ↔ T-246 |
