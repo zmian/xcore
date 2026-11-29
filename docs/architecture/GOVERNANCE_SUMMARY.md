@@ -58,4 +58,4 @@ Layout hubs: [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md) · [EXTENSION_INDEXE
 
 ## macOS verification
 
-`make build` · `make test` · `make lint` · `make audit-architecture` (Xcode required). Latest green macOS CI on this branch: **`2e363594`** ([run 46283633606](https://github.com/zmian/xcore/actions/runs/46283633606)) — **T-429–T-431** Sendable inventory wiring + agent routing (**43** audits). Prior proof: **`b431532b`** ([run 46282293697](https://github.com/zmian/xcore/actions/runs/46282293697)). `@unchecked Sendable` budget unchanged at **18**; see [PROGRESS.md](./PROGRESS.md).
+`make build` · `make test` · `make lint` · `make audit-architecture` (Xcode required). Latest green macOS CI on this branch: **`9c87ccaf`** ([run 46285862142](https://github.com/zmian/xcore/actions/runs/46285862142)) — **T-432–T-434** hub/registry Sendable site routing (**43** audits). Prior proof: **`2e363594`** ([run 46283633606](https://github.com/zmian/xcore/actions/runs/46283633606)). `@unchecked Sendable` budget unchanged at **18**; see [PROGRESS.md](./PROGRESS.md).
