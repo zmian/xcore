@@ -1199,6 +1199,11 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 406 — macOS CI proof (T-462)
+
+- **CI:** [run 46300764293](https://github.com/zmian/xcore/actions/runs/46300764293) green on **`4ba51a44`** (**T-460**–**T-461**).
+- **Docs:** `GOVERNANCE_SUMMARY` latest-green.
+
 ### Round 405 — Sendable mesh Cache P-002 row (T-461)
 
 - **Docs:** `UNCHECKED_SENDABLE_SSOT_MESH` Cache row cites **T-459**.
