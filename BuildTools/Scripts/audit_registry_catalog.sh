@@ -149,6 +149,12 @@ if ! rg -q 'EVENTS_CLIENT' "$CATALOG"; then
   exit 1
 fi
 
+catalog_events_row=$(rg '\[EVENTS_CLIENT\.md\]' "$CATALOG" | head -1 || true)
+if [[ -z "$catalog_events_row" ]] || ! echo "$catalog_events_row" | rg -q 'ADR 0002'; then
+  echo "REGISTRY_CATALOG.md EVENTS_CLIENT row must cite ADR 0002 (T-381)"
+  exit 1
+fi
+
 if ! awk '/DEPENDENCY_REGISTRY\.md/,/\|/' "$CATALOG" | head -1 | rg -q 'T-366'; then
   echo "REGISTRY_CATALOG.md DEPENDENCY_REGISTRY row must cite T-366 composite boundary (T-369)"
   exit 1

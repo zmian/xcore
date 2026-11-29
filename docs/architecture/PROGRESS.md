@@ -1199,6 +1199,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 330 — Composite mesh + catalog events ADR (T-381)
+
+- **Docs:** `COMPOSITE_SSOT_MESH` + `REGISTRY_CATALOG` cite ADR 0002 vs ADR 0004 (**T-379** track).
+- **Audit:** `audit_composite_registration.sh`, `audit_registry_catalog.sh`.
+- **Verify:** `make audit-architecture`.
+
 ### Round 329 — macOS CI proof T-376–T-377 (T-378)
 
 - **CI:** green **`b60239b7`** ([run 46253379358](https://github.com/zmian/xcore/actions/runs/46253379358)).

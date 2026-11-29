@@ -9,7 +9,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Maps each **dedupe-by-id** com
 | `CompositeImageFetcher` | Cocoa `UIImage` | [UIImage_COMPONENT.md](./UIImage_COMPONENT.md) | `uniqued(\.id)` + `add` guard |
 | `CompositeImageTransform` | Cocoa `UIImage` | [UIImage_COMPONENT.md](./UIImage_COMPONENT.md) § exception | Must **not** init-dedupe |
 
-**Not composites:** `EventsClient` / `AppPhaseClient` — [EVENTS_CLIENT.md](./EVENTS_CLIENT.md).
+**Not composites:** `EventsClient` / `AppPhaseClient` — [EVENTS_CLIENT.md](./EVENTS_CLIENT.md) (ADR 0002; not ADR 0004 lists — [DEPENDENCY_REGISTRY.md](./DEPENDENCY_REGISTRY.md) § Composite registration, **T-366**).
 
 ## Agent rule
 

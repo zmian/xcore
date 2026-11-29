@@ -25,7 +25,7 @@ Single entry point for architecture artifacts on [PR #153](https://github.com/zm
 | [UIImage_COMPONENT.md](./UIImage_COMPONENT.md) | Cocoa fetcher/transform composites (T-311) |
 | [DEPENDENCY_SUPPLEMENTAL_TESTS.md](./DEPENDENCY_SUPPLEMENTAL_TESTS.md) | Template / live / defaults tests outside registry rows |
 | [DEPENDENCY_CLIENT_TESTS.md](./DEPENDENCY_CLIENT_TESTS.md) | 14 keys → test paths; zero Backlog/Exempt (`audit_dependency_client_tests.sh`) |
-| [EVENTS_CLIENT.md](./EVENTS_CLIENT.md) | `EventsClient` template; sole in-package typealias `AppPhaseClient` |
+| [EVENTS_CLIENT.md](./EVENTS_CLIENT.md) | `EventsClient` template (ADR 0002); `AppPhaseClient`; not ADR 0004 composite (**T-379**) |
 | [ADDRESS_SEARCH_CLIENT.md](./ADDRESS_SEARCH_CLIENT.md) | Address search struct client |
 | [PUSH_NOTIFICATIONS_CLIENT.md](./PUSH_NOTIFICATIONS_CLIENT.md) | Push live engine + center delegate (T-276) |
 | [AUDIO_PLAYER_CLIENT.md](./AUDIO_PLAYER_CLIENT.md) | Audio sync holder + E-011 engine (T-280) |

@@ -125,4 +125,9 @@ if [[ -f "$MESH" ]] && ! rg -q 'Regression tests' "$MESH"; then
   exit 1
 fi
 
+if [[ -f "$MESH" ]] && { ! rg -q 'ADR 0002' "$MESH" || ! rg -q 'not ADR 0004' "$MESH"; }; then
+  echo "COMPOSITE_SSOT_MESH.md must distinguish EventsClient from ADR 0004 (T-381)"
+  exit 1
+fi
+
 echo "Composite registration audit passed (ADR 0004)."
