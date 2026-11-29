@@ -11,7 +11,7 @@ UIKit and MapKit require `NSObject` subclasses for several delegates. Dependency
 ## Decision
 
 1. **Split:** Live **engines** are `Sendable` classes/structs; platform **delegates** are file-private `final class Live…Delegate: NSObject, …, @unchecked Sendable` in the same `+Live.swift` file.
-2. **Names:** `LivePushNotificationsCenterDelegate`, `LiveAddressSearchCompleterDelegate` (no nested `Delegate`).
+2. **Names:** `LivePushNotificationsCenterDelegate`, `LiveAddressSearchCompleterDelegate` (no nested `Delegate`). Internal component `NSObject` delegates follow the same rule (e.g. `CacheNSCacheDelegate`, T-294).
 3. **SSOT:** [DEPENDENCY_LIVE_WIRING.md](../DEPENDENCY_LIVE_WIRING.md) § Platform delegates; per-key [PUSH_NOTIFICATIONS_CLIENT.md](../PUSH_NOTIFICATIONS_CLIENT.md), [ADDRESS_SEARCH_CLIENT.md](../ADDRESS_SEARCH_CLIENT.md).
 4. **Enforcement:** `audit_unchecked_sendable_ci_holds.sh` (T-276, T-284, T-286).
 

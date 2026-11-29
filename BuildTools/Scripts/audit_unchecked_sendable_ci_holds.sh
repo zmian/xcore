@@ -58,6 +58,17 @@ if ! rg -q 'class Cache<.*: @unchecked Sendable' "$SOURCES/Swift/Components/Cach
   fail=1
 fi
 
+CACHE="$SOURCES/Swift/Components/Cache/Cache.swift"
+if ! rg -q 'class CacheNSCacheDelegate<.*>: NSObject, NSCacheDelegate, @unchecked Sendable' "$CACHE"; then
+  echo "CacheNSCacheDelegate must be @unchecked NSObject (T-294)"
+  fail=1
+fi
+
+if rg -q 'DelegateWrapper' "$CACHE"; then
+  echo "Cache must not use nested DelegateWrapper name (T-294)"
+  fail=1
+fi
+
 if rg -q 'LockIsolated<Formatter>' "$SOURCES/Swift/Extensions/Codable/FormatStyle/CodingFormatStyle+Formatter.swift"; then
   echo "FormatterCodingFormatStyle must not use LockIsolated<Formatter> (CI E-010)"
   fail=1

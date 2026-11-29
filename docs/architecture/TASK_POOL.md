@@ -310,3 +310,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-292 | AUDIT_INDEX + product gate ↔ `ci_holds` |
 | T-293 | Roadmap budget-holds table |
 | T-294 | `CacheNSCacheDelegate` rename |
+| T-295 | Cache delegate `ci_holds` + ADR 0010 |

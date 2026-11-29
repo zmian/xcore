@@ -1193,6 +1193,10 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Code:** `LiveAddressSearchClient: Sendable`; budget **19→18**.
 - **Revert (T-255):** `FormatterCodingFormatStyle` `LockIsolated` — E-010 (`f9df3b6d`).
 
+### Round 257 — Cache delegate audit (T-295)
+
+- **Audit:** `CacheNSCacheDelegate` shape in `ci_holds`; ADR 0010 component note.
+
 ### Round 256 — Cache delegate naming (T-294)
 
 - **Code:** `CacheNSCacheDelegate` (ADR 0010 naming); roadmap budget-holds section (T-293).
