@@ -22,11 +22,11 @@ import Foundation
 /// }
 /// cache["imageData"] = nil // removes cached entry
 /// ```
-public final class Cache<Key: Sendable & Hashable, Value>: @unchecked Sendable {
+public final class Cache<Key: Sendable & Hashable, Value>: Sendable {
     /// The underlying NSCache instance (`NSCache` is [thread safe]).
     ///
     /// [thread safe]: https://developer.apple.com/documentation/foundation/nscache
-    private let storage = NSCache<ReferenceBox<Key>, ReferenceBox<Value>>()
+    private let storage: LockIsolated<NSCache<ReferenceBox<Key>, ReferenceBox<Value>>>
 
     /// A delegate wrapper that handles eviction callbacks.
     private let delegate: DelegateWrapper<Value>
@@ -36,16 +36,19 @@ public final class Cache<Key: Sendable & Hashable, Value>: @unchecked Sendable {
     /// - Parameter willEvictValue: The action to perform when an value is about to
     ///   be evicted or removed from the cache.
     public init(willEvictValue: (@Sendable (Value) -> Void)? = nil) {
-        self.delegate = .init(willEvictValue: willEvictValue)
-        storage.delegate = delegate
+        let underlying = NSCache<ReferenceBox<Key>, ReferenceBox<Value>>()
+        let delegate = DelegateWrapper(willEvictValue: willEvictValue)
+        underlying.delegate = delegate
+        self.delegate = delegate
+        self.storage = LockIsolated(underlying)
     }
 
     /// The name of the cache.
     ///
     /// The default value is an empty string ("").
     public var name: String {
-        get { storage.name }
-        set { storage.name = newValue }
+        get { storage.withValue { $0.name } }
+        set { storage.withValue { $0.name = newValue } }
     }
 
     /// Returns a Boolean value indicating whether the cache contains the value for
@@ -58,25 +61,27 @@ public final class Cache<Key: Sendable & Hashable, Value>: @unchecked Sendable {
     }
 
     public subscript(_ key: Key, cost cost: Int? = nil) -> Value? {
-        get { storage.object(forKey: ReferenceBox(key))?.value }
+        get { storage.withValue { $0.object(forKey: ReferenceBox(key))?.value } }
         set {
-            let keyBox = ReferenceBox(key)
-            if let newValue {
-                let valueBox = ReferenceBox(newValue)
-                if let cost {
-                    storage.setObject(valueBox, forKey: keyBox, cost: cost)
+            storage.withValue { storage in
+                let keyBox = ReferenceBox(key)
+                if let newValue {
+                    let valueBox = ReferenceBox(newValue)
+                    if let cost {
+                        storage.setObject(valueBox, forKey: keyBox, cost: cost)
+                    } else {
+                        storage.setObject(valueBox, forKey: keyBox)
+                    }
                 } else {
-                    storage.setObject(valueBox, forKey: keyBox)
+                    storage.removeObject(forKey: keyBox)
                 }
-            } else {
-                storage.removeObject(forKey: keyBox)
             }
         }
     }
 
     /// Empties the cache.
     public func removeAll() {
-        storage.removeAllObjects()
+        storage.withValue { $0.removeAllObjects() }
     }
 
     /// The maximum total cost that the cache can hold before it starts evicting
@@ -95,8 +100,8 @@ public final class Cache<Key: Sendable & Hashable, Value>: @unchecked Sendable {
     /// in the cache could be evicted instantly, at a later point in time, or
     /// possibly never, all depending on the implementation details of the cache.
     public var totalCostLimit: Int {
-        get { storage.totalCostLimit }
-        set { storage.totalCostLimit = newValue }
+        get { storage.withValue { $0.totalCostLimit } }
+        set { storage.withValue { $0.totalCostLimit = newValue } }
     }
 
     /// The maximum number of values the cache should hold.
@@ -107,15 +112,15 @@ public final class Cache<Key: Sendable & Hashable, Value>: @unchecked Sendable {
     /// cache could be evicted instantly, later, or possibly never, depending on the
     /// implementation details of the cache.
     public var countLimit: Int {
-        get { storage.countLimit }
-        set { storage.countLimit = newValue }
+        get { storage.withValue { $0.countLimit } }
+        set { storage.withValue { $0.countLimit = newValue } }
     }
 
     /// A Boolean property indicating whether the cache evicts values with discarded
     /// content.
     public var evictsValuesWithDiscardedContent: Bool {
-        get { storage.evictsObjectsWithDiscardedContent }
-        set { storage.evictsObjectsWithDiscardedContent = newValue }
+        get { storage.withValue { $0.evictsObjectsWithDiscardedContent } }
+        set { storage.withValue { $0.evictsObjectsWithDiscardedContent = newValue } }
     }
 }
 

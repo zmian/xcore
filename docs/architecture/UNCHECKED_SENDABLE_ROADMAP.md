@@ -1,7 +1,7 @@
 # `@unchecked Sendable` reduction roadmap
 
 Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Agent queue for lowering the budget in [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) (ADR 0007).  
-**Open annotations: 16** (must match `make audit-architecture`).  
+**Open annotations: 15** (must match `make audit-architecture`).  
 **CI holds:** do not re-attempt patterns in [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) (`audit_unchecked_sendable_ci_holds.sh`).
 
 ## Primitives (keep conditional `@unchecked`)
@@ -26,7 +26,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Agent queue for lowering the b
 
 | File | Site | Next lever |
 | --- | --- | --- |
-| `Cache.swift` | `Cache`, `DelegateWrapper` | `NSCache` / delegate |
+| `Cache.swift` | `DelegateWrapper` | `NSObject` + `NSCacheDelegate` |
 | `Publisher+Extensions.swift` | `DoneSubscriberCancellables` | `AnyCancellable` set (`LockIsolated` reverted T-122) |
 | `ValidationRule+Rules.swift` | `RegexValidationPattern` | `Regex` holder (direct capture reverted T-121) |
 | `Popup.swift` | `TransitionStorage` | `AnyTransition` (plain `Sendable` reverted T-088) |
@@ -40,5 +40,6 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Agent queue for lowering the b
 - `AudioPlayerClient+Live.swift` (T-254) — `LiveAudioClient` `Sendable` struct
 - `CodingFormatStyle+Formatter.swift` (T-255) — `LockIsolated<Formatter>`
 - `AddressSearchClient+Live.swift` (T-256) — `LiveAddressSearchClient` plain `Sendable`
+- `Cache.swift` (T-257) — `Cache` plain `Sendable` + `LockIsolated<NSCache>`
 
 Update this file whenever the live count changes.
