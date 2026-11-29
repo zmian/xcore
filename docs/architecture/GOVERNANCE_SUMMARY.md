@@ -42,6 +42,7 @@ Layout hubs: [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md) · [EXTENSION_INDEXE
 | `@unchecked Sendable` inventory parity | 0007 + `audit_unchecked_sendable_inventory.sh` |
 | macOS CI `@unchecked` holds | 0009 + `audit_unchecked_sendable_ci_holds.sh` |
 | Platform `+Live` delegate split | 0010 + `DEPENDENCY_LIVE_WIRING.md` + `ci_holds` (push/address) |
+| Pond Codable `get`/`set` SSOT | 0011 + [POND_STORAGE.md](./POND_STORAGE.md) + `audit_registry_catalog.sh` (T-334–T-336) |
 
 ## Inventories
 
@@ -56,4 +57,4 @@ Layout hubs: [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md) · [EXTENSION_INDEXE
 
 ## macOS verification
 
-`make build` · `make test` · `make lint` (Xcode required). Latest strict-concurrency proof on this branch: **`7b834723`** ([run 46231533800](https://github.com/zmian/xcore/actions/runs/46231533800)) — T-294–T-295 Cache delegate + `ci_holds`; see [PROGRESS.md](./PROGRESS.md).
+`make build` · `make test` · `make lint` · `make audit-architecture` (Xcode required). Latest macOS CI on this branch: **`ec630e25`** ([run 46233853365](https://github.com/zmian/xcore/actions/runs/46233853365)) — green build/test/lint/architecture audit; includes Pond `PondCodableStorage` (T-334–T-336). Prior Cache delegate proof: **`7b834723`** ([run 46231533800](https://github.com/zmian/xcore/actions/runs/46231533800)). `@unchecked Sendable` budget unchanged at **18**; see [PROGRESS.md](./PROGRESS.md).
