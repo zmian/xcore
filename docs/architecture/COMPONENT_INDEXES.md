@@ -24,6 +24,7 @@ Add a table row in the matching index **before** merging substantial new domains
 | Regex validation holder | Swift `Validation` | [VALIDATION_COMPONENT.md](./VALIDATION_COMPONENT.md) (T-298) |
 | `Publisher.done` cancellables | Swift `Combine` | [COMBINE_COMPONENT.md](./COMBINE_COMPONENT.md) (T-299) |
 | Popup transition holder | SwiftUI `Popup` | [POPUP_COMPONENT.md](./POPUP_COMPONENT.md) (T-300) |
+| WebKit bridge | SwiftUI `WebView` | [WEBVIEW_COMPONENT.md](./WEBVIEW_COMPONENT.md) (T-320) |
 
 **Foundation** primitives — [FOUNDATION_INDEXES.md](./FOUNDATION_INDEXES.md).  
 **Extensions** per layer — [EXTENSION_INDEXES.md](./EXTENSION_INDEXES.md).

@@ -1193,6 +1193,11 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Code:** `LiveAddressSearchClient: Sendable`; budget **19→18**.
 - **Revert (T-255):** `FormatterCodingFormatStyle` `LockIsolated` — E-010 (`f9df3b6d`).
 
+### Round 272 — SwiftUI WebView/Environment/Sheets SSOT (T-320)
+
+- **Docs:** `WEBVIEW_COMPONENT`, `ENVIRONMENT_COMPONENT`, `SHEETS_COMPONENT`; SwiftUI index guards.
+- **Verify:** `make audit-architecture`.
+
 ### Round 271 — Cocoa HUD + Swizzle SSOT (T-319)
 
 - **Docs:** `HUD_COMPONENT`, `SWIZZLE_COMPONENT`; `LAYER_IMPORTS` HUD row; Cocoa mesh guard.

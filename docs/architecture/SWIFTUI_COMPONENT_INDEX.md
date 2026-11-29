@@ -12,7 +12,7 @@ Loose files at the same level (e.g. `BoundedView.swift`, `Separator.swift`) are 
 | `DataStatusView` | Presentation for `DataStatus` — [DATA_STATUS_COMPONENT.md](./DATA_STATUS_COMPONENT.md) |
 | `Device` | Environment device metadata |
 | `DynamicTextField` | Formattable fields and styles |
-| `Environment` | SwiftUI environment keys |
+| `Environment` | Package environment keys — [ENVIRONMENT_COMPONENT.md](./ENVIRONMENT_COMPONENT.md) |
 | `InternalViews` | Package-private view helpers |
 | `Label` | Label styles |
 | `LabeledContent` | Settings-style labeled rows |
@@ -23,10 +23,10 @@ Loose files at the same level (e.g. `BoundedView.swift`, `Separator.swift`) are 
 | `ProgressViewStyle` | Progress indicators |
 | `Readers` | `EnvironmentReader` utilities |
 | `Shapes` | Custom shapes |
-| `Sheets` | Fitted sheet content |
+| `Sheets` | Fitted sheet content — [SHEETS_COMPONENT.md](./SHEETS_COMPONENT.md) |
 | `Theme` | Layout defaults — [THEME_COMPONENT.md](./THEME_COMPONENT.md) · [SPACING_SCALE.md](./SPACING_SCALE.md) |
 | `Toggle` | Toggle/checkbox styles |
 | `ToolbarContent` | Toolbar helpers |
-| `WebView` | `WKWebView` wrapper |
+| `WebView` | `WKWebView` wrapper — [WEBVIEW_COMPONENT.md](./WEBVIEW_COMPONENT.md) |
 
 Add a row before landing substantial new UI domains.

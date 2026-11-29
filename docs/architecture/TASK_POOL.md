@@ -335,3 +335,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-317 | `APP_ERROR_COMPONENT.md` + index guard |
 | T-318 | Five remaining Swift `*_COMPONENT.md` + mesh anti-index-only guard |
 | T-319 | `HUD_COMPONENT` + `SWIZZLE_COMPONENT` + Cocoa mesh guard |
+| T-320 | `WEBVIEW` / `ENVIRONMENT` / `SHEETS` SwiftUI SSOT |

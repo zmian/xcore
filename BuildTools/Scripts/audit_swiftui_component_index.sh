@@ -55,4 +55,11 @@ if ! rg -q 'DATA_STATUS_COMPONENT' "$INDEX"; then
   exit 1
 fi
 
+for domain_doc in ENVIRONMENT_COMPONENT SHEETS_COMPONENT WEBVIEW_COMPONENT; do
+  if ! rg -q "$domain_doc" "$INDEX"; then
+    echo "SWIFTUI_COMPONENT_INDEX.md must link ${domain_doc}.md (T-320)"
+    exit 1
+  fi
+done
+
 echo "SwiftUI component index audit passed ($live_count domains)."

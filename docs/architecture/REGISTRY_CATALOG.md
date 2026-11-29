@@ -54,6 +54,9 @@ Single entry point for architecture artifacts on [PR #153](https://github.com/zm
 | [TRANSFORMER_COMPONENT.md](./TRANSFORMER_COMPONENT.md) | Sync + async transformers (T-318) |
 | [HUD_COMPONENT.md](./HUD_COMPONENT.md) | Cocoa HUD + SwiftUI hosting (T-319) |
 | [SWIZZLE_COMPONENT.md](./SWIZZLE_COMPONENT.md) | `SwizzleManager` launch contract (T-319) |
+| [ENVIRONMENT_COMPONENT.md](./ENVIRONMENT_COMPONENT.md) | SwiftUI package environment keys (T-320) |
+| [SHEETS_COMPONENT.md](./SHEETS_COMPONENT.md) | Fitted sheet layouts (T-320) |
+| [WEBVIEW_COMPONENT.md](./WEBVIEW_COMPONENT.md) | `WKWebView` representable (T-320) |
 | [COMPONENT_INDEX.md](./COMPONENT_INDEX.md) | 14 `Swift/Components` domains |
 | [CACHE_COMPONENT.md](./CACHE_COMPONENT.md) | `Cache` + `CacheNSCacheDelegate`; E-009 (T-297) |
 | [VALIDATION_COMPONENT.md](./VALIDATION_COMPONENT.md) | `RegexValidationPattern`; E-005 (T-298) |

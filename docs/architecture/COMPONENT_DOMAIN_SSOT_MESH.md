@@ -31,7 +31,10 @@ Root primitives: [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md).
 | `Popup` | [POPUP_COMPONENT.md](./POPUP_COMPONENT.md) | E-001 |
 | `Theme` | [THEME_COMPONENT.md](./THEME_COMPONENT.md) | [SPACING_SCALE.md](./SPACING_SCALE.md) |
 | `DataStatusView` | [DATA_STATUS_COMPONENT.md](./DATA_STATUS_COMPONENT.md) | Presentation half of T-314 |
-| *Other 17* | [SWIFTUI_COMPONENT_INDEX.md](./SWIFTUI_COMPONENT_INDEX.md) | Add `*_COMPONENT.md` when domain gains gates or cross-layer rules |
+| `Environment` | [ENVIRONMENT_COMPONENT.md](./ENVIRONMENT_COMPONENT.md) | Package `@Entry` keys (T-320) |
+| `Sheets` | [SHEETS_COMPONENT.md](./SHEETS_COMPONENT.md) | Fitted sheets (T-320) |
+| `WebView` | [WEBVIEW_COMPONENT.md](./WEBVIEW_COMPONENT.md) | WebKit bridge (T-320) |
+| *Other 14* | [SWIFTUI_COMPONENT_INDEX.md](./SWIFTUI_COMPONENT_INDEX.md) | Add `*_COMPONENT.md` when domain gains gates or cross-layer rules |
 
 ## Cocoa (`Cocoa/Components/`) — 3 domains
 
