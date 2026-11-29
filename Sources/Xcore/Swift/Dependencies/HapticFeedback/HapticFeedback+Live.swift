@@ -164,7 +164,7 @@ extension LiveHapticFeedbackClient {
     private static let rigidImpactFeedbackGenerator = makeImpactFeedbackGenerator(style: .rigid)
 
     private static func makeImpactFeedbackGenerator(style: UIImpactFeedbackGenerator.FeedbackStyle) -> LiveHapticFeedbackClient {
-        .init(UIImpactFeedbackGenerator(style: .light)) {
+        .init(UIImpactFeedbackGenerator(style: style)) {
             $0.impactOccurred()
         }
     }
