@@ -785,6 +785,11 @@ if ! rg -q 'T-446' "$CATALOG" || ! rg -q 'T-439' "$CATALOG"; then
   exit 1
 fi
 
+if ! rg -q '0008-product-gates' "$CATALOG" || ! rg -q 'T-480' "$CATALOG"; then
+  echo "REGISTRY_CATALOG.md must list ADR 0008 product gates (T-480)"
+  exit 1
+fi
+
 if ! rg -q 'T-446' "$CONCURRENCY"; then
   echo "CONCURRENCY_INVENTORY.md must cite PRODUCT_GATES Sendable routing T-446 (T-453)"
   exit 1

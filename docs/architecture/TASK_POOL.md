@@ -498,3 +498,5 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-476 | ADR 0007 cites product gates **T-446** |
 | T-477 | ADR 0008 ↔ Sendable **T-439** / **T-446** |
 | T-478 | macOS CI proof `18c19b7b` (T-475–T-477); batched latest-green |
+| T-479 | macOS CI proof `70235c71` (T-477); batched with **T-480** |
+| T-480 | `REGISTRY_CATALOG` ADR **0008** row |
