@@ -20,14 +20,14 @@ Agent start: [GOVERNANCE_SUMMARY.md](./GOVERNANCE_SUMMARY.md) · [REGISTRY_CATAL
 | `BuildTools/Scripts/audit_swiftui_component_index.sh` | `SWIFTUI_COMPONENT_INDEX.md` matches `SwiftUI/Components/` folders. |
 | `BuildTools/Scripts/audit_swiftui_extensions_index.sh` | `SWIFTUI_EXTENSIONS_INDEX.md` matches `SwiftUI/Extensions/` layout. |
 | `BuildTools/Scripts/audit_dependency_registry.sh` | `DEPENDENCY_REGISTRY.md` total, key paths, live wiring table + host-wired rows (T-179). |
-| `BuildTools/Scripts/audit_dependency_layout.sh` | `DEPENDENCY_LAYOUT.md` totals; subfolder `+Live` split; `ROOT_INLINE_LIVE`; `HOST_WIRED`; `VARIANT_SPLIT_CLIENTS` (T-174–T-185). |
+| `BuildTools/Scripts/audit_dependency_layout.sh` | `DEPENDENCY_LAYOUT.md` totals; subfolder `+Live` split; `ROOT_INLINE_LIVE`; `HOST_WIRED`; `VARIANT_SPLIT_CLIENTS`; `DEPENDENCY_LIVE_WIRING` link (T-174–T-185, T-269). |
 | `BuildTools/Scripts/audit_dependency_keys.sh` | Every `DependencyKey` has `testValue`; `previewValue` when `noop`/`empty` exists (see ADR 0001–0002). |
 | `BuildTools/Scripts/audit_dependency_client_shapes.sh` | `ENTROPY_INVENTORY` client shapes: zero protocol clients; struct `AddressSearchClient`; one `EventsClient` typealias; **2** host-wired clients (`AppMonitoring`, `AppStatus`). |
 | `BuildTools/Scripts/audit_dependency_client_tests.sh` | `DEPENDENCY_CLIENT_TESTS.md` — 14 keys, on-disk paths only (no Backlog/Exempt). |
 | `BuildTools/Scripts/audit_dependency_supplemental_tests.sh` | `DEPENDENCY_SUPPLEMENTAL_TESTS.md` — non-registry dependency test paths. |
 | `BuildTools/Scripts/audit_concurrency_inventory.sh` | `nonisolated(unsafe)` count matches `CONCURRENCY_INVENTORY.md`. |
 | `BuildTools/Scripts/audit_unchecked_sendable_inventory.sh` | `@unchecked Sendable` count matches `UNCHECKED_SENDABLE_INVENTORY.md` (ADR 0007). |
-| `BuildTools/Scripts/audit_unchecked_sendable_ci_holds.sh` | CI-proven holders for `RegexValidationPattern`, `DoneSubscriberCancellables`, etc. (`UNCHECKED_SENDABLE_CI_EVIDENCE.md`). |
+| `BuildTools/Scripts/audit_unchecked_sendable_ci_holds.sh` | CI holds E-001–E-012; sync `.live` `LockIsolated` holders + async `.live` bans (`UNCHECKED_SENDABLE_CI_EVIDENCE.md`, [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md)). |
 | `BuildTools/Scripts/audit_associated_object_keys.sh` | No `nonisolated(unsafe)`; `AssociatedKey` uses `UInt8` tokens (ADR 0006). |
 | `BuildTools/Scripts/audit_module_placement.sh` | `DependencyKey` under `Swift/Dependencies/` (Pond excepted); no `IssueReporting`; canonical `Unimplemented:` strings (ADR 0003). |
 | `BuildTools/Scripts/audit_layer_imports.sh` | Cross-layer imports match `LAYER_IMPORTS.md` (Cocoa→SwiftUI, Swift/Components→UIKit; ADR 0003). |
