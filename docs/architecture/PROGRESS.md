@@ -1151,6 +1151,10 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Docs:** ADR 0002 ↔ `LAYOUT_INDEXES`; registry catalog guards.
 
+### Round 221 — Post-mesh agent queue (T-245)
+
+- **Docs:** `LAYOUT_INDEXES` post-mesh queue; `TASK_POOL` + `GOVERNANCE_SUMMARY` → `UNCHECKED_SENDABLE_ROADMAP`; `audit_registry_catalog` T-245 guards.
+
 ### macOS CI (client test batch)
 
 - **CI:** green `f619f129` ([run 46200780707](https://github.com/zmian/xcore/actions/runs/46200780707)) — build, test, lint, **34** architecture audits (T-197–T-203).

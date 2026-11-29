@@ -8,7 +8,9 @@ Dependency **live layout** enforcement is complete (**T-174–T-195**): subfolde
 
 Dependency **client test SSOT** is enforced (**T-198–T-208**): all **14** registry keys map to on-disk tests. **Pattern docs** (**T-209–T-220**): see `DEPENDENCY_REGISTRY.md` § layout sub-SSOT (events, root, host-wired, variant split, legacy suffix, Pond storage, supplemental tests).
 
-Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Independent code work is gated by **P-002–P-003** unless expanding audits/docs, `@unchecked` reduction, or module-boundary refactors.
+Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement router mesh is **done** (**T-224–T-244**; [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md)).
+
+**Active code track:** `@unchecked Sendable` reduction per [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md) after green macOS CI; respect [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md). Still gated by **P-002–P-003** for product removals; audits/docs/hub links only when a new SSOT doc or audit gap appears.
 
 ## Pending confirmation
 
@@ -259,3 +261,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Independent 
 | T-242 | Inventory budgets in `LAYOUT_INDEXES` |
 | T-243 | ADR 0003 ↔ placement router |
 | T-244 | ADR 0002 ↔ placement router |
+| T-245 | Post-mesh agent queue; Sendable roadmap as active track |

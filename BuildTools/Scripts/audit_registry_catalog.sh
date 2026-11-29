@@ -489,6 +489,16 @@ if ! rg -q '0002-dependency-client' "$LAYOUT_ROUTER"; then
   exit 1
 fi
 
+if ! rg -q 'Agent work queue' "$LAYOUT_ROUTER"; then
+  echo "LAYOUT_INDEXES.md must document post-mesh agent queue (T-245)"
+  exit 1
+fi
+
+if ! rg -q 'UNCHECKED_SENDABLE_ROADMAP' "$SUMMARY"; then
+  echo "GOVERNANCE_SUMMARY.md must link UNCHECKED_SENDABLE_ROADMAP.md (T-245)"
+  exit 1
+fi
+
 for needle in 'SPACING_SCALE.md' 'TEST_CI_POLICY' '0005-metadata-and-theme-globals' 'GOVERNANCE_METRICS.md'; do
   if ! rg -q "$needle" "$AGENTS"; then
     echo "AGENTS.md must reference $needle (layout spacing SSOT; T-145)"
