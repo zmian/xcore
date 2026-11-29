@@ -25,7 +25,7 @@ Resolved (Round 222 / **T-246**): removed public `inout`-key associated-object o
 
 | Semantics | Locations | Canonical | Action |
 | --- | --- | --- | --- |
-| Unique-by-id registration | `CompositeFeatureFlagProvider`, `CompositeImageFetcher`, `Analytics` | [COMPOSITE_REGISTRATION.md](./COMPOSITE_REGISTRATION.md); [ANALYTICS_COMPONENT.md](./ANALYTICS_COMPONENT.md) (T-309) | `audit_composite_registration.sh` (ADR 0004) |
+| Unique-by-id registration | `CompositeFeatureFlagProvider`, `CompositeImageFetcher`, `Analytics` | [COMPOSITE_REGISTRATION.md](./COMPOSITE_REGISTRATION.md) · [COMPOSITE_SSOT_MESH.md](./COMPOSITE_SSOT_MESH.md) (T-312) | `audit_composite_registration.sh` (ADR 0004) |
 | Event client | `EventsClient<Event>`, `AppPhaseClient` typealias | `EventsClient` | [EVENTS_CLIENT.md](./EVENTS_CLIENT.md) + ADR 0004 |
 | Address search client | Struct + live engine; nested `Client/` folder | Struct `AddressSearchClient` | **T-107** / **P-001** resolved (`ADDRESS_SEARCH_CLIENT.md`; layout T-187) |
 | Date formatting | Modern `FormatStyle` vs `Date.LegacyFormatStyle` | Modern APIs | P-002 (`DATE_LEGACY_FORMAT.md`) |

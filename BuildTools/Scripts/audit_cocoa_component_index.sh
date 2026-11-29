@@ -26,8 +26,8 @@ if [[ "$table_rows" != "$doc_count" ]]; then
   exit 1
 fi
 
-if ! rg -q 'COMPOSITE_REGISTRATION' "$INDEX"; then
-  echo "COCOA_COMPONENT_INDEX.md must link COMPOSITE_REGISTRATION.md (UIImage composites)"
+if ! rg -q 'UIImage_COMPONENT' "$INDEX"; then
+  echo "COCOA_COMPONENT_INDEX.md must link UIImage_COMPONENT.md (UIImage domain / T-311)"
   exit 1
 fi
 

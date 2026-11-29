@@ -20,6 +20,9 @@ Single entry point for architecture artifacts on [PR #153](https://github.com/zm
 | [SESSION_COUNTER_POND_STORAGE.md](./SESSION_COUNTER_POND_STORAGE.md) | Pond storage helper pattern (`sessionCounter`, T-170) |
 | [POND_STORAGE.md](./POND_STORAGE.md) | `pond` key placement + Shared migration debt SSOT |
 | [COMPOSITE_REGISTRATION.md](./COMPOSITE_REGISTRATION.md) | Feature flag / image fetcher / analytics id dedupe (ADR 0004) |
+| [COMPOSITE_SSOT_MESH.md](./COMPOSITE_SSOT_MESH.md) | Composite → layer SSOT map (T-312) |
+| [FEATURE_FLAG_COMPONENT.md](./FEATURE_FLAG_COMPONENT.md) | Static `FeatureFlag` composite (T-310) |
+| [UIImage_COMPONENT.md](./UIImage_COMPONENT.md) | Cocoa fetcher/transform composites (T-311) |
 | [DEPENDENCY_SUPPLEMENTAL_TESTS.md](./DEPENDENCY_SUPPLEMENTAL_TESTS.md) | Template / live / defaults tests outside registry rows |
 | [DEPENDENCY_CLIENT_TESTS.md](./DEPENDENCY_CLIENT_TESTS.md) | 14 keys → test paths; zero Backlog/Exempt (`audit_dependency_client_tests.sh`) |
 | [EVENTS_CLIENT.md](./EVENTS_CLIENT.md) | `EventsClient` template; sole in-package typealias `AppPhaseClient` |

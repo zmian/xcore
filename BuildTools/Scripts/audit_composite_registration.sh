@@ -25,6 +25,18 @@ if ! rg -q 'LAYOUT_INDEXES' "$DOC"; then
   exit 1
 fi
 
+if ! rg -q 'COMPOSITE_SSOT_MESH' "$DOC"; then
+  echo "COMPOSITE_REGISTRATION.md must link COMPOSITE_SSOT_MESH.md (T-312)"
+  exit 1
+fi
+
+for layer_doc in FEATURE_FLAG_COMPONENT ANALYTICS_COMPONENT UIImage_COMPONENT; do
+  if ! rg -q "$layer_doc" "$DOC"; then
+    echo "COMPOSITE_REGISTRATION.md must link ${layer_doc}.md (T-310–T-312)"
+    exit 1
+  fi
+done
+
 declare -a composites=(
   "Sources/Xcore/Cocoa/Components/UIImage/ImageFetcher/ImageFetcher+Composite.swift"
   "Sources/Xcore/Swift/Components/FeatureFlag/Core/Providers/FeatureFlagProvider+Composite.swift"

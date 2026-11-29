@@ -194,9 +194,9 @@ if ! rg -q 'VALIDATION_COMPONENT' "$CATALOG"; then
   exit 1
 fi
 
-for component_doc in COMBINE_COMPONENT POPUP_COMPONENT FORMATTER_CODING_FORMAT_STYLE THEME_COMPONENT ANALYTICS_COMPONENT; do
+for component_doc in COMBINE_COMPONENT POPUP_COMPONENT FORMATTER_CODING_FORMAT_STYLE THEME_COMPONENT ANALYTICS_COMPONENT FEATURE_FLAG_COMPONENT UIImage_COMPONENT COMPOSITE_SSOT_MESH; do
   if ! rg -q "$component_doc" "$CATALOG"; then
-    echo "REGISTRY_CATALOG.md must document ${component_doc}.md (T-299–T-309)"
+    echo "REGISTRY_CATALOG.md must document ${component_doc}.md (T-299–T-312)"
     exit 1
   fi
 done

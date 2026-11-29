@@ -9,7 +9,7 @@ Sibling areas (`Blocks/`, `Extensions/`, `Protocols/`) are documented below but 
 | --- | --- |
 | `HUD` | Blocking HUD overlay + hosting window |
 | `Swizzle` | Method swizzling helpers and manager |
-| `UIImage` | Fetcher/transform composites — [COMPOSITE_REGISTRATION.md](./COMPOSITE_REGISTRATION.md) |
+| `UIImage` | Fetcher/transform composites — [UIImage_COMPONENT.md](./UIImage_COMPONENT.md) |
 
 ## Root primitives (`Components/`)
 

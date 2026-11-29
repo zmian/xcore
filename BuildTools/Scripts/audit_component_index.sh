@@ -36,6 +36,11 @@ if ! rg -q 'ANALYTICS_COMPONENT' "$INDEX"; then
   exit 1
 fi
 
+if ! rg -q 'FEATURE_FLAG_COMPONENT' "$INDEX"; then
+  echo "COMPONENT_INDEX.md must link FEATURE_FLAG_COMPONENT.md (FeatureFlag domain / T-310)"
+  exit 1
+fi
+
 if ! rg -q 'DATE_LEGACY_FORMAT' "$INDEX"; then
   echo "COMPONENT_INDEX.md must link DATE_LEGACY_FORMAT.md (DatesTimers / P-002)"
   exit 1
