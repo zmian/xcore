@@ -389,3 +389,5 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-369 | `REGISTRY_CATALOG` + `APP_PHASE_CLIENT` composite/DI boundary citations |
 | T-370 | macOS CI proof `dbbfe874` (T-368–T-369); batched latest-green |
 | T-371 | Fix entropy event-client ADR ref; `DEPENDENCY_LAYOUT` composite boundary |
+| T-372 | macOS CI proof `e470d244` (T-370–T-371); batched latest-green |
+| T-373 | Fix `DEPENDENCY_REGISTRY` `appPhase` ADR 0002 citation + audit |

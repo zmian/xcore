@@ -1199,6 +1199,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 322 — Registry Patterns ADR accuracy (T-373)
+
+- **Docs:** `DEPENDENCY_REGISTRY` `appPhase` typealias cites ADR 0002 (was ADR 0004).
+- **Audit:** `audit_registry_catalog.sh`.
+- **Verify:** `make audit-architecture`.
+
 ### Round 321 — macOS CI proof T-368–T-369 (T-370)
 
 - **CI:** green **`dbbfe874`** ([run 46249256299](https://github.com/zmian/xcore/actions/runs/46249256299)).

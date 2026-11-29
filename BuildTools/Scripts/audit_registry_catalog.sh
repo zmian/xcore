@@ -753,6 +753,15 @@ if ! rg -q 'COMPOSITE_REGISTRATION' "$DEP_REGISTRY" || ! rg -q 'T-349–T-354' "
   exit 1
 fi
 
+if rg 'Typealias client' "$DEP_REGISTRY" | rg -q 'ADR 0004'; then
+  echo "DEPENDENCY_REGISTRY Patterns must not cite ADR 0004 for EventsClient typealias (T-373)"
+  exit 1
+fi
+if ! rg 'Typealias client' "$DEP_REGISTRY" | rg -q 'ADR 0002'; then
+  echo "DEPENDENCY_REGISTRY Patterns must cite ADR 0002 for EventsClient typealias (T-373)"
+  exit 1
+fi
+
 EVENTS_DOC="$ROOT/docs/architecture/EVENTS_CLIENT.md"
 if ! rg -q 'COMPOSITE_REGISTRATION' "$EVENTS_DOC" || ! rg -q 'T-349–T-354' "$EVENTS_DOC"; then
   echo "EVENTS_CLIENT.md must link COMPOSITE_REGISTRATION.md and range T-349–T-354 (T-367)"

@@ -52,7 +52,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md) § Dependency layout sub-SSOT.
 ## Patterns
 
 - **Struct clients:** all production keys use closure struct shape (ADR 0002), including `addressSearch`.
-- **Typealias client:** `appPhase` over `EventsClient` ([EVENTS_CLIENT.md](./EVENTS_CLIENT.md), ADR 0004).
+- **Typealias client:** `appPhase` over `EventsClient` ([EVENTS_CLIENT.md](./EVENTS_CLIENT.md), ADR 0002).
 - **Template:** `EventsClient<Event>` — host apps register their own keys (documented in source).
 
 ## Composite registration (components, not DI keys)
