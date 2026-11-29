@@ -18,3 +18,4 @@ Router: [FOUNDATION_INDEXES.md](./FOUNDATION_INDEXES.md). SSOT for when to use `
 ## Related
 
 - [HELPERS_INDEX.md](./HELPERS_INDEX.md) — `FatalReason.swift`
+- [adr/0011-pond-codable-storage.md](./adr/0011-pond-codable-storage.md) — `Pond.debugTrapOnSaveErrorIfNeeded` lives in `Pond+CodableStorage.swift`

@@ -47,6 +47,7 @@ Variants only fetch/store raw `Data` / `String` (or `Any` for in-memory `Data` t
 
 ## Enforcement
 
+- `audit_registry_catalog.sh` — `Pond+CodableStorage.swift` exists; persisting variants call shared APIs (T-334–T-339).
 - `audit_module_placement.sh` — single Pond `DependencyKey` allowlist.
 - `DEPENDENCY_CLIENT_TESTS.md` — `pond` test path.
 - `audit_unchecked_sendable_ci_holds.sh` — **E-002** `UserDefaultsPond`; **T-305** `PondKey.Storage`.

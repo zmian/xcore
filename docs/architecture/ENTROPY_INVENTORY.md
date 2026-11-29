@@ -35,6 +35,7 @@ Resolved (Round 283 / **T-333**): removed duplicate DEBUG `fatalError` save path
 | Storage | `Pond` vs future Shared | [POND_STORAGE.md](./POND_STORAGE.md) | See tracked debt below |
 | Pond `set` encoding branches | Was triplicated in InMemory / UserDefaults / Keychain | `PondCodableStorage.writePayload` | T-334 |
 | Pond `get` decode branches | Was triplicated in InMemory / UserDefaults / Keychain | `PondCodableStorage.readValue` | T-335 |
+| Pond `Data` direct `get` guard | Was triplicated `is Data.Type` checks in variants | `PondCodableStorage.storesDataDirectly` | T-338 / T-339 (`audit_registry_catalog.sh`) |
 | Session count in Pond | `SessionCounterPondStorage` (`sessionCount` key) | [SESSION_COUNTER_POND_STORAGE.md](./SESSION_COUNTER_POND_STORAGE.md) | `audit_module_placement.sh` |
 | In-memory cache | `Cache` + `ReferenceBox` over `NSCache` | [CACHE_COMPONENT.md](./CACHE_COMPONENT.md) | `audit_unchecked_sendable_ci_holds.sh` (delegate), inventory budget |
 | Regex in validation rules | `RegexValidationPattern` holder | [VALIDATION_COMPONENT.md](./VALIDATION_COMPONENT.md) | `audit_unchecked_sendable_ci_holds.sh` (E-005) |
