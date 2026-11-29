@@ -1,6 +1,7 @@
 # Production `DependencyValues` registry
 
 Authoritative list of dependency keys shipped in the **Xcore** package (app-defined clients are out of scope).  
+Placement: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md) · folder rules [DEPENDENCY_LAYOUT.md](./DEPENDENCY_LAYOUT.md).  
 `make audit-architecture` verifies this count matches `DependencyKey` enums in `Sources/Xcore`.
 
 **Total: 14**

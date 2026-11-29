@@ -247,3 +247,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Independent 
 | T-230 | `GOVERNANCE_SUMMARY` component/extension/foundation hubs |
 | T-231 | `FOUNDATION_INDEXES.md` hub |
 | T-232 | `LAYOUT_INDEXES.md` placement router |
+| T-233 | Layout router linked from audit/entropy/hubs |

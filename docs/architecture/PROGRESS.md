@@ -1103,6 +1103,10 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Docs:** `LAYOUT_INDEXES.md`; `AGENTS` / catalog / summary; registry audit guards.
 
+### Round 209 — Layout router closure (T-233)
+
+- **Docs:** `AUDIT_INDEX` / `ENTROPY` / hubs / `DEPENDENCY_REGISTRY` → `LAYOUT_INDEXES`.
+
 ### macOS CI (client test batch)
 
 - **CI:** green `f619f129` ([run 46200780707](https://github.com/zmian/xcore/actions/runs/46200780707)) — build, test, lint, **34** architecture audits (T-197–T-203).

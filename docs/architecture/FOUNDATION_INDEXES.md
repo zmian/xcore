@@ -1,6 +1,6 @@
 # Foundation primitives (hub)
 
-**Flat Swift foundation** folders — helpers, protocols, and property wrappers — are not domain components or extensions. Counts are enforced by `audit_*_index.sh` scripts.
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). **Flat Swift foundation** folders — helpers, protocols, and property wrappers — are not domain components or extensions. Counts are enforced by `audit_*_index.sh` scripts.
 
 ## Indexes
 

@@ -282,6 +282,29 @@ if ! rg -q 'LAYOUT_INDEXES' "$ARCH_MAP"; then
   exit 1
 fi
 
+if ! rg -q 'LAYOUT_INDEXES' "$INDEX"; then
+  echo "AUDIT_INDEX.md must reference LAYOUT_INDEXES.md (T-233)"
+  exit 1
+fi
+
+if ! rg -q 'LAYOUT_INDEXES' "$ENTROPY"; then
+  echo "ENTROPY_INVENTORY.md must reference LAYOUT_INDEXES.md (T-233)"
+  exit 1
+fi
+
+for hub in COMPONENT_INDEXES EXTENSION_INDEXES FOUNDATION_INDEXES; do
+  hub_file="$ROOT/docs/architecture/${hub}.md"
+  if ! rg -q 'LAYOUT_INDEXES' "$hub_file"; then
+    echo "${hub}.md must link LAYOUT_INDEXES.md (T-233)"
+    exit 1
+  fi
+done
+
+if ! rg -q 'LAYOUT_INDEXES' "$ROOT/docs/architecture/DEPENDENCY_REGISTRY.md"; then
+  echo "DEPENDENCY_REGISTRY.md must reference LAYOUT_INDEXES.md (T-233)"
+  exit 1
+fi
+
 if ! rg -q 'audit_dependency_client_tests' "$ENTROPY"; then
   echo "ENTROPY_INVENTORY.md must list dependency client tests audit (T-206)"
   exit 1

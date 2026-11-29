@@ -1,6 +1,7 @@
 # Architecture audit index
 
-Run from repo root: **`make audit-architecture`** (no Xcode). Wired in `.github/workflows/ci.yml`.
+Run from repo root: **`make audit-architecture`** (no Xcode). Wired in `.github/workflows/ci.yml`.  
+Agent start: [GOVERNANCE_SUMMARY.md](./GOVERNANCE_SUMMARY.md) · [REGISTRY_CATALOG.md](./REGISTRY_CATALOG.md) · placement [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md).
 
 **macOS CI:** requires Homebrew `ripgrep`; scripts target **Bash 3.2** (no `mapfile`, no associative arrays). Linux agents may use newer Bash — keep scripts portable.
 

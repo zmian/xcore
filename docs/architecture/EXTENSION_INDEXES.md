@@ -1,6 +1,6 @@
 # Extension indexes (hub)
 
-**Grouped and root-level extensions** per layer are documented in layer-specific indexes. Folder and root file counts are enforced by `audit_*_extensions_index.sh`.
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). **Grouped and root-level extensions** per layer are documented in layer-specific indexes. Folder and root file counts are enforced by `audit_*_extensions_index.sh`.
 
 ## Layer indexes
 

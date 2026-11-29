@@ -53,6 +53,7 @@ Resolved (Round 13): removed stale Device macOS `#warning`s; `osName` / `family`
 
 | Concern | Tool |
 | --- | --- |
+| New source file placement | [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md) + `audit_*_index.sh` |
 | Dependency keys | `audit_dependency_keys.sh` |
 | Dependency folder layout (+Live / root / host-wired) | `audit_dependency_layout.sh` (`DEPENDENCY_LAYOUT.md`) |
 | Dependency client shapes | `audit_dependency_client_shapes.sh` (P-001, host-wired count T-178) |
