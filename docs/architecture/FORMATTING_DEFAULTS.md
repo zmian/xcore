@@ -5,7 +5,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Frozen numeric and masking def
 | Symbol | Type | Value | Consumers |
 | --- | --- | --- | --- |
 | `mask` | `Character` | `•` | `String` masked formatting |
-| `defaultFractionDigits` | `Int` | 2 | Money, number format styles |
+| `defaultFractionDigits` | `Int` | 2 | Money ([MONEY_COMPONENT.md](./MONEY_COMPONENT.md)), number format styles |
 | `maxFractionDigits` | `Int` | 100 | High-precision fraction formatters |
 | `defaultRandomUpperBound` | `Int` | 100 | `String.random(length:)` default |
 | `defaultRandomUpperBound` | `Double` | 100 | `Double.random` upper bound |

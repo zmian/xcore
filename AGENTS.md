@@ -46,7 +46,7 @@ and uses `Xcore.xcworkspace` + the `Example` scheme. That is the supported path.
 Ongoing entropy reduction is tracked under `docs/architecture/` — start with
 `docs/architecture/GOVERNANCE_SUMMARY.md`, `docs/architecture/REGISTRY_CATALOG.md`, and
 `docs/architecture/LAYOUT_INDEXES.md` (where to put new source files).
-Layout hubs: `COMPONENT_INDEXES.md`, `EXTENSION_INDEXES.md`, `FOUNDATION_INDEXES.md`. Component domain map: `COMPONENT_DOMAIN_SSOT_MESH.md`.
+Layout hubs: `COMPONENT_INDEXES.md`, `EXTENSION_INDEXES.md`, `FOUNDATION_INDEXES.md`. Component domain map: `COMPONENT_DOMAIN_SSOT_MESH.md`. Mesh index: `GOVERNANCE_SSOT_MESHES.md`.
 Registries: `DEPENDENCY_REGISTRY.md` (14 `@Dependency` keys).
 Before adding a `@Dependency` client, read `docs/architecture/adr/0002-dependency-client-template.md`,
 then place it per `docs/architecture/DEPENDENCY_LAYOUT.md` (subfolder `*+Live.swift`, root inline `live`,

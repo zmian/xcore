@@ -8,7 +8,7 @@ Root-level Swift files in the same directory are shared primitives (not counted 
 | Folder | Responsibility |
 | --- | --- |
 | `Analytics` | Provider stack — [ANALYTICS_COMPONENT.md](./ANALYTICS_COMPONENT.md) |
-| `AppError` | Typed errors, `AppResult`, user-facing messages |
+| `AppError` | Typed errors — [APP_ERROR_COMPONENT.md](./APP_ERROR_COMPONENT.md) |
 | `Assets` | `SystemAssetIdentifier` and symbol catalogs |
 | `Cache` | In-memory `NSCache` wrapper — [CACHE_COMPONENT.md](./CACHE_COMPONENT.md) |
 | `Combine` | Publisher helpers — [COMBINE_COMPONENT.md](./COMBINE_COMPONENT.md) |
@@ -18,7 +18,7 @@ Root-level Swift files in the same directory are shared primitives (not counted 
 | `DatesTimers` | Date, timer, inactivity — [DATE_LEGACY_FORMAT.md](./DATE_LEGACY_FORMAT.md) (P-002) |
 | `Encoding` | Hex, Base64, crypto helpers |
 | `FeatureFlag` | Provider composite — [FEATURE_FLAG_COMPONENT.md](./FEATURE_FLAG_COMPONENT.md); [COMPOSITE_REGISTRATION.md](./COMPOSITE_REGISTRATION.md) |
-| `Money` | Currency formatting and SwiftUI styles |
+| `Money` | Currency + appearance — [MONEY_COMPONENT.md](./MONEY_COMPONENT.md) |
 | `Transformer` | Sync/async value transformers |
 | `Validation` | `ValidationRule` builders — [VALIDATION_COMPONENT.md](./VALIDATION_COMPONENT.md) |
 

@@ -1193,6 +1193,11 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Code:** `LiveAddressSearchClient: Sendable`; budget **19→18**.
 - **Revert (T-255):** `FormatterCodingFormatStyle` `LockIsolated` — E-010 (`f9df3b6d`).
 
+### Round 269 — Money + AppError SSOT (T-316–T-317)
+
+- **Docs:** `MONEY_COMPONENT.md`, `APP_ERROR_COMPONENT.md`; formatting + domain mesh links.
+- **Verify:** `make audit-architecture`.
+
 ### Round 268 — DataStatus + governance mesh hub (T-314–T-315)
 
 - **Docs:** `DATA_STATUS_COMPONENT.md` (cross-layer); `GOVERNANCE_SSOT_MESHES.md`; `ARCHITECTURE_MAP` boundary.

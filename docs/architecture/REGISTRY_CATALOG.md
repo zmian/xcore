@@ -45,6 +45,8 @@ Single entry point for architecture artifacts on [PR #153](https://github.com/zm
 | [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md) | Hub: Swift / SwiftUI / Cocoa component domain indexes |
 | [COMPONENT_DOMAIN_SSOT_MESH.md](./COMPONENT_DOMAIN_SSOT_MESH.md) | Domain folder → deep SSOT map (T-313) |
 | [DATA_STATUS_COMPONENT.md](./DATA_STATUS_COMPONENT.md) | Swift model + SwiftUI view (T-314) |
+| [MONEY_COMPONENT.md](./MONEY_COMPONENT.md) | Money appearance + formatting (T-316) |
+| [APP_ERROR_COMPONENT.md](./APP_ERROR_COMPONENT.md) | App error hub (T-317) |
 | [COMPONENT_INDEX.md](./COMPONENT_INDEX.md) | 14 `Swift/Components` domains |
 | [CACHE_COMPONENT.md](./CACHE_COMPONENT.md) | `Cache` + `CacheNSCacheDelegate`; E-009 (T-297) |
 | [VALIDATION_COMPONENT.md](./VALIDATION_COMPONENT.md) | `RegexValidationPattern`; E-005 (T-298) |

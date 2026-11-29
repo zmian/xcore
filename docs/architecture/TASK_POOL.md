@@ -331,3 +331,5 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-313 | `COMPONENT_DOMAIN_SSOT_MESH.md` + component index guards |
 | T-314 | `DATA_STATUS_COMPONENT.md` + Swift/SwiftUI index guards |
 | T-315 | `GOVERNANCE_SSOT_MESHES.md` + catalog guard |
+| T-316 | `MONEY_COMPONENT.md` + formatting cross-link |
+| T-317 | `APP_ERROR_COMPONENT.md` + index guard |

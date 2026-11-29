@@ -7,7 +7,7 @@ Router: [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md). Maps **domain folders** 
 | Folder | SSOT | Trigger |
 | --- | --- | --- |
 | `Analytics` | [ANALYTICS_COMPONENT.md](./ANALYTICS_COMPONENT.md) | Composite hub |
-| `AppError` | Index only — [COMPONENT_INDEX.md](./COMPONENT_INDEX.md) | Typed errors; add doc if public API grows |
+| `AppError` | [APP_ERROR_COMPONENT.md](./APP_ERROR_COMPONENT.md) | Error hub (T-317) |
 | `Assets` | Index only | Catalog IDs |
 | `Cache` | [CACHE_COMPONENT.md](./CACHE_COMPONENT.md) | E-009 / delegate |
 | `Combine` | [COMBINE_COMPONENT.md](./COMBINE_COMPONENT.md) | E-006 |
@@ -17,7 +17,7 @@ Router: [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md). Maps **domain folders** 
 | `DatesTimers` | [DATE_LEGACY_FORMAT.md](./DATE_LEGACY_FORMAT.md) (P-002) | Product gate |
 | `Encoding` | Index only | Hex/crypto helpers |
 | `FeatureFlag` | [FEATURE_FLAG_COMPONENT.md](./FEATURE_FLAG_COMPONENT.md) | Composite |
-| `Money` | Index only | Format styles |
+| `Money` | [MONEY_COMPONENT.md](./MONEY_COMPONENT.md) | Appearance + [FORMATTING_DEFAULTS.md](./FORMATTING_DEFAULTS.md) (T-316) |
 | `Transformer` | Index only | Value transforms |
 | `Validation` | [VALIDATION_COMPONENT.md](./VALIDATION_COMPONENT.md) | E-005 |
 

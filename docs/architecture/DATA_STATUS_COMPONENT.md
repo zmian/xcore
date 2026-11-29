@@ -21,4 +21,5 @@ New reload or pagination policy → extend Swift models first; views consume the
 ## Related
 
 - [COMPONENT_INDEX.md](./COMPONENT_INDEX.md) · [SWIFTUI_COMPONENT_INDEX.md](./SWIFTUI_COMPONENT_INDEX.md)
+- [APP_ERROR_COMPONENT.md](./APP_ERROR_COMPONENT.md) — failure payloads
 - [ARCHITECTURE_MAP.md](./ARCHITECTURE_MAP.md) § module boundaries
