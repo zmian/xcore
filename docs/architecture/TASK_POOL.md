@@ -513,3 +513,5 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-491 | macOS CI proof `e1eeb2de` (T-489–T-490); latest-green |
 | T-492 | Declare **T-446** product/Sendable doc mesh **closed** |
 | T-493 | macOS CI proof `3583d079` (T-491–T-492); latest-green |
+| T-494 | `REGISTRY_CATALOG` audit count **43** (was 41) |
+| T-495 | macOS CI proof `35134738` (T-493–T-494); latest-green |

@@ -1330,4 +1330,14 @@ if ! rg 'audit_composite_registration' "$INDEX" | rg -q 'not.*EventsClient'; the
   exit 1
 fi
 
+if rg -q '41 checks' "$CATALOG"; then
+  echo "REGISTRY_CATALOG.md must not cite stale 41 audit checks (T-494)"
+  exit 1
+fi
+
+if ! rg -q '43 checks' "$CATALOG"; then
+  echo "REGISTRY_CATALOG.md must cite 43 audit checks (T-494)"
+  exit 1
+fi
+
 echo "Registry catalog inventory budgets passed (#warning $entropy_catalog, concurrency $concurrency_catalog, unchecked $unchecked_catalog)."
