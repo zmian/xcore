@@ -12,5 +12,6 @@
 | [0008](./0008-product-gates-index.md) | `PRODUCT_GATES.md` index + audits for P-00x gates |
 | [0009](./0009-unchecked-sendable-ci-holds.md) | macOS CI-proven `@unchecked` holds + `UNCHECKED_SENDABLE_CI_EVIDENCE.md` |
 | [0010](./0010-platform-live-delegates.md) | `Sendable` live engines + file-private platform delegates (T-285) |
+| [0011](./0011-pond-codable-storage.md) | Pond Codable `readValue` / `writePayload` SSOT (T-334–T-335) |
 
 Add a new ADR when introducing cross-cutting rules agents must not rediscover.

@@ -1193,6 +1193,11 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Code:** `LiveAddressSearchClient: Sendable`; budget **19→18**.
 - **Revert (T-255):** `FormatterCodingFormatStyle` `LockIsolated` — E-010 (`f9df3b6d`).
 
+### Round 286 — ADR 0011 Pond Codable SSOT (T-336)
+
+- **Docs:** `adr/0011-pond-codable-storage.md`; linked from `POND_STORAGE`.
+- **Verify:** `make audit-architecture`.
+
 ### Round 285 — Pond canonical `get` decode (T-335)
 
 - **Code:** `PondCodableStorage.readValue`; variants delegate decode.

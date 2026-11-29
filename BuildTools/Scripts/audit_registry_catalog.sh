@@ -68,8 +68,24 @@ if [[ ! -f "$ADR_0010" ]]; then
   exit 1
 fi
 
+ADR_0011="$ROOT/docs/architecture/adr/0011-pond-codable-storage.md"
+if [[ ! -f "$ADR_0011" ]]; then
+  echo "Missing adr/0011-pond-codable-storage.md (T-336)"
+  exit 1
+fi
+
 if ! rg -q '0010-platform-live-delegates' "$ADR_INDEX"; then
   echo "adr/README.md must list ADR 0010 (T-287)"
+  exit 1
+fi
+
+if ! rg -q '0011-pond-codable-storage' "$ADR_INDEX"; then
+  echo "adr/README.md must list ADR 0011 (T-336)"
+  exit 1
+fi
+
+if ! rg -q '0011-pond-codable-storage' "$POND_DOC"; then
+  echo "POND_STORAGE.md must link ADR 0011 (T-336)"
   exit 1
 fi
 

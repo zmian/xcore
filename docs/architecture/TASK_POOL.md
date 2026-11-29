@@ -351,3 +351,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-333 | `FATAL_ERROR_HELPERS` + InMemory Pond dedupe |
 | T-334 | `PondCodableStorage` shared `set` encoding |
 | T-335 | `PondCodableStorage.readValue` shared `get` decode |
+| T-336 | ADR 0011 Pond Codable SSOT |

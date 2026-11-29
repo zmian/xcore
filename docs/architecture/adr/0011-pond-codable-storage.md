@@ -1,0 +1,22 @@
+# ADR 0011: Pond Codable read/write SSOT
+
+## Status
+
+Accepted (PR #153, T-334–T-335).
+
+## Context
+
+`InMemoryPond`, `UserDefaultsPond`, and `KeychainPond` each duplicated the same `get`/`set` branching (`Data` vs `StringConverter` vs `JSONEncoder`/`JSONDecoder`). Divergent DEBUG `fatalError` strings and save-failure paths increased agent edit risk. Pond remains the intentional ADR 0003 exception for `DependencyKey` placement ([POND_STORAGE.md](../POND_STORAGE.md)).
+
+## Decision
+
+1. **Single module:** `Pond+CodableStorage.swift` defines `PondCodableStorage.writePayload` and `PondCodableStorage.readValue` — the only Codable encode/decode branch logic for the three persisting variants.
+2. **Thin backends:** Variants fetch or store raw `Data` / `String` / remove only; they do not call `JSONEncoder` / `JSONDecoder` directly.
+3. **Debug traps:** `Pond.debugTrapOnSaveErrorIfNeeded` centralizes DEBUG debugger fatal on UserDefaults / Keychain write errors ([FATAL_ERROR_HELPERS.md](../FATAL_ERROR_HELPERS.md)).
+4. **Enforcement:** `audit_registry_catalog.sh` requires `writePayload` / `readValue` on InMemory, UserDefaults, and Keychain; [POND_STORAGE.md](../POND_STORAGE.md) documents the SSOT.
+
+## Consequences
+
+- New Pond persistence variants must use `PondCodableStorage` for Codable paths or extend it with an ADR amendment.
+- Pond → Point-Free Shared migration (product debt) may replace variants but should preserve or replace this SSOT explicitly.
+- Related: ADR 0003 Pond placement; E-002 `UserDefaultsPond` Sendable hold.
