@@ -288,3 +288,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-270 | Audit require E-007 holders (SessionCounter, Audio) |
 | T-271 | `AGENTS.md` → `DEPENDENCY_LIVE_WIRING` + audit |
 | T-272 | ADR 0009 ↔ E-012 + live wiring |
+| T-273 | macOS CI evidence `83e13552` (T-270–272) |

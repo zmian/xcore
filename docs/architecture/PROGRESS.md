@@ -1251,6 +1251,7 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **CI:** failed `076f218e` ([run 46223894004](https://github.com/zmian/xcore/actions/runs/46223894004)) — T-262 Push `.live` holder (E-012).
 - **CI:** green `3cb5269f` ([run 46225110246](https://github.com/zmian/xcore/actions/runs/46225110246)) — T-264–T-265 (revert Push holder; `DEPENDENCY_LIVE_WIRING` SSOT).
 - **CI:** green `d8dbde07` ([run 46225803700](https://github.com/zmian/xcore/actions/runs/46225803700)) — T-266–T-268 (E-012 audits; layout registry link).
+- **CI:** green `83e13552` ([run 46227708940](https://github.com/zmian/xcore/actions/runs/46227708940)) — T-270–T-272 (E-007 enforced holders; `AGENTS` + ADR 0009; **35** audits on macOS).
 
 ### Round 150 — SessionCounterPondStorage tests (T-173)
 
