@@ -1,6 +1,6 @@
 # Root dependency clients (inline `live`)
 
-SSOT for the **four** production clients defined as single files under `Sources/Xcore/Swift/Dependencies/` (not subfolders). Enforced by `ROOT_INLINE_LIVE` in `audit_dependency_layout.sh` and [DEPENDENCY_LAYOUT.md](./DEPENDENCY_LAYOUT.md).
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for the **four** production clients defined as single files under `Sources/Xcore/Swift/Dependencies/` (not subfolders). Enforced by `ROOT_INLINE_LIVE` in `audit_dependency_layout.sh` and [DEPENDENCY_LAYOUT.md](./DEPENDENCY_LAYOUT.md).
 
 | File | Key | Notes |
 | --- | --- | --- |

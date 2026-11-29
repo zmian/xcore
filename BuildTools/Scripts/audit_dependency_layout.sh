@@ -328,4 +328,35 @@ for client_name in "${ROOT_INLINE_LIVE[@]}"; do
   fi
 done
 
+layout_sub_ssot_docs=(
+  ROOT_DEPENDENCY_CLIENTS.md
+  HOST_WIRED_DEPENDENCY_CLIENTS.md
+  VARIANT_SPLIT_CLIENTS.md
+  LEGACY_DEPENDENCY_FOLDER_SUFFIX.md
+  ADDRESS_SEARCH_CLIENT.md
+  SESSION_COUNTER_POND_STORAGE.md
+  DEPENDENCY_CLIENT_TESTS.md
+  DEPENDENCY_SUPPLEMENTAL_TESTS.md
+)
+
+for rel in "${layout_sub_ssot_docs[@]}"; do
+  path="$ROOT/docs/architecture/$rel"
+  if [[ ! -f "$path" ]]; then
+    echo "Missing docs/architecture/$rel"
+    exit 1
+  fi
+  if ! rg -q 'LAYOUT_INDEXES' "$path"; then
+    echo "$rel must link LAYOUT_INDEXES.md (T-240)"
+    exit 1
+  fi
+done
+
+LAYOUT_ROUTER="$ROOT/docs/architecture/LAYOUT_INDEXES.md"
+for token in ROOT_DEPENDENCY_CLIENTS HOST_WIRED_DEPENDENCY_CLIENTS VARIANT_SPLIT_CLIENTS LEGACY_DEPENDENCY_FOLDER_SUFFIX ADDRESS_SEARCH_CLIENT SESSION_COUNTER_POND_STORAGE DEPENDENCY_CLIENT_TESTS DEPENDENCY_SUPPLEMENTAL_TESTS; do
+  if ! rg -q "$token" "$LAYOUT_ROUTER"; then
+    echo "LAYOUT_INDEXES.md must reference $token (T-240)"
+    exit 1
+  fi
+done
+
 echo "Dependency layout audit passed ($live_subfolders subfolders, $live_root root clients)."

@@ -1,6 +1,6 @@
 # Address search client
 
-Single source of truth for `AddressSearchClient` (canonical struct client per ADR 0002).
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Single source of truth for `AddressSearchClient` (canonical struct client per ADR 0002).
 
 ## Public API
 

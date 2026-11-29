@@ -1,6 +1,6 @@
 # Dependency client test coverage (SSOT)
 
-Maps each production `DependencyValues` key in [DEPENDENCY_REGISTRY.md](./DEPENDENCY_REGISTRY.md) to behavioral tests.  
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Maps each production `DependencyValues` key in [DEPENDENCY_REGISTRY.md](./DEPENDENCY_REGISTRY.md) to behavioral tests.  
 `make audit-architecture` enforces row count and on-disk test paths (`audit_dependency_client_tests.sh`).
 
 **Total: 14** (must match dependency registry)

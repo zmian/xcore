@@ -19,4 +19,10 @@ Use this router before adding files under `Sources/Xcore/`. Layer map: [ARCHITEC
 | App phase test defaults (**P-003**) | [APP_PHASE_CLIENT.md](./APP_PHASE_CLIENT.md) | `audit_product_gates.sh` |
 
 **Dependencies** otherwise live only under `Swift/Dependencies/` (see ADR 0003).  
-Gate index: [PRODUCT_GATES.md](./PRODUCT_GATES.md). Placement hooks: `DatesTimers` in [COMPONENT_INDEX.md](./COMPONENT_INDEX.md), `appPhase` in [DEPENDENCY_REGISTRY.md](./DEPENDENCY_REGISTRY.md).
+Gate index: [PRODUCT_GATES.md](./PRODUCT_GATES.md).
+
+### Dependency layout sub-SSOT
+
+See [DEPENDENCY_REGISTRY.md](./DEPENDENCY_REGISTRY.md) § Layout sub-SSOT. Pattern docs (all link back here):
+
+[ROOT_DEPENDENCY_CLIENTS.md](./ROOT_DEPENDENCY_CLIENTS.md) · [HOST_WIRED_DEPENDENCY_CLIENTS.md](./HOST_WIRED_DEPENDENCY_CLIENTS.md) · [VARIANT_SPLIT_CLIENTS.md](./VARIANT_SPLIT_CLIENTS.md) · [LEGACY_DEPENDENCY_FOLDER_SUFFIX.md](./LEGACY_DEPENDENCY_FOLDER_SUFFIX.md) · [ADDRESS_SEARCH_CLIENT.md](./ADDRESS_SEARCH_CLIENT.md) · [SESSION_COUNTER_POND_STORAGE.md](./SESSION_COUNTER_POND_STORAGE.md) · [DEPENDENCY_CLIENT_TESTS.md](./DEPENDENCY_CLIENT_TESTS.md) · [DEPENDENCY_SUPPLEMENTAL_TESTS.md](./DEPENDENCY_SUPPLEMENTAL_TESTS.md)

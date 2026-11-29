@@ -1,6 +1,6 @@
 # Session counter Pond storage
 
-SSOT for persisting `sessionCounter` through `Pond` without `extension Pond` on `*+Live.swift` (ADR 0002, T-170).
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for persisting `sessionCounter` through `Pond` without `extension Pond` on `*+Live.swift` (ADR 0002, T-170).
 
 | Artifact | Role |
 | --- | --- |

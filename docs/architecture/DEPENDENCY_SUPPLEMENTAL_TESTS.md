@@ -1,6 +1,6 @@
 # Supplemental dependency-related tests
 
-Tests that exercise dependency clients **outside** the 14 registry rows in [DEPENDENCY_CLIENT_TESTS.md](./DEPENDENCY_CLIENT_TESTS.md). Agents should run or extend these when touching the linked APIs.
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Tests that exercise dependency clients **outside** the 14 registry rows in [DEPENDENCY_CLIENT_TESTS.md](./DEPENDENCY_CLIENT_TESTS.md). Agents should run or extend these when touching the linked APIs.
 
 | File | Scope |
 | --- | --- |

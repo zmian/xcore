@@ -1,6 +1,6 @@
 # Variant file split (`+Noop` / `+Unimplemented`)
 
-SSOT for dependency clients whose **noop** and **unimplemented** variants live in dedicated files beside `+Live.swift` (large closure surface). Enforced by `VARIANT_SPLIT_CLIENTS` in `audit_dependency_layout.sh`.
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for dependency clients whose **noop** and **unimplemented** variants live in dedicated files beside `+Live.swift` (large closure surface). Enforced by `VARIANT_SPLIT_CLIENTS` in `audit_dependency_layout.sh`.
 
 **Total: 1** (must match [DEPENDENCY_LAYOUT.md](./DEPENDENCY_LAYOUT.md))
 

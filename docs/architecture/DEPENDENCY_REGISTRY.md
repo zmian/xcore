@@ -29,6 +29,8 @@ Per-key behavioral tests: [DEPENDENCY_CLIENT_TESTS.md](./DEPENDENCY_CLIENT_TESTS
 
 ## Layout sub-SSOT
 
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md) § Dependency layout sub-SSOT.
+
 | Pattern | Doc |
 | --- | --- |
 | Folder `+Live` / root inline / host-wired | [DEPENDENCY_LAYOUT.md](./DEPENDENCY_LAYOUT.md) |

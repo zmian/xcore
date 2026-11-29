@@ -1,6 +1,6 @@
 # Host-wired dependency clients
 
-SSOT for production dependency keys whose **`liveValue` ships as `.unimplemented`** in the Xcore package. The **host app** (or Example) assigns real behavior at launch. Enforced by `HOST_WIRED` in `audit_dependency_layout.sh` and [DEPENDENCY_LAYOUT.md](./DEPENDENCY_LAYOUT.md).
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for production dependency keys whose **`liveValue` ships as `.unimplemented`** in the Xcore package. The **host app** (or Example) assigns real behavior at launch. Enforced by `HOST_WIRED` in `audit_dependency_layout.sh` and [DEPENDENCY_LAYOUT.md](./DEPENDENCY_LAYOUT.md).
 
 | Key | Folder | Package `liveValue` | Host responsibility |
 | --- | --- | --- | --- |
