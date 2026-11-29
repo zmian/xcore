@@ -23,6 +23,7 @@ Single entry point for architecture artifacts on [PR #153](https://github.com/zm
 | [DEPENDENCY_CLIENT_TESTS.md](./DEPENDENCY_CLIENT_TESTS.md) | 14 keys → test paths; zero Backlog/Exempt (`audit_dependency_client_tests.sh`) |
 | [EVENTS_CLIENT.md](./EVENTS_CLIENT.md) | `EventsClient` template; sole in-package typealias `AppPhaseClient` |
 | [ADDRESS_SEARCH_CLIENT.md](./ADDRESS_SEARCH_CLIENT.md) | Address search struct client |
+| [PUSH_NOTIFICATIONS_CLIENT.md](./PUSH_NOTIFICATIONS_CLIENT.md) | Push live engine + center delegate (T-276) |
 | [APP_PHASE_CLIENT.md](./APP_PHASE_CLIENT.md) | App phase client test defaults (P-003) |
 | [DATE_LEGACY_FORMAT.md](./DATE_LEGACY_FORMAT.md) | Legacy `Date.LegacyFormatStyle` gate (P-002) |
 | [EXTENSION_INDEXES.md](./EXTENSION_INDEXES.md) | Hub: Swift / SwiftUI / Cocoa extension indexes |

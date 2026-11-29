@@ -6,8 +6,10 @@ ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 INVENTORY="$ROOT/docs/architecture/ENTROPY_INVENTORY.md"
 DEPS="$ROOT/Sources/Xcore/Swift/Dependencies"
 ADDRESS_SEARCH_DOC="$ROOT/docs/architecture/ADDRESS_SEARCH_CLIENT.md"
+PUSH_NOTIFICATIONS_DOC="$ROOT/docs/architecture/PUSH_NOTIFICATIONS_CLIENT.md"
 EVENTS_CLIENT_DOC="$ROOT/docs/architecture/EVENTS_CLIENT.md"
 ADDRESS_SEARCH_DIR="$DEPS/AddressSearch"
+PUSH_LIVE="$DEPS/PushNotificationsClient/PushNotificationsClient+Live.swift"
 
 expected_protocol=0
 expected_typealias=1
@@ -132,6 +134,31 @@ fi
 
 if rg -q '(class|struct) \w+: AddressSearchClient' "$ADDRESS_SEARCH_DIR" --glob '*.swift' 2>/dev/null; then
   echo "AddressSearchClient protocol conformers are forbidden (use struct client variants)"
+  exit 1
+fi
+
+if [[ ! -f "$PUSH_NOTIFICATIONS_DOC" ]]; then
+  echo "Missing docs/architecture/PUSH_NOTIFICATIONS_CLIENT.md"
+  exit 1
+fi
+
+if ! rg -q 'audit_dependency_client_shapes' "$PUSH_NOTIFICATIONS_DOC"; then
+  echo "PUSH_NOTIFICATIONS_CLIENT.md must reference audit_dependency_client_shapes.sh"
+  exit 1
+fi
+
+if ! rg -q 'LivePushNotificationsClient' "$PUSH_NOTIFICATIONS_DOC"; then
+  echo "PUSH_NOTIFICATIONS_CLIENT.md must document Sendable engine split (T-276)"
+  exit 1
+fi
+
+if ! rg -q 'public struct PushNotificationsClient: Sendable' "$DEPS/PushNotificationsClient/PushNotificationsClient.swift"; then
+  echo "PushNotificationsClient must be a public struct client (ADR 0002)"
+  exit 1
+fi
+
+if [[ ! -f "$PUSH_LIVE" ]] || ! rg -q 'class LivePushNotificationsClient: Sendable' "$PUSH_LIVE"; then
+  echo "Push live engine must be LivePushNotificationsClient: Sendable (T-276)"
   exit 1
 fi
 

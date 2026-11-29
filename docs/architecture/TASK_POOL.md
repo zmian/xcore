@@ -292,3 +292,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-274 | `AUDIT_INDEX` ↔ live wiring holds |
 | T-275 | E-013 stateless `.live` audit (Haptic / RequestReview) |
 | T-276 | Push live `Sendable` engine + center delegate split |
+| T-277 | `PUSH_NOTIFICATIONS_CLIENT.md` + layout audits |

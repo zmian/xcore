@@ -1,0 +1,37 @@
+# Push notifications client
+
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Canonical shape and live engine layout for `PushNotificationsClient` (struct client per ADR 0002).
+
+## Public API
+
+| Item | Value |
+| --- | --- |
+| Type | `struct PushNotificationsClient: Sendable` |
+| Dependency key | `pushNotifications` |
+| Location | `Swift/Dependencies/PushNotificationsClient/` |
+| Variants | `.live`, `.noop`, `.unimplemented` (folder split) |
+| Platform | `#if canImport(UserNotifications)` |
+
+Closure fields: `authorizationStatus`, `events`, `register`, `unregister`, `openAppSettings`.
+
+`NotificationReceivedHandler` remains `@unchecked Sendable` — it stores `UNNotificationCenter`, `UNNotificationResponse`, and the UIKit completion handler.
+
+## Live implementation (T-276)
+
+| Type | Role |
+| --- | --- |
+| `LivePushNotificationsClient` | `Sendable` engine — auth, stream, foreground observer, registration |
+| `LivePushNotificationsCenterDelegate` | `@unchecked` `NSObject` + `UNUserNotificationCenterDelegate` — forwards tap/foreground payloads |
+
+Wiring: [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md) (async direct capture, **E-012** — no `LockIsolated` holder).
+
+## Enforcement
+
+- `audit_unchecked_sendable_ci_holds.sh` — `LivePushNotificationsClient: Sendable`; delegate type; forbid `NSObject` on engine (T-276).
+- `audit_dependency_client_shapes.sh` — this doc + struct client under `PushNotificationsClient/`.
+- `audit_dependency_layout.sh` — `+Live` in `PushNotificationsClient+Live.swift`.
+
+## Related
+
+- [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md)
+- [DEPENDENCY_REGISTRY.md](./DEPENDENCY_REGISTRY.md) (`pushNotifications`)
