@@ -458,3 +458,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-436 | `LAYOUT_INDEXES` dependency site audit routing (**T-422**) |
 | T-437 | `LAYOUT_INDEXES` primitive site audit routing (**T-425**) |
 | T-438 | macOS CI proof `14d59ba4` (T-435–T-437); batched latest-green |
+| T-439 | `UNCHECKED_SENDABLE_INVENTORY` site bucket table |

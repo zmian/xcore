@@ -1199,6 +1199,11 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 389 — Sendable inventory site buckets (T-439)
+
+- **Docs:** `UNCHECKED_SENDABLE_INVENTORY` enforced **5+5+8** split; catalog cross-link.
+- **Enforce:** `audit_unchecked_sendable_inventory.sh`.
+
 ### Round 388 — macOS CI proof T-435–T-437 (T-438)
 
 - **CI:** [run 46287252075](https://github.com/zmian/xcore/actions/runs/46287252075) green on **`14d59ba4`**.

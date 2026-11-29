@@ -4,9 +4,18 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Living snapshot of deliberate 
 
 Agents: prefer `LockIsolated`, frozen `static let`, or `ReferenceBox` before adding new `@unchecked Sendable`. Never combine with `nonisolated(unsafe)` (ADR 0006). Reduction queue: [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md). macOS CI failures: [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md).
 
+## Enforced site inventories (**T-439**)
+
+| Bucket | Sites | Doc | Audit |
+| --- | --- | --- | --- |
+| `Swift/Dependencies/` | 5 | [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) § Site inventory (**T-422**) | `audit_dependency_unchecked_sendable_sites.sh` |
+| Sendable primitives (4 files) | 5 | [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md) § Site inventory (**T-425**) | `audit_sendable_primitives_sites.sh` |
+
+Component call-site spikes (**T-400–T-415**) cover the remaining **8** annotations. Do not add dependency or primitive `@unchecked` sites without updating the table, hub doc, and audit.
+
 ## Canonical primitives (conditional conformance)
 
-See [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md) (T-303).
+See [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md) (T-303; site inventory **T-425**).
 
 | Location | Role |
 | --- | --- |
@@ -17,7 +26,7 @@ See [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md) (T-303).
 
 ## Dependency clients (live + handlers)
 
-Hub: [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) (T-304).
+Hub: [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) (T-304; site inventory **T-422**).
 
 | Location | Role |
 | --- | --- |

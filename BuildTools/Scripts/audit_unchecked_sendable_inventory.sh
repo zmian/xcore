@@ -96,6 +96,16 @@ if ! rg -q 'UNCHECKED_SENDABLE_SSOT_MESH' "$INVENTORY"; then
   exit 1
 fi
 
+if ! rg -q 'Enforced site inventories' "$INVENTORY" || ! rg -q 'T-422' "$INVENTORY" || ! rg -q 'T-425' "$INVENTORY"; then
+  echo "UNCHECKED_SENDABLE_INVENTORY.md must document site inventories T-422/T-425 (T-439)"
+  exit 1
+fi
+
+if ! rg -q 'audit_dependency_unchecked_sendable_sites' "$INVENTORY" || ! rg -q 'audit_sendable_primitives_sites' "$INVENTORY"; then
+  echo "UNCHECKED_SENDABLE_INVENTORY.md must reference site inventory audits (T-439)"
+  exit 1
+fi
+
 mesh_total="$(rg -o '\*\*Total: 18\*\*' "$MESH" | wc -l | tr -d ' ')"
 if [[ "$mesh_total" -lt 1 ]]; then
   echo "UNCHECKED_SENDABLE_SSOT_MESH.md must state Total: 18 (T-307)"
