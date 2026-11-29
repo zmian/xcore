@@ -52,4 +52,4 @@ The placement router mesh (**T-224–T-244**, root primitives **T-331–T-332**)
 
 Component `@unchecked` call-site audits are closed (**T-400–T-415**; **43** Linux checks). Independent **code** work follows [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md) → [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) active track (**T-419**). Budget **18**; green **macOS** CI for reductions. Do not repeat [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) patterns.
 
-Product sign-off still gates **P-002** / **P-003** ([PRODUCT_GATES.md](./PRODUCT_GATES.md)); document only unless product approves removal.
+Product sign-off still gates **P-002** / **P-003** ([PRODUCT_GATES.md](./PRODUCT_GATES.md)); document only unless product approves removal. Gates index now routes **T-439** Sendable budget (**T-446**).

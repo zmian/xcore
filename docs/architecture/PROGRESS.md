@@ -1199,6 +1199,11 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 395 — Product gates Sendable coupling (T-446)
+
+- **Docs:** `PRODUCT_GATES` cites **T-439** + P-002/P-003 Sendable impact.
+- **Enforce:** `audit_product_gates.sh`.
+
 ### Round 394 — Sendable roadmap budget alignment (T-444)
 
 - **Docs:** Roadmap **T-439** **5+5+8**; dependency track **5** sites (not 6); arch map **T-422**.
