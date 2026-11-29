@@ -84,11 +84,6 @@ if ! rg -q '0011-pond-codable-storage' "$ADR_INDEX"; then
   exit 1
 fi
 
-if ! rg -q '0011-pond-codable-storage' "$POND_DOC"; then
-  echo "POND_STORAGE.md must link ADR 0011 (T-336)"
-  exit 1
-fi
-
 if ! rg -q 'audit_unchecked_sendable_ci_holds' "$ADR_0010"; then
   echo "ADR 0010 must reference audit_unchecked_sendable_ci_holds.sh"
   exit 1
@@ -223,6 +218,11 @@ if ! rg -q 'SESSION_COUNTER_POND_STORAGE' "$CATALOG"; then
 fi
 
 POND_DOC="$ROOT/docs/architecture/POND_STORAGE.md"
+
+if ! rg -q '0011-pond-codable-storage' "$POND_DOC"; then
+  echo "POND_STORAGE.md must link ADR 0011 (T-336)"
+  exit 1
+fi
 if [[ ! -f "$POND_DOC" ]] || ! rg -q 'UserDefaultsPond' "$POND_DOC" || ! rg -q 'E-002' "$POND_DOC"; then
   echo "POND_STORAGE.md must document UserDefaultsPond / E-002 (T-302)"
   exit 1
