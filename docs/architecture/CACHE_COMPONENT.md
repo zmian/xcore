@@ -28,6 +28,24 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for `Swift/Components/Cac
 
 Reducing **18 → 17** requires constraining `Value: Sendable` (or a redesigned storage protocol) plus macOS CI proof — not a rename-only change.
 
+## Call-site inventory (T-400 / E-009 spike)
+
+`audit_cache_call_sites.sh` budgets **2** production `Cache<…>` instantiations under `Sources/Xcore`. New uses must update this table and the audit expected count before merge.
+
+| File | `Value` | `Sendable`? | Notes |
+| --- | --- | --- | --- |
+| `Date+LegacyFormatStyle.swift` | `DateFormatter` | No | Tied to **P-002** — [DATE_LEGACY_FORMAT.md](./DATE_LEGACY_FORMAT.md) |
+| `ImageFetcher+Default.swift` | `UIImage` | No | Cocoa/UIKit reference cache |
+| `CacheTests.swift` | `Int` | Yes | Tests only (not counted by audit) |
+
+### Reduction options (do not retry E-009 `LockIsolated`)
+
+1. **`Value: Sendable` on `Cache`** — could drop the class-level `@unchecked` after migrating the two production sites (e.g. formatter storage outside `Cache` after **P-002**; image bytes/`Sendable` wrapper at fetcher).
+2. **Split API** — add `SendableCache<Key, Value: Sendable>` as plain `Sendable`; keep `Cache` for non-Sendable values until callers migrate (budget unchanged until callers move).
+3. **Alternate storage** — only with a new design and green macOS CI; [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) E-009 blocks `LockIsolated<NSCache>`.
+
+Agent order: enforce call-site budget → prefer split or **P-002** before a breaking `Value: Sendable` constraint on the existing type.
+
 ## Related
 
 - [COMPONENT_INDEX.md](./COMPONENT_INDEX.md) — `Cache` domain row

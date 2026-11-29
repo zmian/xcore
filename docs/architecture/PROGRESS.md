@@ -1199,6 +1199,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 349 — Cache E-009 call-site spike (T-400)
+
+- **Docs:** `CACHE_COMPONENT` call-site inventory + reduction options (**2** production sites).
+- **Enforce:** `audit_cache_call_sites.sh` (**36** audits).
+- **Verify:** `make audit-architecture`.
+
 ### Round 348 — Sendable active code track (T-399)
 
 - **Docs:** `UNCHECKED_SENDABLE_ROADMAP` prioritizes design spikes vs E-001–E-013; events mesh **T-366–T-391** closed.

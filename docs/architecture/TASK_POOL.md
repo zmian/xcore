@@ -419,3 +419,5 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-397 | `GOVERNANCE_SUMMARY` catalog ADR 0002 vs 0004 pointer (**T-366–T-391**) |
 | T-398 | macOS CI proof `36ee71c4` (T-396–T-397); batched latest-green |
 | T-399 | `UNCHECKED_SENDABLE_ROADMAP` active code track (post events mesh) |
+| T-400 | `CACHE_COMPONENT` call-site inventory + `audit_cache_call_sites.sh` (**36** audits) |
+| T-401 | macOS CI proof pending (T-398–T-400); batched latest-green |
