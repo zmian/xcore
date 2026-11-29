@@ -135,6 +135,16 @@ if ! rg -q 'POND_STORAGE' "$CATALOG"; then
   exit 1
 fi
 
+if ! rg -q 'COMPOSITE_REGISTRATION' "$CATALOG"; then
+  echo "REGISTRY_CATALOG.md must document COMPOSITE_REGISTRATION.md (T-224)"
+  exit 1
+fi
+
+if ! rg -q 'COMPOSITE_REGISTRATION' "$ENTROPY"; then
+  echo "ENTROPY_INVENTORY.md must link COMPOSITE_REGISTRATION.md (T-224)"
+  exit 1
+fi
+
 if ! rg -q 'audit_dependency_client_tests' "$ENTROPY"; then
   echo "ENTROPY_INVENTORY.md must list dependency client tests audit (T-206)"
   exit 1

@@ -3,6 +3,22 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+DOC="$ROOT/docs/architecture/COMPOSITE_REGISTRATION.md"
+
+if [[ ! -f "$DOC" ]]; then
+  echo "Missing docs/architecture/COMPOSITE_REGISTRATION.md"
+  exit 1
+fi
+
+if ! rg -q 'audit_composite_registration' "$DOC"; then
+  echo "COMPOSITE_REGISTRATION.md must reference audit_composite_registration.sh"
+  exit 1
+fi
+
+if ! rg -q 'CompositeImageTransform' "$DOC"; then
+  echo "COMPOSITE_REGISTRATION.md must document CompositeImageTransform exception"
+  exit 1
+fi
 
 declare -a composites=(
   "Sources/Xcore/Cocoa/Components/UIImage/ImageFetcher/ImageFetcher+Composite.swift"

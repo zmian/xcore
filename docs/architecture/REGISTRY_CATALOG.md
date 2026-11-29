@@ -14,6 +14,7 @@ Single entry point for architecture artifacts on [PR #153](https://github.com/zm
 | [LEGACY_DEPENDENCY_FOLDER_SUFFIX.md](./LEGACY_DEPENDENCY_FOLDER_SUFFIX.md) | Two allowed `*Client` subfolder names (T-189) |
 | [SESSION_COUNTER_POND_STORAGE.md](./SESSION_COUNTER_POND_STORAGE.md) | Pond storage helper pattern (`sessionCounter`, T-170) |
 | [POND_STORAGE.md](./POND_STORAGE.md) | `pond` key placement + Shared migration debt SSOT |
+| [COMPOSITE_REGISTRATION.md](./COMPOSITE_REGISTRATION.md) | Feature flag / image fetcher / analytics id dedupe (ADR 0004) |
 | [DEPENDENCY_SUPPLEMENTAL_TESTS.md](./DEPENDENCY_SUPPLEMENTAL_TESTS.md) | Template / live / defaults tests outside registry rows |
 | [DEPENDENCY_CLIENT_TESTS.md](./DEPENDENCY_CLIENT_TESTS.md) | 14 keys → test paths; zero Backlog/Exempt (`audit_dependency_client_tests.sh`) |
 | [EVENTS_CLIENT.md](./EVENTS_CLIENT.md) | `EventsClient` template; sole in-package typealias `AppPhaseClient` |

@@ -30,7 +30,7 @@ Extensions: [EXTENSIONS_INDEX.md](./EXTENSIONS_INDEX.md) (4 folders, 24 root fil
 | Dependency keys: `live` + `test` + `preview` when `noop` exists | 0001, 0002 |
 | Keys live under `Swift/Dependencies/` (except `Pond`) | 0003 |
 | `reportIssue` for unimplemented; no `IssueReporting` | 0003 |
-| Registration composites dedupe by `id` | 0004 + `audit_composite_registration.sh` |
+| Registration composites dedupe by `id` | [COMPOSITE_REGISTRATION.md](./COMPOSITE_REGISTRATION.md) + `audit_composite_registration.sh` |
 | Metadata: `UserInfoContainer`, `Theme` layout, `FeatureFlag.provider` | 0005 |
 | `Theme.cornerRadius` canonical; `AppConstants.cornerRadius` forwarder only | 0005 + `audit_layout_ssot.sh` |
 | Theme spacing: `Theme.init` uses `CGFloat.s5`/`.s3`; frozen `s1`…`s8` | 0005 + `audit_layout_ssot.sh`, `audit_spacing_scale.sh` |
