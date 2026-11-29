@@ -265,6 +265,11 @@ if [[ ! -f "$MESH_HUB" ]] || ! rg -q 'UNCHECKED_SENDABLE_SSOT_MESH' "$MESH_HUB";
   exit 1
 fi
 
+if ! rg -q 'POND_STORAGE' "$MESH_HUB"; then
+  echo "GOVERNANCE_SSOT_MESHES.md must list POND_STORAGE.md (T-345)"
+  exit 1
+fi
+
 if ! rg -q 'GOVERNANCE_SSOT_MESHES' "$CATALOG"; then
   echo "REGISTRY_CATALOG.md must document GOVERNANCE_SSOT_MESHES.md (T-315)"
   exit 1
@@ -416,6 +421,11 @@ fi
 
 if ! rg -q 'applyWriteTrappingSaveErrors' "$POND_DOC"; then
   echo "POND_STORAGE.md must document applyWriteTrappingSaveErrors (T-343)"
+  exit 1
+fi
+
+if ! rg -q 'Variant file contract' "$POND_DOC"; then
+  echo "POND_STORAGE.md must document variant file contract (T-345)"
   exit 1
 fi
 

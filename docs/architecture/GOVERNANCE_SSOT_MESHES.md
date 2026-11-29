@@ -9,5 +9,6 @@ Router: [GOVERNANCE_SUMMARY.md](./GOVERNANCE_SUMMARY.md). Entry point for **mult
 | [COMPOSITE_SSOT_MESH.md](./COMPOSITE_SSOT_MESH.md) | Provider/fetcher dedupe | Registration list change |
 | [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) | 14 `@Dependency` keys + `@unchecked` | `+Live` or handler edit |
 | [EXTENSION_SSOT_MESHES.md](./EXTENSION_SSOT_MESHES.md) | Swift / SwiftUI / Cocoa extension routing | `View+` or `UI*+` edit |
+| [POND_STORAGE.md](./POND_STORAGE.md) | Pond Codable + variant contract (ADR 0011) | `Pond+*.swift` or persistence variant edit |
 
 Placement first: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Catalog: [REGISTRY_CATALOG.md](./REGISTRY_CATALOG.md).

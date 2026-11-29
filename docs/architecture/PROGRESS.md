@@ -1193,6 +1193,11 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Code:** `LiveAddressSearchClient: Sendable`; budget **19→18**.
 - **Revert (T-255):** `FormatterCodingFormatStyle` `LockIsolated` — E-010 (`f9df3b6d`).
 
+### Round 294 — Pond variant contract + mesh hub (T-345)
+
+- **Docs:** `POND_STORAGE` variant contract table; `GOVERNANCE_SSOT_MESHES` + catalog guards.
+- **Verify:** `make audit-architecture` (macOS CI pending on `d57a9b32`).
+
 ### Round 293 — Pond save trap SSOT (T-343)
 
 - **Code:** `Pond.applyWriteTrappingSaveErrors`; UserDefaults / Keychain variants only.

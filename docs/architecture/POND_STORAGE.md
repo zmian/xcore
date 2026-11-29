@@ -45,11 +45,22 @@ Reduction for `Storage` enum is tied to [product debt](#product-debt-not-a-produ
 | `readValue` | Shared decode after backend fetch (T-335) |
 | `storesDataDirectly` | `Data` / `Data?` direct fetch guard (T-338) |
 
-Variants only fetch/store raw `Data` / `String` (or `Any` for in-memory); they call **`readValue`** only on `get` (T-342). **InMemory** `set` uses `PondCodableStorage.applyWrite`; **UserDefaults** / **Keychain** use `Pond.applyWriteTrappingSaveErrors` (T-343) — no `debugTrapOnSaveErrorIfNeeded` in variant files. Failures use **`PondError.saveFailure`** on write — [FATAL_ERROR_HELPERS.md](./FATAL_ERROR_HELPERS.md).
+Failures use **`PondError.saveFailure`** on write — [FATAL_ERROR_HELPERS.md](./FATAL_ERROR_HELPERS.md). ADR: [0011](./adr/0011-pond-codable-storage.md).
+
+## Variant file contract (T-345)
+
+Persisting variants (`Pond+InMemory`, `Pond+UserDefaults`, `Pond+Keychain`) are **thin backends** — enforced by `audit_registry_catalog.sh`.
+
+| Variant | `get` | `set` |
+| --- | --- | --- |
+| InMemory | Fetch entry → `PondCodableStorage.readValue` | `PondCodableStorage.applyWrite` |
+| UserDefaults / Keychain | Fetch `Data?` + `String?` → `readValue` | `Pond.applyWriteTrappingSaveErrors` |
+
+**Forbidden** in `Variants/*.swift`: `writePayload`, `storesDataDirectly`, `is Data.Type`, `JSONEncoder` / `JSONDecoder`, `debugTrapOnSaveErrorIfNeeded`.
 
 ## Enforcement
 
-- `audit_registry_catalog.sh` — `Pond+CodableStorage.swift` exists; persisting variants call shared APIs (T-334–T-339).
+- `audit_registry_catalog.sh` — SSOT file + variant contract (T-334–T-343).
 - `audit_module_placement.sh` — single Pond `DependencyKey` allowlist.
 - `DEPENDENCY_CLIENT_TESTS.md` — `pond` test path.
 - `audit_unchecked_sendable_ci_holds.sh` — **E-002** `UserDefaultsPond`; **T-305** `PondKey.Storage`.
