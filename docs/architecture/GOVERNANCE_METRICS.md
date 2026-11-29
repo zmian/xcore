@@ -5,7 +5,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md) § Inventories and budgets. Hea
 
 | Metric | Value |
 | --- | --- |
-| Architecture audit scripts | 42 |
+| Architecture audit scripts | 43 |
 | `#if !CI` compile-excluded test suites | 1 |
 | Runtime CI test skips (`TestEnvironment.isCI`) | 5 |
 | Serialized Swift Testing suites (`@Suite(.serialized)`) | 4 |

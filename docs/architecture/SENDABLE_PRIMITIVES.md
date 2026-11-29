@@ -9,6 +9,20 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for **shared wrapper type
 | `Combine/ValuePublisher.swift` | `ValuePublisher` | Wraps `CurrentValueSubject` (not `Sendable`) | **E-004** (`ci_holds`) |
 | `Cocoa/.../ExtensibleByAssociatedObject.swift` | `AssociatedObjectKey` | Owns `UnsafeRawPointer` token | **E-003** (`ci_holds`) |
 
+## Site inventory (**T-425**)
+
+`audit_sendable_primitives_sites.sh` budgets **5** conditional `@unchecked Sendable` annotations across **4** files:
+
+| Symbol | File |
+| --- | --- |
+| `ReferenceBox` | `Swift/Components/ReferenceBox.swift` |
+| `MutableReferenceBox` | `Swift/Components/ReferenceBox.swift` |
+| `Weak` | `Swift/Components/Weak.swift` |
+| `ValuePublisher` | `Swift/Components/Combine/ValuePublisher.swift` |
+| `AssociatedObjectKey` | `Cocoa/Protocols/ExtensibleByAssociatedObject.swift` |
+
+Do not add primitive `@unchecked` sites without updating this table, [UNCHECKED_SENDABLE_SSOT_MESH.md](./UNCHECKED_SENDABLE_SSOT_MESH.md), and the audit.
+
 ## E-003 — `AssociatedObjectKey`
 
 Plain `Sendable` was reverted (T-118): stored `UnsafeRawPointer` is not `Sendable` on macOS strict concurrency. Tokens stay **immutable** after `init`; use `static let` keys only ([ADR 0006](./adr/0006-associated-object-keys.md), `audit_associated_object_keys.sh`).

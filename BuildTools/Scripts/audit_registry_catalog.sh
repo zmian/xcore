@@ -276,6 +276,12 @@ if ! rg -q 'SENDABLE_PRIMITIVES' "$CATALOG"; then
   exit 1
 fi
 
+PRIMITIVES_DOC="$ROOT/docs/architecture/SENDABLE_PRIMITIVES.md"
+if ! rg -q 'audit_sendable_primitives_sites' "$PRIMITIVES_DOC" || ! rg -q 'T-425' "$CATALOG"; then
+  echo "SENDABLE_PRIMITIVES site inventory must be cataloged (T-426)"
+  exit 1
+fi
+
 if ! rg -q 'POND_STORAGE' "$CATALOG"; then
   echo "REGISTRY_CATALOG.md must document POND_STORAGE.md (T-222)"
   exit 1
