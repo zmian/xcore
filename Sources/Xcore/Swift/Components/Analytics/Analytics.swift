@@ -21,7 +21,7 @@ open class Analytics<Event: AnalyticsEventProtocol> {
     }
 
     public init(providers: [AnalyticsProvider]) {
-        state = LockIsolated(State(providers: providers))
+        state = LockIsolated(State(providers: providers.uniqued(\.id)))
     }
 
     /// Register list of given providers if they are not already registered.

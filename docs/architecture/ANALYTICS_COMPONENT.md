@@ -10,7 +10,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for `Swift/Components/Ana
 
 ## Composite registration
 
-Provider lists dedupe on **`id`** at `init` and `register` — same policy as `CompositeFeatureFlagProvider` and `CompositeImageFetcher` ([COMPOSITE_REGISTRATION.md](./COMPOSITE_REGISTRATION.md), ADR 0004, `audit_composite_registration.sh`).
+Provider lists dedupe on **`id`** at `init` (`providers.uniqued(\.id)`, T-349) and `register` — same policy as `CompositeFeatureFlagProvider` and `CompositeImageFetcher` ([COMPOSITE_REGISTRATION.md](./COMPOSITE_REGISTRATION.md), ADR 0004, `audit_composite_registration.sh`).
 
 | Concern | Analytics | FeatureFlag |
 | --- | --- | --- |

@@ -43,6 +43,8 @@ Layout hubs: [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md) · [EXTENSION_INDEXE
 | macOS CI `@unchecked` holds | 0009 + `audit_unchecked_sendable_ci_holds.sh` |
 | Platform `+Live` delegate split | 0010 + `DEPENDENCY_LIVE_WIRING.md` + `ci_holds` (push/address) |
 | Pond Codable `get`/`set` SSOT | 0011 + [POND_STORAGE.md](./POND_STORAGE.md) + `audit_registry_catalog.sh` (T-334–T-346) |
+| JSON `Encoder()` / `Decoder()` sites | [CODING_DEFAULTS.md](./CODING_DEFAULTS.md) + `audit_coding_defaults.sh` (T-348) |
+| Composite dedupe by `id` | [COMPOSITE_REGISTRATION.md](./COMPOSITE_REGISTRATION.md) + `audit_composite_registration.sh` (Analytics init T-349) |
 
 ## Inventories
 

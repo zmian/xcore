@@ -40,6 +40,7 @@ done
 declare -a composites=(
   "Sources/Xcore/Cocoa/Components/UIImage/ImageFetcher/ImageFetcher+Composite.swift"
   "Sources/Xcore/Swift/Components/FeatureFlag/Core/Providers/FeatureFlagProvider+Composite.swift"
+  "Sources/Xcore/Swift/Components/Analytics/Analytics.swift"
 )
 
 for rel in "${composites[@]}"; do

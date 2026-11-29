@@ -27,7 +27,7 @@ Event multiplexing for app lifecycle uses `EventsClient<Event>` with `AppPhaseCl
 
 ## Consequences
 
-- `CompositeImageFetcher` inits dedupe like `CompositeFeatureFlagProvider`.
+- `CompositeImageFetcher` and `Analytics` inits dedupe like `CompositeFeatureFlagProvider` (Analytics T-349).
 - New registration-style composites in Xcore should copy this checklist; variadic `register` overloads are optional ergonomics only.
 
 ## Compliance

@@ -1193,6 +1193,13 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Code:** `LiveAddressSearchClient: Sendable`; budget **19→18**.
 - **Revert (T-255):** `FormatterCodingFormatStyle` `LockIsolated` — E-010 (`f9df3b6d`).
 
+### Round 299 — Analytics init composite dedupe (T-349)
+
+- **Code:** `Analytics.init` uses `providers.uniqued(\.id)` (ADR 0004 parity with FeatureFlag / ImageFetcher).
+- **Test:** `AnalyticsTests.initDeduplicatesProvidersWithSameId`.
+- **Audit:** `audit_composite_registration.sh` covers `Analytics.swift`.
+- **Verify:** `make audit-architecture` (macOS test pending).
+
 ### Round 298 — JSON instantiation allowlist (T-348)
 
 - **Audit:** `audit_coding_defaults.sh` forbids ad-hoc `JSONEncoder()` (Pond SSOT only) and stray `JSONDecoder()`.
