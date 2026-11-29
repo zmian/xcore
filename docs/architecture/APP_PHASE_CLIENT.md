@@ -25,7 +25,7 @@ Defaulting to `.unimplemented` would force every suite to override `appPhase`, a
 
 ## Concurrency (not P-003)
 
-`AppPhase` is `@unchecked Sendable` because cases carry UIKit launch-option payloads (`UNCHECKED_SENDABLE_INVENTORY.md`, `UNCHECKED_SENDABLE_ROADMAP.md`). **P-003** governs dependency `testValue` / `previewValue` only; removing `@unchecked` is a separate lever (payload redesign), not resolved by switching defaults to `.unimplemented`.
+`AppPhase` is `@unchecked Sendable` because cases carry UIKit launch-option payloads (`UNCHECKED_SENDABLE_INVENTORY.md`, `UNCHECKED_SENDABLE_ROADMAP.md`). **P-003** governs dependency `testValue` / `previewValue` only; removing `@unchecked` is a separate lever (payload redesign), not resolved by switching defaults to `.unimplemented`. Enforced: `audit_unchecked_sendable_ci_holds.sh` (T-291).
 
 ## Product gate (P-003)
 

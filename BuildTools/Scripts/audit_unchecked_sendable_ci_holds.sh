@@ -151,6 +151,12 @@ if ! rg -q 'struct NotificationReceivedHandler: @unchecked Sendable' "$PUSH_CLIE
   fail=1
 fi
 
+APP_PHASE="$SOURCES/Swift/Dependencies/AppPhase/AppPhaseClient.swift"
+if ! rg -q 'enum AppPhase: @unchecked Sendable' "$APP_PHASE"; then
+  echo "AppPhase must remain @unchecked Sendable (T-291; P-003 payloads; PRODUCT_GATES)"
+  fail=1
+fi
+
 if [[ "$fail" -ne 0 ]]; then
   exit 1
 fi
