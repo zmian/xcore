@@ -1199,6 +1199,11 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 386 — Layout router dependency site audit (T-436)
+
+- **Docs:** `LAYOUT_INDEXES` `@Dependency` row cites **T-422** site audit.
+- **Enforce:** `audit_registry_catalog.sh`.
+
 ### Round 385 — macOS CI proof T-432–T-434 (T-435)
 
 - **CI:** [run 46285862142](https://github.com/zmian/xcore/actions/runs/46285862142) green on **`9c87ccaf`**.

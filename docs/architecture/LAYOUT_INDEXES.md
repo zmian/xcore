@@ -8,7 +8,7 @@ Use this router before adding files under `Sources/Xcore/`. Layer map: [ARCHITEC
 | Single-file type/view in `*/Components/*.swift` | [COMPONENT_ROOT_PRIMITIVES_INDEX.md](./COMPONENT_ROOT_PRIMITIVES_INDEX.md) → layer SSOT | `audit_*_component_index.sh` (root section) |
 | Extension on stdlib / Apple types | [EXTENSION_INDEXES.md](./EXTENSION_INDEXES.md) → layer index | `audit_*_extensions_index.sh` |
 | Cross-cutting helper, protocol, or `@propertyWrapper` | [FOUNDATION_INDEXES.md](./FOUNDATION_INDEXES.md) | `audit_helpers_index.sh`, etc. |
-| `@Dependency` client | [DEPENDENCY_REGISTRY.md](./DEPENDENCY_REGISTRY.md) + [DEPENDENCY_LAYOUT.md](./DEPENDENCY_LAYOUT.md) · [adr/0002](./adr/0002-dependency-client-template.md) | `audit_dependency_layout.sh` |
+| `@Dependency` client | [DEPENDENCY_REGISTRY.md](./DEPENDENCY_REGISTRY.md) + [DEPENDENCY_LAYOUT.md](./DEPENDENCY_LAYOUT.md) · [adr/0002](./adr/0002-dependency-client-template.md) | `audit_dependency_layout.sh`, `audit_dependency_unchecked_sendable_sites.sh` (**T-422**) |
 | Event pub/sub (`EventsClient<Event>`) | [EVENTS_CLIENT.md](./EVENTS_CLIENT.md) (ADR 0002; not ADR 0004 composite) | `audit_dependency_client_shapes.sh` |
 | Id-dedupe provider/fetcher list | [COMPOSITE_REGISTRATION.md](./COMPOSITE_REGISTRATION.md) · [COMPOSITE_SSOT_MESH.md](./COMPOSITE_SSOT_MESH.md) (**T-349–T-354**; Analytics init dedupe) | `audit_composite_registration.sh` |
 | Cross-layer `import` (exception) | [LAYER_IMPORTS.md](./LAYER_IMPORTS.md) | `audit_layer_imports.sh` |
