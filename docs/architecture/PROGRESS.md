@@ -1202,6 +1202,7 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **CI:** green `7f468da0` ([run 46215114995](https://github.com/zmian/xcore/actions/runs/46215114995)) — T-243 (ADR 0003 router).
 - **CI:** green `ea0a2c8a` ([run 46216560654](https://github.com/zmian/xcore/actions/runs/46216560654)) — T-245–T-246 (post-mesh queue; inout associated-object deletion; build-test-lint).
 - **CI:** green `329fe434` ([run 46218485646](https://github.com/zmian/xcore/actions/runs/46218485646)) — T-248–T-249 (`@unchecked` 20; SessionCounter `LockIsolated` holder).
+- **CI:** green `6f51c319` ([run 46220207936](https://github.com/zmian/xcore/actions/runs/46220207936)) — T-251–T-252 (`@unchecked` 19; `SessionAwareCache` Sendable struct).
 
 ### Round 150 — SessionCounterPondStorage tests (T-173)
 
