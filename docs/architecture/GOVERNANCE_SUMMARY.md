@@ -59,4 +59,4 @@ Layout hubs: [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md) · [EXTENSION_INDEXE
 
 ## macOS verification
 
-`make build` · `make test` · `make lint` · `make audit-architecture` (Xcode required). Latest **green** macOS CI: **`079729be`** ([run 46445429298](https://github.com/zmian/xcore/actions/runs/46445429298)) — delegate per-key ↔ **T-422** mesh **T-578**; budget **16** (`3+5+8`). Next: **P-002** / **P-003** or component sites per [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md).
+`make build` · `make test` · `make lint` · `make audit-architecture` (Xcode required). Latest **green** macOS CI: **`5bfc38f9`** ([run 46448171607](https://github.com/zmian/xcore/actions/runs/46448171607)) — delegate mesh **T-578**–**T-579**; budget **16** (`3+5+8`). Next: **P-002** / **P-003** or component sites per [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md).

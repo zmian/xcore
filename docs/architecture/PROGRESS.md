@@ -1203,7 +1203,7 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Docs:** `UNCHECKED_SENDABLE_SSOT_MESH`, `GOVERNANCE_SSOT_MESHES`, `DEPENDENCY_UNCHECKED_SENDABLE` agent rule.
 - **Enforce:** `audit_unchecked_sendable_inventory.sh`, `audit_registry_catalog.sh`.
-- **CI:** pending macOS proof after push.
+- **CI:** green `5bfc38f9` ([run 46448171607](https://github.com/zmian/xcore/actions/runs/46448171607)).
 - **Verify:** `make audit-architecture`.
 
 ### Round 492 — Per-key delegate site inventory mesh (T-578)
