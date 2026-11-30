@@ -1203,7 +1203,7 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Code:** `AppPhaseRemoteNotificationRegistrationFailure`; `AppPhase: Sendable` (no `@unchecked`); budget **17** (`4+5+8`).
 - **Enforce:** `audit_unchecked_sendable_ci_holds.sh`, dependency site audit **4**, inventory/metrics/catalog.
-- **Verify:** `make audit-architecture`; macOS CI on push.
+- **CI:** green `7375c878` ([run 46400108041](https://github.com/zmian/xcore/actions/runs/46400108041)).
 
 ### Round 468 — Launch URL JSON + CI one test worker (T-554)
 
