@@ -139,6 +139,7 @@ fi
 APP_PHASE_DIR="$DEPS/AppPhase"
 APP_PHASE_DOC="$ROOT/docs/architecture/APP_PHASE_CLIENT.md"
 adr12_app_phase_files=(
+  AppPhasePayloadSnapshotEncoding.swift
   AppPhaseRemoteNotificationPayload.swift
   AppPhaseLaunchAndOpenURLPayload.swift
   AppPhaseUserActivitySnapshot.swift

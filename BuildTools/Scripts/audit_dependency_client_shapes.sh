@@ -103,8 +103,18 @@ if [[ ! -f "$DEPS/AppPhase/AppPhaseRemoteNotificationPayload.swift" ]]; then
   exit 1
 fi
 
+if [[ ! -f "$DEPS/AppPhase/AppPhasePayloadSnapshotEncoding.swift" ]]; then
+  echo "Missing AppPhasePayloadSnapshotEncoding.swift (ADR 0012 T-575)"
+  exit 1
+fi
+
 if ! rg -q 'AppPhasePayloadSnapshotEncoding' "$DEPS/AppPhase/AppPhaseRemoteNotificationPayload.swift"; then
   echo "AppPhaseRemoteNotificationPayload must use AppPhasePayloadSnapshotEncoding (T-574)"
+  exit 1
+fi
+
+if rg -q 'enum AppPhasePayloadSnapshotEncoding' "$DEPS/AppPhase/AppPhaseLaunchAndOpenURLPayload.swift"; then
+  echo "AppPhasePayloadSnapshotEncoding must live in AppPhasePayloadSnapshotEncoding.swift (T-575)"
   exit 1
 fi
 

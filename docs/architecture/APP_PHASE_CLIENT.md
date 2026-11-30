@@ -18,7 +18,8 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for `AppPhaseClient` (`Ev
 | --- | --- |
 | `AppPhaseClient.swift` | `AppPhase` enum, `AppPhaseClient` typealias, `DependencyValues` |
 | `AppPhase+Conformances.swift` | `ScenePhase` bridge, `Equatable` / `Hashable`, analytics + logging |
-| `AppPhaseRemoteNotificationPayload.swift` | Sendable APNs `userInfo` JSON snapshot (**T-546**, ADR 0012); encode via `AppPhasePayloadSnapshotEncoding` (**T-574**) |
+| `AppPhasePayloadSnapshotEncoding.swift` | ADR 0012 JSON/plist encode SSOT (**T-575**) |
+| `AppPhaseRemoteNotificationPayload.swift` | Sendable APNs `userInfo` JSON snapshot (**T-546**, ADR 0012); uses encoding SSOT (**T-574**) |
 | `AppPhaseLaunchAndOpenURLPayload.swift` | Launch + open-URL option snapshots (**T-548**, ADR 0012) |
 | `AppPhaseUserActivitySnapshot.swift` | Handoff snapshot (**T-549**, ADR 0012) |
 | `PhaseForwarderAppDelegate.swift` | **Integration SSOT** (delegate wiring + usage guide) |
