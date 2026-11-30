@@ -11,7 +11,9 @@ import UIKit
 public enum AppPhaseLaunchOptionsPayload: Sendable {
     public static func jsonData(from launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Data? {
         guard let launchOptions else { return nil }
-        let plist = launchOptions.reduce(into: [String: Any]()) { $0[$1.key.rawValue] = $1.value }
+        let plist = launchOptions.reduce(into: [String: Any]()) { result, pair in
+            result[pair.key.rawValue] = AppPhasePayloadSnapshotEncoding.jsonPlistValue(pair.value)
+        }
         return AppPhasePayloadSnapshotEncoding.jsonData(from: plist)
     }
 
@@ -28,7 +30,9 @@ public enum AppPhaseLaunchOptionsPayload: Sendable {
 
 public enum AppPhaseOpenURLOptionsPayload: Sendable {
     public static func jsonData(from options: [UIApplication.OpenURLOptionsKey: Any]) -> Data {
-        let plist = options.reduce(into: [String: Any]()) { $0[$1.key.rawValue] = $1.value }
+        let plist = options.reduce(into: [String: Any]()) { result, pair in
+            result[pair.key.rawValue] = AppPhasePayloadSnapshotEncoding.jsonPlistValue(pair.value)
+        }
         return AppPhasePayloadSnapshotEncoding.jsonData(from: plist) ?? Data()
     }
 
@@ -44,6 +48,22 @@ public enum AppPhaseOpenURLOptionsPayload: Sendable {
 }
 
 enum AppPhasePayloadSnapshotEncoding {
+    /// Values safe for `JSONSerialization` (e.g. `URL` → absolute string).
+    static func jsonPlistValue(_ value: Any) -> Any {
+        switch value {
+        case let url as URL:
+            return url.absoluteString
+        case let url as NSURL:
+            return url.absoluteString ?? ""
+        case let dict as [String: Any]:
+            return dict.mapValues { jsonPlistValue($0) }
+        case let array as [Any]:
+            return array.map { jsonPlistValue($0) }
+        default:
+            return value
+        }
+    }
+
     static func jsonData(from plist: [String: Any]) -> Data? {
         if let data = try? JSONSerialization.data(withJSONObject: plist, options: []) {
             return data

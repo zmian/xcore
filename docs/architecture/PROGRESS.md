@@ -1199,11 +1199,17 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 468 — Launch URL JSON + CI one test worker (T-554)
+
+- **Cause:** `fda17e82` (`-parallel-testing-enabled NO`) surfaced real `launchAndOpenURLPayloadRoundTrip` crash (`Invalid type in JSON write (NSURL)`) and stream suite 300s hangs (T-054 regression).
+- **Fix:** `AppPhasePayloadSnapshotEncoding.jsonPlistValue` stringifies `URL` on encode; CI uses `-maximum-parallel-testing-workers 1` with parallel testing **on** (replaces T-553).
+- **Verify:** macOS CI on push.
+
 ### Round 467 — CI serial xctest (T-553)
 
 - **Cause:** Run `d06f61c8` still mass-failed: parallel xctest workers on one simulator clone (`xctest (17603)` 0s fails vs `(18560)` passes); T-552 limits destinations only.
-- **Fix:** `Makefile` CI adds `-parallel-testing-enabled NO` (45m test step budget per T-054); `TEST_CI_POLICY.md`.
-- **Verify:** macOS CI on push.
+- **Fix:** `Makefile` CI adds `-parallel-testing-enabled NO` (superseded by T-554).
+- **Verify:** `fda17e82` failed on URL crash + stream timeouts — see Round 468.
 
 ### Round 466 — CI single test simulator destination (T-552)
 
