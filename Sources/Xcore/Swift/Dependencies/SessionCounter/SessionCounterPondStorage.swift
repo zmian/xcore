@@ -19,6 +19,15 @@ enum SessionCounterPondStorage {
         try? pond.set(countKey, value: currentValue + 1)
     }
 
+    /// Increments the persisted count, then applies visit-multiple review gating.
+    static func incrementAndRequestReviewIfNeeded(
+        in pond: Pond,
+        requestReview: RequestReviewClient
+    ) {
+        increment(in: pond)
+        requestReviewIfNeeded(in: pond, requestReview: requestReview)
+    }
+
     /// Requests an App Store review when the persisted session count matches
     /// `FeatureFlag.reviewPromptVisitMultipleOf` (and `RequestReviewClient.live`
     /// still honors `FeatureFlag.reviewPromptEnabled`).

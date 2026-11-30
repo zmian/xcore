@@ -4,7 +4,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for persisting `sessionCo
 
 | Artifact | Role |
 | --- | --- |
-| `SessionCounter/SessionCounterPondStorage.swift` | Canonical `sessionCount` Pond key + `increment` / `count` + `requestReviewIfNeeded(in:requestReview:)` |
+| `SessionCounter/SessionCounterPondStorage.swift` | Canonical `sessionCount` Pond key + `count` / `increment` / `incrementAndRequestReviewIfNeeded` / `requestReviewIfNeeded(in:requestReview:)` |
 | `SessionCounter/SessionCounterClient+Live.swift` | Calls `SessionCounterPondStorage`; no `extension Pond` |
 | `Tests/.../SessionCounterPondStorageTests.swift` | Storage + `requestReviewIfNeeded` gating (zero, non-multiple, multiple) — registry row in [DEPENDENCY_CLIENT_TESTS.md](./DEPENDENCY_CLIENT_TESTS.md); supplemental notes [DEPENDENCY_SUPPLEMENTAL_TESTS.md](./DEPENDENCY_SUPPLEMENTAL_TESTS.md) (**T-507**, **T-517**) |
 

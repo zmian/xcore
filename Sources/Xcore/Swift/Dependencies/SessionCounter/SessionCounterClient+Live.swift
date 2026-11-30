@@ -34,8 +34,7 @@ private struct LiveSessionCounterClient: Sendable {
             @Dependency(\.requestReview) var requestReview
 
             for await status in appStatus.receive.values where status == .session(.unlocked) {
-                SessionCounterPondStorage.increment(in: pond)
-                SessionCounterPondStorage.requestReviewIfNeeded(in: pond, requestReview: requestReview)
+                SessionCounterPondStorage.incrementAndRequestReviewIfNeeded(in: pond, requestReview: requestReview)
             }
         })
     }
@@ -45,7 +44,6 @@ private struct LiveSessionCounterClient: Sendable {
     }
 
     fileprivate func increment() {
-        SessionCounterPondStorage.increment(in: pond)
-        SessionCounterPondStorage.requestReviewIfNeeded(in: pond, requestReview: requestReview)
+        SessionCounterPondStorage.incrementAndRequestReviewIfNeeded(in: pond, requestReview: requestReview)
     }
 }

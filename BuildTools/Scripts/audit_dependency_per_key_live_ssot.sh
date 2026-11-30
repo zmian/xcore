@@ -45,4 +45,21 @@ if ! rg -q 'DEPENDENCY_PER_KEY_LIVE_SSOT' "$CATALOG"; then
   exit 1
 fi
 
+POND_SESSION_DOC="$ROOT/docs/architecture/SESSION_COUNTER_POND_STORAGE.md"
+if ! rg -q 'incrementAndRequestReviewIfNeeded' "$POND_SESSION_DOC"; then
+  echo "SESSION_COUNTER_POND_STORAGE.md must document incrementAndRequestReviewIfNeeded (T-520)"
+  exit 1
+fi
+
+SESSION_COUNTER_LIVE="$ROOT/Sources/Xcore/Swift/Dependencies/SessionCounter/SessionCounterClient+Live.swift"
+if rg -q 'SessionCounterPondStorage\.increment\(in: pond\)' "$SESSION_COUNTER_LIVE"; then
+  echo "SessionCounterClient+Live must use incrementAndRequestReviewIfNeeded, not separate increment (T-520)"
+  exit 1
+fi
+
+if ! rg -q 'incrementAndRequestReviewIfNeeded' "$SESSION_COUNTER_LIVE"; then
+  echo "SessionCounterClient+Live must call SessionCounterPondStorage.incrementAndRequestReviewIfNeeded (T-520)"
+  exit 1
+fi
+
 echo "Dependency per-key live SSOT index passed."

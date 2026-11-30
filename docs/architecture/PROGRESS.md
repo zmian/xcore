@@ -1199,6 +1199,13 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 439 — Pond increment+review canonical API (T-520)
+
+- **Code:** `SessionCounterPondStorage.incrementAndRequestReviewIfNeeded`; `+Live` delegates (no paired increment/gate calls).
+- **Enforce:** `audit_dependency_per_key_live_ssot.sh` bans separate increment on `+Live` (**T-520**).
+- **Docs:** `SESSION_COUNTER_POND_STORAGE`, `DEPENDENCY_PER_KEY_LIVE_SSOT`.
+- **Verify:** `make audit-architecture`.
+
 ### Round 438 — Pond review test guards in module placement audit (T-519)
 
 - **Enforce:** `audit_module_placement.sh` — non-multiple gating test + `FeatureFlag.setValue` on `SessionCounterPondStorageTests`.

@@ -17,7 +17,7 @@ Closures: `count`, `increment`.
 
 | Type | Role |
 | --- | --- |
-| `LiveSessionCounterClient` | `Sendable` struct — Pond reads/writes and review-visit gating via [SESSION_COUNTER_POND_STORAGE.md](./SESSION_COUNTER_POND_STORAGE.md); `appStatus` observation in `init` |
+| `LiveSessionCounterClient` | `Sendable` struct — Pond via `incrementAndRequestReviewIfNeeded` + `count` ([SESSION_COUNTER_POND_STORAGE.md](./SESSION_COUNTER_POND_STORAGE.md) **T-520**); `appStatus` observation in `init` |
 | `SessionCounterClient.live` | Sync **E-007** — `LockIsolated(LiveSessionCounterClient())` + `withValue` for both closures |
 
 Persistence rules (no `extension Pond` on `+Live`): [SESSION_COUNTER_POND_STORAGE.md](./SESSION_COUNTER_POND_STORAGE.md).
