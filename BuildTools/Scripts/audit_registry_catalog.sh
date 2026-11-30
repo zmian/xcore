@@ -1221,6 +1221,22 @@ if ! rg -q 'audit_sendable_primitives_sites' "$LAYOUT_ROUTER"; then
   exit 1
 fi
 
+if rg -q '18 sites' "$LAYOUT_ROUTER"; then
+  echo "LAYOUT_INDEXES.md must not cite stale 18-site Sendable mesh (T-569)"
+  exit 1
+fi
+
+if ! rg -q '3\+5\+8' "$LAYOUT_ROUTER" || ! rg -q 'T-439' "$LAYOUT_ROUTER"; then
+  echo "LAYOUT_INDEXES.md must cite Sendable buckets T-439 3+5+8 (T-569)"
+  exit 1
+fi
+
+unchecked_catalog_row=$(rg 'UNCHECKED_SENDABLE_INVENTORY' "$CATALOG" || true)
+if [[ -z "$unchecked_catalog_row" ]] || ! echo "$unchecked_catalog_row" | rg -q '3\+5\+8'; then
+  echo "REGISTRY_CATALOG unchecked inventory row must cite T-439 buckets 3+5+8 (T-569)"
+  exit 1
+fi
+
 if ! rg -q 'UNCHECKED_SENDABLE_ROADMAP' "$SUMMARY"; then
   echo "GOVERNANCE_SUMMARY.md must link UNCHECKED_SENDABLE_ROADMAP.md (T-245)"
   exit 1
