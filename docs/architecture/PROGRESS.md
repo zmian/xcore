@@ -1199,6 +1199,13 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 486 — Component spike bucket parity (T-572)
+
+- **Docs:** six component/Pond SSOT docs + `UNCHECKED_SENDABLE_CI_EVIDENCE` — **T-439** **3+5+8** (8 component sites).
+- **Enforce:** `audit_registry_catalog.sh`, `audit_unchecked_sendable_ci_holds.sh`.
+- **CI:** green `b3189a5c` ([run 46421943993](https://github.com/zmian/xcore/actions/runs/46421943993)) — batched **T-571** head proof.
+- **Verify:** `make audit-architecture`.
+
 ### Round 485 — Layer SSOT + audit index buckets (T-571)
 
 - **Docs:** `DEPENDENCY_UNCHECKED_SENDABLE`, `SENDABLE_PRIMITIVES`, `AUDIT_INDEX` — **T-439** **3+5+8**.

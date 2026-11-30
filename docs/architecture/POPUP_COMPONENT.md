@@ -1,6 +1,6 @@
 # Popup component
 
-Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for `SwiftUI/Components/Popup/` — presentation windows, styles, and dismiss plumbing (T-300).
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for `SwiftUI/Components/Popup/` — presentation windows, styles, and dismiss plumbing (T-300). Package `@unchecked` budget **16** (**T-439** **3+5+8**); **1** of **8** component sites (**T-412**).
 
 | Artifact | Role |
 | --- | --- |

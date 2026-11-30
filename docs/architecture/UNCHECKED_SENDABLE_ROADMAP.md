@@ -22,7 +22,7 @@ Budget changes require green macOS CI plus [UNCHECKED_SENDABLE_INVENTORY.md](./U
 ## ADR 0012 dependency payloads (closed **T-546–T-563**)
 
 - **Code:** plain `Sendable` `AppPhase` + `PushNotificationResponseSnapshot` (**T-546–T-555**); budget **16** (`3+5+8`).
-- **Hygiene:** per-key docs, layout guards, product-gate SSOT, roadmap mesh (**T-556–T-571**); macOS green **`429a4131`** ([run 46420382490](https://github.com/zmian/xcore/actions/runs/46420382490)).
+- **Hygiene:** per-key docs, layout guards, product-gate SSOT, roadmap mesh (**T-556–T-572**); macOS green **`b3189a5c`** ([run 46421943993](https://github.com/zmian/xcore/actions/runs/46421943993)).
 - **ADR:** [adr/0012-sendable-event-payloads.md](./adr/0012-sendable-event-payloads.md). Do not reopen without a new ADR.
 
 ## Component call-site spikes (closed **T-400–T-415**)

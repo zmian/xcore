@@ -1,6 +1,6 @@
 # `@unchecked Sendable` — macOS CI evidence
 
-Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for reduction attempts that **failed** `build-test-lint` on GitHub Actions (strict concurrency). Agents must not re-apply these patterns without a new lever (API redesign, not `LockIsolated` alone).
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for reduction attempts that **failed** `build-test-lint` on GitHub Actions (strict concurrency). Package budget **16** (**T-439** **3+5+8**). Agents must not re-apply these patterns without a new lever (API redesign, not `LockIsolated` alone).
 
 | ID | Site | Attempt | CI failure | Tasks |
 | --- | --- | --- | --- | --- |

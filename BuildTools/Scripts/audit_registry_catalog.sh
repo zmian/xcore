@@ -319,6 +319,24 @@ if ! rg -q 'CACHE_COMPONENT' "$CATALOG"; then
   exit 1
 fi
 
+for spike_doc in \
+  CACHE_COMPONENT.md \
+  COMBINE_COMPONENT.md \
+  VALIDATION_COMPONENT.md \
+  POPUP_COMPONENT.md \
+  FORMATTER_CODING_FORMAT_STYLE.md \
+  POND_STORAGE.md; do
+  spike_path="$ROOT/docs/architecture/$spike_doc"
+  if [[ ! -f "$spike_path" ]]; then
+    echo "Missing $spike_doc (T-572)"
+    exit 1
+  fi
+  if ! rg -q '3\+5\+8' "$spike_path" || ! rg -q 'T-439' "$spike_path"; then
+    echo "$spike_doc must cite package buckets T-439 3+5+8 (T-572)"
+    exit 1
+  fi
+done
+
 if ! rg -q 'VALIDATION_COMPONENT' "$CATALOG"; then
   echo "REGISTRY_CATALOG.md must document VALIDATION_COMPONENT.md (T-298)"
   exit 1

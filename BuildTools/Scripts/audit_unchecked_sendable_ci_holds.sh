@@ -21,6 +21,11 @@ if ! rg -q 'PRODUCT_GATES' "$EVIDENCE" || ! rg -q 'T-446' "$EVIDENCE"; then
   exit 1
 fi
 
+if ! rg -q '3\+5\+8' "$EVIDENCE" || ! rg -q 'T-439' "$EVIDENCE"; then
+  echo "UNCHECKED_SENDABLE_CI_EVIDENCE.md must cite package buckets T-439 3+5+8 (T-572)"
+  exit 1
+fi
+
 fail=0
 
 if ! rg -q 'RegexValidationPattern' "$SOURCES/Swift/Components/Validation/ValidationRule+Rules.swift"; then

@@ -1,6 +1,6 @@
 # Cache component
 
-Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for `Swift/Components/Cache/` — thread-safe in-memory storage over `NSCache` (T-297).
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for `Swift/Components/Cache/` — thread-safe in-memory storage over `NSCache` (T-297). Package `@unchecked` budget **16** (**T-439** **3+5+8**); this doc covers **2** of **8** component sites (**T-400**).
 
 | Artifact | Role |
 | --- | --- |
