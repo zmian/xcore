@@ -1233,8 +1233,8 @@ if ! rg -q 'audit_dependency_unchecked_sendable_sites' "$AGENTS" || ! rg -q 'aud
   exit 1
 fi
 
-if ! rg -q '\*\*43\*\* checks' "$AGENTS"; then
-  echo "AGENTS.md must cite 43 architecture audits (T-431)"
+if ! rg -q '\*\*44\*\* checks' "$AGENTS"; then
+  echo "AGENTS.md must cite 44 architecture audits (T-513)"
   exit 1
 fi
 
@@ -1355,8 +1355,13 @@ if rg -q '41 checks' "$CATALOG"; then
   exit 1
 fi
 
-if ! rg -q '43 checks' "$CATALOG"; then
-  echo "REGISTRY_CATALOG.md must cite 43 audit checks (T-494)"
+if rg -q '43 checks' "$CATALOG"; then
+  echo "REGISTRY_CATALOG.md must not cite stale 43 audit checks (T-513)"
+  exit 1
+fi
+
+if ! rg -q '44 checks' "$CATALOG"; then
+  echo "REGISTRY_CATALOG.md must cite 44 audit checks (T-513)"
   exit 1
 fi
 

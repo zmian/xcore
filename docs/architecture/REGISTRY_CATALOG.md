@@ -35,6 +35,7 @@ Single entry point for architecture artifacts on [PR #153](https://github.com/zm
 | [STATELESS_LIVE_DEPENDENCY_CLIENTS.md](./STATELESS_LIVE_DEPENDENCY_CLIENTS.md) | Stateless `+Live` pattern hub E-013 (T-282) |
 | [HAPTIC_FEEDBACK_CLIENT.md](./HAPTIC_FEEDBACK_CLIENT.md) | Haptic engines + impact `FeedbackStyle` wiring (T-511) |
 | [REQUEST_REVIEW_CLIENT.md](./REQUEST_REVIEW_CLIENT.md) | Request review live enable gate + session visit gating split (T-506) |
+| [DEPENDENCY_PER_KEY_LIVE_SSOT.md](./DEPENDENCY_PER_KEY_LIVE_SSOT.md) | Index of six subfolder `+Live` per-key docs (T-513) |
 | [APP_PHASE_CLIENT.md](./APP_PHASE_CLIENT.md) | App phase client test defaults (P-003) |
 | [DATE_LEGACY_FORMAT.md](./DATE_LEGACY_FORMAT.md) | Legacy `Date.LegacyFormatStyle` gate (P-002) |
 | [EXTENSION_INDEXES.md](./EXTENSION_INDEXES.md) | Hub: Swift / SwiftUI / Cocoa extension indexes |
@@ -142,6 +143,6 @@ Single entry point for architecture artifacts on [PR #153](https://github.com/zm
 ## Commands
 
 ```bash
-make audit-architecture   # Linux-safe, 43 checks (includes audit index parity)
+make audit-architecture   # Linux-safe, 44 checks (includes audit index parity)
 make build && make test    # macOS / Xcode
 ```

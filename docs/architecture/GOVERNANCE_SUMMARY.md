@@ -5,7 +5,7 @@
 ## Before you edit
 
 1. Read [ADR 0002](./adr/0002-dependency-client-template.md) when adding `@Dependency` clients.
-2. Run `make audit-architecture` (**43** Linux-safe checks; see `AUDIT_INDEX.md`) before push.
+2. Run `make audit-architecture` (**44** Linux-safe checks; see `AUDIT_INDEX.md`) before push.
 3. Headline budgets: [GOVERNANCE_METRICS.md](./GOVERNANCE_METRICS.md).
 4. Catalog of registries and inventories: [REGISTRY_CATALOG.md](./REGISTRY_CATALOG.md) (ADR **0002 vs 0004** routing — mesh **T-366–T-391**). Placement router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Mesh index: [GOVERNANCE_SSOT_MESHES.md](./GOVERNANCE_SSOT_MESHES.md). Composite dedupe policy: **T-349–T-354**.
 5. Update [TASK_POOL.md](./TASK_POOL.md) for pending product decisions; do not block on them.

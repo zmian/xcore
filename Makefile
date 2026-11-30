@@ -138,6 +138,7 @@ audit-architecture: ## Run architecture governance checks (no Xcode required)
 	@bash BuildTools/Scripts/audit_dependency_layout.sh
 	@bash BuildTools/Scripts/audit_dependency_keys.sh
 	@bash BuildTools/Scripts/audit_dependency_client_shapes.sh
+	@bash BuildTools/Scripts/audit_dependency_per_key_live_ssot.sh
 	@bash BuildTools/Scripts/audit_dependency_client_tests.sh
 	@bash BuildTools/Scripts/audit_dependency_supplemental_tests.sh
 	@bash BuildTools/Scripts/audit_dependency_unchecked_sendable_sites.sh

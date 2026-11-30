@@ -56,7 +56,7 @@ Do not add dependency `@unchecked` sites without updating this table, per-key SS
 
 Component `@unchecked` call-site audits are closed (**T-400–T-415**). Remaining **18** budget sites here are **platform delegates**, **handlers**, and **product-gated payloads** — not one-line annotation deletes. Agents:
 
-1. Read per-key SSOT before editing `+Live` or handler types.
+1. Read per-key SSOT before editing `+Live` or handler types ([DEPENDENCY_PER_KEY_LIVE_SSOT.md](./DEPENDENCY_PER_KEY_LIVE_SSOT.md), **T-513**).
 2. Do not re-apply E-007/E-011–E-013 patterns from [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md).
 3. Budget **17** requires macOS CI + inventory updates; **P-002** / **P-003** may block some levers — [PRODUCT_GATES.md](./PRODUCT_GATES.md) (**T-446**).
 

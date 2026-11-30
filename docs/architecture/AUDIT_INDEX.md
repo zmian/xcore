@@ -23,6 +23,7 @@ Agent start: [GOVERNANCE_SUMMARY.md](./GOVERNANCE_SUMMARY.md) · [REGISTRY_CATAL
 | `BuildTools/Scripts/audit_dependency_layout.sh` | `DEPENDENCY_LAYOUT.md` totals; subfolder `+Live` split; `ROOT_INLINE_LIVE`; `HOST_WIRED`; `VARIANT_SPLIT_CLIENTS`; `DEPENDENCY_LIVE_WIRING` link (T-174–T-185, T-269). |
 | `BuildTools/Scripts/audit_dependency_keys.sh` | Every `DependencyKey` has `testValue`; `previewValue` when `noop`/`empty` exists (see ADR 0001–0002). |
 | `BuildTools/Scripts/audit_dependency_client_shapes.sh` | `ENTROPY_INVENTORY` client shapes: zero protocol clients; struct `AddressSearchClient`; one `EventsClient` typealias (ADR 0002; not ADR 0004 — [EVENTS_CLIENT.md](./EVENTS_CLIENT.md), **T-387**); **2** host-wired clients (`AppMonitoring`, `AppStatus`). |
+| `BuildTools/Scripts/audit_dependency_per_key_live_ssot.sh` | [DEPENDENCY_PER_KEY_LIVE_SSOT.md](./DEPENDENCY_PER_KEY_LIVE_SSOT.md) — six subfolder `+Live` per-key docs (**T-513**). |
 | `BuildTools/Scripts/audit_dependency_client_tests.sh` | `DEPENDENCY_CLIENT_TESTS.md` — 14 keys, on-disk paths; `appPhase` event hub SSOT (ADR 0002 vs 0004, **T-387**). |
 | `BuildTools/Scripts/audit_dependency_supplemental_tests.sh` | `DEPENDENCY_SUPPLEMENTAL_TESTS.md` — non-registry dependency test paths. |
 | `BuildTools/Scripts/audit_dependency_unchecked_sendable_sites.sh` | `DEPENDENCY_UNCHECKED_SENDABLE.md` — **5** `@unchecked` sites under `Swift/Dependencies` (**T-422**). |

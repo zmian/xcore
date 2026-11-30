@@ -532,3 +532,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-510 | macOS CI proof `7020b0ff` (T-509); latest-green |
 | T-511 | `HAPTIC_FEEDBACK_CLIENT.md` + impact style audit guard |
 | T-512 | macOS CI proof `d5301f22` (T-511); latest-green |
+| T-513 | `DEPENDENCY_PER_KEY_LIVE_SSOT` index + 44th audit script |

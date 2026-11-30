@@ -1199,6 +1199,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 435 — Per-key live SSOT index + audit 44 (T-513)
+
+- **Docs:** `DEPENDENCY_PER_KEY_LIVE_SSOT.md` + `audit_dependency_per_key_live_ssot.sh`.
+- **Enforce:** audit count **43→44**; registry/layout/catalog guards.
+- **Verify:** `make audit-architecture` local; macOS CI.
+
 ### Round 434 — Haptic feedback per-key SSOT (T-511 / T-512)
 
 - **CI:** [run 46334451740](https://github.com/zmian/xcore/actions/runs/46334451740) green on **`d5301f22`** (**T-511**).
