@@ -616,6 +616,7 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-594 | **Done:** Per-gate SSOT + ADR **0007**/**0009** + live wiring + CI evidence cite mesh **T-589**; audits |
 | T-595 | **Done:** macOS proof **`22860fdc`** [run 46519577933](https://github.com/zmian/xcore/actions/runs/46519577933) for product-gate mesh **T-589–T-594** on `GOVERNANCE_SUMMARY` + roadmap |
 | T-596 | **Done:** Active-track pivot — hubs cite **closed T-587–T-594**; dependency `@unchecked` code track only; audit guards |
-| T-597 | **Done:** Split `LiveAddressSearchCompleterDelegate` → `AddressSearchClient+LiveDelegate.swift`; `ci_holds` + inventory audits; macOS proof pending |
-| T-598 | **Done:** Split `LivePushNotificationsCenterDelegate` → `PushNotificationsClient+LiveDelegate.swift`; parity with **T-597**; macOS proof pending |
-| T-599 | **Done:** Fix delegate cross-file access (`fileprivate` → module visibility) after push delegate split |
+| T-597 | **Done:** Split `LiveAddressSearchCompleterDelegate` → `AddressSearchClient+LiveDelegate.swift`; `ci_holds` + inventory audits |
+| T-598 | **Done:** Split `LivePushNotificationsCenterDelegate` → `PushNotificationsClient+LiveDelegate.swift`; parity with **T-597** |
+| T-599 | **Done:** Fix delegate cross-file access after push delegate split |
+| T-600 | **Done:** macOS proof **`4cab0561`** [run 46528025887](https://github.com/zmian/xcore/actions/runs/46528025887) for **T-597–T-599** on `GOVERNANCE_SUMMARY` |
