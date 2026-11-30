@@ -122,6 +122,8 @@ elif ! rg -q 'FeatureFlag\.setValue' "$SESSION_COUNTER_TEST"; then
   failures+=("SessionCounterPondStorageTests must configure visit multiple via FeatureFlag.setValue (T-507)")
 elif ! rg -q 'incrementAndRequestReviewIfNeeded' "$SESSION_COUNTER_TEST"; then
   failures+=("SessionCounterPondStorageTests must exercise incrementAndRequestReviewIfNeeded (T-521)")
+elif ! rg -q '@Suite\(\.serialized\)' "$SESSION_COUNTER_TEST"; then
+  failures+=("SessionCounterPondStorageTests must use @Suite(.serialized) for FeatureFlag isolation (T-523)")
 fi
 
 if ((${#failures[@]} > 0)); then

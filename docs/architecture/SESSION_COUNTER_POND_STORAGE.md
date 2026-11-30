@@ -17,7 +17,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for persisting `sessionCo
 
 ## Tests
 
-Gating tests must configure `FeatureFlag.reviewPromptVisitMultipleOf` via `FeatureFlag.setValue` (see [DEPENDENCY_SUPPLEMENTAL_TESTS.md](./DEPENDENCY_SUPPLEMENTAL_TESTS.md) **T-507**). Cover skip when count is zero, not a multiple, and fire on exact multiple (**T-517**). Enforced by `audit_module_placement.sh`.
+Gating tests must configure `FeatureFlag.reviewPromptVisitMultipleOf` via `FeatureFlag.setValue` (see [DEPENDENCY_SUPPLEMENTAL_TESTS.md](./DEPENDENCY_SUPPLEMENTAL_TESTS.md) **T-507**). Suite uses `@Suite(.serialized)` — [TEST_CI_POLICY.md](./TEST_CI_POLICY.md) (**T-523**). Cover skip when count is zero, not a multiple, and fire on exact multiple (**T-517**). Enforced by `audit_module_placement.sh`.
 
 ## Related
 

@@ -9,7 +9,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Tests that exercise dependency
 | `Tests/XcoreTests/Clients/LiveAddressSearchClientTests.swift` | Live MapKit engine (`#if !CI`) |
 | `Tests/XcoreTests/Clients/AppStatus+SessionStateTests.swift` | `AppStatus.SessionState` transitions (paired with `AppStatusClientTests`) |
 | `Tests/XcoreTests/DependencyKeyDefaultsTests.swift` | Default `testValue` inertness (`sessionCounter`, etc.) |
-| `Tests/XcoreTests/Clients/SessionCounterPondStorageTests.swift` | Pond count + review gating (zero, non-multiple, multiple, combined increment API); use `FeatureFlag.setValue` for `reviewPromptVisitMultipleOf` (**T-507**, **T-517**, **T-521**) |
+| `Tests/XcoreTests/Clients/SessionCounterPondStorageTests.swift` | Pond count + review gating; `@Suite(.serialized)` for `FeatureFlag` (**T-523**); `FeatureFlag.setValue` for `reviewPromptVisitMultipleOf` (**T-507**, **T-517**, **T-521**) |
 
 ## Enforcement
 

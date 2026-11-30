@@ -8,7 +8,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md) § Inventories and budgets. Hea
 | Architecture audit scripts | 44 |
 | `#if !CI` compile-excluded test suites | 1 |
 | Runtime CI test skips (`TestEnvironment.isCI`) | 5 |
-| Serialized Swift Testing suites (`@Suite(.serialized)`) | 4 |
+| Serialized Swift Testing suites (`@Suite(.serialized)`) | 5 |
 | Production dependency keys | 14 |
 | nonisolated(unsafe) in Sources/Xcore | 0 |
 | @unchecked Sendable in Sources/Xcore | 18 |

@@ -7,6 +7,7 @@
 import Testing
 @testable import Xcore
 
+@Suite(.serialized)
 struct SessionCounterPondStorageTests {
     @Test
     func countAndIncrementOnInMemoryPond() {

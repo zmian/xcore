@@ -1199,6 +1199,13 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 442 — Serialize Pond storage review tests (T-523)
+
+- **CI:** failed `5fbcc03e` ([run 46339120110](https://github.com/zmian/xcore/actions/runs/46339120110)) — parallel `FeatureFlag` in `SessionCounterPondStorageTests`.
+- **Fix:** `@Suite(.serialized)` on gating tests; metrics **5** serialized suites.
+- **Enforce:** `audit_module_placement.sh`, `TEST_CI_POLICY`, `GOVERNANCE_METRICS`.
+- **Verify:** `make audit-architecture`; **T-518** retry pending.
+
 ### Round 441 — Session counter shape doc guard for T-520 (T-522)
 
 - **Enforce:** `audit_dependency_client_shapes.sh` — `SESSION_COUNTER_CLIENT.md` cites `incrementAndRequestReviewIfNeeded`.
