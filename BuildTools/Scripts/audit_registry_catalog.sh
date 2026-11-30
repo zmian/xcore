@@ -364,6 +364,11 @@ if ! rg -q 'SESSION_COUNTER_POND_STORAGE' "$MESH_HUB" || ! rg -q 'T-520' "$MESH_
   exit 1
 fi
 
+if ! rg -q 'T-532' "$MESH_HUB" || ! rg -q 'T-534' "$MESH_HUB"; then
+  echo "GOVERNANCE_SSOT_MESHES.md must cite closed Pond track through T-534 and supplemental T-532 (T-536)"
+  exit 1
+fi
+
 if ! rg -q 'COMPOSITE_REGISTRATION' "$AGENTS"; then
   echo "AGENTS.md must reference COMPOSITE_REGISTRATION.md (T-354)"
   exit 1

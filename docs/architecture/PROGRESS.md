@@ -1199,6 +1199,13 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 453 — macOS proof T-534; Pond mesh closure (T-535, T-536)
+
+- **CI:** green `81816d94` ([run 46352757999](https://github.com/zmian/xcore/actions/runs/46352757999)).
+- **Docs:** `GOVERNANCE_SSOT_MESHES` + `ENTROPY_INVENTORY` mark Pond track closed through **T-534**.
+- **Enforce:** `audit_registry_catalog.sh` mesh **T-532** / **T-534** (**T-536**).
+- **Verify:** `make audit-architecture`.
+
 ### Round 452 — macOS proof T-532; registry mesh guards (T-533, T-534)
 
 - **CI:** green `5c0ea106` ([run 46350844929](https://github.com/zmian/xcore/actions/runs/46350844929)).

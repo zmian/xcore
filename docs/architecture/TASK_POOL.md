@@ -554,4 +554,6 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-532 | `audit_dependency_supplemental_tests` Pond index + serialized suite; `ARCHITECTURE_MAP` session/review links |
 | T-533 | macOS CI proof `5c0ea106` (T-532); latest-green on head |
 | T-534 | `audit_registry_catalog` supplemental T-532 + ARCHITECTURE_MAP session/review links |
-| T-535 | macOS CI proof after T-534 push (if doc-only batch) |
+| T-535 | macOS CI proof `81816d94` (T-534); latest-green on head |
+| T-536 | Pond track closure in mesh hub + ENTROPY; registry guards |
+| T-537 | macOS CI proof after T-536 push (if substantive batch) |
