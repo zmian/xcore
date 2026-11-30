@@ -66,3 +66,4 @@ Switching `testValue` / `previewValue` to `.unimplemented` is allowed only when:
 - [DEPENDENCY_REGISTRY.md](./DEPENDENCY_REGISTRY.md) — Key default exceptions; § Composite registration (components, not DI keys)
 - [COMPOSITE_REGISTRATION.md](./COMPOSITE_REGISTRATION.md) — event bus vs provider dedupe (ADR 0004)
 - [TEST_CI_POLICY.md](./TEST_CI_POLICY.md) — `AppPhaseOperationTests` CI timing skips
+- [TASK_POOL.md](./TASK_POOL.md) — **P-003**; doc mesh **T-588**

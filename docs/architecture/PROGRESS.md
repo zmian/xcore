@@ -1199,6 +1199,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 501 — P-003 product-gate mesh (T-588)
+
+- **Docs:** `PRODUCT_GATES`, `APP_PHASE_CLIENT`, entropy/catalog/mesh hubs; roadmap § **T-558–T-588**.
+- **Enforce:** `audit_product_gates.sh`, `audit_registry_catalog.sh`, `audit_unchecked_sendable_inventory.sh`.
+- **CI:** batched with **T-587** green **`aa26c614`** ([run 46505152135](https://github.com/zmian/xcore/actions/runs/46505152135)).
+
 ### Round 500 — P-002 product-gate mesh (T-587)
 
 - **Docs:** `PRODUCT_GATES`, `ENTROPY_INVENTORY`, `REGISTRY_CATALOG`, `GOVERNANCE_SSOT_MESHES`, roadmap § **T-585–T-586**.

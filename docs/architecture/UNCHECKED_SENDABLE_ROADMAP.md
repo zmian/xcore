@@ -49,6 +49,13 @@ Budget changes require green macOS CI plus [UNCHECKED_SENDABLE_INVENTORY.md](./U
 - macOS green **`aa26c614`** ([run 46505152135](https://github.com/zmian/xcore/actions/runs/46505152135); T-587 product-gate mesh).
 - **Enforce:** `audit_product_gates.sh`, `audit_registry_catalog.sh`, `audit_date_legacy_format.sh`. **P-002** removal still product-blocked.
 
+## P-003 product-gate mesh (closed **T-558–T-588**)
+
+- **T-558:** plain `AppPhase` `Sendable` + `APP_PHASE_CLIENT` product SSOT (**T-550**); `audit_dependency_keys.sh` / `audit_product_gates.sh`.
+- **T-588:** [PRODUCT_GATES.md](./PRODUCT_GATES.md), [ENTROPY_INVENTORY.md](./ENTROPY_INVENTORY.md), [REGISTRY_CATALOG.md](./REGISTRY_CATALOG.md), [GOVERNANCE_SSOT_MESHES.md](./GOVERNANCE_SSOT_MESHES.md) — defaults-only scope (not budget).
+- macOS green **`aa26c614`** ([run 46505152135](https://github.com/zmian/xcore/actions/runs/46505152135); batched with **T-587**).
+- **Enforce:** `audit_product_gates.sh`, `audit_registry_catalog.sh`, `audit_dependency_keys.sh`. **P-003** default change still product-blocked.
+
 ## T-439 bucket doc mesh (closed **T-566–T-572**)
 
 - **Scope:** **3+5+8** parity on routers, metrics, arch map, mesh hub, `AGENTS.md`, layer SSOT, component spikes, `AUDIT_INDEX`, `DEPENDENCY_LIVE_WIRING`, and CI evidence.
