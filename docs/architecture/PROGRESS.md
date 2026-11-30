@@ -1199,6 +1199,11 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 479 — macOS latest-green proof (T-565)
+
+- **CI:** green `8f6fc552` ([run 46407187408](https://github.com/zmian/xcore/actions/runs/46407187408)) — hygiene **T-556–T-564** on top of **T-555** code.
+- **Docs:** `GOVERNANCE_SUMMARY`, roadmap ADR **0012** hygiene note.
+
 ### Round 478 — Roadmap ADR 0012 closure (T-564)
 
 - **Docs:** `UNCHECKED_SENDABLE_ROADMAP`, `ENTROPY_INVENTORY` — **T-546–T-563** closed track.

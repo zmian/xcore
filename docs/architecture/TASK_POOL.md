@@ -584,3 +584,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-562 | **Done:** APP_PHASE ADR 0012 closure blurb + gate audit |
 | T-563 | **Done:** ADR 0012 narrative closure + stale budget doc guard |
 | T-564 | **Done:** roadmap/entropy ADR 0012 closed track (**T-546–T-563**) |
+| T-565 | **Done:** macOS CI proof **`8f6fc552`** (hygiene **T-556–T-564**) |
