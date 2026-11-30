@@ -116,6 +116,11 @@ if ! rg -q 'T-439 bucket doc mesh' "$ROADMAP" || ! rg -q 'T-566–T-572' "$ROADM
   exit 1
 fi
 
+if ! rg -q 'T-578–T-580' "$ROADMAP" || ! rg -q 'Dependency delegate doc mesh' "$ROADMAP"; then
+  echo "UNCHECKED_SENDABLE_ROADMAP must document closed delegate doc mesh T-578–T-580 (T-581)"
+  exit 1
+fi
+
 if rg -q 'handlers \(6 sites\)' "$ROADMAP"; then
   echo "UNCHECKED_SENDABLE_ROADMAP must not cite 6 dependency sites (budget is 3; T-566)"
   exit 1

@@ -1432,6 +1432,11 @@ if ! rg -q '3\+5\+8' "$AGENTS" || ! rg -q 'T-439' "$AGENTS"; then
   exit 1
 fi
 
+if ! rg -q 'DEPENDENCY_PER_KEY_LIVE_SSOT' "$AGENTS" || ! rg -q 'T-578' "$AGENTS"; then
+  echo "AGENTS.md must route per-key delegate Sendable mesh T-578 (T-581)"
+  exit 1
+fi
+
 if ! rg -q '\*\*44\*\* checks' "$AGENTS"; then
   echo "AGENTS.md must cite 44 architecture audits (T-513)"
   exit 1
