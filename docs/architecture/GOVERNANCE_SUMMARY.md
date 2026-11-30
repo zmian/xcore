@@ -59,4 +59,4 @@ Layout hubs: [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md) · [EXTENSION_INDEXE
 
 ## macOS verification
 
-`make build` · `make test` · `make lint` · `make audit-architecture` (Xcode required). Latest **green** macOS CI: **`4cf1cd60`** ([run 46440160708](https://github.com/zmian/xcore/actions/runs/46440160708)) — ADR **0012** encode track **T-574–T-576** closed; budget **16**; hygiene mesh **T-556–T-573**. Next: dependency delegates / product gates per [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md).
+`make build` · `make test` · `make lint` · `make audit-architecture` (Xcode required). Latest **green** macOS CI: **`e21573ee`** ([run 46443036725](https://github.com/zmian/xcore/actions/runs/46443036725)) — ADR **0012** encode **T-574–T-576**; roadmap buckets **T-577**; budget **16** (`3+5+8`). Next: dependency delegates / **P-002** / **P-003** per [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md).

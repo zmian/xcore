@@ -1203,7 +1203,7 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Docs:** move `FormatterCodingFormatStyle` to Components; drop resolved `AppPhase` from dependency active table; **3** `+Live` rows only.
 - **Enforce:** `audit_unchecked_sendable_inventory.sh` dependency-section guards.
-- **CI:** pending macOS proof after push.
+- **CI:** green `e21573ee` ([run 46443036725](https://github.com/zmian/xcore/actions/runs/46443036725)).
 - **Verify:** `make audit-architecture`.
 
 ### Round 490 — ADR 0012 encode track closure (T-576)
