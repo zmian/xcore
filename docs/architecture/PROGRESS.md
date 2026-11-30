@@ -1203,7 +1203,7 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Docs:** `ADDRESS_SEARCH_CLIENT`, `AUDIO_PLAYER_CLIENT`, `PUSH_NOTIFICATIONS_CLIENT` § `@unchecked` site (**T-422**); hub + per-key index cross-links.
 - **Enforce:** `audit_dependency_unchecked_sendable_sites.sh`, `audit_dependency_per_key_live_ssot.sh`.
-- **CI:** pending macOS proof after push.
+- **CI:** green `079729be` ([run 46445429298](https://github.com/zmian/xcore/actions/runs/46445429298)).
 - **Verify:** `make audit-architecture`.
 
 ### Round 491 — Sendable roadmap bucket parity (T-577)
