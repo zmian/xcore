@@ -1199,6 +1199,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 466 — CI single test simulator destination (T-552)
+
+- **Cause:** Hosted CI spawned multiple simulator test clones; one exited early → hundreds of 0s failures (false negatives).
+- **Fix:** `Makefile` CI adds `-maximum-concurrent-test-simulator-destinations 1`; documented in `TEST_CI_POLICY.md`.
+- **Verify:** macOS CI on push.
+
 ### Round 465 — Serialize MainActorTests for parallel CI (T-551)
 
 - **Cause:** `MainActor.runImmediately` + `UIScreen` from background `sync` under parallel Swift Testing → simulator mass-fail (0s on Clone 1).

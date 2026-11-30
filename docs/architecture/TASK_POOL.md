@@ -569,4 +569,6 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-547 | macOS CI proof `da28e756` (T-546); latest-green on head |
 | T-548 | ADR 0012 slice 2: launch + open-URL JSON snapshots (budget **18**) |
 | T-549 | ADR 0012 slice 3: user-activity snapshot (budget **18**) |
-| T-550 | **Ready:** macOS proof T-548/T-549; try `AppPhase` plain `Sendable` |
+| T-551 | **Done:** `@Suite(.serialized)` on `MainActorTests` (parallel CI simulator mass-fail) |
+| T-552 | **Done:** CI `-maximum-concurrent-test-simulator-destinations 1` (dual-clone mass-fail) |
+| T-550 | **Ready:** macOS green proof T-548/T-549 + plain `AppPhase` `Sendable` spike |
