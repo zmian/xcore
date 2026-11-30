@@ -35,4 +35,4 @@ While `.legacy` remains, **Cache** `Value: Sendable` cannot land — package `@u
 ## Related
 
 - [ENTROPY_INVENTORY.md](./ENTROPY_INVENTORY.md) — modern vs legacy formatting row
-- [TASK_POOL.md](./TASK_POOL.md) — **P-002**
+- [TASK_POOL.md](./TASK_POOL.md) — **P-002**; **T-585** budget SSOT closure

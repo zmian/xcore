@@ -469,6 +469,11 @@ if ! rg -q 'PRODUCT_GATES' "$MESH_HUB" || ! rg -q 'T-446' "$MESH_HUB"; then
   exit 1
 fi
 
+if ! rg -q 'T-585' "$MESH_HUB"; then
+  echo "GOVERNANCE_SSOT_MESHES PRODUCT_GATES row must cite T-585 (T-587)"
+  exit 1
+fi
+
 if ! rg -q 'DEPENDENCY_PER_KEY_LIVE_SSOT' "$MESH_HUB" || ! rg -q 'T-513' "$MESH_HUB"; then
   echo "GOVERNANCE_SSOT_MESHES.md must list DEPENDENCY_PER_KEY_LIVE_SSOT (T-515)"
   exit 1
@@ -915,6 +920,11 @@ if ! rg -q 'T-439' "$ROOT/docs/architecture/PRODUCT_GATES.md"; then
   exit 1
 fi
 
+if ! rg -q 'T-585' "$ROOT/docs/architecture/PRODUCT_GATES.md"; then
+  echo "PRODUCT_GATES.md must cite P-002 budget SSOT T-585 (T-587)"
+  exit 1
+fi
+
 if ! rg -q 'T-446' "$ENTROPY"; then
   echo "ENTROPY_INVENTORY.md must cite product gates ↔ Sendable T-446 (T-448)"
   exit 1
@@ -925,8 +935,26 @@ if ! rg -q 'blocks Cache Sendable' "$ENTROPY"; then
   exit 1
 fi
 
+date_row=$(rg '^\| Date formatting \|' "$ENTROPY" || true)
+if [[ -z "$date_row" ]] || ! echo "$date_row" | rg -q 'T-585'; then
+  echo "ENTROPY date row must cite P-002 budget SSOT T-585 (T-587)"
+  exit 1
+fi
+
+product_sendable_row=$(rg '^\| Sendable reductions vs product gates \|' "$ENTROPY" || true)
+if [[ -z "$product_sendable_row" ]] || ! echo "$product_sendable_row" | rg -q 'T-585'; then
+  echo "ENTROPY product-gates row must cite T-585 (T-587)"
+  exit 1
+fi
+
 if ! rg -q 'T-446' "$CATALOG" || ! rg -q 'T-439' "$CATALOG"; then
   echo "REGISTRY_CATALOG.md product gates row must cite Sendable T-446 (T-453)"
+  exit 1
+fi
+
+gates_catalog_row=$(rg '^\| \[PRODUCT_GATES\.md\]' "$CATALOG" || true)
+if [[ -z "$gates_catalog_row" ]] || ! echo "$gates_catalog_row" | rg -q 'T-585'; then
+  echo "REGISTRY_CATALOG PRODUCT_GATES row must cite T-585 (T-587)"
   exit 1
 fi
 

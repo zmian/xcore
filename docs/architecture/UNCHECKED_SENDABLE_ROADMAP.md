@@ -42,6 +42,13 @@ Budget changes require green macOS CI plus [UNCHECKED_SENDABLE_INVENTORY.md](./U
 - **T-582:** [DEPENDENCY_REGISTRY.md](./DEPENDENCY_REGISTRY.md) Sendable row; **T-583:** [REGISTRY_CATALOG.md](./REGISTRY_CATALOG.md) + [AUDIT_INDEX.md](./AUDIT_INDEX.md); **T-584:** [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md) + [GOVERNANCE_SUMMARY.md](./GOVERNANCE_SUMMARY.md).
 - **Enforce:** `audit_dependency_per_key_live_ssot.sh`, `audit_dependency_unchecked_sendable_sites.sh`, `audit_registry_catalog.sh`, `audit_audit_index.sh`, `audit_unchecked_sendable_inventory.sh`, `DEPENDENCY_LIVE_WIRING.md` (**T-584**). Do not scatter delegate doc rows without updating those audits.
 
+## P-002 budget SSOT (closed **T-585–T-586**)
+
+- **T-585:** [DATE_LEGACY_FORMAT.md](./DATE_LEGACY_FORMAT.md) cites package budget **16** (**T-439** **3+5+8**), not stale **18**; [ENTROPY_INVENTORY.md](./ENTROPY_INVENTORY.md) + [AUDIT_INDEX.md](./AUDIT_INDEX.md) mesh **T-578–T-584**; `audit_product_gates.sh` guards.
+- **T-586:** `audit_registry_catalog.sh` — `GOVERNANCE_SUMMARY` must cite mesh **T-578–T-584** + **T-585**.
+- macOS green **`c50702b9`** ([run 46489675730](https://github.com/zmian/xcore/actions/runs/46489675730)).
+- **Enforce:** `audit_product_gates.sh`, `audit_registry_catalog.sh`, `audit_date_legacy_format.sh`. **P-002** removal still product-blocked.
+
 ## T-439 bucket doc mesh (closed **T-566–T-572**)
 
 - **Scope:** **3+5+8** parity on routers, metrics, arch map, mesh hub, `AGENTS.md`, layer SSOT, component spikes, `AUDIT_INDEX`, `DEPENDENCY_LIVE_WIRING`, and CI evidence.
