@@ -11,7 +11,7 @@ import UserNotifications
 
 /// Sendable snapshot for `userNotificationCenter(_:didReceive:withCompletionHandler:)` (ADR 0012).
 ///
-/// The system completion closure is held on ``LivePushNotificationsClient`` until you call
+/// The system completion closure is held on ``LivePushNotificationsCenterDelegate`` until you call
 /// ``PushNotificationsClient/finishOpenedAppFromNotificationResponse()``.
 public struct PushNotificationResponseSnapshot: Sendable, Hashable {
     public let notificationIdentifier: String
