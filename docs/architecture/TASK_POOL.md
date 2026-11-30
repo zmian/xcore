@@ -545,3 +545,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-523 | Serialize `SessionCounterPondStorageTests` (FeatureFlag CI flake) |
 | T-524 | `ENTROPY_INVENTORY` session-counter / per-key audit refs (**T-520**–**T-523**); batched with **T-518** |
 | T-525 | `audit_registry_catalog` entropy rows for session-counter enforcement (**T-520**–**T-523**) |
+| T-526 | macOS CI proof `f50d08c6` (T-524–T-525); batched latest-green when green |
