@@ -1199,11 +1199,13 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
-### Round 431 — Session counter review gate tests (T-504)
+### Round 431 — Session counter review gate tests (T-504 / T-505)
 
+- **CI:** [run 46329131060](https://github.com/zmian/xcore/actions/runs/46329131060) green on **`6ba7ea46`** (**T-504**).
 - **Tests:** `SessionCounterPondStorageTests` cover `requestReviewIfNeeded` skip + visit-multiple fire.
+- **Enforce:** `audit_module_placement.sh` requires gating tests (**T-504**).
 - **Docs:** `SESSION_COUNTER_POND_STORAGE.md` test row.
-- **Verify:** `make audit-architecture` local; macOS CI.
+- **Verify:** `make audit-architecture`; latest-green.
 
 ### Round 430 — Session counter review gate SSOT module (T-502 / T-503)
 
