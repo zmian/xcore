@@ -562,4 +562,5 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-540 | Sendable roadmap Pond closure + budget 18; registry guards |
 | T-541 | macOS CI proof `553bf7a9` (T-540); latest-green on head |
 | T-542 | ENTROPY product/Sendable row cites T-540 active track |
-| T-543 | macOS CI proof after T-542 push |
+| T-543 | macOS CI proof `8ea0195f` (T-542); latest-green on head |
+| T-544 | **Ready:** dependency `@unchecked` reduction per roadmap (not ci_holds; macOS proof on budget change) |
