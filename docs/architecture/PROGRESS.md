@@ -1199,6 +1199,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 473 — P-003 gate SSOT after T-550 (T-558)
+
+- **Docs:** `PRODUCT_GATES`, `ENTROPY_INVENTORY` — P-003 is defaults-only; `AppPhase` plain `Sendable`.
+- **Enforce:** `audit_product_gates.sh` anti-regression on stale `@unchecked` wording.
+- **Verify:** `make audit-architecture`.
+
 ### Round 472 — ADR 0012 doc mesh closure (T-557)
 
 - **Docs:** ADR **0009** / **0012**, `AUDIT_INDEX`, `adr/README`, `UNCHECKED_SENDABLE_SSOT_MESH`, `VARIANT_SPLIT_CLIENTS`.
@@ -2545,4 +2551,4 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 ## Next scheduled work (task pool excerpt)
 
-See [TASK_POOL.md](./TASK_POOL.md). Dependency live layout batch **T-174–T-195** is merged on this branch; next independent levers: **P-002** / **P-003**, `@unchecked Sendable` roadmap (18), and deeper module refactors outside product gates.
+See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–T-555**) and hygiene (**T-556–T-558**) are on this branch; next levers: **P-002** / **P-003** (defaults), `@unchecked Sendable` budget **16** — [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md).

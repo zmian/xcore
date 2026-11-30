@@ -23,7 +23,7 @@ Host apps define additional keys by extending `DependencyValues` (pattern in `Ev
 ## When to use
 
 - Many senders, many subscribers, **no** shared service state → prefer `EventsClient<Event>` over ad hoc `NotificationCenter` or one-off publishers.
-- UIKit / lifecycle payloads → see [APP_PHASE_CLIENT.md](./APP_PHASE_CLIENT.md) for **P-003** test defaults and `@unchecked Sendable` on `AppPhase`.
+- UIKit / lifecycle payloads → see [APP_PHASE_CLIENT.md](./APP_PHASE_CLIENT.md) for **P-003** test defaults and ADR **0012** `Sendable` snapshots on `AppPhase` (**T-550**).
 
 ## When not to use
 

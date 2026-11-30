@@ -7,7 +7,7 @@ Placement router (non-gate doc work): [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md).
 | ID | Topic | SSOT | Status |
 | --- | --- | --- | --- |
 | P-002 | Remove `Date.LegacyFormatStyle` | [DATE_LEGACY_FORMAT.md](./DATE_LEGACY_FORMAT.md) | Pending — blocks Cache `Value: Sendable` / budget **16** |
-| P-003 | `AppPhaseClient` `testValue` / `previewValue` `.live` | [APP_PHASE_CLIENT.md](./APP_PHASE_CLIENT.md) | Pending — `AppPhase` `@unchecked`; defaults only |
+| P-003 | `AppPhaseClient` `testValue` / `previewValue` `.live` | [APP_PHASE_CLIENT.md](./APP_PHASE_CLIENT.md) | Pending — dependency defaults only (`AppPhase` plain `Sendable`, **T-550**) |
 
 ## Resolved gates
 

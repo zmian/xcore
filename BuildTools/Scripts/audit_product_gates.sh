@@ -34,6 +34,16 @@ if ! rg -q 'UNCHECKED_SENDABLE_CI_EVIDENCE' "$GATES" || ! rg -q '0009-unchecked-
   exit 1
 fi
 
+if rg -q 'AppPhase.*@unchecked|@unchecked.*AppPhase' "$GATES"; then
+  echo "PRODUCT_GATES P-003 must not claim AppPhase @unchecked (T-550)"
+  exit 1
+fi
+
+if ! rg -q 'T-550' "$GATES" || ! rg -q 'defaults only' "$GATES"; then
+  echo "PRODUCT_GATES P-003 row must cite T-550 plain Sendable + defaults-only scope"
+  exit 1
+fi
+
 for gate_doc in DATE_LEGACY_FORMAT.md APP_PHASE_CLIENT.md; do
   path="$ARCH/$gate_doc"
   if ! rg -q 'LAYOUT_INDEXES' "$path"; then
@@ -71,7 +81,7 @@ for entry in "${required_pending[@]}"; do
       exit 1
     fi
     if ! rg -q 'audit_unchecked_sendable_ci_holds' "$ARCH/$doc"; then
-      echo "APP_PHASE_CLIENT.md must reference audit_unchecked_sendable_ci_holds.sh (T-291)"
+      echo "APP_PHASE_CLIENT.md must reference audit_unchecked_sendable_ci_holds.sh (T-550)"
       exit 1
     fi
     if ! rg -q 'PRODUCT_GATES' "$ARCH/$doc" || ! rg -q 'T-446' "$ARCH/$doc"; then
