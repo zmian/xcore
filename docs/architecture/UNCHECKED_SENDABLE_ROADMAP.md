@@ -7,17 +7,23 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Agent queue for lowering the b
 
 ## Active code track (post T-395)
 
-Events/composites doc mesh **T-366–T-391** is closed ([TASK_POOL.md](./TASK_POOL.md)). Session/review Pond enforcement **T-517**–**T-534** is closed ([LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md)). Do **not** retry E-001–E-013 patterns without a new API design. Eligible next work:
+Events/composites doc mesh **T-366–T-391** is closed ([TASK_POOL.md](./TASK_POOL.md)). Session/review Pond enforcement **T-517**–**T-534** is closed ([LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md)). ADR **0012** dependency payloads **T-546–T-563** is closed — [§ below](#adr-0012-dependency-payloads-closed-t-546t-563). Do **not** retry E-001–E-013 patterns without a new API design. Eligible next work:
 
 | Priority | Site | Requirement |
 | --- | --- | --- |
 | Dependency | Live clients + delegates (**3** sites) | Per-key SSOT + `ci_holds` — [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) (**T-419**, **T-422**) |
-| Product / API | ~~`NotificationReceivedHandler`~~, `AppPhase` | ADR 0012 **T-555** ✓ push snapshot; **P-003** `AppPhase` defaults only — [adr/0012-sendable-event-payloads.md](./adr/0012-sendable-event-payloads.md) |
-| Product | `Date.LegacyFormatStyle` | Removal gate **P-002** blocks Cache `Value: Sendable` migration |
+| Product | **P-002** / **P-003** | Legacy Date removal; `AppPhaseClient` test defaults — [PRODUCT_GATES.md](./PRODUCT_GATES.md) |
 | Keep | Primitives E-003–E-004 | Conditional `@unchecked` — [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md) |
 | Done | Component call-site spikes | **T-400–T-415** — [§ below](#component-call-site-spikes-closed-t-400t-415) |
+| Done | ADR 0012 dependency payloads | **T-546–T-563** — [§ below](#adr-0012-dependency-payloads-closed-t-546t-563) |
 
 Budget changes require green macOS CI plus [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) and [GOVERNANCE_METRICS.md](./GOVERNANCE_METRICS.md).
+
+## ADR 0012 dependency payloads (closed **T-546–T-563**)
+
+- **Code:** plain `Sendable` `AppPhase` + `PushNotificationResponseSnapshot` (**T-546–T-555**); budget **16** (`3+5+8`).
+- **Hygiene:** per-key docs, layout guards, product-gate SSOT, roadmap mesh (**T-556–T-563**).
+- **ADR:** [adr/0012-sendable-event-payloads.md](./adr/0012-sendable-event-payloads.md). Do not reopen without a new ADR.
 
 ## Component call-site spikes (closed **T-400–T-415**)
 

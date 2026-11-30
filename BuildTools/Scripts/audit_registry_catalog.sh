@@ -285,9 +285,14 @@ if ! rg -q 'T-534' "$SENDABLE_ROADMAP" || ! rg -q 'T-517' "$SENDABLE_ROADMAP"; t
   exit 1
 fi
 
+if ! rg -q 'T-546–T-563' "$SENDABLE_ROADMAP"; then
+  echo "UNCHECKED_SENDABLE_ROADMAP must cite closed ADR 0012 track T-546–T-563 (T-564)"
+  exit 1
+fi
+
 sendable_gate_row=$(rg '^\| Sendable reductions vs product gates \|' "$ENTROPY" || true)
-if [[ -z "$sendable_gate_row" ]] || ! echo "$sendable_gate_row" | rg -q 'T-540'; then
-  echo "ENTROPY sendable/product gate row must cite active code track T-540 (T-542)"
+if [[ -z "$sendable_gate_row" ]] || ! echo "$sendable_gate_row" | rg -q 'T-546–T-563'; then
+  echo "ENTROPY sendable/product gate row must cite ADR 0012 closure T-546–T-563 (T-564)"
   exit 1
 fi
 

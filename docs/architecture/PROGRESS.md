@@ -1199,6 +1199,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 478 — Roadmap ADR 0012 closure (T-564)
+
+- **Docs:** `UNCHECKED_SENDABLE_ROADMAP`, `ENTROPY_INVENTORY` — **T-546–T-563** closed track.
+- **Enforce:** `audit_unchecked_sendable_inventory.sh`, `audit_registry_catalog.sh`.
+- **Verify:** `make audit-architecture`.
+
 ### Round 477 — ADR 0012 closure copy (T-563)
 
 - **Docs:** ADR **0012** decision + section title reflect **T-546–T-555** complete.

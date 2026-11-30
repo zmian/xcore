@@ -583,3 +583,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-561 | **Done:** component SSOT reduction options match budget **16** |
 | T-562 | **Done:** APP_PHASE ADR 0012 closure blurb + gate audit |
 | T-563 | **Done:** ADR 0012 narrative closure + stale budget doc guard |
+| T-564 | **Done:** roadmap/entropy ADR 0012 closed track (**T-546–T-563**) |

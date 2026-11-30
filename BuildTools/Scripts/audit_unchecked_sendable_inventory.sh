@@ -96,6 +96,11 @@ if ! rg -q 'PRODUCT_GATES' "$ROADMAP" || ! rg -q 'T-446' "$ROADMAP"; then
   exit 1
 fi
 
+if ! rg -q 'ADR 0012 dependency payloads' "$ROADMAP" || ! rg -q 'T-546–T-563' "$ROADMAP"; then
+  echo "UNCHECKED_SENDABLE_ROADMAP must document closed ADR 0012 track T-546–T-563 (T-564)"
+  exit 1
+fi
+
 if rg -q 'handlers \(6 sites\)' "$ROADMAP"; then
   echo "UNCHECKED_SENDABLE_ROADMAP must not cite 6 dependency sites (budget is 5; T-444)"
   exit 1
