@@ -32,7 +32,8 @@ Single entry point for architecture artifacts on [PR #153](https://github.com/zm
 | [PUSH_NOTIFICATIONS_CLIENT.md](./PUSH_NOTIFICATIONS_CLIENT.md) | Push live engine + center delegate (T-276) |
 | [AUDIO_PLAYER_CLIENT.md](./AUDIO_PLAYER_CLIENT.md) | Audio sync holder + E-011 engine (T-280) |
 | [SESSION_COUNTER_CLIENT.md](./SESSION_COUNTER_CLIENT.md) | Session counter E-007 + Sendable struct (T-281) |
-| [STATELESS_LIVE_DEPENDENCY_CLIENTS.md](./STATELESS_LIVE_DEPENDENCY_CLIENTS.md) | Haptic E-013 (T-282) |
+| [STATELESS_LIVE_DEPENDENCY_CLIENTS.md](./STATELESS_LIVE_DEPENDENCY_CLIENTS.md) | Stateless `+Live` pattern hub E-013 (T-282) |
+| [HAPTIC_FEEDBACK_CLIENT.md](./HAPTIC_FEEDBACK_CLIENT.md) | Haptic engines + impact `FeedbackStyle` wiring (T-511) |
 | [REQUEST_REVIEW_CLIENT.md](./REQUEST_REVIEW_CLIENT.md) | Request review live enable gate + session visit gating split (T-506) |
 | [APP_PHASE_CLIENT.md](./APP_PHASE_CLIENT.md) | App phase client test defaults (P-003) |
 | [DATE_LEGACY_FORMAT.md](./DATE_LEGACY_FORMAT.md) | Legacy `Date.LegacyFormatStyle` gate (P-002) |

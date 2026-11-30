@@ -1183,6 +1183,11 @@ if ! rg -q 'REQUEST_REVIEW_CLIENT' "$AGENTS"; then
   exit 1
 fi
 
+if ! rg -q 'HAPTIC_FEEDBACK_CLIENT' "$AGENTS"; then
+  echo "AGENTS.md must reference HAPTIC_FEEDBACK_CLIENT.md (T-511)"
+  exit 1
+fi
+
 if ! rg -q '0010-platform-live-delegates' "$AGENTS"; then
   echo "AGENTS.md must reference ADR 0010 platform delegates (T-289)"
   exit 1

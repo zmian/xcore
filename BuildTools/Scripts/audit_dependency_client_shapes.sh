@@ -14,6 +14,8 @@ AUDIO_LIVE="$DEPS/AudioPlayerClient/AudioPlayerClient+Live.swift"
 SESSION_COUNTER_DOC="$ROOT/docs/architecture/SESSION_COUNTER_CLIENT.md"
 SESSION_LIVE="$DEPS/SessionCounter/SessionCounterClient+Live.swift"
 REQUEST_REVIEW_DOC="$ROOT/docs/architecture/REQUEST_REVIEW_CLIENT.md"
+HAPTIC_FEEDBACK_DOC="$ROOT/docs/architecture/HAPTIC_FEEDBACK_CLIENT.md"
+HAPTIC_LIVE="$DEPS/HapticFeedback/HapticFeedback+Live.swift"
 
 expected_protocol=0
 expected_typealias=1
@@ -198,6 +200,26 @@ fi
 
 if ! rg -q 'audit_dependency_client_shapes' "$REQUEST_REVIEW_DOC"; then
   echo "REQUEST_REVIEW_CLIENT.md must reference audit_dependency_client_shapes.sh (T-509)"
+  exit 1
+fi
+
+if [[ ! -f "$HAPTIC_FEEDBACK_DOC" ]]; then
+  echo "Missing docs/architecture/HAPTIC_FEEDBACK_CLIENT.md (T-511)"
+  exit 1
+fi
+
+if ! rg -q 'audit_dependency_client_shapes' "$HAPTIC_FEEDBACK_DOC"; then
+  echo "HAPTIC_FEEDBACK_CLIENT.md must reference audit_dependency_client_shapes.sh (T-511)"
+  exit 1
+fi
+
+if [[ ! -f "$HAPTIC_LIVE" ]]; then
+  echo "Missing HapticFeedback+Live.swift"
+  exit 1
+fi
+
+if ! rg -q 'UIImpactFeedbackGenerator\(style: style\)' "$HAPTIC_LIVE"; then
+  echo "HapticFeedback+Live must wire impact FeedbackStyle via UIImpactFeedbackGenerator(style: style) (T-511)"
   exit 1
 fi
 
