@@ -39,6 +39,12 @@ if ! rg -q 'AppPhaseRemoteNotificationPayloadTests' "$DOC" || \
   exit 1
 fi
 
+if ! rg -q 'PushNotificationResponseSnapshotTests' "$DOC" || \
+   ! rg 'PushNotificationResponseSnapshotTests' "$DOC" | rg -q 'T-555'; then
+  echo "DEPENDENCY_SUPPLEMENTAL_TESTS.md must index PushNotificationResponseSnapshotTests (T-555)"
+  exit 1
+fi
+
 errors=0
 while IFS='|' read -r _ path _; do
   path="$(echo "$path" | tr -d '`' | sed 's/^ *//;s/ *$//')"

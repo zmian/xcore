@@ -575,3 +575,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-554 | **Done:** CI one parallel worker + launch URL JSON encode; green `2fecb739` |
 | T-550 | **Done:** plain `AppPhase` `Sendable`; budget **17**; green `7375c878` |
 | T-555 | **Done:** push open snapshot; budget **16**; green `bbaaef38` |
+| T-556 | **Done:** T-555 SSOT mesh (supplemental tests + push doc/audit) |

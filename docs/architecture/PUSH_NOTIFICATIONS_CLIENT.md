@@ -16,7 +16,7 @@ Closure fields: `authorizationStatus`, `events`, `register`, `unregister`, `open
 
 ### Notification open payload (ADR 0012 **T-555**)
 
-`events` → `.openedAppFromNotification(snapshot:)` carries ``PushNotificationResponseSnapshot`` (identifiers + `userInfoJSON`). The UIKit `withCompletionHandler` closure is stored on ``LivePushNotificationsClient``; call ``finishOpenedAppFromNotificationResponse()`` after handling the event (live client only). Enforced in `audit_unchecked_sendable_ci_holds.sh`.
+`events` → `.openedAppFromNotification(snapshot:)` carries ``PushNotificationResponseSnapshot`` (identifiers + `userInfoJSON`). The UIKit `withCompletionHandler` closure is stored on ``LivePushNotificationsCenterDelegate`` (`pendingDidReceiveCompletion`); call ``finishOpenedAppFromNotificationResponse()`` after handling the event (live client only). Enforced in `audit_unchecked_sendable_ci_holds.sh`.
 
 ## Live implementation (T-276)
 

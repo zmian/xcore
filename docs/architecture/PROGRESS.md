@@ -1199,6 +1199,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 471 — T-555 SSOT mesh (T-556)
+
+- **Docs:** `PUSH_NOTIFICATIONS_CLIENT` completion-on-delegate; supplemental test index for `PushNotificationResponseSnapshotTests`.
+- **Enforce:** `audit_dependency_client_shapes.sh`, `audit_dependency_supplemental_tests.sh`.
+- **Verify:** `make audit-architecture`.
+
 ### Round 470 — Push notification open snapshot (T-555)
 
 - **Code:** `PushNotificationResponseSnapshot`; `.openedAppFromNotification(snapshot:)`; `finishOpenedAppFromNotificationResponse`; removed `NotificationReceivedHandler`; budget **16** (`3+5+8`).

@@ -214,6 +214,16 @@ if ! rg -q 'finishOpenedAppFromNotificationResponse' "$PUSH_NOTIFICATIONS_DOC" |
   exit 1
 fi
 
+if ! rg -q 'pendingDidReceiveCompletion' "$PUSH_NOTIFICATIONS_DOC" || ! rg -q 'LivePushNotificationsCenterDelegate' "$PUSH_NOTIFICATIONS_DOC"; then
+  echo "PUSH_NOTIFICATIONS_CLIENT.md must document T-555 completion on center delegate"
+  exit 1
+fi
+
+if [[ ! -f "$DEPS/PushNotificationsClient/PushNotificationResponseSnapshot.swift" ]]; then
+  echo "PushNotificationResponseSnapshot.swift required in PushNotificationsClient/ (T-555)"
+  exit 1
+fi
+
 if ! rg -q 'public struct PushNotificationsClient: Sendable' "$DEPS/PushNotificationsClient/PushNotificationsClient.swift"; then
   echo "PushNotificationsClient must be a public struct client (ADR 0002)"
   exit 1
