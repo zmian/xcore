@@ -880,6 +880,11 @@ if ! rg -q 'T-594' "$LAYOUT_ROUTER" || ! rg -q 'T-595' "$LAYOUT_ROUTER"; then
   exit 1
 fi
 
+if ! rg -q 'T-597–T-606' "$LAYOUT_ROUTER" || ! rg -q 'closed' "$LAYOUT_ROUTER"; then
+  echo "LAYOUT_INDEXES must declare +LiveDelegate arc closed T-597–T-606 (T-607)"
+  exit 1
+fi
+
 if ! rg -q 'T-492' "$SUMMARY"; then
   echo "GOVERNANCE_SUMMARY.md must declare T-446 doc mesh closed (T-492)"
   exit 1
@@ -1769,6 +1774,21 @@ fi
 
 if ! rg -q 'T-578' "$SENDABLE_MESH" || ! rg -q 'T-578' "$MESH_HUB"; then
   echo "Sendable mesh hub docs must cite per-key delegate mesh T-578 (T-579)"
+  exit 1
+fi
+
+if ! rg -q 'LiveDelegate' "$SENDABLE_MESH" || ! rg -q 'T-597' "$SENDABLE_MESH"; then
+  echo "UNCHECKED_SENDABLE_SSOT_MESH must document +LiveDelegate T-597 (T-607)"
+  exit 1
+fi
+
+if ! rg -q 'closed T-597–T-606' "$SENDABLE_ROADMAP"; then
+  echo "UNCHECKED_SENDABLE_ROADMAP active table must declare +LiveDelegate arc closed (T-607)"
+  exit 1
+fi
+
+if ! rg -q 'closed T-597–T-606' "$SUMMARY"; then
+  echo "GOVERNANCE_SUMMARY must declare +LiveDelegate arc closed T-597–T-606 (T-607)"
   exit 1
 fi
 

@@ -1199,6 +1199,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 519 — Active track pivot post +LiveDelegate (T-607)
+
+- **Docs:** `LAYOUT_INDEXES`, sendable mesh/roadmap, `GOVERNANCE_SUMMARY` — arc **closed T-597–T-606**; next **E-011** / **P-002** / **P-003**.
+- **Enforce:** `audit_registry_catalog.sh`.
+- **Verify:** `make audit-architecture`.
+
 ### Round 518 — macOS proof +LiveDelegate doc track (T-606)
 
 - **CI:** macOS green **`f1afe414`** [run 46531112631](https://github.com/zmian/xcore/actions/runs/46531112631) (**T-601**–**T-604**).
