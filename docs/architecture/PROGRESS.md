@@ -1199,6 +1199,10 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 522 — macOS proof T-607–T-610 pivot (T-609)
+
+- **CI:** macOS green **`e5bea2dd`** [run 46536579008](https://github.com/zmian/xcore/actions/runs/46536579008).
+
 ### Round 521 — Dependency Sendable hub pivot (T-610)
 
 - **Docs:** `DEPENDENCY_UNCHECKED_SENDABLE`, `REGISTRY_CATALOG` cite **T-607**/**T-608**.
