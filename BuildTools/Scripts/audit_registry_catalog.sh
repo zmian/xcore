@@ -1316,8 +1316,8 @@ if ! rg -q 'T-422' "$SUMMARY" || ! rg -q 'T-425' "$SUMMARY"; then
   exit 1
 fi
 
-if ! rg -q 'T-578' "$SUMMARY" || ! rg -q 'T-583' "$SUMMARY"; then
-  echo "GOVERNANCE_SUMMARY.md must cite closed delegate doc mesh T-578/T-583 (T-584)"
+if ! rg -q 'T-578–T-584' "$SUMMARY" || ! rg -q 'T-583' "$SUMMARY" || ! rg -q 'T-585' "$SUMMARY"; then
+  echo "GOVERNANCE_SUMMARY.md must cite delegate mesh T-578–T-584, T-583 catalog, T-585 P-002 (T-586)"
   exit 1
 fi
 

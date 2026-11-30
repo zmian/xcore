@@ -605,3 +605,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-583 | **Done:** `REGISTRY_CATALOG` + `AUDIT_INDEX` delegate mesh rows; audit guards; macOS proof **`d68ffb1d`** |
 | T-584 | **Done:** `DEPENDENCY_LIVE_WIRING` + `GOVERNANCE_SUMMARY` delegate mesh; registry audit; macOS proof **`d0b08caf`** |
 | T-585 | **Done:** P-002 budget **16** SSOT + mesh range **T-578–T-584** parity; product/audit guards; macOS proof **`c50702b9`** ([run 46489675730](https://github.com/zmian/xcore/actions/runs/46489675730)) |
+| T-586 | **Done:** `audit_registry_catalog` GOVERNANCE_SUMMARY guards mesh **T-578–T-584** + **T-585** (anti-regression) |
