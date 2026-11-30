@@ -1199,6 +1199,13 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 456 — macOS proof T-540; entropy Sendable pivot (T-541, T-542)
+
+- **CI:** green `553bf7a9` ([run 46356961706](https://github.com/zmian/xcore/actions/runs/46356961706)).
+- **Docs:** `ENTROPY_INVENTORY` product/Sendable row cites **T-540** active track.
+- **Enforce:** `audit_registry_catalog.sh` entropy **T-540** row (**T-542**).
+- **Verify:** `make audit-architecture`.
+
 ### Round 455 — macOS proof T-538; Sendable active-track pivot (T-539, T-540)
 
 - **CI:** green `400642cc` ([run 46355571623](https://github.com/zmian/xcore/actions/runs/46355571623)).

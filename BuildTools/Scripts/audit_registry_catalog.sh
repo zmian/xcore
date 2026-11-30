@@ -249,6 +249,12 @@ if ! rg -q 'T-534' "$SENDABLE_ROADMAP" || ! rg -q 'T-517' "$SENDABLE_ROADMAP"; t
   exit 1
 fi
 
+sendable_gate_row=$(rg '^\| Sendable reductions vs product gates \|' "$ENTROPY" || true)
+if [[ -z "$sendable_gate_row" ]] || ! echo "$sendable_gate_row" | rg -q 'T-540'; then
+  echo "ENTROPY sendable/product gate row must cite active code track T-540 (T-542)"
+  exit 1
+fi
+
 if ! rg -q 'UNCHECKED_SENDABLE_SSOT_MESH' "$CATALOG"; then
   echo "REGISTRY_CATALOG.md must document UNCHECKED_SENDABLE_SSOT_MESH.md (T-307)"
   exit 1
