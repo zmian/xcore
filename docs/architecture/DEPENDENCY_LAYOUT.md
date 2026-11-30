@@ -6,6 +6,10 @@ Canonical key list: [DEPENDENCY_REGISTRY.md](./DEPENDENCY_REGISTRY.md) (per-key 
 
 **Total subfolders: 9** · **Total production root clients: 4** (`audit_dependency_layout.sh`). Subfolder struct clients with a dedicated `+Live` file must not define `static var live` in the main client file (T-175).
 
+## `AudioPlayer` `+LiveEngine` file (**T-611**)
+
+`LiveAudioClient` (`@unchecked`, **E-011**) lives in `AudioPlayerClient+LiveEngine.swift`. `AudioPlayerClient+Live.swift` wires **E-007** only. `audit_dependency_layout.sh` requires the engine file and forbids `LiveAudioClient` in `+Live.swift`. SSOT: [AUDIO_PLAYER_CLIENT.md](./AUDIO_PLAYER_CLIENT.md).
+
 ## Platform `+LiveDelegate` files (**T-597**–**T-603**)
 
 When a subfolder `+Live` client needs a UIKit/MapKit `NSObject` delegate, keep the `Sendable` engine in `ClientName+Live.swift` and put `Live…Delegate` in `ClientName+LiveDelegate.swift` (ADR [0010](./adr/0010-platform-live-delegates.md)). Required today: `AddressSearch/Client/AddressSearchClient+LiveDelegate.swift`, `PushNotificationsClient/PushNotificationsClient+LiveDelegate.swift`. `audit_dependency_layout.sh` requires those paths and forbids `final class Live…Delegate` in `+Live.swift`. Wiring SSOT: [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md) § Platform delegates.

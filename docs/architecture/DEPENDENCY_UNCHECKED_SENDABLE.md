@@ -44,7 +44,7 @@ Do not change wiring or annotations here without updating the per-key SSOT doc a
 
 | Symbol | File | Per-key SSOT |
 | --- | --- | --- |
-| `LiveAudioClient` | `AudioPlayerClient+Live.swift` | [AUDIO_PLAYER_CLIENT.md](./AUDIO_PLAYER_CLIENT.md) § `@unchecked` site (**T-578**) |
+| `LiveAudioClient` | `AudioPlayerClient+LiveEngine.swift` | [AUDIO_PLAYER_CLIENT.md](./AUDIO_PLAYER_CLIENT.md) § `@unchecked` site (**T-578**; engine split **T-611**) |
 | `LivePushNotificationsCenterDelegate` | `PushNotificationsClient+LiveDelegate.swift` | [PUSH_NOTIFICATIONS_CLIENT.md](./PUSH_NOTIFICATIONS_CLIENT.md) § `@unchecked` site |
 | `LiveAddressSearchCompleterDelegate` | `AddressSearchClient+LiveDelegate.swift` | [ADDRESS_SEARCH_CLIENT.md](./ADDRESS_SEARCH_CLIENT.md) § `@unchecked` site |
 

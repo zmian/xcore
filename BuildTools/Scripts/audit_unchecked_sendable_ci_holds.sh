@@ -106,13 +106,21 @@ if ! rg -q 'FormatterCodingFormatStyle<Output>: CodingFormatStyle, @unchecked Se
   fail=1
 fi
 
-if rg -q 'struct LiveAudioClient: Sendable' "$SOURCES/Swift/Dependencies/AudioPlayerClient/AudioPlayerClient+Live.swift"; then
+AUDIO_LIVE="$SOURCES/Swift/Dependencies/AudioPlayerClient/AudioPlayerClient+Live.swift"
+AUDIO_LIVE_ENGINE="$SOURCES/Swift/Dependencies/AudioPlayerClient/AudioPlayerClient+LiveEngine.swift"
+
+if rg -q 'struct LiveAudioClient: Sendable' "$AUDIO_LIVE" "$AUDIO_LIVE_ENGINE" 2>/dev/null; then
   echo "LiveAudioClient must not be a plain Sendable struct (CI E-011)"
   fail=1
 fi
 
-if ! rg -q 'class LiveAudioClient: @unchecked Sendable' "$SOURCES/Swift/Dependencies/AudioPlayerClient/AudioPlayerClient+Live.swift"; then
-  echo "LiveAudioClient must remain @unchecked Sendable (CI E-011)"
+if [[ ! -f "$AUDIO_LIVE_ENGINE" ]] || ! rg -q 'class LiveAudioClient: @unchecked Sendable' "$AUDIO_LIVE_ENGINE"; then
+  echo "LiveAudioClient must remain @unchecked Sendable in AudioPlayerClient+LiveEngine.swift (CI E-011; T-611)"
+  fail=1
+fi
+
+if rg -q 'class LiveAudioClient' "$AUDIO_LIVE" 2>/dev/null; then
+  echo "LiveAudioClient must not be defined in AudioPlayerClient+Live.swift (T-611)"
   fail=1
 fi
 
@@ -178,7 +186,7 @@ if ! rg -q 'LockIsolated\(LiveSessionCounterClient' "$SOURCES/Swift/Dependencies
   fail=1
 fi
 
-if ! rg -q 'LockIsolated\(LiveAudioClient' "$SOURCES/Swift/Dependencies/AudioPlayerClient/AudioPlayerClient+Live.swift"; then
+if ! rg -q 'LockIsolated\(LiveAudioClient' "$AUDIO_LIVE"; then
   echo "AudioPlayerClient.live must use LockIsolated holder (CI E-007)"
   fail=1
 fi

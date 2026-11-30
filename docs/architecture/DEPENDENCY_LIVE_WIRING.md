@@ -14,7 +14,7 @@ return .init {
 }
 ```
 
-**Proven:** `SessionCounterClient.live`, `AudioPlayerClient.live` (engine stays `@unchecked` when holding non-Sendable AVFoundation state; see E-011).
+**Proven:** `SessionCounterClient.live`, `AudioPlayerClient.live` (engine stays `@unchecked` when holding non-Sendable AVFoundation state; see E-011). Engine type is in `AudioPlayerClient+LiveEngine.swift` (**T-611**); holder wiring in `+Live.swift`.
 
 ## Async closures — direct engine capture (E-012)
 

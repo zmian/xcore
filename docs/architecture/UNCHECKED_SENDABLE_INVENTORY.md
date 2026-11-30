@@ -31,7 +31,7 @@ Hub: [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) (T-3
 | Location | Role |
 | --- | --- |
 | `AddressSearchClient+LiveDelegate.swift` | `LiveAddressSearchCompleterDelegate` (`NSObject` + `MKLocalSearchCompleter`, T-284) |
-| `AudioPlayerClient+Live.swift` | `LiveAudioClient` (`AVAudioPlayer` + `NSLock`; struct reverted T-254 / E-011) |
+| `AudioPlayerClient+LiveEngine.swift` | `LiveAudioClient` (`AVAudioPlayer` + `NSLock`; struct reverted T-254 / E-011; file split **T-611**) |
 | `PushNotificationsClient+LiveDelegate.swift` | `LivePushNotificationsCenterDelegate` (`NSObject` + `UNUserNotificationCenterDelegate`; engine is `Sendable`, T-276) |
 
 **Resolved (ADR 0012):** `AppPhase` plain `Sendable` (**T-550**); `NotificationReceivedHandler` removed — ``PushNotificationResponseSnapshot`` + ``finishOpenedAppFromNotificationResponse()`` (**T-555**).

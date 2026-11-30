@@ -99,7 +99,7 @@ Index: [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md).
 | File | Site | Next lever |
 | --- | --- | --- |
 | `AddressSearchClient+LiveDelegate.swift` | `LiveAddressSearchCompleterDelegate` | `NSObject` + `MKLocalSearchCompleter` (T-284) |
-| `AudioPlayerClient+Live.swift` | `LiveAudioClient` | `AVAudioPlayer` (E-011); `NSLock` holder |
+| `AudioPlayerClient+LiveEngine.swift` | `LiveAudioClient` | `AVAudioPlayer` (E-011); `+Live` E-007 holder (**T-611**) |
 | `PushNotificationsClient+LiveDelegate.swift` | `LivePushNotificationsCenterDelegate` | `UNUserNotificationCenterDelegate` (engine `Sendable`, T-276) |
 
 ## Components

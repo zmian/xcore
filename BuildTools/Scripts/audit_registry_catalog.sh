@@ -1261,6 +1261,17 @@ if ! rg -q 'E-011' "$AUDIO_PLAYER_DOC" || ! rg -q 'T-608' "$AUDIO_PLAYER_DOC"; t
   exit 1
 fi
 
+if ! rg -q 'T-611' "$AUDIO_PLAYER_DOC" || ! rg -q 'LiveEngine' "$AUDIO_PLAYER_DOC"; then
+  echo "AUDIO_PLAYER_CLIENT must document +LiveEngine split T-611"
+  exit 1
+fi
+
+DEP_LAYOUT="$ROOT/docs/architecture/DEPENDENCY_LAYOUT.md"
+if ! rg -q 'T-611' "$DEP_LAYOUT" || ! rg -q 'LiveEngine' "$DEP_LAYOUT"; then
+  echo "DEPENDENCY_LAYOUT must document AudioPlayer +LiveEngine T-611"
+  exit 1
+fi
+
 if ! rg -q 'site budget' "$ENTROPY" || ! rg -q 'T-439' "$ENTROPY"; then
   echo "ENTROPY_INVENTORY.md must document Sendable site budget buckets (T-442)"
   exit 1

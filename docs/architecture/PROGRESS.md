@@ -1199,6 +1199,13 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 523 — AudioPlayer `+LiveEngine` split (T-611)
+
+- **Code:** `LiveAudioClient` → `AudioPlayerClient+LiveEngine.swift`; `+Live` keeps E-007 holder only.
+- **Enforce:** `audit_dependency_layout.sh`, `audit_unchecked_sendable_ci_holds.sh`, `audit_dependency_client_shapes.sh`, `audit_unchecked_sendable_inventory.sh` (`+LiveEngine` row), `audit_registry_catalog.sh`.
+- **Docs:** `AUDIO_PLAYER_CLIENT`, `DEPENDENCY_LAYOUT`, `DEPENDENCY_LIVE_WIRING`, inventory + roadmap tables.
+- **Verify:** `make audit-architecture`.
+
 ### Round 522 — macOS proof T-607–T-610 pivot (T-609)
 
 - **CI:** macOS green **`e5bea2dd`** [run 46536579008](https://github.com/zmian/xcore/actions/runs/46536579008).

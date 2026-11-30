@@ -11,6 +11,7 @@ EVENTS_CLIENT_DOC="$ROOT/docs/architecture/EVENTS_CLIENT.md"
 ADDRESS_SEARCH_DIR="$DEPS/AddressSearch"
 AUDIO_PLAYER_DOC="$ROOT/docs/architecture/AUDIO_PLAYER_CLIENT.md"
 AUDIO_LIVE="$DEPS/AudioPlayerClient/AudioPlayerClient+Live.swift"
+AUDIO_LIVE_ENGINE="$DEPS/AudioPlayerClient/AudioPlayerClient+LiveEngine.swift"
 SESSION_COUNTER_DOC="$ROOT/docs/architecture/SESSION_COUNTER_CLIENT.md"
 SESSION_LIVE="$DEPS/SessionCounter/SessionCounterClient+Live.swift"
 REQUEST_REVIEW_DOC="$ROOT/docs/architecture/REQUEST_REVIEW_CLIENT.md"
@@ -276,8 +277,13 @@ if ! rg -q 'LockIsolated\(LiveAudioClient' "$AUDIO_LIVE"; then
   exit 1
 fi
 
-if ! rg -q 'class LiveAudioClient: @unchecked Sendable' "$AUDIO_LIVE"; then
-  echo "LiveAudioClient must remain @unchecked Sendable (E-011)"
+if [[ ! -f "$AUDIO_LIVE_ENGINE" ]] || ! rg -q 'class LiveAudioClient: @unchecked Sendable' "$AUDIO_LIVE_ENGINE"; then
+  echo "LiveAudioClient must remain @unchecked Sendable in AudioPlayerClient+LiveEngine.swift (E-011; T-611)"
+  exit 1
+fi
+
+if rg -q 'class LiveAudioClient' "$AUDIO_LIVE" 2>/dev/null; then
+  echo "LiveAudioClient must not be defined in AudioPlayerClient+Live.swift (T-611)"
   exit 1
 fi
 

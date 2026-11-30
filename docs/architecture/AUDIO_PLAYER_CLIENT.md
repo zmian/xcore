@@ -17,8 +17,8 @@ Closure field: `play` (`AudioFile`).
 
 | Type | Role |
 | --- | --- |
-| `LiveAudioClient` | `@unchecked Sendable` engine — `AVAudioPlayer` behind `NSLock` (**E-011**) |
-| `AudioPlayerClient.live` | Sync **E-007** — `LockIsolated(LiveAudioClient())` + `withValue { $0.play($1) }` |
+| `LiveAudioClient` | `@unchecked Sendable` engine — `AVAudioPlayer` behind `NSLock` (**E-011**) — `AudioPlayerClient+LiveEngine.swift` (**T-611**) |
+| `AudioPlayerClient.live` | Sync **E-007** — `LockIsolated(LiveAudioClient())` + `withValue { $0.play($1) }` — `AudioPlayerClient+Live.swift` |
 
 Do not mark `LiveAudioClient` plain `Sendable` or bridge `AVAudioPlayer` with `LockIsolated` alone (E-011).
 
@@ -27,7 +27,7 @@ Do not mark `LiveAudioClient` plain `Sendable` or bridge `AVAudioPlayer` with `L
 | Attempt | Pattern | macOS CI | Verdict |
 | --- | --- | --- | --- |
 | T-254 | `Sendable` struct + `LockIsolated<AVAudioPlayer?>` | failed `f9df3b6d` | Rejected — `withValue` / player capture ([UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) **E-011**) |
-| Current | `LiveAudioClient` + `NSLock` + `LockIsolated` on `.live` only (**E-007**) | green at split track **`4cab0561`** | **Canonical** until a new design passes CI |
+| Current | `LiveAudioClient` + `NSLock` + `LockIsolated` on `.live` only (**E-007**); engine file **`+LiveEngine`** (**T-611**) | green at split track **`4cab0561`** | **Canonical** until a new design passes CI |
 
 Next budget drop requires a **new** concurrency story for `AVAudioPlayer` (not a reopen of T-254). Product gates: [PRODUCT_GATES.md](./PRODUCT_GATES.md).
 
@@ -37,7 +37,7 @@ Wiring: [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md).
 
 | Symbol | File | Inventory |
 | --- | --- | --- |
-| `LiveAudioClient` | `AudioPlayerClient+Live.swift` | [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) § Site inventory |
+| `LiveAudioClient` | `AudioPlayerClient+LiveEngine.swift` | [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) § Site inventory |
 
 Budgeted by `audit_dependency_unchecked_sendable_sites.sh` (**3** dependency sites).
 
@@ -46,7 +46,7 @@ Budgeted by `audit_dependency_unchecked_sendable_sites.sh` (**3** dependency sit
 - `audit_dependency_unchecked_sendable_sites.sh` — `LiveAudioClient` listed (**T-422**).
 - `audit_unchecked_sendable_ci_holds.sh` — E-007 holder on `.live`; E-011 engine shape.
 - `audit_dependency_client_shapes.sh` — this doc + struct client (live engine shape: `ci_holds` for E-007/E-011).
-- `audit_dependency_layout.sh` — `+Live` in `AudioPlayerClient+Live.swift`.
+- `audit_dependency_layout.sh` — `+Live` wiring vs `+LiveEngine` (**T-611**); required `AudioPlayerClient+LiveEngine.swift`.
 
 ## Related
 
