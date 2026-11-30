@@ -52,8 +52,8 @@ extension AppPhase {
                 "remoteNotificationsRegistered(.failure(\(error)))"
             case .remoteNotificationReceived:
                 "remoteNotificationReceived"
-            case let .openURL(url, options):
-                "openURL(\(url), options: \(options))"
+            case let .openURL(url, optionsJSON):
+                "openURL(\(url), optionsJSON: \(optionsJSON.count) bytes)"
             case let .continueUserActivity(userActivity, _):
                 "continueUserActivity(\(userActivity), handler: ())"
         }
@@ -117,8 +117,8 @@ extension AppPhase {
                 return lhs == rhs
             case let (.remoteNotificationReceived(lhs), .remoteNotificationReceived(rhs)):
                 return lhs == rhs
-            case let (.openURL(lhs, lhsOptions), .openURL(rhs, rhsOptions)):
-                return lhs == rhs && lhsOptions == rhsOptions
+            case let (.openURL(lhs, lhsOptionsJSON), .openURL(rhs, rhsOptionsJSON)):
+                return lhs == rhs && lhsOptionsJSON == rhsOptionsJSON
             case let (.continueUserActivity(lhsActivity, lhsBlock), .continueUserActivity(rhsActivity, rhsBlock)):
                 return lhsActivity == rhsActivity && String(reflecting: lhsBlock) == String(reflecting: rhsBlock)
             default:
@@ -146,9 +146,9 @@ extension AppPhase {
                 hasher.combine(value)
             case let .remoteNotificationReceived(value):
                 hasher.combine(value)
-            case let .openURL(url, options):
+            case let .openURL(url, optionsJSON):
                 hasher.combine(url)
-                hasher.combine(String(reflecting: options))
+                hasher.combine(optionsJSON)
             case let .continueUserActivity(activity, block):
                 hasher.combine(activity)
                 hasher.combine(String(reflecting: block))

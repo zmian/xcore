@@ -103,6 +103,21 @@ if [[ ! -f "$DEPS/AppPhase/AppPhaseRemoteNotificationPayload.swift" ]]; then
   exit 1
 fi
 
+if ! rg -q 'launched\(launchOptionsJSON:' "$DEPS/AppPhase/AppPhaseClient.swift"; then
+  echo "AppPhase.launched must use launchOptionsJSON (ADR 0012 T-548)"
+  exit 1
+fi
+
+if ! rg -q 'openURL\(URL, optionsJSON:' "$DEPS/AppPhase/AppPhaseClient.swift"; then
+  echo "AppPhase.openURL must use optionsJSON (ADR 0012 T-548)"
+  exit 1
+fi
+
+if [[ ! -f "$DEPS/AppPhase/AppPhaseLaunchAndOpenURLPayload.swift" ]]; then
+  echo "Missing AppPhaseLaunchAndOpenURLPayload.swift (ADR 0012 T-548)"
+  exit 1
+fi
+
 if [[ ! -f "$EVENTS_CLIENT_DOC" ]]; then
   echo "Missing docs/architecture/EVENTS_CLIENT.md"
   exit 1

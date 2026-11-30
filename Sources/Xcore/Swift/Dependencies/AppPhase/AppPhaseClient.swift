@@ -21,7 +21,8 @@ public enum AppPhase: @unchecked Sendable, Hashable, CustomStringConvertible {
     ///
     /// [more info]: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/1622921-application
     /// [UIApplication.LaunchOptionsKey]: https://developer.apple.com/documentation/uikit/uiapplication/launchoptionskey
-    case launched(launchOptions: [UIApplication.LaunchOptionsKey: Any]?)
+    /// `Sendable` JSON snapshot (``AppPhaseLaunchOptionsPayload``); decode with ``AppPhase/launchOptions``.
+    case launched(launchOptionsJSON: Data?)
 
     // MARK: - Responding to App Life-Cycle Events
 
@@ -161,7 +162,8 @@ public enum AppPhase: @unchecked Sendable, Hashable, CustomStringConvertible {
     ///   - options: A dictionary of URL handling options.
     ///
     /// [more info]: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/1623112-application
-    case openURL(URL, options: [UIApplication.OpenURLOptionsKey: Any] = [:])
+    /// `Sendable` JSON snapshot for options (``AppPhaseOpenURLOptionsPayload``); decode with ``AppPhase/openURLOptions``.
+    case openURL(URL, optionsJSON: Data)
 
     // MARK: - Continuing User Activity and Handling Quick Actions
 

@@ -67,7 +67,8 @@ import Combine
 ///                         segment.receivedRemoteNotification(userInfo)
 ///                     case let .continueUserActivity(activity, _):
 ///                         segment.continue(activity)
-///                     case let .openURL(url, options):
+///                     case let .openURL(url, optionsJSON):
+///                         let options = AppPhaseOpenURLOptionsPayload.openURLOptions(fromJSON: optionsJSON)
 ///                         segment.open(url.maskingSensitiveQueryItems(), options: options)
 ///                     default:
 ///                         break
@@ -85,7 +86,7 @@ open class PhaseForwarderAppDelegate: UIResponder, UIApplicationDelegate {
         _ application: UIApplication,
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
     ) -> Bool {
-        send(.launched(launchOptions: launchOptions))
+        send(.launched(launchOptionsJSON: AppPhaseLaunchOptionsPayload.jsonData(from: launchOptions)))
         addObservers()
         return true
     }
@@ -130,7 +131,7 @@ open class PhaseForwarderAppDelegate: UIResponder, UIApplicationDelegate {
         open url: URL,
         options: [UIApplication.OpenURLOptionsKey: Any] = [:]
     ) -> Bool {
-        send(.openURL(url, options: options))
+        send(.openURL(url, optionsJSON: AppPhaseOpenURLOptionsPayload.jsonData(from: options)))
         return true
     }
 

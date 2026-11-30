@@ -20,8 +20,8 @@ struct AppPhaseClientTests {
         var receivedPhase: AppPhase?
         viewModel.receive { receivedPhase = $0 }
 
-        viewModel.send(.launched(launchOptions: nil))
-        #expect(receivedPhase == .launched(launchOptions: nil))
+        viewModel.send(.launched(launchOptionsJSON: nil))
+        #expect(receivedPhase == .launched(launchOptionsJSON: nil))
 
         viewModel.send(.background)
         #expect(receivedPhase == .background)

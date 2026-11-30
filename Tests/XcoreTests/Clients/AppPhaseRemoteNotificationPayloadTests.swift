@@ -5,6 +5,7 @@
 //
 
 import Testing
+import UIKit
 @testable import Xcore
 
 struct AppPhaseRemoteNotificationPayloadTests {
@@ -24,5 +25,18 @@ struct AppPhaseRemoteNotificationPayloadTests {
             userInfoJSON: AppPhaseRemoteNotificationPayload.jsonData(from: userInfo)
         )
         #expect(phase.remoteNotificationUserInfo?["k"] as? String == "v")
+    }
+
+    @Test
+    func launchAndOpenURLPayloadRoundTrip() {
+        let launch: [UIApplication.LaunchOptionsKey: Any] = [.url: URL(string: "https://example.com")!]
+        let launchJSON = AppPhaseLaunchOptionsPayload.jsonData(from: launch)
+        let phaseLaunch = AppPhase.launched(launchOptionsJSON: launchJSON)
+        #expect(phaseLaunch.launchOptions?[.url] as? URL == launch[.url] as? URL)
+
+        let openOptions: [UIApplication.OpenURLOptionsKey: Any] = [.sourceApplication: "com.example"]
+        let openJSON = AppPhaseOpenURLOptionsPayload.jsonData(from: openOptions)
+        let phaseOpen = AppPhase.openURL(URL(string: "xcore://open")!, optionsJSON: openJSON)
+        #expect(phaseOpen.openURLOptions?[.sourceApplication] as? String == "com.example")
     }
 }

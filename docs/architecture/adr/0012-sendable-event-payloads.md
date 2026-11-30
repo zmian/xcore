@@ -28,9 +28,9 @@ Annotation deletion and `LockIsolated` wrappers were already ruled out for live 
 | Case cluster | Current | Candidate lever |
 | --- | --- | --- |
 | Scene-aligned | `active`, `inactive`, `background`, … | Already `Sendable` |
-| Launch | `launched(launchOptions:)` | `LaunchOptionsSnapshot` with `Sendable` primitives only, or drop options from bus |
+| Launch | `launched(launchOptionsJSON:)` | **Done T-548** — ``AppPhaseLaunchOptionsPayload`` |
 | Remote notification | `remoteNotificationReceived(userInfoJSON:)` | **Done T-546** — ``AppPhaseRemoteNotificationPayload`` |
-| URL | `openURL(_:options:)` | URL + `Sendable` options bag (String keys + `Sendable` values) |
+| URL | `openURL(_:optionsJSON:)` | **Done T-548** — ``AppPhaseOpenURLOptionsPayload`` |
 | Continuity | `continueUserActivity(_:handler:)` | Split: `Sendable` activity token on bus; handler invoked only on `@MainActor` forwarder |
 
 **P-003** still governs `AppPhaseClient` `testValue` / `previewValue` (`.live`); payload redesign is independent.
@@ -53,7 +53,8 @@ Annotation deletion and `LockIsolated` wrappers were already ruled out for live 
 | Slice | Task | Scope | Budget impact |
 | --- | --- | --- | --- |
 | 1 | **T-546** ✓ | `AppPhase.remoteNotificationReceived(userInfoJSON:)` + ``AppPhaseRemoteNotificationPayload``; remaining UIKit cases keep `@unchecked` | **18** until all payload slices land |
-| 2 | **T-548** | `openURL` + `launched` Sendable snapshots (mirror `AppPhaseRemoteNotificationPayload`) | **18** until enum plain `Sendable` |
+| 2 | **T-548** ✓ | `openURL` + `launched` Sendable snapshots | **18** until `continueUserActivity` migrated |
+| 3 | **T-549** | `continueUserActivity` handler split (`@MainActor` edge) | — |
 
 ## Enforcement
 
