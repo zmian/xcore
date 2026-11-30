@@ -310,7 +310,7 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-288 | Consolidate async live engine guards in `ci_holds` |
 | T-289 | Shapes audit dead vars + GOVERNANCE_SUMMARY ADR 0010 |
 | T-290 | **Done:** superseded by **T-555** push snapshot |
-| T-291 | `AppPhase` @unchecked ci hold (P-003) |
+| T-291 | **Done:** superseded by **T-550** plain `AppPhase` (P-003 defaults only) |
 | T-292 | AUDIT_INDEX + product gate ↔ `ci_holds` |
 | T-293 | Roadmap budget-holds table |
 | T-294 | `CacheNSCacheDelegate` rename |
