@@ -1201,7 +1201,7 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 ### Round 447 — macOS CI proof T-526/T-527 (T-528)
 
-- **CI:** green `51c17f94` ([run 46344428460](https://github.com/zmian/xcore/actions/runs/46344428460)) — **T-527** audit guards; prior **`0eda3e2c`** ([run 46343045542](https://github.com/zmian/xcore/actions/runs/46343045542)) (**T-526**).
+- **CI:** green `51c17f94` ([run 46344428460](https://github.com/zmian/xcore/actions/runs/46344428460)) — **T-527** audit guards; prior **`0eda3e2a`** ([run 46343045542](https://github.com/zmian/xcore/actions/runs/46343045542)) (**T-526**).
 - **Docs:** `GOVERNANCE_SUMMARY` latest-green.
 - **Verify:** `make audit-architecture`.
 
