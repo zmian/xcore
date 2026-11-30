@@ -53,7 +53,7 @@ Parallel `make test` can interleave mutations of process-wide state. Suites that
 
 ## Workflow guards
 
-- `Makefile`: per-test execution allowance (5 minutes) when `CI` is set; `make test` uses unfiltered `xcodebuild` output on CI; **`-maximum-concurrent-test-simulator-destinations 1`** on CI to avoid dual-simulator clone mass-failures on hosted runners (**T-552**).
+- `Makefile`: per-test execution allowance (5 minutes) when `CI` is set; `make test` uses unfiltered `xcodebuild` output on CI; **`-maximum-concurrent-test-simulator-destinations 1`** (**T-552**); **`-parallel-testing-enabled NO`** on CI so a dead parallel xctest worker does not mark every suite failed at 0s (**T-553**; step timeout 45m after T-054).
 - `.github/workflows/ci.yml`: job timeout 60 minutes; Test step timeout 45 minutes.
 - **Install tools:** `brew install ripgrep swiftlint swiftformat` (audits require `rg` on the runner).
 - **Architecture audit shell:** GitHub-hosted macOS uses **Bash 3.2** (`/bin/bash`). Audit scripts must not use `mapfile`, `declare -A`, or `head -n -` (see T-060, T-061, T-129). Enforced by `audit_ci_test_policy.sh`.

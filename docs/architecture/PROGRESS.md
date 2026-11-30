@@ -1199,11 +1199,17 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 467 — CI serial xctest (T-553)
+
+- **Cause:** Run `d06f61c8` still mass-failed: parallel xctest workers on one simulator clone (`xctest (17603)` 0s fails vs `(18560)` passes); T-552 limits destinations only.
+- **Fix:** `Makefile` CI adds `-parallel-testing-enabled NO` (45m test step budget per T-054); `TEST_CI_POLICY.md`.
+- **Verify:** macOS CI on push.
+
 ### Round 466 — CI single test simulator destination (T-552)
 
 - **Cause:** Hosted CI spawned multiple simulator test clones; one exited early → hundreds of 0s failures (false negatives).
 - **Fix:** `Makefile` CI adds `-maximum-concurrent-test-simulator-destinations 1`; documented in `TEST_CI_POLICY.md`.
-- **Verify:** macOS CI on push.
+- **Verify:** macOS CI on push (`d06f61c8` still flaky — see T-553).
 
 ### Round 465 — Serialize MainActorTests for parallel CI (T-551)
 

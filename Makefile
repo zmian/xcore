@@ -34,7 +34,8 @@ XCODEBUILD_OUTPUT_FILTER := perl -ne 'next if /\[MT\] IDERunDestination: Support
 ifneq ($(strip $(CI)),)
 XCODEBUILD_FLAGS += -skipPackagePluginValidation -skipMacroValidation \
 	-test-timeouts-enabled YES -maximum-test-execution-time-allowance 300 \
-	-maximum-concurrent-test-simulator-destinations 1
+	-maximum-concurrent-test-simulator-destinations 1 \
+	-parallel-testing-enabled NO
 XCODEBUILD_BUILD_SETTINGS += OTHER_SWIFT_FLAGS="\$$(inherited) -DCI"
 RAW_XCODEBUILD := 1
 export SIMCTL_CHILD_CI := true
