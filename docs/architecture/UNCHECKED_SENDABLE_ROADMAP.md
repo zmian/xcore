@@ -12,11 +12,12 @@ Events/composites doc mesh **T-366–T-391** is closed ([TASK_POOL.md](./TASK_PO
 | Priority | Site | Requirement |
 | --- | --- | --- |
 | Dependency | Live clients + delegates (**3** sites) | Doc mesh **closed T-578–T-584**; code track + `ci_holds` — [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) (**T-419**, **T-422**) |
-| Product | **P-002** / **P-003** | Doc mesh **closed T-587–T-588** (**T-589**); removals still blocked — [PRODUCT_GATES.md](./PRODUCT_GATES.md) |
+| Product | **P-002** / **P-003** | Doc mesh **closed T-587–T-594** (**T-595**); removals still blocked — [PRODUCT_GATES.md](./PRODUCT_GATES.md) |
 | Keep | Primitives E-003–E-004 | Conditional `@unchecked` — [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md) |
 | Done | Component call-site spikes | **T-400–T-415** — [§ below](#component-call-site-spikes-closed-t-400t-415) |
 | Done | ADR 0012 dependency payloads | **T-546–T-563** — [§ below](#adr-0012-dependency-payloads-closed-t-546t-563) |
 | Done | Dependency delegate doc mesh | **T-578–T-584** — [§ below](#dependency-delegate-doc-mesh-closed-t-578t-584) |
+| Done | Product gate doc mesh | **T-587–T-594** — [§ below](#pending-product-gates-doc-mesh-closed-t-587t-588) |
 
 Budget changes require green macOS CI plus [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) and [GOVERNANCE_METRICS.md](./GOVERNANCE_METRICS.md).
 

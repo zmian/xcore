@@ -10,7 +10,7 @@ Dependency **client test SSOT** is enforced (**T-198–T-208**): all **14** regi
 
 Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement router mesh is **done** (**T-224–T-244**; [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md)).
 
-**Active code track:** `@unchecked Sendable` reduction per [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md) after green macOS CI; respect [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md). Still gated by **P-002–P-003** for product removals. **T-446** product/Sendable **doc mesh closed** (**T-492**); do not add gate-routing docs without a new ADR.
+**Active code track:** `@unchecked Sendable` reduction per [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md) (macOS green **`22860fdc`**); respect [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md). **P-002** / **P-003** block removals only — gate **documentation** mesh **closed T-587–T-594** (**T-595**). Do not add gate-routing docs without a new ADR.
 
 **CI discipline:** Batch macOS latest-green proof commits with substantive work; avoid chaining doc-only proof pushes (see T-356–T-359) that cancel in-flight macOS runs.
 
@@ -615,3 +615,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-593 | **Done:** `GOVERNANCE_METRICS` cites mesh **T-589**; `audit_governance_metrics` guard |
 | T-594 | **Done:** Per-gate SSOT + ADR **0007**/**0009** + live wiring + CI evidence cite mesh **T-589**; audits |
 | T-595 | **Done:** macOS proof **`22860fdc`** [run 46519577933](https://github.com/zmian/xcore/actions/runs/46519577933) for product-gate mesh **T-589–T-594** on `GOVERNANCE_SUMMARY` + roadmap |
+| T-596 | **Done:** Active-track pivot — hubs cite **closed T-587–T-594**; dependency `@unchecked` code track only; audit guards |

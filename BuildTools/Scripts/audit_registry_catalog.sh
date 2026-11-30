@@ -855,6 +855,11 @@ if ! rg -q 'T-590' "$LAYOUT_ROUTER" || ! rg -q 'T-592' "$LAYOUT_ROUTER"; then
   exit 1
 fi
 
+if ! rg -q 'T-594' "$LAYOUT_ROUTER" || ! rg -q 'T-595' "$LAYOUT_ROUTER"; then
+  echo "LAYOUT_INDEXES must cite closed product-gate doc mesh T-594/T-595 (T-596)"
+  exit 1
+fi
+
 if ! rg -q 'T-492' "$SUMMARY"; then
   echo "GOVERNANCE_SUMMARY.md must declare T-446 doc mesh closed (T-492)"
   exit 1
@@ -1428,6 +1433,11 @@ fi
 
 if ! rg -q 'T-587' "$SUMMARY" || ! rg -q 'T-588' "$SUMMARY"; then
   echo "GOVERNANCE_SUMMARY.md must cite product gate mesh T-587/T-588 (T-589)"
+  exit 1
+fi
+
+if ! rg -q 'T-594' "$SUMMARY" || ! rg -q 'T-595' "$SUMMARY"; then
+  echo "GOVERNANCE_SUMMARY.md must cite closed product-gate doc mesh T-594/T-595 (T-596)"
   exit 1
 fi
 

@@ -1199,6 +1199,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 509 — Active track pivot post product-gate mesh (T-596)
+
+- **Docs:** `GOVERNANCE_SUMMARY`, `LAYOUT_INDEXES`, `TASK_POOL`, `UNCHECKED_SENDABLE_ROADMAP` — mesh **closed T-587–T-594**.
+- **Enforce:** `audit_registry_catalog.sh`, `audit_unchecked_sendable_inventory.sh`.
+- **Verify:** `make audit-architecture`.
+
 ### Round 508 — macOS proof product-gate mesh T-589–T-594 (T-595)
 
 - **CI:** macOS green **`22860fdc`** [run 46519577933](https://github.com/zmian/xcore/actions/runs/46519577933).

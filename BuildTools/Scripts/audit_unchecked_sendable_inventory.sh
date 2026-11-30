@@ -141,6 +141,11 @@ if ! rg -q 'T-589:' "$ROADMAP" || ! rg -q 'T-590' "$ROADMAP"; then
   exit 1
 fi
 
+if ! rg -q 'T-587–T-594' "$ROADMAP" || ! rg -q 'T-595' "$ROADMAP"; then
+  echo "UNCHECKED_SENDABLE_ROADMAP must document closed product-gate doc mesh T-587–T-594 / T-595 (T-596)"
+  exit 1
+fi
+
 if rg -q 'handlers \(6 sites\)' "$ROADMAP"; then
   echo "UNCHECKED_SENDABLE_ROADMAP must not cite 6 dependency sites (budget is 3; T-566)"
   exit 1
