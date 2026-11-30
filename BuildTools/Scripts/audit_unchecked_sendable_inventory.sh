@@ -177,6 +177,11 @@ if ! rg -q 'PRODUCT_GATES' "$MESH" || ! rg -q 'T-446' "$MESH"; then
   exit 1
 fi
 
+if ! rg -q 'T-589' "$MESH"; then
+  echo "UNCHECKED_SENDABLE_SSOT_MESH must cite product-gate doc mesh T-589 (T-592)"
+  exit 1
+fi
+
 if ! rg -q 'T-459' "$MESH"; then
   echo "UNCHECKED_SENDABLE_SSOT_MESH must cite Cache P-002 routing T-459 (T-461)"
   exit 1
@@ -194,6 +199,11 @@ fi
 
 if ! rg -q 'PRODUCT_GATES' "$INVENTORY" || ! rg -q 'T-446' "$INVENTORY"; then
   echo "UNCHECKED_SENDABLE_INVENTORY.md must link product gates T-446 (T-471)"
+  exit 1
+fi
+
+if ! rg -q 'T-589' "$INVENTORY"; then
+  echo "UNCHECKED_SENDABLE_INVENTORY.md must cite product-gate doc mesh T-589 (T-592)"
   exit 1
 fi
 

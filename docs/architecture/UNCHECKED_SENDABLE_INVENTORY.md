@@ -2,7 +2,7 @@
 
 Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Living snapshot of deliberate Sendable erasure in `Sources/Xcore`. **Total: 16 annotations** (regenerate with `make audit-architecture`). **Site buckets (T-439):** **3+5+8** — dependency / primitives / components (§ below). SSOT mesh: [UNCHECKED_SENDABLE_SSOT_MESH.md](./UNCHECKED_SENDABLE_SSOT_MESH.md) (T-307).
 
-Agents: prefer `LockIsolated`, frozen `static let`, or `ReferenceBox` before adding new `@unchecked Sendable`. Never combine with `nonisolated(unsafe)` (ADR 0006). Reduction queue: [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md). macOS CI failures: [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md). Product gates **P-002** / **P-003** may block lowering the count — [PRODUCT_GATES.md](./PRODUCT_GATES.md) (**T-446**).
+Agents: prefer `LockIsolated`, frozen `static let`, or `ReferenceBox` before adding new `@unchecked Sendable`. Never combine with `nonisolated(unsafe)` (ADR 0006). Reduction queue: [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md). macOS CI failures: [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md). Product gates **P-002** / **P-003** may block lowering the count — [PRODUCT_GATES.md](./PRODUCT_GATES.md) (**T-446**; doc mesh **T-587–T-589**).
 
 ## Enforced site inventories (**T-439**)
 

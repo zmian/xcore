@@ -845,6 +845,11 @@ if ! rg -q 'T-587–T-588' "$LAYOUT_ROUTER"; then
   exit 1
 fi
 
+if ! rg -q 'T-590' "$LAYOUT_ROUTER" || ! rg -q 'T-592' "$LAYOUT_ROUTER"; then
+  echo "LAYOUT_INDEXES must cite product-gate mesh routers T-590 and layer SSOT T-592 (T-592)"
+  exit 1
+fi
+
 if ! rg -q 'T-492' "$SUMMARY"; then
   echo "GOVERNANCE_SUMMARY.md must declare T-446 doc mesh closed (T-492)"
   exit 1
@@ -1012,6 +1017,11 @@ fi
 
 if ! rg -q 'T-446' "$CONCURRENCY"; then
   echo "CONCURRENCY_INVENTORY.md must cite PRODUCT_GATES Sendable routing T-446 (T-453)"
+  exit 1
+fi
+
+if ! rg -q 'T-589' "$CONCURRENCY"; then
+  echo "CONCURRENCY_INVENTORY.md must cite product-gate doc mesh T-589 (T-592)"
   exit 1
 fi
 
@@ -1691,6 +1701,11 @@ fi
 
 if ! rg -q 'T-446' "$ADR0008" || ! rg -q 'T-439' "$ADR0008"; then
   echo "ADR 0008 must cite Sendable budget T-446 (T-477)"
+  exit 1
+fi
+
+if ! rg -q 'T-589' "$ADR0008"; then
+  echo "ADR 0008 must cite product-gate doc mesh T-589 (T-592)"
   exit 1
 fi
 
