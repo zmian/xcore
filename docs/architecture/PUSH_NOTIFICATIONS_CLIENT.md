@@ -12,24 +12,24 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Canonical shape and live engin
 | Variants | `.live`, `.noop`, `.unimplemented` (folder split) |
 | Platform | `#if canImport(UserNotifications)` |
 
-Closure fields: `authorizationStatus`, `events`, `register`, `unregister`, `openAppSettings`.
+Closure fields: `authorizationStatus`, `events`, `register`, `unregister`, `openAppSettings`, `finishOpenedAppFromNotificationResponse`.
 
-### `NotificationReceivedHandler` (`@unchecked`)
+### Notification open payload (ADR 0012 **T-555**)
 
-Public struct on `events` → `.openedAppFromNotification(handler:)`. Holds `UNNotificationCenter`, `UNNotificationResponse`, and the system completion closure — not safely `Sendable` without a **breaking** public API (opaque notification identifiers + `@Sendable` completion only). Enforced in `audit_unchecked_sendable_ci_holds.sh` (T-290). Reduction: redesign event payload, then macOS CI proof (see [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md)).
+`events` → `.openedAppFromNotification(snapshot:)` carries ``PushNotificationResponseSnapshot`` (identifiers + `userInfoJSON`). The UIKit `withCompletionHandler` closure is stored on ``LivePushNotificationsClient``; call ``finishOpenedAppFromNotificationResponse()`` after handling the event (live client only). Enforced in `audit_unchecked_sendable_ci_holds.sh`.
 
 ## Live implementation (T-276)
 
 | Type | Role |
 | --- | --- |
-| `LivePushNotificationsClient` | `Sendable` engine — auth, stream, foreground observer, registration |
+| `LivePushNotificationsClient` | `Sendable` engine — auth, stream, foreground observer, registration, pending notification completion |
 | `LivePushNotificationsCenterDelegate` | `@unchecked` `NSObject` + `UNUserNotificationCenterDelegate` — forwards tap/foreground payloads |
 
 Wiring: [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md) (async direct capture, **E-012** — no `LockIsolated` holder).
 
 ## Enforcement
 
-- `audit_unchecked_sendable_ci_holds.sh` — `LivePushNotificationsClient: Sendable`; `LivePushNotificationsCenterDelegate`; forbid `NSObject` on engine (T-276, T-285).
+- `audit_unchecked_sendable_ci_holds.sh` — `LivePushNotificationsClient: Sendable`; `LivePushNotificationsCenterDelegate`; `PushNotificationResponseSnapshot`; forbid `NSObject` on engine (T-276, T-285).
 - `audit_dependency_client_shapes.sh` — this doc + struct client (engine/delegate: `ci_holds`).
 - `audit_dependency_layout.sh` — `+Live` in `PushNotificationsClient+Live.swift`.
 
@@ -38,3 +38,4 @@ Wiring: [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md) (async direct c
 - `AGENTS.md` (agent entry point)
 - [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md)
 - [DEPENDENCY_REGISTRY.md](./DEPENDENCY_REGISTRY.md) (`pushNotifications`)
+- [adr/0012-sendable-event-payloads.md](./adr/0012-sendable-event-payloads.md)

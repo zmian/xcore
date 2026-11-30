@@ -26,6 +26,9 @@ extension PushNotificationsClient {
             },
             openAppSettings: {
                 reportIssue(#"Unimplemented: @Dependency(\.pushNotifications).openAppSettings"#)
+            },
+            finishOpenedAppFromNotificationResponse: {
+                reportIssue(#"Unimplemented: @Dependency(\.pushNotifications).finishOpenedAppFromNotificationResponse"#)
             }
         )
     }

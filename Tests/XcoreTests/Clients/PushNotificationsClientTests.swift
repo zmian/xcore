@@ -19,7 +19,8 @@ struct PushNotificationsClientTests {
                 events: { AsyncStream { $0.finish() } },
                 register: { registered.setValue(true) },
                 unregister: {},
-                openAppSettings: {}
+                openAppSettings: {},
+                finishOpenedAppFromNotificationResponse: {}
             )
         } operation: {
             @Dependency(\.pushNotifications) var pushNotifications

@@ -6,7 +6,7 @@ ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 DOC="$ROOT/docs/architecture/DEPENDENCY_UNCHECKED_SENDABLE.md"
 DEPS="$ROOT/Sources/Xcore/Swift/Dependencies"
 
-expected_sites=4
+expected_sites=3
 
 if [[ ! -f "$DOC" || ! -d "$DEPS" ]]; then
   echo "DEPENDENCY_UNCHECKED_SENDABLE.md or Swift/Dependencies missing"
@@ -23,7 +23,6 @@ done
 required=(
   LiveAudioClient
   LivePushNotificationsCenterDelegate
-  NotificationReceivedHandler
   LiveAddressSearchCompleterDelegate
 )
 

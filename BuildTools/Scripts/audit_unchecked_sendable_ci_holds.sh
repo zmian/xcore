@@ -173,9 +173,14 @@ if rg -q 'LockIsolated' "$SOURCES/Swift/Dependencies/RequestReview/RequestReview
   fail=1
 fi
 
+PUSH_SNAPSHOT="$SOURCES/Swift/Dependencies/PushNotificationsClient/PushNotificationResponseSnapshot.swift"
+if ! rg -q 'struct PushNotificationResponseSnapshot: Sendable' "$PUSH_SNAPSHOT"; then
+  echo "PushNotificationResponseSnapshot must be plain Sendable (ADR 0012 T-555)"
+  fail=1
+fi
 PUSH_CLIENT="$SOURCES/Swift/Dependencies/PushNotificationsClient/PushNotificationsClient.swift"
-if ! rg -q 'struct NotificationReceivedHandler: @unchecked Sendable' "$PUSH_CLIENT"; then
-  echo "NotificationReceivedHandler must remain @unchecked Sendable (T-290; UIKit storage)"
+if rg -q 'NotificationReceivedHandler' "$PUSH_CLIENT"; then
+  echo "NotificationReceivedHandler removed after ADR 0012 T-555"
   fail=1
 fi
 

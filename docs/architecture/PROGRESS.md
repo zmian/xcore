@@ -1199,6 +1199,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 470 — Push notification open snapshot (T-555)
+
+- **Code:** `PushNotificationResponseSnapshot`; `.openedAppFromNotification(snapshot:)`; `finishOpenedAppFromNotificationResponse`; removed `NotificationReceivedHandler`; budget **16** (`3+5+8`).
+- **Enforce:** `ci_holds`, dependency site audit **3**, inventory/metrics/catalog.
+- **Verify:** `make audit-architecture`; macOS CI on push.
+
 ### Round 469 — Plain Sendable `AppPhase` (T-550)
 
 - **Code:** `AppPhaseRemoteNotificationRegistrationFailure`; `AppPhase: Sendable` (no `@unchecked`); budget **17** (`4+5+8`).

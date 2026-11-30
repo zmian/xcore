@@ -309,7 +309,7 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-287 | ADR 0010 platform live delegates |
 | T-288 | Consolidate async live engine guards in `ci_holds` |
 | T-289 | Shapes audit dead vars + GOVERNANCE_SUMMARY ADR 0010 |
-| T-290 | `NotificationReceivedHandler` ci hold + PUSH SSOT |
+| T-290 | **Done:** superseded by **T-555** push snapshot |
 | T-291 | `AppPhase` @unchecked ci hold (P-003) |
 | T-292 | AUDIT_INDEX + product gate ↔ `ci_holds` |
 | T-293 | Roadmap budget-holds table |
@@ -574,3 +574,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-553 | **Done (superseded):** CI full serial exposed stream hangs — use T-554 |
 | T-554 | **Done:** CI one parallel worker + launch URL JSON encode; green `2fecb739` |
 | T-550 | **Done:** plain `AppPhase` `Sendable`; budget **17**; green `7375c878` |
+| T-555 | ADR 0012 slice 5: push open snapshot; budget **16**; macOS CI pending |

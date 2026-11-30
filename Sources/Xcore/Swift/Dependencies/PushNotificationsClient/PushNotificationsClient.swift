@@ -48,6 +48,10 @@ public struct PushNotificationsClient: Sendable {
     /// Attempts to open App Settings so the user can allow notifications.
     public var openAppSettings: @Sendable () -> Void
 
+    /// Invokes the pending ``UNUserNotificationCenterDelegate`` completion for the latest
+    /// ``Event/openedAppFromNotification(snapshot:)`` event (live client only).
+    public var finishOpenedAppFromNotificationResponse: @Sendable () -> Void
+
     /// Creates a client for managing push notification-related activities.
     ///
     /// - Parameters:
@@ -61,18 +65,22 @@ public struct PushNotificationsClient: Sendable {
     ///     received through Apple Push Notification service.
     ///   - openAppSettings: The closure to open app’s notification settings in the
     ///     Settings app.
+    ///   - finishOpenedAppFromNotificationResponse: The closure to finish handling the
+    ///     user’s notification response after processing ``Event/openedAppFromNotification(snapshot:)``.
     public init(
         authorizationStatus: @escaping @Sendable () async -> AuthorizationStatus,
         events: @escaping @Sendable () -> some AsyncSequence<Event, Never>,
         register: @escaping @Sendable () async -> Void,
         unregister: @escaping @Sendable () -> Void,
-        openAppSettings: @escaping @Sendable () -> Void
+        openAppSettings: @escaping @Sendable () -> Void,
+        finishOpenedAppFromNotificationResponse: @escaping @Sendable () -> Void
     ) {
         self.authorizationStatus = authorizationStatus
         self.events = events
         self.register = register
         self.unregister = unregister
         self.openAppSettings = openAppSettings
+        self.finishOpenedAppFromNotificationResponse = finishOpenedAppFromNotificationResponse
     }
 }
 
@@ -139,8 +147,8 @@ extension PushNotificationsClient {
         /// processing the user’s response. If you do not implement this method, your
         /// app never responds to custom actions.
         ///
-        /// - Parameter handler: The handler of the push notification.
-        case openedAppFromNotification(handler: NotificationReceivedHandler)
+        /// - Parameter snapshot: A sendable snapshot of the user’s notification response.
+        case openedAppFromNotification(snapshot: PushNotificationResponseSnapshot)
 
         /// User unregistered from push notifications service.
         case unregistered
@@ -153,62 +161,11 @@ extension PushNotificationsClient {
                     "Requested Authorization: .success(granted: \(granted))"
                 case let .requestedAuthorization(.failure(error)):
                     "Requested Authorization: .failure(\(error))"
-                case let .openedAppFromNotification(id):
-                    "Opened App From Notification: \(id)"
+                case let .openedAppFromNotification(snapshot):
+                    "Opened App From Notification: \(snapshot.notificationIdentifier)"
                 case .unregistered:
                     "Unregistered"
             }
-        }
-    }
-}
-
-// MARK: - Notification Received
-
-extension PushNotificationsClient {
-    /// ``userNotificationCenter(_:didReceive:withCompletionHandler:)``
-    public struct NotificationReceivedHandler: @unchecked Sendable, Hashable {
-        /// The shared user notification center object that received the notification.
-        public let center: UNUserNotificationCenter
-
-        /// The user’s response to the notification. This object contains the original
-        /// notification and the identifier string for the selected action. If the
-        /// action allowed the user to provide a textual response, this parameter
-        /// contains a ``UNTextInputNotificationResponse`` object.
-        public let response: UNNotificationResponse
-
-        /// The block to execute when you have finished processing the user’s response.
-        /// You must execute this block at some point after processing the user’s
-        /// response to let the system know that you are done. The block has no return
-        /// value or parameters.
-        public let completion: () -> Void
-
-        /// A convenience property, returning dictionary of custom information
-        /// associated with the notification.
-        ///
-        /// For remote notifications, this property contains the entire notification
-        /// payload. For local notifications, you configure the property directly before
-        /// scheduling the notification.
-        public var userInfo: [AnyHashable: Any] {
-            response.notification.request.content.userInfo
-        }
-
-        public init(
-            center: UNUserNotificationCenter,
-            response: UNNotificationResponse,
-            completion: @escaping () -> Void
-        ) {
-            self.center = center
-            self.response = response
-            self.completion = completion
-        }
-
-        public static func ==(lhs: Self, rhs: Self) -> Bool {
-            lhs.center == rhs.center && lhs.response == rhs.response
-        }
-
-        public func hash(into hasher: inout Hasher) {
-            hasher.combine(center)
-            hasher.combine(response)
         }
     }
 }

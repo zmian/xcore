@@ -1,14 +1,13 @@
 # Dependency `@unchecked Sendable` index
 
-Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Hub for **Sendable erasure inside the 14 registry keys** and their `+Live` wiring (T-304). Package-wide budget: [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md). Budget **17**. Component call-site spikes **T-400–T-415** are closed on non-dependency sites — [UNCHECKED_SENDABLE_SSOT_MESH.md](./UNCHECKED_SENDABLE_SSOT_MESH.md). Wiring patterns: [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md). Failed reductions: [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md).
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Hub for **Sendable erasure inside the 14 registry keys** and their `+Live` wiring (T-304). Package-wide budget: [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md). Budget **16**. Component call-site spikes **T-400–T-415** are closed on non-dependency sites — [UNCHECKED_SENDABLE_SSOT_MESH.md](./UNCHECKED_SENDABLE_SSOT_MESH.md). Wiring patterns: [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md). Failed reductions: [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md).
 
-## Keys with `@unchecked` sites (4 sites · 3 registry keys)
+## Keys with `@unchecked` sites (3 sites · 3 registry keys)
 
 | Key | Annotation | Role | Live wiring | Per-key SSOT |
 | --- | --- | --- | --- | --- |
 | `audioPlayer` | `LiveAudioClient` | `AVAudioPlayer` + `NSLock` | E-007 `LockIsolated` holder | [AUDIO_PLAYER_CLIENT.md](./AUDIO_PLAYER_CLIENT.md) (E-011) |
 | `pushNotifications` | `LivePushNotificationsCenterDelegate` | `UNUserNotificationCenterDelegate` | E-012 async capture; engine `Sendable` | [PUSH_NOTIFICATIONS_CLIENT.md](./PUSH_NOTIFICATIONS_CLIENT.md) (T-276) |
-| `pushNotifications` | `NotificationReceivedHandler` | UIKit notification + completion | Public on `events` payload | [PUSH_NOTIFICATIONS_CLIENT.md](./PUSH_NOTIFICATIONS_CLIENT.md) (T-290) |
 | `addressSearch` | `LiveAddressSearchCompleterDelegate` | `MKLocalSearchCompleterDelegate` | E-012 async capture; engine `Sendable` | [ADDRESS_SEARCH_CLIENT.md](./ADDRESS_SEARCH_CLIENT.md) (T-284) |
 
 ## Keys with **no** package `@unchecked` (live engines)
@@ -16,6 +15,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Hub for **Sendable erasure ins
 | Key | Live engine | Notes |
 | --- | --- | --- |
 | `appPhase` | `AppPhase: Sendable` | Payload SSOT ADR 0012 — [APP_PHASE_CLIENT.md](./APP_PHASE_CLIENT.md) (**T-550**) |
+| `pushNotifications` | `PushNotificationResponseSnapshot` + `finishOpenedAppFromNotificationResponse` | ADR 0012 **T-555** — [PUSH_NOTIFICATIONS_CLIENT.md](./PUSH_NOTIFICATIONS_CLIENT.md) |
 | `sessionCounter` | `LiveSessionCounterClient: Sendable` | E-007 holder only ([SESSION_COUNTER_CLIENT.md](./SESSION_COUNTER_CLIENT.md)) |
 | `hapticFeedback`, `requestReview` | Stateless `@MainActor` | E-013 ([STATELESS_LIVE_DEPENDENCY_CLIENTS.md](./STATELESS_LIVE_DEPENDENCY_CLIENTS.md)) |
 | `imageColor`, `openURL`, `pasteboard`, `qrCode` | Inline `live` on root client | [ROOT_DEPENDENCY_CLIENTS.md](./ROOT_DEPENDENCY_CLIENTS.md) |
@@ -33,31 +33,30 @@ Platform delegate naming: [adr/0010-platform-live-delegates.md](./adr/0010-platf
 | Push/address **no** `LockIsolated` live holder | E-012 |
 | Push/address engine `Sendable` + named delegates | T-276, T-284, T-285 |
 | Haptic/review **no** `LockIsolated` | E-013 |
-| `NotificationReceivedHandler` | T-290 |
+| `PushNotificationResponseSnapshot` plain `Sendable` | T-555 |
 | `AppPhase` plain `Sendable` | T-550 |
 
 Do not change wiring or annotations here without updating the per-key SSOT doc and macOS CI evidence when applicable.
 
 ## Site inventory (**T-422**)
 
-`audit_dependency_unchecked_sendable_sites.sh` budgets **4** `@unchecked Sendable` annotations under `Sources/Xcore/Swift/Dependencies/`:
+`audit_dependency_unchecked_sendable_sites.sh` budgets **3** `@unchecked Sendable` annotations under `Sources/Xcore/Swift/Dependencies/`:
 
 | Symbol | File |
 | --- | --- |
 | `LiveAudioClient` | `AudioPlayerClient+Live.swift` |
 | `LivePushNotificationsCenterDelegate` | `PushNotificationsClient+Live.swift` |
-| `NotificationReceivedHandler` | `PushNotificationsClient.swift` |
 | `LiveAddressSearchCompleterDelegate` | `AddressSearchClient+Live.swift` |
 
 Do not add dependency `@unchecked` sites without updating this table, per-key SSOT, and the audit.
 
 ## Active track (post T-415, T-419)
 
-Component `@unchecked` call-site audits are closed (**T-400–T-415**). Remaining **17** budget sites here are **platform delegates**, **handlers**, and **product-gated payloads** — not one-line annotation deletes. Agents:
+Component `@unchecked` call-site audits are closed (**T-400–T-415**). Remaining **16** package annotations include **3** dependency sites (platform delegates). Agents:
 
 1. Read per-key SSOT before editing `+Live` or handler types ([DEPENDENCY_PER_KEY_LIVE_SSOT.md](./DEPENDENCY_PER_KEY_LIVE_SSOT.md), **T-513**).
 2. Do not re-apply E-007/E-011–E-013 patterns from [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md).
-3. Budget **17** requires macOS CI + inventory updates; **P-002** / **P-003** may block some levers — [PRODUCT_GATES.md](./PRODUCT_GATES.md) (**T-446**). Session/review Pond mesh **closed** (**T-517**–**T-534**); no Pond doc work without a new ADR.
+3. Budget **16** requires macOS CI + inventory updates; **P-002** / **P-003** may block some levers — [PRODUCT_GATES.md](./PRODUCT_GATES.md) (**T-446**). Session/review Pond mesh **closed** (**T-517**–**T-534**); no Pond doc work without a new ADR.
 4. Product payload redesign queue: [adr/0012-sendable-event-payloads.md](./adr/0012-sendable-event-payloads.md) (**T-544**); prefer over re-trying E-rows.
 
 ## Related

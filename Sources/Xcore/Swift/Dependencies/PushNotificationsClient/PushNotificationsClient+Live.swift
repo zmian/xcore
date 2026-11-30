@@ -18,7 +18,8 @@ extension PushNotificationsClient {
             events: client.stream.eraseToAsyncSequence,
             register: client.register,
             unregister: client.unregister,
-            openAppSettings: client.openAppSettings
+            openAppSettings: client.openAppSettings,
+            finishOpenedAppFromNotificationResponse: client.finishOpenedAppFromNotificationResponse
         )
     }
 }
@@ -30,6 +31,10 @@ private final class LivePushNotificationsCenterDelegate: NSObject, UNUserNotific
 
     fileprivate let stream: AsyncPassthroughStream<Event>
     @Dependency(\.appPhase) private var appPhase
+    fileprivate var openedFromNotification: (
+        PushNotificationResponseSnapshot,
+        @escaping @Sendable () -> Void
+    ) -> Void = { _, finish in finish() }
 
     init(stream: AsyncPassthroughStream<Event>) {
         self.stream = stream
@@ -41,13 +46,8 @@ private final class LivePushNotificationsCenterDelegate: NSObject, UNUserNotific
         didReceive response: UNNotificationResponse,
         withCompletionHandler completionHandler: @escaping () -> Void
     ) {
-        let handler = PushNotificationsClient.NotificationReceivedHandler(
-            center: center,
-            response: response,
-            completion: completionHandler
-        )
-
-        stream.send(.openedAppFromNotification(handler: handler))
+        let snapshot = PushNotificationResponseSnapshot(response: response)
+        openedFromNotification(snapshot, completionHandler)
     }
 
     func userNotificationCenter(
@@ -74,9 +74,14 @@ private final class LivePushNotificationsClient: Sendable {
     private let centerDelegate: LivePushNotificationsCenterDelegate
     private let notificationTask = LockIsolated<Task<Void, Never>?>(nil)
     private let currentAuthorizationStatus = LockIsolated(AuthorizationStatus.notDetermined)
+    private let openedNotificationCompletion = LockIsolated<(() -> Void)?>(nil)
 
     init() {
         centerDelegate = LivePushNotificationsCenterDelegate(stream: stream)
+        centerDelegate.openedFromNotification = { [stream, openedNotificationCompletion] snapshot, completion in
+            openedNotificationCompletion.setValue(completion)
+            stream.send(.openedAppFromNotification(snapshot: snapshot))
+        }
         UNUserNotificationCenter.current().delegate = centerDelegate
         addObserver()
     }
@@ -167,6 +172,14 @@ private final class LivePushNotificationsClient: Sendable {
         Task { @MainActor in
             @Dependency(\.openURL) var openURL
             await openURL(.notificationSettings)
+        }
+    }
+
+    @Sendable
+    func finishOpenedAppFromNotificationResponse() {
+        openedNotificationCompletion.withValue { handler in
+            handler?()
+            handler = nil
         }
     }
 

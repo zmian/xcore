@@ -86,7 +86,7 @@ if ! rg -q 'T-422' "$ROADMAP" || ! rg -q 'T-425' "$ROADMAP"; then
   exit 1
 fi
 
-if ! rg -q 'T-439' "$ROADMAP" || ! rg -q '4\+5\+8' "$ROADMAP"; then
+if ! rg -q 'T-439' "$ROADMAP" || ! rg -q '3\+5\+8' "$ROADMAP"; then
   echo "UNCHECKED_SENDABLE_ROADMAP must cite site budget buckets T-439 (T-444)"
   exit 1
 fi

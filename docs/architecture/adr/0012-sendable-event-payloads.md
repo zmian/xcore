@@ -1,6 +1,6 @@
 # ADR 0012: Sendable event payloads (`AppPhase`, `NotificationReceivedHandler`)
 
-**Status:** Accepted (design queue; budget unchanged until implemented)  
+**Status:** Accepted (**AppPhase** + push open payload implemented **T-550** / **T-555**)  
 **Tasks:** **T-544** (module split + ADR); implementation tasks require macOS CI when `@unchecked` count drops  
 **Related:** ADR 0007, 0009; [UNCHECKED_SENDABLE_ROADMAP.md](../UNCHECKED_SENDABLE_ROADMAP.md); [PRODUCT_GATES.md](../PRODUCT_GATES.md) (**P-003**)
 
@@ -11,7 +11,7 @@ Two dependency-layer sites sit on the **budget hold** list (`audit_unchecked_sen
 | Site | Why `@unchecked` |
 | --- | --- |
 | `AppPhase` | UIKit launch options, `[AnyHashable: Any]`, `NSUserActivity`, non-Sendable restoration handlers |
-| `NotificationReceivedHandler` | `UNUserNotificationCenter`, `UNNotificationResponse`, `@escaping () -> Void` completion |
+| ~~`NotificationReceivedHandler`~~ | Resolved **T-555** — `PushNotificationResponseSnapshot` + live `finishOpenedAppFromNotificationResponse` |
 
 Annotation deletion and `LockIsolated` wrappers were already ruled out for live clients (E-007, E-012). The remaining lever is **payload API redesign** so `EventsClient` events are plain `Sendable` values.
 
@@ -35,16 +35,16 @@ Annotation deletion and `LockIsolated` wrappers were already ruled out for live 
 
 **P-003** still governs `AppPhaseClient` `testValue` / `previewValue` (`.live`); payload redesign is independent.
 
-### `NotificationReceivedHandler`
+### `NotificationReceivedHandler` (**T-555** ✓)
 
-| Field | Candidate lever |
+| Field | Implementation |
 | --- | --- |
-| `center`, `response` | Replace public struct with `Sendable` notification ID + `userInfo` snapshot; handle `didReceive` on live engine `@MainActor` |
-| `completion` | Store in live engine only; never cross `EventsClient` stream |
+| `center`, `response` | ``PushNotificationResponseSnapshot`` on ``Event/openedAppFromNotification(snapshot:)`` |
+| `completion` | `LockIsolated` on ``LivePushNotificationsClient``; ``finishOpenedAppFromNotificationResponse()`` |
 
 ## Consequences
 
-- Agents must read this ADR before budgeting **17** via `AppPhase` or push notification handler changes.
+- Agents must read this ADR before lowering **`@unchecked` Sendable** via dependency payload changes.
 - `audit_dependency_client_shapes.sh` enforces `AppPhase+Conformances.swift` and integration doc SSOT (**T-544**).
 - Implementation requires per-key SSOT updates, inventory, `GOVERNANCE_METRICS.md`, and macOS CI evidence.
 
@@ -56,8 +56,9 @@ Annotation deletion and `LockIsolated` wrappers were already ruled out for live 
 | 2 | **T-548** ✓ | `openURL` + `launched` Sendable snapshots | **18** until `continueUserActivity` migrated |
 | 3 | **T-549** ✓ | `AppPhaseUserActivitySnapshot`; restoration hook on forwarder | **18** until T-550 |
 | 4 | **T-550** ✓ | Plain `Sendable` `AppPhase`; `AppPhaseRemoteNotificationRegistrationFailure` | **17** |
+| 5 | **T-555** ✓ | Remove `NotificationReceivedHandler`; `PushNotificationResponseSnapshot` + finish closure | **16** |
 
 ## Enforcement
 
 - `audit_registry_catalog.sh` — ADR 0012 listed; `APP_PHASE_CLIENT.md` links ADR 0012 (**T-544**); slice **T-546** row above (**T-545** proof).
-- `audit_unchecked_sendable_ci_holds.sh` — unchanged holds until implementation lands.
+- `audit_unchecked_sendable_ci_holds.sh` — `PushNotificationResponseSnapshot` + plain `AppPhase`; forbid `NotificationReceivedHandler`.
