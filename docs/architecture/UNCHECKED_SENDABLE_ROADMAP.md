@@ -46,7 +46,7 @@ Budget changes require green macOS CI plus [UNCHECKED_SENDABLE_INVENTORY.md](./U
 
 - **T-585:** [DATE_LEGACY_FORMAT.md](./DATE_LEGACY_FORMAT.md) cites package budget **16** (**T-439** **3+5+8**), not stale **18**; [ENTROPY_INVENTORY.md](./ENTROPY_INVENTORY.md) + [AUDIT_INDEX.md](./AUDIT_INDEX.md) mesh **T-578–T-584**; `audit_product_gates.sh` guards.
 - **T-586:** `audit_registry_catalog.sh` — `GOVERNANCE_SUMMARY` must cite mesh **T-578–T-584** + **T-585**.
-- macOS green **`c50702b9`** ([run 46489675730](https://github.com/zmian/xcore/actions/runs/46489675730)).
+- macOS green **`aa26c614`** ([run 46505152135](https://github.com/zmian/xcore/actions/runs/46505152135); T-587 product-gate mesh).
 - **Enforce:** `audit_product_gates.sh`, `audit_registry_catalog.sh`, `audit_date_legacy_format.sh`. **P-002** removal still product-blocked.
 
 ## T-439 bucket doc mesh (closed **T-566–T-572**)

@@ -1203,6 +1203,7 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Docs:** `PRODUCT_GATES`, `ENTROPY_INVENTORY`, `REGISTRY_CATALOG`, `GOVERNANCE_SSOT_MESHES`, roadmap § **T-585–T-586**.
 - **Enforce:** `audit_product_gates.sh`, `audit_registry_catalog.sh`, `audit_unchecked_sendable_inventory.sh`.
+- **CI:** macOS green **`aa26c614`** (tree) — [run 46505152135](https://github.com/zmian/xcore/actions/runs/46505152135) on head **`8cf40379`**.
 
 ### Round 499 — P-002 budget + mesh range parity (T-585)
 
