@@ -613,3 +613,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-591 | **Done:** Mesh hub + roadmap § **T-589**/**T-590** + `DEPENDENCY_UNCHECKED_SENDABLE`; `audit_registry_catalog` + `audit_unchecked_sendable_inventory` guards |
 | T-592 | **Done:** Layer SSOT (**CONCURRENCY**, **UNCHECKED_SENDABLE** mesh/inventory, **ADR 0008**, **LAYOUT_INDEXES**) cite mesh **T-587–T-589**; audit guards |
 | T-593 | **Done:** `GOVERNANCE_METRICS` cites mesh **T-589**; `audit_governance_metrics` guard |
+| T-594 | **Done:** Per-gate SSOT + ADR **0007**/**0009** + live wiring + CI evidence cite mesh **T-589**; audits |

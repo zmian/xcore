@@ -26,7 +26,12 @@ if ! rg -q 'audit_cache_call_sites' "$DOC"; then
 fi
 
 if ! rg -q 'PRODUCT_GATES' "$DOC" || ! rg -q 'T-446' "$DOC"; then
-  echo "CACHE_COMPONENT.md must link product gates for P-002 (T-459)"
+  echo "CACHE_COMPONENT.md must link product gates T-446 (T-459)"
+  exit 1
+fi
+
+if ! rg -q 'T-589' "$DOC"; then
+  echo "CACHE_COMPONENT.md must cite product-gate doc mesh T-589 (T-594)"
   exit 1
 fi
 

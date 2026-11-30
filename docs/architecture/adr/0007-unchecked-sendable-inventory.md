@@ -19,4 +19,4 @@ After eliminating `nonisolated(unsafe)` (ADR 0006), remaining concurrency erasur
 
 - `GOVERNANCE_METRICS` and `REGISTRY_CATALOG` include the unchecked count alongside concurrency and `#warning` budgets.
 - Reduction rounds update the inventory downward; increases are reviewed like public API growth.
-- **Product gates** **P-002** / **P-003** may block lowering the budget — [PRODUCT_GATES.md](../PRODUCT_GATES.md) (**T-446**).
+- **Product gates** **P-002** / **P-003** may block lowering the budget — [PRODUCT_GATES.md](../PRODUCT_GATES.md) (**T-446**; doc mesh **T-587–T-589**).

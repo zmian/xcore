@@ -25,6 +25,11 @@ if ! rg -q 'LAYOUT_INDEXES' "$DOC"; then
   exit 1
 fi
 
+if ! rg -q 'T-589' "$DOC"; then
+  echo "DATE_LEGACY_FORMAT.md must cite product-gate doc mesh T-589 (T-594)"
+  exit 1
+fi
+
 live_outside=0
 while IFS= read -r file; do
   [[ "$file" == *"Date+LegacyFormatStyle.swift" ]] && continue

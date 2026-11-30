@@ -49,7 +49,7 @@ Agent order: enforce call-site budget → prefer split or **P-002** before a bre
 ## Related
 
 - [COMPONENT_INDEX.md](./COMPONENT_INDEX.md) — `Cache` domain row
-- [PRODUCT_GATES.md](./PRODUCT_GATES.md) — **P-002** blocks `Value: Sendable` here (**T-446**)
+- [PRODUCT_GATES.md](./PRODUCT_GATES.md) — **P-002** blocks `Value: Sendable` here (**T-446**; mesh **T-587–T-589**)
 - [DATE_LEGACY_FORMAT.md](./DATE_LEGACY_FORMAT.md) — **P-002** SSOT
 - [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) — E-009
 - [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md)

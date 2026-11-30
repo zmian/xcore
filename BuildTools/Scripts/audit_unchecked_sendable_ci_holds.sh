@@ -21,6 +21,11 @@ if ! rg -q 'PRODUCT_GATES' "$EVIDENCE" || ! rg -q 'T-446' "$EVIDENCE"; then
   exit 1
 fi
 
+if ! rg -q 'T-589' "$EVIDENCE"; then
+  echo "UNCHECKED_SENDABLE_CI_EVIDENCE.md must cite product-gate doc mesh T-589 (T-594)"
+  exit 1
+fi
+
 if ! rg -q '3\+5\+8' "$EVIDENCE" || ! rg -q 'T-439' "$EVIDENCE"; then
   echo "UNCHECKED_SENDABLE_CI_EVIDENCE.md must cite package buckets T-439 3+5+8 (T-572)"
   exit 1

@@ -222,6 +222,11 @@ if ! rg -q '0012-sendable-event-payloads' "$APP_PHASE"; then
   exit 1
 fi
 
+if ! rg -q 'T-589' "$APP_PHASE"; then
+  echo "APP_PHASE_CLIENT.md must cite product-gate doc mesh T-589 (T-594)"
+  exit 1
+fi
+
 if ! rg -q 'ROOT_DEPENDENCY_CLIENTS' "$CATALOG"; then
   echo "REGISTRY_CATALOG.md must document ROOT_DEPENDENCY_CLIENTS.md (T-212)"
   exit 1
@@ -1215,6 +1220,11 @@ if ! rg -q 'PRODUCT_GATES' "$ADR0007" || ! rg -q 'T-446' "$ADR0007"; then
   exit 1
 fi
 
+if ! rg -q 'T-589' "$ADR0007"; then
+  echo "ADR 0007 must cite product-gate doc mesh T-589 (T-594)"
+  exit 1
+fi
+
 if rg -q '\*\*5\*\* `Swift/Dependencies/' "$ADR0007"; then
   echo "ADR 0007 must cite 3 Swift/Dependencies Sendable bucket post T-550/T-555 (T-566)"
   exit 1
@@ -1226,8 +1236,18 @@ if ! rg -q 'PRODUCT_GATES' "$ADR0009" || ! rg -q 'T-446' "$ADR0009"; then
   exit 1
 fi
 
+if ! rg -q 'T-589' "$ADR0009"; then
+  echo "ADR 0009 must cite product-gate doc mesh T-589 (T-594)"
+  exit 1
+fi
+
 if ! rg -q 'PRODUCT_GATES' "$LIVE_WIRING" || ! rg -q 'T-446' "$LIVE_WIRING"; then
   echo "DEPENDENCY_LIVE_WIRING must cite product gates T-446 (T-488)"
+  exit 1
+fi
+
+if ! rg -q 'T-589' "$LIVE_WIRING"; then
+  echo "DEPENDENCY_LIVE_WIRING must cite product-gate doc mesh T-589 (T-594)"
   exit 1
 fi
 

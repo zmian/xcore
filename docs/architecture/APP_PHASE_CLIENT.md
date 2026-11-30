@@ -44,7 +44,7 @@ Defaulting to `.unimplemented` would force every suite to override `appPhase`, a
 
 ## Sendable coupling (**T-446**)
 
-`AppPhase` is **not** an `@unchecked` dependency site (**T-550**). Product index: [PRODUCT_GATES.md](./PRODUCT_GATES.md); reduction queue: [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md).
+`AppPhase` is **not** an `@unchecked` dependency site (**T-550**). Product index: [PRODUCT_GATES.md](./PRODUCT_GATES.md) (**T-446**; doc mesh **T-587–T-589**); reduction queue: [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md).
 
 ## Product gate (P-003)
 
