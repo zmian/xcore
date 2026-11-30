@@ -38,7 +38,8 @@ Budget changes require green macOS CI plus [UNCHECKED_SENDABLE_INVENTORY.md](./U
 - **T-578:** per-key CLIENT docs § `@unchecked` site (**T-422**); `audit_dependency_unchecked_sendable_sites.sh`.
 - **T-579:** [UNCHECKED_SENDABLE_SSOT_MESH.md](./UNCHECKED_SENDABLE_SSOT_MESH.md) + [GOVERNANCE_SSOT_MESHES.md](./GOVERNANCE_SSOT_MESHES.md).
 - **T-580:** [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md) + [ARCHITECTURE_MAP.md](./ARCHITECTURE_MAP.md) + `AGENTS.md`.
-- **Enforce:** `audit_dependency_per_key_live_ssot.sh`, `audit_registry_catalog.sh`, `audit_unchecked_sendable_inventory.sh`. Do not scatter delegate doc rows without updating those audits.
+- **T-582:** [DEPENDENCY_REGISTRY.md](./DEPENDENCY_REGISTRY.md) Sendable row; **T-583:** [REGISTRY_CATALOG.md](./REGISTRY_CATALOG.md) + [AUDIT_INDEX.md](./AUDIT_INDEX.md).
+- **Enforce:** `audit_dependency_per_key_live_ssot.sh`, `audit_dependency_unchecked_sendable_sites.sh`, `audit_registry_catalog.sh`, `audit_audit_index.sh`, `audit_unchecked_sendable_inventory.sh`, `DEPENDENCY_LIVE_WIRING.md` (**T-584**). Do not scatter delegate doc rows without updating those audits.
 
 ## T-439 bucket doc mesh (closed **T-566–T-572**)
 

@@ -1199,6 +1199,13 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 498 — Live wiring + quick-start mesh (T-584)
+
+- **Docs:** `DEPENDENCY_LIVE_WIRING`, `GOVERNANCE_SUMMARY` step 6, roadmap closure enforcement list.
+- **Enforce:** `audit_registry_catalog.sh`.
+- **CI:** pending macOS proof after push.
+- **Verify:** `make audit-architecture`.
+
 ### Round 497 — Catalog + audit index mesh (T-583)
 
 - **Docs:** `REGISTRY_CATALOG`, `AUDIT_INDEX` — **T-578**–**T-581** routing.

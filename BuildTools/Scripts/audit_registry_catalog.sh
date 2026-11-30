@@ -258,6 +258,11 @@ if ! rg -q '3\+5\+8' "$LIVE_WIRING" || ! rg -q 'T-439' "$LIVE_WIRING"; then
   exit 1
 fi
 
+if ! rg -q 'T-578' "$LIVE_WIRING" || ! rg -q 'DEPENDENCY_PER_KEY_LIVE_SSOT' "$LIVE_WIRING"; then
+  echo "DEPENDENCY_LIVE_WIRING must cite per-key delegate mesh T-578 (T-584)"
+  exit 1
+fi
+
 DEP_UNCHECKED="$ROOT/docs/architecture/DEPENDENCY_UNCHECKED_SENDABLE.md"
 if [[ ! -f "$DEP_UNCHECKED" ]] || ! rg -q 'PushNotificationResponseSnapshot' "$DEP_UNCHECKED" || ! rg -q 'LiveAudioClient' "$DEP_UNCHECKED"; then
   echo "DEPENDENCY_UNCHECKED_SENDABLE.md must map live Sendable / @unchecked sites (T-304)"
@@ -1302,6 +1307,11 @@ fi
 
 if ! rg -q 'T-422' "$SUMMARY" || ! rg -q 'T-425' "$SUMMARY"; then
   echo "GOVERNANCE_SUMMARY.md must cite Sendable site inventories T-422/T-425 (T-431)"
+  exit 1
+fi
+
+if ! rg -q 'T-578' "$SUMMARY" || ! rg -q 'T-583' "$SUMMARY"; then
+  echo "GOVERNANCE_SUMMARY.md must cite closed delegate doc mesh T-578/T-583 (T-584)"
   exit 1
 fi
 
