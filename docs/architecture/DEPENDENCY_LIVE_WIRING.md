@@ -51,7 +51,7 @@ Shape guards: `audit_unchecked_sendable_ci_holds.sh` (delegate file path; engine
 
 | Key | Pattern |
 | --- | --- |
-| `sessionCounter`, `audioPlayer` | Sync holder ([SESSION_COUNTER_CLIENT.md](./SESSION_COUNTER_CLIENT.md) · [AUDIO_PLAYER_CLIENT.md](./AUDIO_PLAYER_CLIENT.md)) |
+| `sessionCounter`, `audioPlayer` | Sync holder + `+LiveEngine` (**T-611**–**T-612**) ([SESSION_COUNTER_CLIENT.md](./SESSION_COUNTER_CLIENT.md) · [AUDIO_PLAYER_CLIENT.md](./AUDIO_PLAYER_CLIENT.md)) |
 | `pushNotifications`, `addressSearch` | Async direct capture |
 | `hapticFeedback` | Stateless — [STATELESS_LIVE_DEPENDENCY_CLIENTS.md](./STATELESS_LIVE_DEPENDENCY_CLIENTS.md) (E-013) |
 | `requestReview` | Stateless — [STATELESS_LIVE_DEPENDENCY_CLIENTS.md](./STATELESS_LIVE_DEPENDENCY_CLIENTS.md) (E-013) |

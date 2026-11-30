@@ -1199,6 +1199,13 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 524 — SessionCounter `+LiveEngine` split (T-612)
+
+- **Code:** `LiveSessionCounterClient` → `SessionCounterClient+LiveEngine.swift`; generalized E-007 layout audit for `audioPlayer` + `sessionCounter`.
+- **Enforce:** `audit_module_placement.sh`, `audit_dependency_per_key_live_ssot.sh`, `audit_registry_catalog.sh`.
+- **Docs:** `DEPENDENCY_LAYOUT`, `SESSION_COUNTER_CLIENT`, per-key index, live wiring router.
+- **Verify:** `make audit-architecture`.
+
 ### Round 523 — AudioPlayer `+LiveEngine` split (T-611)
 
 - **Code:** `LiveAudioClient` → `AudioPlayerClient+LiveEngine.swift`; `+Live` keeps E-007 holder only.

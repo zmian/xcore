@@ -1268,7 +1268,18 @@ fi
 
 DEP_LAYOUT="$ROOT/docs/architecture/DEPENDENCY_LAYOUT.md"
 if ! rg -q 'T-611' "$DEP_LAYOUT" || ! rg -q 'LiveEngine' "$DEP_LAYOUT"; then
-  echo "DEPENDENCY_LAYOUT must document AudioPlayer +LiveEngine T-611"
+  echo "DEPENDENCY_LAYOUT must document sync +LiveEngine T-611"
+  exit 1
+fi
+
+SESSION_COUNTER_DOC="$ROOT/docs/architecture/SESSION_COUNTER_CLIENT.md"
+if ! rg -q 'T-612' "$SESSION_COUNTER_DOC" || ! rg -q 'LiveEngine' "$SESSION_COUNTER_DOC"; then
+  echo "SESSION_COUNTER_CLIENT must document +LiveEngine split T-612"
+  exit 1
+fi
+
+if ! rg -q 'T-612' "$DEP_LAYOUT" || ! rg -q 'sessionCounter' "$DEP_LAYOUT"; then
+  echo "DEPENDENCY_LAYOUT must document sessionCounter +LiveEngine T-612"
   exit 1
 fi
 

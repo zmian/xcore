@@ -43,6 +43,7 @@ Layout hubs: [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md) · [EXTENSION_INDEXE
 | Product gates ↔ Sendable budget (**T-439**); P-002 / P-003 SSOT parity | ADR 0008 + [PRODUCT_GATES.md](./PRODUCT_GATES.md) + `audit_product_gates.sh` (**T-446**) |
 | macOS CI `@unchecked` holds | 0009 + `audit_unchecked_sendable_ci_holds.sh` |
 | Platform `+Live` / `+LiveDelegate` split | ADR 0010 + `DEPENDENCY_LIVE_WIRING.md` + `audit_dependency_layout.sh` + `ci_holds` (**T-597**–**T-603**) |
+| Sync `+Live` / `+LiveEngine` split (E-007) | `DEPENDENCY_LAYOUT.md` + `audit_dependency_layout.sh` (**T-611**–**T-612**) |
 | Pond Codable `get`/`set` SSOT | 0011 + [POND_STORAGE.md](./POND_STORAGE.md) + `audit_registry_catalog.sh` (T-334–T-346) |
 | JSON `Encoder()` / `Decoder()` sites | [CODING_DEFAULTS.md](./CODING_DEFAULTS.md) + `audit_coding_defaults.sh` (T-348) |
 

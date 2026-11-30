@@ -51,14 +51,14 @@ if ! rg -q 'incrementAndRequestReviewIfNeeded' "$POND_SESSION_DOC"; then
   exit 1
 fi
 
-SESSION_COUNTER_LIVE="$ROOT/Sources/Xcore/Swift/Dependencies/SessionCounter/SessionCounterClient+Live.swift"
-if rg -q 'SessionCounterPondStorage\.increment\(in: pond\)' "$SESSION_COUNTER_LIVE"; then
-  echo "SessionCounterClient+Live must use incrementAndRequestReviewIfNeeded, not separate increment (T-520)"
+SESSION_COUNTER_LIVE_ENGINE="$ROOT/Sources/Xcore/Swift/Dependencies/SessionCounter/SessionCounterClient+LiveEngine.swift"
+if rg -q 'SessionCounterPondStorage\.increment\(in: pond\)' "$SESSION_COUNTER_LIVE_ENGINE"; then
+  echo "SessionCounterClient+LiveEngine must use incrementAndRequestReviewIfNeeded, not separate increment (T-520)"
   exit 1
 fi
 
-if ! rg -q 'incrementAndRequestReviewIfNeeded' "$SESSION_COUNTER_LIVE"; then
-  echo "SessionCounterClient+Live must call SessionCounterPondStorage.incrementAndRequestReviewIfNeeded (T-520)"
+if ! rg -q 'incrementAndRequestReviewIfNeeded' "$SESSION_COUNTER_LIVE_ENGINE"; then
+  echo "SessionCounterClient+LiveEngine must call SessionCounterPondStorage.incrementAndRequestReviewIfNeeded (T-520)"
   exit 1
 fi
 

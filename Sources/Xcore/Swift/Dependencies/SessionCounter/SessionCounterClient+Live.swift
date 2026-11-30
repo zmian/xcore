@@ -5,7 +5,6 @@
 //
 
 import Foundation
-import Combine
 
 extension SessionCounterClient {
     /// Returns the live variant of `SessionCounterClient`.
@@ -17,33 +16,5 @@ extension SessionCounterClient {
         } increment: {
             state.withValue { $0.increment() }
         }
-    }
-}
-
-// MARK: - Implementation
-
-private struct LiveSessionCounterClient: Sendable {
-    @Dependency(\.pond) private var pond
-    @Dependency(\.requestReview) private var requestReview
-    private let appStatusTask = LockIsolated<Task<Void, Never>?>(nil)
-
-    fileprivate init() {
-        appStatusTask.setValue(Task {
-            @Dependency(\.appStatus) var appStatus
-            @Dependency(\.pond) var pond
-            @Dependency(\.requestReview) var requestReview
-
-            for await status in appStatus.receive.values where status == .session(.unlocked) {
-                SessionCounterPondStorage.incrementAndRequestReviewIfNeeded(in: pond, requestReview: requestReview)
-            }
-        })
-    }
-
-    fileprivate var count: Int {
-        SessionCounterPondStorage.count(in: pond)
-    }
-
-    fileprivate func increment() {
-        SessionCounterPondStorage.incrementAndRequestReviewIfNeeded(in: pond, requestReview: requestReview)
     }
 }

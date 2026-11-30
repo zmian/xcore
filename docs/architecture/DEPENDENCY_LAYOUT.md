@@ -6,9 +6,16 @@ Canonical key list: [DEPENDENCY_REGISTRY.md](./DEPENDENCY_REGISTRY.md) (per-key 
 
 **Total subfolders: 9** · **Total production root clients: 4** (`audit_dependency_layout.sh`). Subfolder struct clients with a dedicated `+Live` file must not define `static var live` in the main client file (T-175).
 
-## `AudioPlayer` `+LiveEngine` file (**T-611**)
+## Sync `+LiveEngine` files (**T-611**–**T-612**)
 
-`LiveAudioClient` (`@unchecked`, **E-011**) lives in `AudioPlayerClient+LiveEngine.swift`. `AudioPlayerClient+Live.swift` wires **E-007** only. `audit_dependency_layout.sh` requires the engine file and forbids `LiveAudioClient` in `+Live.swift`. SSOT: [AUDIO_PLAYER_CLIENT.md](./AUDIO_PLAYER_CLIENT.md).
+For **E-007** `LockIsolated` holders, keep wiring in `*+Live.swift` and live engines in a sibling `*+LiveEngine.swift`:
+
+| Client | Engine | Notes |
+| --- | --- | --- |
+| `audioPlayer` | `LiveAudioClient` | `@unchecked` (**E-011**) — [AUDIO_PLAYER_CLIENT.md](./AUDIO_PLAYER_CLIENT.md) |
+| `sessionCounter` | `LiveSessionCounterClient` | `Sendable` struct — [SESSION_COUNTER_CLIENT.md](./SESSION_COUNTER_CLIENT.md) |
+
+`audit_dependency_layout.sh` requires both `+LiveEngine` paths and forbids engine types in `+Live.swift`.
 
 ## Platform `+LiveDelegate` files (**T-597**–**T-603**)
 

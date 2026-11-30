@@ -14,6 +14,7 @@ AUDIO_LIVE="$DEPS/AudioPlayerClient/AudioPlayerClient+Live.swift"
 AUDIO_LIVE_ENGINE="$DEPS/AudioPlayerClient/AudioPlayerClient+LiveEngine.swift"
 SESSION_COUNTER_DOC="$ROOT/docs/architecture/SESSION_COUNTER_CLIENT.md"
 SESSION_LIVE="$DEPS/SessionCounter/SessionCounterClient+Live.swift"
+SESSION_LIVE_ENGINE="$DEPS/SessionCounter/SessionCounterClient+LiveEngine.swift"
 REQUEST_REVIEW_DOC="$ROOT/docs/architecture/REQUEST_REVIEW_CLIENT.md"
 HAPTIC_FEEDBACK_DOC="$ROOT/docs/architecture/HAPTIC_FEEDBACK_CLIENT.md"
 HAPTIC_LIVE="$DEPS/HapticFeedback/HapticFeedback+Live.swift"
@@ -332,8 +333,13 @@ if ! rg -q 'UIImpactFeedbackGenerator\(style: style\)' "$HAPTIC_LIVE"; then
   exit 1
 fi
 
-if [[ ! -f "$SESSION_LIVE" ]] || ! rg -q 'struct LiveSessionCounterClient: Sendable' "$SESSION_LIVE"; then
-  echo "LiveSessionCounterClient must be Sendable struct (T-248)"
+if [[ ! -f "$SESSION_LIVE_ENGINE" ]] || ! rg -q 'struct LiveSessionCounterClient: Sendable' "$SESSION_LIVE_ENGINE"; then
+  echo "LiveSessionCounterClient must be Sendable struct in SessionCounterClient+LiveEngine.swift (T-248; T-612)"
+  exit 1
+fi
+
+if rg -q 'struct LiveSessionCounterClient' "$SESSION_LIVE" 2>/dev/null; then
+  echo "LiveSessionCounterClient must not be defined in SessionCounterClient+Live.swift (T-612)"
   exit 1
 fi
 

@@ -432,16 +432,26 @@ while IFS= read -r live_swift; do
   fi
 done < <(find "$DEPS" -name '*+Live*.swift')
 
-# E-011 live engine: sibling +LiveEngine.swift (T-611; mirrors +LiveDelegate split).
-AUDIO_LIVE_ENGINE="$DEPS/AudioPlayerClient/AudioPlayerClient+LiveEngine.swift"
-AUDIO_LIVE="$DEPS/AudioPlayerClient/AudioPlayerClient+Live.swift"
-if [[ ! -f "$AUDIO_LIVE_ENGINE" ]]; then
-  echo "Missing AudioPlayerClient+LiveEngine.swift (T-611)"
-  exit 1
-fi
-if rg -q 'class LiveAudioClient' "$AUDIO_LIVE" 2>/dev/null; then
-  echo "LiveAudioClient must not be defined in AudioPlayerClient+Live.swift; use +LiveEngine.swift (T-611)"
-  exit 1
-fi
+# E-007 sync clients: sibling +LiveEngine.swift (T-611–T-612).
+declare -a LIVE_ENGINE_REQUIRED=(
+  "AudioPlayerClient:AudioPlayerClient+Live.swift:LiveAudioClient"
+  "SessionCounter:SessionCounterClient+Live.swift:LiveSessionCounterClient"
+)
+for entry in "${LIVE_ENGINE_REQUIRED[@]}"; do
+  folder="${entry%%:*}"
+  rest="${entry#*:}"
+  live_rel="${rest%%:*}"
+  engine_symbol="${rest##*:}"
+  live_swift="$DEPS/$folder/$live_rel"
+  engine_swift="${live_swift/+Live.swift/+LiveEngine.swift}"
+  if [[ ! -f "$engine_swift" ]]; then
+    echo "Missing $(basename "$engine_swift") (E-007 +LiveEngine; T-611)"
+    exit 1
+  fi
+  if rg -q "(class|struct) $engine_symbol" "$live_swift" 2>/dev/null; then
+    echo "$engine_symbol must not be defined in $(basename "$live_swift"); use +LiveEngine.swift (T-612)"
+    exit 1
+  fi
+done
 
 echo "Dependency layout audit passed ($live_subfolders subfolders, $live_root root clients)."

@@ -90,11 +90,12 @@ elif ! rg -q 'audit_module_placement' "$POND_STORAGE_DOC"; then
 fi
 
 SESSION_COUNTER_LIVE="$ROOT/Sources/Xcore/Swift/Dependencies/SessionCounter/SessionCounterClient+Live.swift"
+SESSION_COUNTER_LIVE_ENGINE="$ROOT/Sources/Xcore/Swift/Dependencies/SessionCounter/SessionCounterClient+LiveEngine.swift"
 SESSION_COUNTER_STORAGE="$ROOT/Sources/Xcore/Swift/Dependencies/SessionCounter/SessionCounterPondStorage.swift"
 if [[ ! -f "$SESSION_COUNTER_STORAGE" ]]; then
   failures+=("Missing SessionCounterPondStorage.swift (canonical session count Pond key)")
-elif ! rg -q 'SessionCounterPondStorage' "$SESSION_COUNTER_LIVE"; then
-  failures+=("SessionCounterClient+Live must delegate Pond storage to SessionCounterPondStorage")
+elif [[ ! -f "$SESSION_COUNTER_LIVE_ENGINE" ]] || ! rg -q 'SessionCounterPondStorage' "$SESSION_COUNTER_LIVE_ENGINE"; then
+  failures+=("SessionCounterClient+LiveEngine must delegate Pond storage to SessionCounterPondStorage")
 elif rg -q 'extension Pond' "$SESSION_COUNTER_LIVE"; then
   failures+=("SessionCounterClient+Live must not extend Pond (use SessionCounterPondStorage)")
 elif rg -q 'func requestReviewIfNeeded' "$SESSION_COUNTER_LIVE"; then
@@ -103,10 +104,12 @@ elif ! rg -q 'func requestReviewIfNeeded' "$SESSION_COUNTER_STORAGE"; then
   failures+=("SessionCounterPondStorage must define requestReviewIfNeeded (T-502)")
 elif ! rg -q 'incrementAndRequestReviewIfNeeded' "$SESSION_COUNTER_STORAGE"; then
   failures+=("SessionCounterPondStorage must define incrementAndRequestReviewIfNeeded (T-520)")
-elif ! rg -q 'incrementAndRequestReviewIfNeeded' "$SESSION_COUNTER_LIVE"; then
-  failures+=("SessionCounterClient+Live must call incrementAndRequestReviewIfNeeded (T-520)")
-elif rg -q 'SessionCounterPondStorage\.increment\(in: pond\)' "$SESSION_COUNTER_LIVE"; then
-  failures+=("SessionCounterClient+Live must not call increment without incrementAndRequestReviewIfNeeded (T-520)")
+elif ! rg -q 'incrementAndRequestReviewIfNeeded' "$SESSION_COUNTER_LIVE_ENGINE"; then
+  failures+=("SessionCounterClient+LiveEngine must call incrementAndRequestReviewIfNeeded (T-520)")
+elif rg -q 'SessionCounterPondStorage\.increment\(in: pond\)' "$SESSION_COUNTER_LIVE_ENGINE"; then
+  failures+=("SessionCounterClient+LiveEngine must not call increment without incrementAndRequestReviewIfNeeded (T-520)")
+elif rg -q 'struct LiveSessionCounterClient' "$SESSION_COUNTER_LIVE"; then
+  failures+=("LiveSessionCounterClient must be in SessionCounterClient+LiveEngine.swift (T-612)")
 fi
 
 SESSION_COUNTER_TEST="$ROOT/Tests/XcoreTests/Clients/SessionCounterPondStorageTests.swift"
