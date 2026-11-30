@@ -13,7 +13,7 @@
 | [0009](./0009-unchecked-sendable-ci-holds.md) | macOS CI-proven `@unchecked` holds + `UNCHECKED_SENDABLE_CI_EVIDENCE.md` |
 | [0010](./0010-platform-live-delegates.md) | `Sendable` live engines + file-private platform delegates (T-285) |
 | [0011](./0011-pond-codable-storage.md) | Pond Codable SSOT (`applyWrite` / `readValue` / trap wrapper / variant contract) (T-334–T-346) |
-| [0012](./0012-sendable-event-payloads.md) | Sendable redesign queue for `AppPhase` + `NotificationReceivedHandler` (T-544) |
+| [0012](./0012-sendable-event-payloads.md) | Sendable event payloads — dependency track closed **T-550** / **T-555** (T-544) |
 
 Add a new ADR when introducing cross-cutting rules agents must not rediscover.
 

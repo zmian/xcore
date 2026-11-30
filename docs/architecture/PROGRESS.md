@@ -1199,6 +1199,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 472 — ADR 0012 doc mesh closure (T-557)
+
+- **Docs:** ADR **0009** / **0012**, `AUDIT_INDEX`, `adr/README`, `UNCHECKED_SENDABLE_SSOT_MESH`, `VARIANT_SPLIT_CLIENTS`.
+- **Enforce:** `audit_dependency_layout.sh` snapshot file + doc token.
+- **Verify:** `make audit-architecture`.
+
 ### Round 471 — T-555 SSOT mesh (T-556)
 
 - **Docs:** `PUSH_NOTIFICATIONS_CLIENT` completion-on-delegate; supplemental test index for `PushNotificationResponseSnapshotTests`.

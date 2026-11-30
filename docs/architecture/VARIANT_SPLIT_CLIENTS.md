@@ -6,7 +6,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for dependency clients wh
 
 | Folder | Files | Key |
 | --- | --- | --- |
-| `PushNotificationsClient/` | `PushNotificationsClient+Live.swift`, `+Noop.swift`, `+Unimplemented.swift`, main struct | `pushNotifications` |
+| `PushNotificationsClient/` | `PushNotificationsClient.swift`, `PushNotificationResponseSnapshot.swift` (ADR 0012 **T-555**), `+Live.swift`, `+Noop.swift`, `+Unimplemented.swift` | `pushNotifications` |
 
 ## Rules
 

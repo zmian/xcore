@@ -6,12 +6,12 @@
 
 ## Context
 
-Two dependency-layer sites sit on the **budget hold** list (`audit_unchecked_sendable_ci_holds.sh` **T-290**, **T-291**), not in E-001–E-013:
+ADR 0012 removed two **budget holds** from `audit_unchecked_sendable_ci_holds.sh` (**T-290** / **T-291** legacy IDs). Neither site is an E-001–E-013 CI row:
 
-| Site | Why `@unchecked` |
+| Site | Outcome |
 | --- | --- |
-| `AppPhase` | UIKit launch options, `[AnyHashable: Any]`, `NSUserActivity`, non-Sendable restoration handlers |
-| ~~`NotificationReceivedHandler`~~ | Resolved **T-555** — `PushNotificationResponseSnapshot` + live `finishOpenedAppFromNotificationResponse` |
+| `AppPhase` | Plain `Sendable` (**T-550**) — `AppPhaseRemoteNotification*Payload` / registration failure types |
+| ~~`NotificationReceivedHandler`~~ | Removed (**T-555**) — `PushNotificationResponseSnapshot` + `finishOpenedAppFromNotificationResponse` |
 
 Annotation deletion and `LockIsolated` wrappers were already ruled out for live clients (E-007, E-012). The remaining lever is **payload API redesign** so `EventsClient` events are plain `Sendable` values.
 

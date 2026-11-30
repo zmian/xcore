@@ -126,6 +126,16 @@ for folder in "${VARIANT_SPLIT_CLIENTS[@]}"; do
   fi
 done
 
+if ! rg -q 'PushNotificationResponseSnapshot' "$VARIANT_SPLIT_DOC"; then
+  echo "VARIANT_SPLIT_CLIENTS.md must list PushNotificationResponseSnapshot.swift (T-555)"
+  exit 1
+fi
+
+if [[ ! -f "$DEPS/PushNotificationsClient/PushNotificationResponseSnapshot.swift" ]]; then
+  echo "Missing PushNotificationsClient/PushNotificationResponseSnapshot.swift (T-555)"
+  exit 1
+fi
+
 subfolder_rows="$(awk '/^## Subfolders/,/^## Root-level/' "$LAYOUT" | rg '^\| `[^`]+/` \|' | wc -l | tr -d ' ')"
 root_rows="$(awk '/^## Root-level/,/^## Templates/' "$LAYOUT" | rg '^\| `[^`]+` \|' | wc -l | tr -d ' ')"
 

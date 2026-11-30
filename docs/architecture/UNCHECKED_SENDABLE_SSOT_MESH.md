@@ -17,6 +17,13 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Single map from **live annotat
 
 **Total: 16** — every site must appear in exactly one row above.
 
+## Resolved ADR 0012 (no `@unchecked` mesh row)
+
+| API | SSOT | Enforcement |
+| --- | --- | --- |
+| `AppPhase` | [APP_PHASE_CLIENT.md](./APP_PHASE_CLIENT.md) | `ci_holds` plain `Sendable` (**T-550**) |
+| Push open payload | [PUSH_NOTIFICATIONS_CLIENT.md](./PUSH_NOTIFICATIONS_CLIENT.md) | `PushNotificationResponseSnapshot`; forbid `NotificationReceivedHandler` (**T-555**) |
+
 ## Design spikes (call-site audits, T-400–T-415)
 
 Component / SwiftUI budget holders through **Pond** and **Popup** have enforced production call-site inventories. Next levers: [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) and product gates (**P-002**, **P-003**) — [PRODUCT_GATES.md](./PRODUCT_GATES.md) (**T-446**) · [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md).
