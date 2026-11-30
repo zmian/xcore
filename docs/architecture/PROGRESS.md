@@ -1203,7 +1203,7 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Docs:** `UNCHECKED_SENDABLE_ROADMAP` closed track; `AGENTS.md` per-key router (**T-578**–**T-580**).
 - **Enforce:** `audit_unchecked_sendable_inventory.sh`, `audit_registry_catalog.sh`.
-- **CI:** pending macOS proof after push.
+- **CI:** green `841cc499` ([run 46461387643](https://github.com/zmian/xcore/actions/runs/46461387643)); run 46458097920 cancelled (macOS runner capacity).
 - **Verify:** `make audit-architecture`.
 
 ### Round 494 — Placement routers delegate mesh (T-580)
