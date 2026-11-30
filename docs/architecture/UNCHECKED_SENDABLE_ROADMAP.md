@@ -22,8 +22,13 @@ Budget changes require green macOS CI plus [UNCHECKED_SENDABLE_INVENTORY.md](./U
 ## ADR 0012 dependency payloads (closed **T-546–T-563**)
 
 - **Code:** plain `Sendable` `AppPhase` + `PushNotificationResponseSnapshot` (**T-546–T-555**); budget **16** (`3+5+8`).
-- **Hygiene:** per-key docs, layout guards, product-gate SSOT, roadmap mesh (**T-556–T-572**); macOS green **`b3189a5c`** ([run 46421943993](https://github.com/zmian/xcore/actions/runs/46421943993)).
+- **Hygiene:** per-key docs, layout guards, product-gate SSOT, bucket mesh (**T-556–T-573**); macOS green **`8e131a82`** ([run 46424164811](https://github.com/zmian/xcore/actions/runs/46424164811)).
 - **ADR:** [adr/0012-sendable-event-payloads.md](./adr/0012-sendable-event-payloads.md). Do not reopen without a new ADR.
+
+## T-439 bucket doc mesh (closed **T-566–T-572**)
+
+- **Scope:** **3+5+8** parity on routers, metrics, arch map, mesh hub, `AGENTS.md`, layer SSOT, component spikes, `AUDIT_INDEX`, `DEPENDENCY_LIVE_WIRING`, and CI evidence.
+- **Enforce:** `audit_registry_catalog.sh` spike loop; site inventory and `ci_holds` scripts. Do not scatter bucket copy without updating those audits.
 
 ## Component call-site spikes (closed **T-400–T-415**)
 

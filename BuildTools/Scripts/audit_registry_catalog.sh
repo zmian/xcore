@@ -253,6 +253,11 @@ if ! rg -q 'LiveAddressSearchCompleterDelegate' "$LIVE_WIRING"; then
   exit 1
 fi
 
+if ! rg -q '3\+5\+8' "$LIVE_WIRING" || ! rg -q 'T-439' "$LIVE_WIRING"; then
+  echo "DEPENDENCY_LIVE_WIRING must cite package buckets T-439 3+5+8 (T-573)"
+  exit 1
+fi
+
 DEP_UNCHECKED="$ROOT/docs/architecture/DEPENDENCY_UNCHECKED_SENDABLE.md"
 if [[ ! -f "$DEP_UNCHECKED" ]] || ! rg -q 'PushNotificationResponseSnapshot' "$DEP_UNCHECKED" || ! rg -q 'LiveAudioClient' "$DEP_UNCHECKED"; then
   echo "DEPENDENCY_UNCHECKED_SENDABLE.md must map live Sendable / @unchecked sites (T-304)"
@@ -1076,6 +1081,10 @@ fi
 sendable_budget_row=$(rg '^\| `@unchecked Sendable` site budget \|' "$ENTROPY" || true)
 if [[ -z "$sendable_budget_row" ]] || ! echo "$sendable_budget_row" | rg -q '3\+5\+8'; then
   echo "ENTROPY Sendable site budget row must cite T-439 buckets 3+5+8 (T-567)"
+  exit 1
+fi
+if [[ -z "$sendable_budget_row" ]] || ! echo "$sendable_budget_row" | rg -q 'T-566–T-572'; then
+  echo "ENTROPY Sendable site budget row must cite closed bucket doc mesh T-566–T-572 (T-573)"
   exit 1
 fi
 if echo "$sendable_budget_row" | rg -q '\*\*5\*\* dependency'; then

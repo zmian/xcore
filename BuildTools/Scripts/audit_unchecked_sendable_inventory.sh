@@ -111,6 +111,11 @@ if ! rg -q 'ADR 0012 dependency payloads' "$ROADMAP" || ! rg -q 'T-546–T-563' 
   exit 1
 fi
 
+if ! rg -q 'T-439 bucket doc mesh' "$ROADMAP" || ! rg -q 'T-566–T-572' "$ROADMAP"; then
+  echo "UNCHECKED_SENDABLE_ROADMAP must document closed T-439 bucket doc mesh (T-573)"
+  exit 1
+fi
+
 if rg -q 'handlers \(6 sites\)' "$ROADMAP"; then
   echo "UNCHECKED_SENDABLE_ROADMAP must not cite 6 dependency sites (budget is 3; T-566)"
   exit 1
