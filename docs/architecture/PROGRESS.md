@@ -1199,10 +1199,11 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
-### Round 434 — Haptic feedback per-key SSOT (T-511)
+### Round 434 — Haptic feedback per-key SSOT (T-511 / T-512)
 
-- **Docs:** `HAPTIC_FEEDBACK_CLIENT.md` (+ registry mesh); impact style anti-regression in `audit_dependency_client_shapes.sh` (**T-498**).
-- **Verify:** `make audit-architecture` local; macOS CI.
+- **CI:** [run 46334451740](https://github.com/zmian/xcore/actions/runs/46334451740) green on **`d5301f22`** (**T-511**).
+- **Docs:** `HAPTIC_FEEDBACK_CLIENT.md` (+ registry mesh); impact style guard `UIImpactFeedbackGenerator(style: style)` (**T-498**).
+- **Verify:** `make audit-architecture`; latest-green.
 
 ### Round 433 — Review SSOT enforcement + supplemental tests (T-509 / T-510)
 

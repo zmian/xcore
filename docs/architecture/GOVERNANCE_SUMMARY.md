@@ -59,4 +59,4 @@ Layout hubs: [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md) · [EXTENSION_INDEXE
 
 ## macOS verification
 
-`make build` · `make test` · `make lint` · `make audit-architecture` (Xcode required). Latest green macOS CI on this branch: **`7020b0ff`** ([run 46333091345](https://github.com/zmian/xcore/actions/runs/46333091345)) — **T-509** review shapes audit + supplemental test SSOT. Prior substantive: **`e53ce244`** ([run 46331652283](https://github.com/zmian/xcore/actions/runs/46331652283)) (**T-502**–**T-508**). `@unchecked Sendable` budget unchanged at **18**; see [PROGRESS.md](./PROGRESS.md).
+`make build` · `make test` · `make lint` · `make audit-architecture` (Xcode required). Latest green macOS CI on this branch: **`d5301f22`** ([run 46334451740](https://github.com/zmian/xcore/actions/runs/46334451740)) — **T-511** haptic per-key SSOT + impact wiring guard. Prior substantive: **`7020b0ff`** ([run 46333091345](https://github.com/zmian/xcore/actions/runs/46333091345)) (**T-502**–**T-510**). `@unchecked Sendable` budget unchanged at **18**; see [PROGRESS.md](./PROGRESS.md).
