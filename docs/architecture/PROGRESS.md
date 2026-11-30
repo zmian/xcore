@@ -1199,6 +1199,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 437 — Review gate negative test + per-key router links (T-517)
+
+- **Test:** `SessionCounterPondStorageTests.requestReviewSkipsWhenSessionCountNotOnVisitMultiple`.
+- **Docs:** `ENTROPY_INVENTORY`, `GOVERNANCE_SUMMARY`, `ARCHITECTURE_MAP` → [DEPENDENCY_PER_KEY_LIVE_SSOT.md](./DEPENDENCY_PER_KEY_LIVE_SSOT.md); supplemental test note.
+- **Verify:** `make audit-architecture`.
+
 ### Round 436 — Mesh + doc sync for 44 audits (T-515 / T-516)
 
 - **CI:** [run 46337470016](https://github.com/zmian/xcore/actions/runs/46337470016) green on **`41b0f392`** (**T-515**).

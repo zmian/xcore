@@ -54,6 +54,7 @@ Resolved (Round 428 / **T-498**): `HapticFeedback+Live` `makeImpactFeedbackGener
 | Sendable reductions vs product gates | **P-002** (`.legacy` / Cache `Value`) · **P-003** (`AppPhase` defaults) | [PRODUCT_GATES.md](./PRODUCT_GATES.md) → [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md) (**T-446**) | `audit_product_gates.sh` |
 | Push notification variant files | `+Noop` / `+Unimplemented` split (only `PushNotificationsClient`) | [VARIANT_SPLIT_CLIENTS.md](./VARIANT_SPLIT_CLIENTS.md) | `audit_dependency_layout.sh` (T-185) |
 | Subfolder `+Live` wiring (6 keys) | Sync holder vs async capture vs stateless | [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md) + [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) | `audit_dependency_client_shapes.sh`, `audit_dependency_unchecked_sendable_sites.sh`, `audit_unchecked_sendable_ci_holds.sh` (T-282, T-304, **T-422**) |
+| Per-key live + handler doc router | Six subfolder keys; visit/review gate on Pond storage not `+Live` | [DEPENDENCY_PER_KEY_LIVE_SSOT.md](./DEPENDENCY_PER_KEY_LIVE_SSOT.md) · [REQUEST_REVIEW_CLIENT.md](./REQUEST_REVIEW_CLIENT.md) | `audit_dependency_per_key_live_ssot.sh` (**T-513**); supplemental Pond tests (**T-517**) |
 | Date relative formatting on CI | `formatted_relative_until_era` / `until_month` | `@Test(.disabled(if: TestEnvironment.isCI))` | `TEST_CI_POLICY.md`, `audit_ci_test_policy.sh` (T-190–T-191) |
 
 ## Tracked product debt (no `#warning`)
