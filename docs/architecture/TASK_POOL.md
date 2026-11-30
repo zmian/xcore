@@ -610,3 +610,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-588 | **Done:** P-003 defaults doc mesh (**T-558** + hubs + roadmap §); audits; macOS proof **`6d28ea10`** [run 46510876669](https://github.com/zmian/xcore/actions/runs/46510876669) |
 | T-589 | **Done:** Pending gate doc mesh umbrella **T-587–T-588** (PRODUCT_GATES, LAYOUT_INDEXES, roadmap); audits; macOS proof pending head **`22e0f45e`** [run 46517501972](https://github.com/zmian/xcore/actions/runs/46517501972) |
 | T-590 | **Done:** Index routers (**ENTROPY**, **ARCHITECTURE_MAP**, **AUDIT_INDEX**, **REGISTRY_CATALOG**, **AGENTS**) cite mesh **T-587–T-589**; `audit_audit_index` + `audit_registry_catalog` guards |
+| T-591 | **Done:** Mesh hub + roadmap § **T-589**/**T-590** + `DEPENDENCY_UNCHECKED_SENDABLE`; `audit_registry_catalog` + `audit_unchecked_sendable_inventory` guards |

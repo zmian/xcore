@@ -479,6 +479,11 @@ if ! rg -q 'T-588' "$MESH_HUB"; then
   exit 1
 fi
 
+if ! rg -q 'T-589' "$MESH_HUB"; then
+  echo "GOVERNANCE_SSOT_MESHES PRODUCT_GATES row must cite mesh umbrella T-589 (T-591)"
+  exit 1
+fi
+
 if ! rg -q 'DEPENDENCY_PER_KEY_LIVE_SSOT' "$MESH_HUB" || ! rg -q 'T-513' "$MESH_HUB"; then
   echo "GOVERNANCE_SSOT_MESHES.md must list DEPENDENCY_PER_KEY_LIVE_SSOT (T-515)"
   exit 1

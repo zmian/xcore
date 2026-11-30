@@ -136,6 +136,11 @@ if ! rg -q 'Pending product gates' "$ROADMAP" || ! rg -q 'T-587–T-588' "$ROADM
   exit 1
 fi
 
+if ! rg -q 'T-589:' "$ROADMAP" || ! rg -q 'T-590' "$ROADMAP"; then
+  echo "UNCHECKED_SENDABLE_ROADMAP must cite mesh umbrella T-589 and index routers T-590 (T-591)"
+  exit 1
+fi
+
 if rg -q 'handlers \(6 sites\)' "$ROADMAP"; then
   echo "UNCHECKED_SENDABLE_ROADMAP must not cite 6 dependency sites (budget is 3; T-566)"
   exit 1
