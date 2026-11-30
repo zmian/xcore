@@ -29,7 +29,8 @@ Pattern hub: [STATELESS_LIVE_DEPENDENCY_CLIENTS.md](./STATELESS_LIVE_DEPENDENCY_
 - `audit_dependency_client_shapes.sh` — this doc must reference the audit script (**T-509**).
 - `audit_unchecked_sendable_ci_holds.sh` — no `LockIsolated` on `.live` (E-013).
 - `audit_dependency_layout.sh` — `RequestReviewClient+Live.swift` in `RequestReview/`.
-- `audit_module_placement.sh` — review visit gating on `SessionCounterPondStorage`, not `sessionCounter` `+Live` (**T-502**); supplemental gating tests (**T-517**).
+- `audit_module_placement.sh` — review visit gating on `SessionCounterPondStorage`, not `sessionCounter` `+Live` (**T-502**); supplemental gating tests (**T-517**, **T-521**); serialized `FeatureFlag` suite (**T-523**).
+- `audit_dependency_per_key_live_ssot.sh` — session-counter Pond SSOT + combined API (**T-520**–**T-523**).
 
 ## Related
 

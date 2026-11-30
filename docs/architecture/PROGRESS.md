@@ -1199,6 +1199,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 446 — Per-key live audit guards for Pond test track (T-527)
+
+- **Enforce:** `audit_dependency_per_key_live_ssot.sh` — **T-521** / **T-523** on index + Pond serialized doc.
+- **Docs:** `REQUEST_REVIEW_CLIENT` enforcement cross-links per-key live audit.
+- **Verify:** `make audit-architecture`.
+
 ### Round 445 — macOS CI proof doc/audit batch (T-526)
 
 - **CI:** green `ba5f7a42` ([run 46341936111](https://github.com/zmian/xcore/actions/runs/46341936111)) — **T-524**–**T-525** (entropy registry guards; per-key live index).

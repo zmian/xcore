@@ -62,4 +62,14 @@ if ! rg -q 'incrementAndRequestReviewIfNeeded' "$SESSION_COUNTER_LIVE"; then
   exit 1
 fi
 
+if ! rg -q 'T-521' "$DOC" || ! rg -q 'T-523' "$DOC"; then
+  echo "DEPENDENCY_PER_KEY_LIVE_SSOT.md must cite T-521 and T-523 on sessionCounter row (T-527)"
+  exit 1
+fi
+
+if ! rg -qF '@Suite(.serialized)' "$POND_SESSION_DOC"; then
+  echo "SESSION_COUNTER_POND_STORAGE.md must document @Suite(.serialized) (T-523)"
+  exit 1
+fi
+
 echo "Dependency per-key live SSOT index passed."
