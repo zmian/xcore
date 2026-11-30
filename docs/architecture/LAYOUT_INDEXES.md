@@ -27,7 +27,7 @@ Gate index: [PRODUCT_GATES.md](./PRODUCT_GATES.md).
 
 ### Dependency layout sub-SSOT
 
-See [DEPENDENCY_REGISTRY.md](./DEPENDENCY_REGISTRY.md) § Layout sub-SSOT. **Subfolder `+Live` router:** [DEPENDENCY_PER_KEY_LIVE_SSOT.md](./DEPENDENCY_PER_KEY_LIVE_SSOT.md) (**T-513**). Pattern docs (all link back here):
+See [DEPENDENCY_REGISTRY.md](./DEPENDENCY_REGISTRY.md) § Layout sub-SSOT. **Subfolder `+Live` router:** [DEPENDENCY_PER_KEY_LIVE_SSOT.md](./DEPENDENCY_PER_KEY_LIVE_SSOT.md) (**T-513**; `@unchecked` delegate rows **T-422** / **T-578**). Pattern docs (all link back here):
 
 [ROOT_DEPENDENCY_CLIENTS.md](./ROOT_DEPENDENCY_CLIENTS.md) · [HOST_WIRED_DEPENDENCY_CLIENTS.md](./HOST_WIRED_DEPENDENCY_CLIENTS.md) · [VARIANT_SPLIT_CLIENTS.md](./VARIANT_SPLIT_CLIENTS.md) · [LEGACY_DEPENDENCY_FOLDER_SUFFIX.md](./LEGACY_DEPENDENCY_FOLDER_SUFFIX.md) · [ADDRESS_SEARCH_CLIENT.md](./ADDRESS_SEARCH_CLIENT.md) · [PUSH_NOTIFICATIONS_CLIENT.md](./PUSH_NOTIFICATIONS_CLIENT.md) · [AUDIO_PLAYER_CLIENT.md](./AUDIO_PLAYER_CLIENT.md) · [HAPTIC_FEEDBACK_CLIENT.md](./HAPTIC_FEEDBACK_CLIENT.md) · [REQUEST_REVIEW_CLIENT.md](./REQUEST_REVIEW_CLIENT.md) · [SESSION_COUNTER_CLIENT.md](./SESSION_COUNTER_CLIENT.md) · [SESSION_COUNTER_POND_STORAGE.md](./SESSION_COUNTER_POND_STORAGE.md) · [DEPENDENCY_CLIENT_TESTS.md](./DEPENDENCY_CLIENT_TESTS.md) · [DEPENDENCY_SUPPLEMENTAL_TESTS.md](./DEPENDENCY_SUPPLEMENTAL_TESTS.md) · [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md) · [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) · [STATELESS_LIVE_DEPENDENCY_CLIENTS.md](./STATELESS_LIVE_DEPENDENCY_CLIENTS.md)
 
@@ -43,8 +43,8 @@ Before adding `nonisolated(unsafe)`, `#warning`, or `@unchecked Sendable`, updat
 | `@unchecked Sendable` (budget **16**; **T-439** **3+5+8**) | [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) | `audit_unchecked_sendable_inventory.sh` |
 | Sendable reduction queue | [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md) | (paired with inventory audit) |
 | macOS CI failed reductions | [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) | `audit_unchecked_sendable_ci_holds.sh` |
-| Dependency Sendable map (14 keys) | [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) | `ci_holds` + per-key `*_CLIENT.md` |
-| `@unchecked` doc mesh (16 sites) | [UNCHECKED_SENDABLE_SSOT_MESH.md](./UNCHECKED_SENDABLE_SSOT_MESH.md) | `audit_unchecked_sendable_inventory.sh` (T-307) |
+| Dependency Sendable map (14 keys) | [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) → per-key § `@unchecked` site via [DEPENDENCY_PER_KEY_LIVE_SSOT.md](./DEPENDENCY_PER_KEY_LIVE_SSOT.md) (**T-578**) | `audit_dependency_unchecked_sendable_sites.sh` (**T-422**) + `ci_holds` |
+| `@unchecked` doc mesh (16 sites) | [UNCHECKED_SENDABLE_SSOT_MESH.md](./UNCHECKED_SENDABLE_SSOT_MESH.md) (**T-579**) | `audit_unchecked_sendable_inventory.sh` (T-307) |
 
 ## Agent work queue (post mesh)
 
@@ -52,6 +52,6 @@ The placement router mesh (**T-224–T-244**, root primitives **T-331–T-332**)
 
 Session/review Pond track is **closed** (**T-517**–**T-534**; mesh [GOVERNANCE_SSOT_MESHES.md](./GOVERNANCE_SSOT_MESHES.md)). No further Pond doc mesh without a new ADR.
 
-Component `@unchecked` call-site audits are closed (**T-400–T-415**; **44** Linux checks). Independent **code** work follows [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md) → [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) active track (**T-419**). Budget **16** (**T-439** **3+5+8**); green **macOS** CI for reductions. ADR **0012** dependency payloads **closed** (**T-546–T-563**). Do not repeat [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) patterns.
+Component `@unchecked` call-site audits are closed (**T-400–T-415**; **44** Linux checks). Dependency delegate doc mesh **closed** (**T-578**–**T-579**): hub inventory ↔ per-key CLIENT § **T-422**. Independent **code** work follows [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md) → [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) active track (**T-419**). Budget **16** (**T-439** **3+5+8**); green **macOS** CI for reductions. ADR **0012** payload + encode tracks **closed** (**T-546–T-563**, **T-574–T-576**). Do not repeat [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) patterns.
 
 Product sign-off still gates **P-002** / **P-003** ([PRODUCT_GATES.md](./PRODUCT_GATES.md)); document only unless product approves removal. **T-446** product/Sendable **documentation mesh is closed** (**T-492**); next levers are **code** (roadmap) or product input, not new gate-routing docs.

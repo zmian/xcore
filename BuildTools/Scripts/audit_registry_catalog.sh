@@ -1253,6 +1253,11 @@ if ! rg -q 'audit_dependency_unchecked_sendable_sites' "$LAYOUT_ROUTER"; then
   exit 1
 fi
 
+if ! rg -q 'T-578' "$LAYOUT_ROUTER" || ! rg -q 'DEPENDENCY_PER_KEY_LIVE_SSOT' "$LAYOUT_ROUTER"; then
+  echo "LAYOUT_INDEXES.md must route per-key delegate Sendable mesh T-578 (T-580)"
+  exit 1
+fi
+
 if ! rg -q 'audit_sendable_primitives_sites' "$LAYOUT_ROUTER"; then
   echo "LAYOUT_INDEXES.md must route primitive Sendable site audit (T-437)"
   exit 1
@@ -1500,6 +1505,11 @@ fi
 
 if ! rg -q '3\+5\+8' "$ARCH_MAP" || ! rg -q 'T-439' "$ARCH_MAP"; then
   echo "ARCHITECTURE_MAP.md must cite Sendable site buckets T-439 3+5+8 (T-568)"
+  exit 1
+fi
+
+if ! rg -q 'T-578' "$ARCH_MAP"; then
+  echo "ARCHITECTURE_MAP.md must cite per-key delegate Sendable mesh T-578 (T-580)"
   exit 1
 fi
 
