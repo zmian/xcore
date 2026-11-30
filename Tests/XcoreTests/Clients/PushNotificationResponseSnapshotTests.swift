@@ -6,6 +6,7 @@
 
 #if canImport(UserNotifications)
 import Testing
+import UserNotifications
 @testable import Xcore
 
 struct PushNotificationResponseSnapshotTests {
