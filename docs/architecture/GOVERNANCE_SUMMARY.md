@@ -59,4 +59,4 @@ Layout hubs: [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md) · [EXTENSION_INDEXE
 
 ## macOS verification
 
-`make build` · `make test` · `make lint` · `make audit-architecture` (Xcode required). Latest green macOS CI on this branch: **`04a88431`** ([run 46336081960](https://github.com/zmian/xcore/actions/runs/46336081960)) — **T-513** per-key live SSOT index (**44** audits). Prior substantive: **`d5301f22`** ([run 46334451740](https://github.com/zmian/xcore/actions/runs/46334451740)) (**T-506**–**T-512**). `@unchecked Sendable` budget unchanged at **18**; see [PROGRESS.md](./PROGRESS.md).
+`make build` · `make test` · `make lint` · `make audit-architecture` (Xcode required). Latest green macOS CI on this branch: **`41b0f392`** ([run 46337470016](https://github.com/zmian/xcore/actions/runs/46337470016)) — **T-515** mesh + **44** audit doc sync. Prior substantive: **`04a88431`** ([run 46336081960](https://github.com/zmian/xcore/actions/runs/46336081960)) (**T-498**–**T-514**). `@unchecked Sendable` budget unchanged at **18**; see [PROGRESS.md](./PROGRESS.md).

@@ -535,3 +535,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-513 | `DEPENDENCY_PER_KEY_LIVE_SSOT` index + 44th audit script |
 | T-514 | macOS CI proof `04a88431` (T-513); latest-green |
 | T-515 | `GOVERNANCE_SSOT_MESHES` per-key live row; live docs **44** audits |
+| T-516 | macOS CI proof `41b0f392` (T-515); latest-green |
