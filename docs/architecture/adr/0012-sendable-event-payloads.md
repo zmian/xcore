@@ -48,7 +48,13 @@ Annotation deletion and `LockIsolated` wrappers were already ruled out for live 
 - `audit_dependency_client_shapes.sh` enforces `AppPhase+Conformances.swift` and integration doc SSOT (**T-544**).
 - Implementation requires per-key SSOT updates, inventory, `GOVERNANCE_METRICS.md`, and macOS CI evidence.
 
+## Implementation queue
+
+| Slice | Task | Scope | Budget impact |
+| --- | --- | --- | --- |
+| 1 | **T-546** | `AppPhase.remoteNotificationReceived` → `Sendable` `Data` (JSON) snapshot on delegate edge; deprecate `[AnyHashable: Any]` case in same PR only when macOS CI allows plain `Sendable` on `AppPhase` | **−1** when enum drops `@unchecked` |
+
 ## Enforcement
 
-- `audit_registry_catalog.sh` — ADR 0012 listed; `APP_PHASE_CLIENT.md` links ADR 0012 (**T-544**).
+- `audit_registry_catalog.sh` — ADR 0012 listed; `APP_PHASE_CLIENT.md` links ADR 0012 (**T-544**); slice **T-546** row above (**T-545** proof).
 - `audit_unchecked_sendable_ci_holds.sh` — unchanged holds until implementation lands.

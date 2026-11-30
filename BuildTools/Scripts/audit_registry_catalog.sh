@@ -100,6 +100,11 @@ if ! rg -q '0012-sendable-event-payloads' "$ADR_INDEX"; then
   exit 1
 fi
 
+if ! rg -q 'T-546' "$ADR_0012"; then
+  echo "adr/0012-sendable-event-payloads.md must queue slice 1 T-546 (T-545)"
+  exit 1
+fi
+
 if ! rg -q 'T-366–T-391' "$ADR_INDEX" || ! rg -q '0002 vs 0004' "$ADR_INDEX"; then
   echo "adr/README.md must document ADR 0002 vs 0004 routing (T-395)"
   exit 1
