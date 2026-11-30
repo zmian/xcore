@@ -410,4 +410,26 @@ for token in ROOT_DEPENDENCY_CLIENTS HOST_WIRED_DEPENDENCY_CLIENTS VARIANT_SPLIT
   fi
 done
 
+# Platform delegates: sibling +LiveDelegate.swift (ADR 0010, T-597–T-603).
+ADDRESS_LIVE_DELEGATE="$DEPS/AddressSearch/Client/AddressSearchClient+LiveDelegate.swift"
+if [[ ! -f "$ADDRESS_LIVE_DELEGATE" ]]; then
+  echo "Missing AddressSearchClient+LiveDelegate.swift (T-597)"
+  exit 1
+fi
+
+PUSH_LIVE_DELEGATE="$DEPS/PushNotificationsClient/PushNotificationsClient+LiveDelegate.swift"
+if [[ ! -f "$PUSH_LIVE_DELEGATE" ]]; then
+  echo "Missing PushNotificationsClient+LiveDelegate.swift (T-598)"
+  exit 1
+fi
+
+while IFS= read -r live_swift; do
+  [[ "$live_swift" == *"+LiveDelegate.swift" ]] && continue
+  [[ "$live_swift" != *"+Live.swift" ]] && continue
+  if rg -q 'final class Live[A-Za-z]+Delegate' "$live_swift" 2>/dev/null; then
+    echo "Platform delegate types must not be defined in $(basename "$live_swift"); use +LiveDelegate.swift (T-603)"
+    exit 1
+  fi
+done < <(find "$DEPS" -name '*+Live*.swift')
+
 echo "Dependency layout audit passed ($live_subfolders subfolders, $live_root root clients)."

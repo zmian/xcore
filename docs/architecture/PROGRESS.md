@@ -1199,6 +1199,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 515 — +LiveDelegate layout enforcement (T-603)
+
+- **Audit:** `audit_dependency_layout.sh` requires delegate files and forbids delegate types in `+Live.swift`.
+- **Docs:** `AGENTS`, `LAYOUT_INDEXES`, `ARCHITECTURE_MAP`, `ENTROPY`, roadmap, ADR **0010**; `audit_registry_catalog` guards.
+- **Verify:** `make audit-architecture`.
+
 ### Round 514 — +LiveDelegate mesh propagation (T-602)
 
 - **Docs:** ADR **0002**, `adr/README`, `DEPENDENCY_PER_KEY_LIVE_SSOT`, `GOVERNANCE_SUMMARY`, `CACHE_COMPONENT` align with **T-597**–**T-601** file layout.

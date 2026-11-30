@@ -334,6 +334,11 @@ if ! rg -q 'T-574–T-575' "$SENDABLE_ROADMAP"; then
   exit 1
 fi
 
+if ! rg -q 'T-597–T-603' "$SENDABLE_ROADMAP" || ! rg -q 'audit_dependency_layout' "$SENDABLE_ROADMAP"; then
+  echo "UNCHECKED_SENDABLE_ROADMAP must cite closed +LiveDelegate split T-597–T-603 (T-603)"
+  exit 1
+fi
+
 sendable_gate_row=$(rg '^\| Sendable reductions vs product gates \|' "$ENTROPY" || true)
 if [[ -z "$sendable_gate_row" ]] || ! echo "$sendable_gate_row" | rg -q 'T-546–T-563'; then
   echo "ENTROPY sendable/product gate row must cite ADR 0012 closure T-546–T-563 (T-564)"
@@ -1199,6 +1204,10 @@ if [[ -z "$live_wiring_row" ]] || ! echo "$live_wiring_row" | rg -q 'T-578–T-5
   echo "ENTROPY +Live wiring row must cite delegate mesh T-578–T-584 (T-585)"
   exit 1
 fi
+if [[ -z "$live_wiring_row" ]] || ! echo "$live_wiring_row" | rg -q 'T-597'; then
+  echo "ENTROPY +Live wiring row must cite +LiveDelegate file split T-597 (T-603)"
+  exit 1
+fi
 
 if ! rg -q 'site budget' "$ENTROPY" || ! rg -q 'T-439' "$ENTROPY"; then
   echo "ENTROPY_INVENTORY.md must document Sendable site budget buckets (T-442)"
@@ -1268,6 +1277,11 @@ fi
 
 if ! rg -q 'LiveDelegate' "$ADR_0010" || ! rg -q 'T-597' "$ADR_0010"; then
   echo "ADR 0010 must document +LiveDelegate file split T-597 (T-601)"
+  exit 1
+fi
+
+if ! rg -q 'audit_dependency_layout' "$ADR_0010" || ! rg -q 'T-603' "$ADR_0010"; then
+  echo "ADR 0010 must cite audit_dependency_layout +LiveDelegate enforcement T-603"
   exit 1
 fi
 
@@ -1410,6 +1424,11 @@ if ! rg -q 'T-578' "$LAYOUT_ROUTER" || ! rg -q 'DEPENDENCY_PER_KEY_LIVE_SSOT' "$
   exit 1
 fi
 
+if ! rg -q 'LiveDelegate' "$LAYOUT_ROUTER" || ! rg -q 'T-597' "$LAYOUT_ROUTER"; then
+  echo "LAYOUT_INDEXES.md must document +LiveDelegate file split T-597 (T-603)"
+  exit 1
+fi
+
 if ! rg -q 'audit_sendable_primitives_sites' "$LAYOUT_ROUTER"; then
   echo "LAYOUT_INDEXES.md must route primitive Sendable site audit (T-437)"
   exit 1
@@ -1448,6 +1467,11 @@ fi
 
 if ! rg -q 'T-578–T-584' "$SUMMARY" || ! rg -q 'T-583' "$SUMMARY" || ! rg -q 'T-585' "$SUMMARY"; then
   echo "GOVERNANCE_SUMMARY.md must cite delegate mesh T-578–T-584, T-583 catalog, T-585 P-002 (T-586)"
+  exit 1
+fi
+
+if ! rg -q 'LiveDelegate' "$SUMMARY" || ! rg -q 'T-597' "$SUMMARY"; then
+  echo "GOVERNANCE_SUMMARY.md must cite +LiveDelegate file split T-597 (T-603)"
   exit 1
 fi
 
@@ -1604,6 +1628,11 @@ if ! rg -q 'DEPENDENCY_PER_KEY_LIVE_SSOT' "$AGENTS" || ! rg -q 'T-578' "$AGENTS"
   exit 1
 fi
 
+if ! rg -q 'LiveDelegate' "$AGENTS" || ! rg -q 'T-597' "$AGENTS"; then
+  echo "AGENTS.md must document +LiveDelegate file split T-597 (T-603)"
+  exit 1
+fi
+
 if ! rg -q '\*\*44\*\* checks' "$AGENTS"; then
   echo "AGENTS.md must cite 44 architecture audits (T-513)"
   exit 1
@@ -1682,6 +1711,11 @@ fi
 
 if ! rg -q 'T-578' "$ARCH_MAP"; then
   echo "ARCHITECTURE_MAP.md must cite per-key delegate Sendable mesh T-578 (T-580)"
+  exit 1
+fi
+
+if ! rg -q 'LiveDelegate' "$ARCH_MAP" || ! rg -q 'T-597' "$ARCH_MAP"; then
+  echo "ARCHITECTURE_MAP.md must document +LiveDelegate file split T-597 (T-603)"
   exit 1
 fi
 
