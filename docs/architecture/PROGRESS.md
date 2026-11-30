@@ -1199,6 +1199,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 514 — +LiveDelegate mesh propagation (T-602)
+
+- **Docs:** ADR **0002**, `adr/README`, `DEPENDENCY_PER_KEY_LIVE_SSOT`, `GOVERNANCE_SUMMARY`, `CACHE_COMPONENT` align with **T-597**–**T-601** file layout.
+- **Enforce:** `audit_registry_catalog.sh` guards on ADR **0002**, index, per-key router.
+- **Verify:** `make audit-architecture`.
+
 ### Round 513 — ADR 0010 +LiveDelegate SSOT (T-601)
 
 - **Docs:** `adr/0010`, `DEPENDENCY_LIVE_WIRING` match **T-597–T-599** file layout.

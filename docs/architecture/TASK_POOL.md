@@ -621,3 +621,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-599 | **Done:** Fix delegate cross-file access after push delegate split |
 | T-600 | **Done:** macOS proof **`4cab0561`** [run 46528025887](https://github.com/zmian/xcore/actions/runs/46528025887) for **T-597–T-599** on `GOVERNANCE_SUMMARY` |
 | T-601 | **Done:** ADR **0010** + `DEPENDENCY_LIVE_WIRING` SSOT for `+LiveDelegate` layout; `audit_registry_catalog` guards |
+| T-602 | **Done:** Propagate `+LiveDelegate` mesh (ADR **0002**, `adr/README`, per-key router, `GOVERNANCE_SUMMARY`, `CACHE_COMPONENT`); `audit_registry_catalog` guards |

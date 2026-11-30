@@ -78,7 +78,7 @@ When `live` reads or writes through `Pond` (or similar), use a small dedicated f
 
 ### Platform live delegates
 
-When `live` needs UIKit/MapKit `NSObject` delegates, split a `Sendable` engine from a file-private `Live…Delegate` type (ADR [0010](./0010-platform-live-delegates.md)). Wiring patterns: [DEPENDENCY_LIVE_WIRING.md](../DEPENDENCY_LIVE_WIRING.md); enforced by `audit_unchecked_sendable_ci_holds.sh`.
+When `live` needs UIKit/MapKit `NSObject` delegates, keep a `Sendable` engine in `ClientName+Live.swift` and put the `Live…Delegate` type in `ClientName+LiveDelegate.swift` (ADR [0010](./0010-platform-live-delegates.md); **T-597**–**T-601**). Wiring patterns: [DEPENDENCY_LIVE_WIRING.md](../DEPENDENCY_LIVE_WIRING.md); enforced by `audit_unchecked_sendable_ci_holds.sh` and `audit_dependency_layout.sh`.
 
 ### `EventsClient` (pub/sub template)
 

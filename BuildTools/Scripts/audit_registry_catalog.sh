@@ -84,6 +84,11 @@ if ! rg -q '0010-platform-live-delegates' "$ADR_INDEX"; then
   exit 1
 fi
 
+if ! rg -q 'LiveDelegate' "$ADR_INDEX" || ! rg -q 'T-597' "$ADR_INDEX"; then
+  echo "adr/README must document +LiveDelegate file split T-597 (T-602)"
+  exit 1
+fi
+
 if ! rg -q '0011-pond-codable-storage' "$ADR_INDEX"; then
   echo "adr/README.md must list ADR 0011 (T-336)"
   exit 1
@@ -1362,6 +1367,11 @@ fi
 
 if ! rg -q '0010-platform-live-delegates' "$ADR0002"; then
   echo "ADR 0002 must link ADR 0010 platform delegates (T-288)"
+  exit 1
+fi
+
+if ! rg -q 'LiveDelegate' "$ADR0002" || ! rg -q 'T-597' "$ADR0002"; then
+  echo "ADR 0002 must document +LiveDelegate file split T-597 (T-602)"
   exit 1
 fi
 

@@ -12,7 +12,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for `Swift/Components/Cac
 
 - **Keys** must be `Sendable & Hashable`; **values** are not required to be `Sendable` (reference types may be stored).
 - **Thread safety** comes from `NSCache`; the public type is `@unchecked Sendable` because stored `Value` may not be `Sendable` (see [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md)).
-- **Eviction:** optional `@Sendable (Value) -> Void` via `NSCacheDelegate` on a file-private `CacheNSCacheDelegate` — same **platform delegate** pattern as push/address live clients ([adr/0010-platform-live-delegates.md](./adr/0010-platform-live-delegates.md), T-294–T-295).
+- **Eviction:** optional `@Sendable (Value) -> Void` via `NSCacheDelegate` on a file-private `CacheNSCacheDelegate` — same **Sendable engine + platform delegate** idea as dependency `+Live` / `+LiveDelegate` ([adr/0010-platform-live-delegates.md](./adr/0010-platform-live-delegates.md); component stays colocated, **T-597**–**T-601** for dependencies).
 
 ## Do not
 
