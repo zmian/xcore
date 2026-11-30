@@ -354,6 +354,11 @@ if ! rg -q 'PRODUCT_GATES' "$MESH_HUB" || ! rg -q 'T-446' "$MESH_HUB"; then
   exit 1
 fi
 
+if ! rg -q 'DEPENDENCY_PER_KEY_LIVE_SSOT' "$MESH_HUB" || ! rg -q 'T-513' "$MESH_HUB"; then
+  echo "GOVERNANCE_SSOT_MESHES.md must list DEPENDENCY_PER_KEY_LIVE_SSOT (T-515)"
+  exit 1
+fi
+
 if ! rg -q 'COMPOSITE_REGISTRATION' "$AGENTS"; then
   echo "AGENTS.md must reference COMPOSITE_REGISTRATION.md (T-354)"
   exit 1

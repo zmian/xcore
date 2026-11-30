@@ -1199,6 +1199,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 436 — Mesh + doc sync for 44 audits (T-515)
+
+- **Docs:** `GOVERNANCE_SSOT_MESHES`, `LAYOUT_INDEXES`, roadmap, ADR **0009** cite **44** checks; mesh lists per-key live hub.
+- **Enforce:** `audit_registry_catalog.sh` (**T-515**).
+- **Verify:** `make audit-architecture` local; macOS CI.
+
 ### Round 435 — Per-key live SSOT index + audit 44 (T-513 / T-514)
 
 - **CI:** [run 46336081960](https://github.com/zmian/xcore/actions/runs/46336081960) green on **`04a88431`** (**T-513**).
