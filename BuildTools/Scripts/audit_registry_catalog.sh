@@ -970,6 +970,10 @@ if [[ -z "$product_sendable_row" ]] || ! echo "$product_sendable_row" | rg -q 'T
   echo "ENTROPY product-gates row must cite P-003 T-588 (T-588)"
   exit 1
 fi
+if [[ -z "$product_sendable_row" ]] || ! echo "$product_sendable_row" | rg -q 'T-589'; then
+  echo "ENTROPY product-gates row must cite mesh umbrella T-589 (T-590)"
+  exit 1
+fi
 
 app_phase_row=$(rg '^\| App phase dependency defaults \|' "$ENTROPY" || true)
 if [[ -z "$app_phase_row" ]] || ! echo "$app_phase_row" | rg -q 'T-588'; then
@@ -989,6 +993,10 @@ if [[ -z "$gates_catalog_row" ]] || ! echo "$gates_catalog_row" | rg -q 'T-585';
 fi
 if [[ -z "$gates_catalog_row" ]] || ! echo "$gates_catalog_row" | rg -q 'T-588'; then
   echo "REGISTRY_CATALOG PRODUCT_GATES row must cite T-588 (T-588)"
+  exit 1
+fi
+if [[ -z "$gates_catalog_row" ]] || ! echo "$gates_catalog_row" | rg -q 'T-589'; then
+  echo "REGISTRY_CATALOG PRODUCT_GATES row must cite mesh umbrella T-589 (T-590)"
   exit 1
 fi
 
@@ -1654,6 +1662,10 @@ if ! rg -q 'PRODUCT_GATES' "$ARCH_MAP" || ! rg -q 'T-446' "$ARCH_MAP" || ! rg -q
   echo "ARCHITECTURE_MAP.md must link product gates state ownership (T-446; T-496)"
   exit 1
 fi
+if ! rg -q 'T-587' "$ARCH_MAP" || ! rg -q 'T-589' "$ARCH_MAP"; then
+  echo "ARCHITECTURE_MAP.md must cite product-gate doc mesh T-587–T-589 (T-590)"
+  exit 1
+fi
 
 if ! rg -q 'audit_product_gates' "$SUMMARY" || ! rg -q 'T-446' "$SUMMARY" || ! rg -q '0008' "$SUMMARY"; then
   echo "GOVERNANCE_SUMMARY.md rules table must cite product gates ADR 0008 (T-496)"
@@ -1679,6 +1691,10 @@ fi
 
 if ! rg -q 'PRODUCT_GATES' "$AGENTS" || ! rg -q 'T-446' "$AGENTS"; then
   echo "AGENTS.md must reference PRODUCT_GATES Sendable routing T-446 (T-482)"
+  exit 1
+fi
+if ! rg -q 'T-589' "$AGENTS"; then
+  echo "AGENTS.md must cite product-gate doc mesh umbrella T-589 (T-590)"
   exit 1
 fi
 

@@ -51,7 +51,7 @@ Agent start: [GOVERNANCE_SUMMARY.md](./GOVERNANCE_SUMMARY.md) · [REGISTRY_CATAL
 | `BuildTools/Scripts/audit_composite_registration.sh` | FeatureFlag / ImageFetcher / Analytics composites dedupe by `id` (ADR 0004 only; not `EventsClient` — [COMPOSITE_REGISTRATION.md](./COMPOSITE_REGISTRATION.md) § Event bus, **T-385**; ImageTransform exempt). |
 | `BuildTools/Scripts/audit_registry_catalog.sh` | Pond variants: InMemory `applyWrite`; UserDefaults/Keychain `applyWriteTrappingSaveErrors`; `readValue` only on `get`; no JSON in variants — T-334–T-346. |
 | `BuildTools/Scripts/audit_governance_metrics.sh` | `GOVERNANCE_METRICS.md` matches live inventory totals + `TEST_CI_POLICY.md` CI test budgets. |
-| `BuildTools/Scripts/audit_product_gates.sh` | `PRODUCT_GATES.md` matches P-001–P-003 SSOT docs; Sendable **T-439** routing (**T-446**). |
+| `BuildTools/Scripts/audit_product_gates.sh` | `PRODUCT_GATES.md` matches P-001–P-003 SSOT docs; Sendable **T-439** routing (**T-446**); pending gate mesh **T-587–T-589**. |
 | `BuildTools/Scripts/audit_audit_index.sh` | `AUDIT_INDEX.md` matches `Makefile` `audit-architecture` script list. |
 
 Related docs: `PROGRESS.md`, `TASK_POOL.md`, `ARCHITECTURE_MAP.md`, `adr/*`.

@@ -1199,6 +1199,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 503 — Product-gate mesh index routers (T-590)
+
+- **Docs:** `ENTROPY_INVENTORY`, `ARCHITECTURE_MAP`, `AUDIT_INDEX`, `REGISTRY_CATALOG`, `AGENTS.md` cite **T-587–T-589**.
+- **Enforce:** `audit_audit_index.sh`, `audit_registry_catalog.sh`.
+- **Verify:** `make audit-architecture`.
+
 ### Round 502 — Pending product-gate mesh umbrella (T-589)
 
 - **Docs:** `PRODUCT_GATES`, `LAYOUT_INDEXES`, roadmap § **T-587–T-588**.

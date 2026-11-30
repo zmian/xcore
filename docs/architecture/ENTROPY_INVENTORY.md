@@ -52,7 +52,7 @@ Resolved (Round 428 / **T-498**): `HapticFeedback+Live` `makeImpactFeedbackGener
 | Pond `UserDefaults` variant | `UserDefaultsPond` | [POND_STORAGE.md](./POND_STORAGE.md) § concurrency | `audit_pond_userdefaults_call_sites.sh` (E-002 **T-415**), `ci_holds` |
 | Sendable wrapper primitives | `ReferenceBox`, `Weak`, `ValuePublisher`, `AssociatedObjectKey` | [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md) | `audit_sendable_primitives_sites.sh` (**T-425**); E-003–E-004 in `ci_holds` |
 | `@unchecked Sendable` site budget | **16** = **3+5+8** (**3** dependency + **5** primitive + **8** component); bucket doc mesh **closed T-566–T-572**; roadmap dependency table **3** sites only (**T-577**) | [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) § Enforced site inventories (**T-439**; post **T-550** / **T-555**) | `audit_unchecked_sendable_inventory.sh`, spikes **T-400–T-415**, `audit_registry_catalog.sh` |
-| Sendable reductions vs product gates | **P-002** (`.legacy` / Cache `Value`) · **P-003** (`AppPhase` defaults) | [PRODUCT_GATES.md](./PRODUCT_GATES.md) → [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md) (**T-446**; **P-002** **T-585**; **P-003** **T-588**; Pond **T-534**; ADR **0012** **T-546–T-563**) | `audit_product_gates.sh`, `audit_registry_catalog.sh` |
+| Sendable reductions vs product gates | **P-002** (`.legacy` / Cache `Value`) · **P-003** (`AppPhase` defaults) | [PRODUCT_GATES.md](./PRODUCT_GATES.md) → [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md) (**T-446**; **P-002** **T-585**; **P-003** **T-588**; pending gate doc mesh **T-587–T-588** **T-589**; Pond **T-534**; ADR **0012** **T-546–T-563**) | `audit_product_gates.sh`, `audit_registry_catalog.sh` |
 | Push notification variant files | `+Noop` / `+Unimplemented` split (only `PushNotificationsClient`) | [VARIANT_SPLIT_CLIENTS.md](./VARIANT_SPLIT_CLIENTS.md) | `audit_dependency_layout.sh` (T-185) |
 | Subfolder `+Live` wiring (6 keys) | Sync holder vs async capture vs stateless | [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md) — delegate doc mesh **closed T-578–T-584** | `audit_dependency_client_shapes.sh`, `audit_dependency_unchecked_sendable_sites.sh`, `audit_dependency_per_key_live_ssot.sh`, `audit_unchecked_sendable_ci_holds.sh` (T-282, T-304, **T-422**) |
 | Per-key live + handler doc router | Six subfolder keys; visit/review gate on Pond storage not `+Live` | [DEPENDENCY_PER_KEY_LIVE_SSOT.md](./DEPENDENCY_PER_KEY_LIVE_SSOT.md) · [REQUEST_REVIEW_CLIENT.md](./REQUEST_REVIEW_CLIENT.md) | `audit_dependency_per_key_live_ssot.sh` (**T-513**, **T-520**); supplemental Pond tests (**T-517**, **T-521**, **T-523** serialized) |
@@ -93,7 +93,7 @@ Resolved (Round 428 / **T-498**): `HapticFeedback+Live` `makeImpactFeedbackGener
 | Layer import allowlists | `audit_layer_imports.sh` |
 | `nonisolated(unsafe)` count | `audit_concurrency_inventory.sh` |
 | `@unchecked Sendable` count | `audit_unchecked_sendable_inventory.sh` (ADR 0007) |
-| Product gates ↔ Sendable budget | `audit_product_gates.sh` (**T-446**) |
+| Product gates ↔ Sendable budget | `audit_product_gates.sh` (**T-446**; mesh **T-587–T-589**) |
 | `@unchecked` CI-proven holds | `audit_unchecked_sendable_ci_holds.sh` (ADR 0009, `UNCHECKED_SENDABLE_CI_EVIDENCE.md`) |
 | Associated-object keys | `audit_associated_object_keys.sh` (ADR 0006) |
 | `#warning` count | `audit_compiler_warnings.sh` |

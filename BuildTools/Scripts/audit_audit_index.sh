@@ -55,4 +55,9 @@ if ! rg -q 'T-578' "$INDEX" || ! rg -q 'T-578–T-584' "$INDEX"; then
   exit 1
 fi
 
+if ! rg -q 'T-587' "$INDEX" || ! rg -q 'T-589' "$INDEX"; then
+  echo "AUDIT_INDEX.md must document product-gate doc mesh T-587–T-589 (T-590)"
+  exit 1
+fi
+
 echo "Audit index catalog passed (${#makefile_scripts[@]} scripts)."
