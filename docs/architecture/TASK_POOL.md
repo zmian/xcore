@@ -608,9 +608,10 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-586 | **Done:** `audit_registry_catalog` GOVERNANCE_SUMMARY guards mesh **T-578–T-584** + **T-585** (anti-regression) |
 | T-587 | **Done:** P-002 budget **T-585** product-gate mesh (PRODUCT_GATES, entropy, roadmap closure §); audits; macOS proof **`aa26c614`** (tree; head **`8cf40379`**) [run 46505152135](https://github.com/zmian/xcore/actions/runs/46505152135) |
 | T-588 | **Done:** P-003 defaults doc mesh (**T-558** + hubs + roadmap §); audits; macOS proof **`6d28ea10`** [run 46510876669](https://github.com/zmian/xcore/actions/runs/46510876669) |
-| T-589 | **Done:** Pending gate doc mesh umbrella **T-587–T-588** (PRODUCT_GATES, LAYOUT_INDEXES, roadmap); audits; macOS proof pending head **`22e0f45e`** [run 46517501972](https://github.com/zmian/xcore/actions/runs/46517501972) |
+| T-589 | **Done:** Pending gate doc mesh umbrella **T-587–T-588** (PRODUCT_GATES, LAYOUT_INDEXES, roadmap); audits |
 | T-590 | **Done:** Index routers (**ENTROPY**, **ARCHITECTURE_MAP**, **AUDIT_INDEX**, **REGISTRY_CATALOG**, **AGENTS**) cite mesh **T-587–T-589**; `audit_audit_index` + `audit_registry_catalog` guards |
 | T-591 | **Done:** Mesh hub + roadmap § **T-589**/**T-590** + `DEPENDENCY_UNCHECKED_SENDABLE`; `audit_registry_catalog` + `audit_unchecked_sendable_inventory` guards |
 | T-592 | **Done:** Layer SSOT (**CONCURRENCY**, **UNCHECKED_SENDABLE** mesh/inventory, **ADR 0008**, **LAYOUT_INDEXES**) cite mesh **T-587–T-589**; audit guards |
 | T-593 | **Done:** `GOVERNANCE_METRICS` cites mesh **T-589**; `audit_governance_metrics` guard |
 | T-594 | **Done:** Per-gate SSOT + ADR **0007**/**0009** + live wiring + CI evidence cite mesh **T-589**; audits |
+| T-595 | **Done:** macOS proof **`22860fdc`** [run 46519577933](https://github.com/zmian/xcore/actions/runs/46519577933) for product-gate mesh **T-589–T-594** on `GOVERNANCE_SUMMARY` + roadmap |

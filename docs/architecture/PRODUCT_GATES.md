@@ -4,7 +4,7 @@ Central index for architecture work that needs product input before code removal
 Placement router (non-gate doc work): [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md).  
 `@unchecked Sendable` budget **16** (**T-439** **3+5+8**): [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md); some gates block reductions without product sign-off.
 
-Pending gate **documentation** meshes **closed T-587–T-588** (**T-446** routing **T-492**); code removal / default changes still need product sign-off below.
+Pending gate **documentation** meshes **closed T-587–T-588** (**T-589** umbrella; index/layer/topic routers **T-590–T-594**; **T-446** routing **T-492**). macOS proof **`22860fdc`** ([run 46519577933](https://github.com/zmian/xcore/actions/runs/46519577933)). Code removal / default changes still need product sign-off below.
 
 | ID | Topic | SSOT | Status |
 | --- | --- | --- | --- |

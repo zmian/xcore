@@ -1199,6 +1199,11 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 508 — macOS proof product-gate mesh T-589–T-594 (T-595)
+
+- **CI:** macOS green **`22860fdc`** [run 46519577933](https://github.com/zmian/xcore/actions/runs/46519577933).
+- **Docs:** `GOVERNANCE_SUMMARY`, `UNCHECKED_SENDABLE_ROADMAP`, `TASK_POOL`.
+
 ### Round 507 — Product-gate per-topic SSOT mesh (T-594)
 
 - **Docs:** `DATE_LEGACY_FORMAT`, `APP_PHASE_CLIENT`, `DEPENDENCY_LIVE_WIRING`, `UNCHECKED_SENDABLE_CI_EVIDENCE`, `CACHE_COMPONENT`, ADR **0007**/**0009**.

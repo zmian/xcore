@@ -47,7 +47,7 @@ Budget changes require green macOS CI plus [UNCHECKED_SENDABLE_INVENTORY.md](./U
 - **T-587:** [DATE_LEGACY_FORMAT.md](./DATE_LEGACY_FORMAT.md) / **P-002** budget **16** SSOT (**T-585**).
 - **T-588:** [APP_PHASE_CLIENT.md](./APP_PHASE_CLIENT.md) / **P-003** defaults scope (**T-550**, **T-558**).
 - **T-589:** umbrella closure + index routers (**T-590**) — [GOVERNANCE_SUMMARY.md](./GOVERNANCE_SUMMARY.md).
-- macOS green **`6d28ea10`** ([run 46510876669](https://github.com/zmian/xcore/actions/runs/46510876669)) through **T-588**; **T-589**/**T-590** proof pending latest head.
+- macOS green **`22860fdc`** ([run 46519577933](https://github.com/zmian/xcore/actions/runs/46519577933)) — doc mesh **closed T-587–T-594**.
 - **Removal / default changes** remain product-blocked — [PRODUCT_GATES.md](./PRODUCT_GATES.md).
 
 ## P-002 budget SSOT (closed **T-585–T-586**)
