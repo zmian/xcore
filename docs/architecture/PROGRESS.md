@@ -1204,7 +1204,7 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Code:** `AppPhasePayloadSnapshotEncoding.swift`; remove inline enum from `AppPhaseLaunchAndOpenURLPayload.swift`.
 - **Docs:** `APP_PHASE_CLIENT.md`, `ENTROPY_INVENTORY`.
 - **Enforce:** `audit_dependency_layout.sh`, `audit_dependency_client_shapes.sh`.
-- **CI:** pending macOS proof after push.
+- **CI:** green `cc145e4a` ([run 46436158565](https://github.com/zmian/xcore/actions/runs/46436158565)); prior run 46433121425 cancelled (macOS runner capacity).
 - **Verify:** `make audit-architecture`.
 
 ### Round 488 — ADR 0012 remote notification encode SSOT (T-574)
