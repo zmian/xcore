@@ -1050,6 +1050,16 @@ if ! rg -q 'site budget' "$ENTROPY" || ! rg -q 'T-439' "$ENTROPY"; then
   exit 1
 fi
 
+sendable_budget_row=$(rg '^\| `@unchecked Sendable` site budget \|' "$ENTROPY" || true)
+if [[ -z "$sendable_budget_row" ]] || ! echo "$sendable_budget_row" | rg -q '3\+5\+8'; then
+  echo "ENTROPY Sendable site budget row must cite T-439 buckets 3+5+8 (T-567)"
+  exit 1
+fi
+if echo "$sendable_budget_row" | rg -q '\*\*5\*\* dependency'; then
+  echo "ENTROPY must not cite stale 5 dependency Sendable bucket (T-567)"
+  exit 1
+fi
+
 ADR0007="$ROOT/docs/architecture/adr/0007-unchecked-sendable-inventory.md"
 if ! rg -q 'T-439' "$ADR0007" || ! rg -q 'audit_dependency_unchecked_sendable_sites' "$ADR0007"; then
   echo "ADR 0007 must document Sendable site inventory audits (T-442)"

@@ -91,6 +91,16 @@ if ! rg -q 'T-439' "$ROADMAP" || ! rg -q '3\+5\+8' "$ROADMAP"; then
   exit 1
 fi
 
+if ! rg -q '3\+5\+8' "$INVENTORY" || ! rg -q 'T-439' "$INVENTORY"; then
+  echo "UNCHECKED_SENDABLE_INVENTORY must cite T-439 site buckets 3+5+8 (T-567)"
+  exit 1
+fi
+
+if rg -q '5\+5\+8' "$INVENTORY" || rg -q '5\+5\+8' "$ROADMAP"; then
+  echo "Sendable inventory docs must not cite stale bucket sum 5+5+8 (T-567)"
+  exit 1
+fi
+
 if ! rg -q 'PRODUCT_GATES' "$ROADMAP" || ! rg -q 'T-446' "$ROADMAP"; then
   echo "UNCHECKED_SENDABLE_ROADMAP must link product gates T-446 (T-474)"
   exit 1

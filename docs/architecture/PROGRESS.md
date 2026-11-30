@@ -1199,6 +1199,13 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 481 — Sendable bucket **3+5+8** enforcement (T-567)
+
+- **Docs:** `UNCHECKED_SENDABLE_INVENTORY`, `ENTROPY_INVENTORY` — explicit **3+5+8** (**T-439**).
+- **Enforce:** `audit_unchecked_sendable_inventory.sh`, `audit_registry_catalog.sh` (stale **5+5+8** / **5** dependency ban).
+- **CI:** green `404b4c53` ([run 46411339931](https://github.com/zmian/xcore/actions/runs/46411339931)) — batched with macOS proof for **T-566** on head.
+- **Verify:** `make audit-architecture`.
+
 ### Round 480 — Dependency Sendable bucket doc sync (T-566)
 
 - **Docs:** `REGISTRY_CATALOG`, `GOVERNANCE_SSOT_MESHES`, `DEPENDENCY_REGISTRY`, ADR **0007** — **3** dependency `@unchecked` sites (**T-439** **3+5+8**; post **T-550** / **T-555**).

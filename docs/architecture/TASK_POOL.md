@@ -586,3 +586,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-564 | **Done:** roadmap/entropy ADR 0012 closed track (**T-546–T-563**) |
 | T-565 | **Done:** macOS CI proof **`8f6fc552`** (hygiene **T-556–T-564**) |
 | T-566 | **Done:** dependency Sendable bucket **5→3** in catalog/mesh/ADR **0007** + audit guards; macOS proof **`4be0d283`** |
+| T-567 | **Done:** **3+5+8** bucket SSOT in inventory/entropy + audit guards (ban **5+5+8**); macOS proof **`404b4c53`** |
