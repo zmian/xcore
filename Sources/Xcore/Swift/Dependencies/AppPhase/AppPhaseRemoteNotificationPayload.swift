@@ -29,24 +29,13 @@ public enum AppPhaseRemoteNotificationPayload: Sendable {
     /// Encodes notification payload for `AppPhase.remoteNotificationReceived(userInfoJSON:)`.
     public static func jsonData(from userInfo: [AnyHashable: Any]) -> Data {
         let plist = stringKeyedPlist(from: userInfo)
-        if let data = try? JSONSerialization.data(withJSONObject: plist, options: []) {
-            return data
-        }
-        if let data = try? PropertyListSerialization.data(fromPropertyList: plist, format: .binary, options: 0) {
-            return data
-        }
-        return Data()
+        return AppPhasePayloadSnapshotEncoding.jsonData(from: plist) ?? Data()
     }
 
     /// Decodes notification payload for stream consumers and analytics.
     public static func userInfo(fromJSON data: Data) -> [AnyHashable: Any]? {
-        if let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any] {
-            return Dictionary(uniqueKeysWithValues: object.map { (AnyHashable($0.key), $0.value) })
-        }
-        if let object = try? PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any] {
-            return Dictionary(uniqueKeysWithValues: object.map { (AnyHashable($0.key), $0.value) })
-        }
-        return nil
+        guard let object = AppPhasePayloadSnapshotEncoding.plist(fromJSON: data) else { return nil }
+        return Dictionary(uniqueKeysWithValues: object.map { (AnyHashable($0.key), $0.value) })
     }
 
     private static func stringKeyedPlist(from userInfo: [AnyHashable: Any]) -> [String: Any] {
@@ -61,7 +50,7 @@ public enum AppPhaseRemoteNotificationPayload: Sendable {
                 key = nil
             }
             guard let key else { return }
-            result[key] = element.value
+            result[key] = AppPhasePayloadSnapshotEncoding.jsonPlistValue(element.value)
         }
     }
 }

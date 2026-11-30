@@ -19,6 +19,15 @@ struct AppPhaseRemoteNotificationPayloadTests {
     }
 
     @Test
+    func roundTripUserInfoEncodesURLAsString() {
+        let url = URL(string: "https://example.com/notify")!
+        let userInfo: [AnyHashable: Any] = ["link": url]
+        let data = AppPhaseRemoteNotificationPayload.jsonData(from: userInfo)
+        let decoded = AppPhaseRemoteNotificationPayload.userInfo(fromJSON: data)
+        #expect(decoded?["link"] as? String == url.absoluteString)
+    }
+
+    @Test
     func appPhaseUserInfoAccessor() {
         let userInfo: [AnyHashable: Any] = ["k": "v"]
         let phase = AppPhase.remoteNotificationReceived(

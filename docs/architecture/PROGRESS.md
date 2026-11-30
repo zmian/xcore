@@ -1199,7 +1199,16 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 488 — ADR 0012 remote notification encode SSOT (T-574)
+
+- **Code:** `AppPhaseRemoteNotificationPayload` uses `AppPhasePayloadSnapshotEncoding` (delete parallel `JSONSerialization` path).
+- **Test:** URL values round-trip as absolute strings.
+- **Docs:** `ENTROPY_INVENTORY`, `APP_PHASE_CLIENT.md`.
+- **Verify:** macOS `make test` + `make audit-architecture` (pending CI on head).
+
 ### Round 487 — T-439 bucket doc mesh closure (T-573)
+
+- **CI:** green `c94cf599` ([run 46426289184](https://github.com/zmian/xcore/actions/runs/46426289184)) after **T-573** doc commit (batched with **T-574** code pending macOS proof).
 
 - **Docs:** roadmap + entropy declare mesh **T-566–T-572** closed; `DEPENDENCY_LIVE_WIRING` cites **3+5+8**.
 - **Enforce:** `audit_registry_catalog.sh`, `audit_unchecked_sendable_inventory.sh`.
