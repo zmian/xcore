@@ -1203,7 +1203,7 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Docs:** `PRODUCT_GATES`, `APP_PHASE_CLIENT`, entropy/catalog/mesh hubs; roadmap § **T-558–T-588**.
 - **Enforce:** `audit_product_gates.sh`, `audit_registry_catalog.sh`, `audit_unchecked_sendable_inventory.sh`.
-- **CI:** batched with **T-587** green **`aa26c614`** ([run 46505152135](https://github.com/zmian/xcore/actions/runs/46505152135)).
+- **CI:** macOS green **`6d28ea10`** ([run 46510876669](https://github.com/zmian/xcore/actions/runs/46510876669)).
 
 ### Round 500 — P-002 product-gate mesh (T-587)
 
