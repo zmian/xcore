@@ -279,6 +279,14 @@ if ! rg -q 'Budget \*\*16\*\*' "$DEP_UNCHECKED" || ! rg -q 'T-534' "$DEP_UNCHECK
   exit 1
 fi
 
+DEP_REG="$ROOT/docs/architecture/DEPENDENCY_REGISTRY.md"
+for doc in "$CATALOG" "$DEP_REG"; do
+  if rg -q 'DEPENDENCY_UNCHECKED_SENDABLE.*\*\*5\*\*' "$doc" 2>/dev/null; then
+    echo "Registry docs must cite 3 dependency @unchecked sites post T-550/T-555 (T-566)"
+    exit 1
+  fi
+done
+
 SENDABLE_ROADMAP="$ROOT/docs/architecture/UNCHECKED_SENDABLE_ROADMAP.md"
 if ! rg -q 'T-534' "$SENDABLE_ROADMAP" || ! rg -q 'T-517' "$SENDABLE_ROADMAP"; then
   echo "UNCHECKED_SENDABLE_ROADMAP must cite closed Pond track T-517–T-534 (T-540)"
@@ -404,6 +412,11 @@ fi
 
 if ! rg -q 'T-422' "$MESH_HUB" || ! rg -q 'T-425' "$MESH_HUB"; then
   echo "GOVERNANCE_SSOT_MESHES.md must cite Sendable site budgets T-422 and T-425 (T-428)"
+  exit 1
+fi
+
+if rg -q '\*\*5\*\* dependency `@unchecked`' "$MESH_HUB"; then
+  echo "GOVERNANCE_SSOT_MESHES must cite 3 dependency @unchecked sites (T-566)"
   exit 1
 fi
 
@@ -1045,6 +1058,11 @@ fi
 
 if ! rg -q 'PRODUCT_GATES' "$ADR0007" || ! rg -q 'T-446' "$ADR0007"; then
   echo "ADR 0007 must cite product gates T-446 (T-476)"
+  exit 1
+fi
+
+if rg -q '\*\*5\*\* `Swift/Dependencies/' "$ADR0007"; then
+  echo "ADR 0007 must cite 3 Swift/Dependencies Sendable bucket post T-550/T-555 (T-566)"
   exit 1
 fi
 
