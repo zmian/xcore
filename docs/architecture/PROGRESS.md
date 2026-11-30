@@ -1203,7 +1203,7 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Docs:** `DEPENDENCY_LIVE_WIRING`, `GOVERNANCE_SUMMARY` step 6, roadmap closure enforcement list.
 - **Enforce:** `audit_registry_catalog.sh`.
-- **CI:** pending macOS proof after push.
+- **CI:** green `d0b08caf` ([run 46482187351](https://github.com/zmian/xcore/actions/runs/46482187351)).
 - **Verify:** `make audit-architecture`.
 
 ### Round 497 — Catalog + audit index mesh (T-583)
