@@ -12,6 +12,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md) § Inventories and budgets. Hea
 | Production dependency keys | 14 |
 | nonisolated(unsafe) in Sources/Xcore | 0 |
 | @unchecked Sendable in Sources/Xcore | 16 |
+| @unchecked Sendable site buckets (**T-439**) | 3+5+8 |
 | #warning in Sources/Xcore | 0 |
 | Swift/Components domains | 14 |
 | Swift/Components root primitives | 18 |

@@ -1199,6 +1199,13 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 482 — Metrics + arch map bucket parity (T-568)
+
+- **Docs:** `GOVERNANCE_METRICS` site-bucket row; `ARCHITECTURE_MAP` DI + state rows cite **T-439** **3+5+8**.
+- **Enforce:** `audit_governance_metrics.sh`, `audit_registry_catalog.sh` (arch map).
+- **CI:** green `9d78da5c` ([run 46413622943](https://github.com/zmian/xcore/actions/runs/46413622943)) — batched with **T-567** head proof.
+- **Verify:** `make audit-architecture`.
+
 ### Round 481 — Sendable bucket **3+5+8** enforcement (T-567)
 
 - **Docs:** `UNCHECKED_SENDABLE_INVENTORY`, `ENTROPY_INVENTORY` — explicit **3+5+8** (**T-439**).

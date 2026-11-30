@@ -1440,6 +1440,11 @@ if ! rg -q 'T-422' "$ARCH_MAP"; then
   exit 1
 fi
 
+if ! rg -q '3\+5\+8' "$ARCH_MAP" || ! rg -q 'T-439' "$ARCH_MAP"; then
+  echo "ARCHITECTURE_MAP.md must cite Sendable site buckets T-439 3+5+8 (T-568)"
+  exit 1
+fi
+
 doc_unchecked="$(awk -F'|' 'index($2, "@unchecked Sendable in Sources/Xcore") > 0 {gsub(/^ +| +$/, "", $3); print $3; exit}' "$ROOT/docs/architecture/GOVERNANCE_METRICS.md")"
 if [[ -z "$doc_unchecked" ]]; then
   echo "GOVERNANCE_METRICS.md must list @unchecked Sendable in Sources/Xcore"

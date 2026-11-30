@@ -182,6 +182,16 @@ if ! rg -q 'PRODUCT_GATES' "$METRICS" || ! rg -q 'T-446' "$METRICS"; then
   exit 1
 fi
 
+if ! rg -q '3\+5\+8' "$METRICS" || ! rg -q 'T-439' "$METRICS"; then
+  echo "GOVERNANCE_METRICS.md must document Sendable site buckets 3+5+8 (T-568)"
+  exit 1
+fi
+
+if rg -q '5\+5\+8' "$METRICS"; then
+  echo "GOVERNANCE_METRICS.md must not cite stale Sendable bucket sum 5+5+8 (T-568)"
+  exit 1
+fi
+
 ARCH="$ROOT/docs/architecture"
 for stale_doc in \
   COMBINE_COMPONENT.md \
