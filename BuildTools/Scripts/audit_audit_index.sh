@@ -50,4 +50,9 @@ if ! rg -q '3\+5\+8' "$INDEX" || ! rg -q 'T-439' "$INDEX"; then
   exit 1
 fi
 
+if ! rg -q 'T-578' "$INDEX" || ! rg -q 'T-578–T-581' "$INDEX"; then
+  echo "AUDIT_INDEX.md must document delegate doc mesh T-578–T-581 (T-583)"
+  exit 1
+fi
+
 echo "Audit index catalog passed (${#makefile_scripts[@]} scripts)."

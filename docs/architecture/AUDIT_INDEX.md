@@ -5,7 +5,7 @@ Agent start: [GOVERNANCE_SUMMARY.md](./GOVERNANCE_SUMMARY.md) · [REGISTRY_CATAL
 
 **macOS CI:** requires Homebrew `ripgrep`; scripts target **Bash 3.2** (no `mapfile`, no associative arrays). Linux agents may use newer Bash — keep scripts portable.
 
-**Sendable site buckets (**T-439**):** **3+5+8** — `audit_dependency_unchecked_sendable_sites.sh` (**3**), `audit_sendable_primitives_sites.sh` (**5**), component call-site audits **T-400–T-415** (**8**); total parity via `audit_unchecked_sendable_inventory.sh`.
+**Sendable site buckets (**T-439**):** **3+5+8** — `audit_dependency_unchecked_sendable_sites.sh` (**3**, per-key § **T-578** via `audit_dependency_per_key_live_ssot.sh`), `audit_sendable_primitives_sites.sh` (**5**), component call-site audits **T-400–T-415** (**8**); delegate doc mesh **closed T-578–T-581**; total parity via `audit_unchecked_sendable_inventory.sh`.
 
 | Script | Enforces |
 | --- | --- |
@@ -25,10 +25,10 @@ Agent start: [GOVERNANCE_SUMMARY.md](./GOVERNANCE_SUMMARY.md) · [REGISTRY_CATAL
 | `BuildTools/Scripts/audit_dependency_layout.sh` | `DEPENDENCY_LAYOUT.md` totals; subfolder `+Live` split; `ROOT_INLINE_LIVE`; `HOST_WIRED`; `VARIANT_SPLIT_CLIENTS`; `DEPENDENCY_LIVE_WIRING` link (T-174–T-185, T-269). |
 | `BuildTools/Scripts/audit_dependency_keys.sh` | Every `DependencyKey` has `testValue`; `previewValue` when `noop`/`empty` exists (see ADR 0001–0002). |
 | `BuildTools/Scripts/audit_dependency_client_shapes.sh` | `ENTROPY_INVENTORY` client shapes: zero protocol clients; struct `AddressSearchClient`; one `EventsClient` typealias (ADR 0002; not ADR 0004 — [EVENTS_CLIENT.md](./EVENTS_CLIENT.md), **T-387**); **2** host-wired clients (`AppMonitoring`, `AppStatus`). |
-| `BuildTools/Scripts/audit_dependency_per_key_live_ssot.sh` | [DEPENDENCY_PER_KEY_LIVE_SSOT.md](./DEPENDENCY_PER_KEY_LIVE_SSOT.md) — six subfolder `+Live` per-key docs (**T-513**). |
+| `BuildTools/Scripts/audit_dependency_per_key_live_ssot.sh` | [DEPENDENCY_PER_KEY_LIVE_SSOT.md](./DEPENDENCY_PER_KEY_LIVE_SSOT.md) — six subfolder `+Live` per-key docs (**T-513**); **T-422** on delegate keys (**T-578**). |
 | `BuildTools/Scripts/audit_dependency_client_tests.sh` | `DEPENDENCY_CLIENT_TESTS.md` — 14 keys, on-disk paths; `appPhase` event hub SSOT (ADR 0002 vs 0004, **T-387**). |
 | `BuildTools/Scripts/audit_dependency_supplemental_tests.sh` | `DEPENDENCY_SUPPLEMENTAL_TESTS.md` — non-registry dependency test paths. |
-| `BuildTools/Scripts/audit_dependency_unchecked_sendable_sites.sh` | `DEPENDENCY_UNCHECKED_SENDABLE.md` — **3** `@unchecked` sites under `Swift/Dependencies` (**T-422**). |
+| `BuildTools/Scripts/audit_dependency_unchecked_sendable_sites.sh` | `DEPENDENCY_UNCHECKED_SENDABLE.md` — **3** `@unchecked` sites; per-key CLIENT § mesh (**T-422**, **T-578**). |
 | `BuildTools/Scripts/audit_sendable_primitives_sites.sh` | `SENDABLE_PRIMITIVES.md` — **5** conditional `@unchecked` sites in **4** primitive files (**T-425**). |
 | `BuildTools/Scripts/audit_concurrency_inventory.sh` | `nonisolated(unsafe)` count matches `CONCURRENCY_INVENTORY.md`. |
 | `BuildTools/Scripts/audit_unchecked_sendable_inventory.sh` | `@unchecked Sendable` count matches `UNCHECKED_SENDABLE_INVENTORY.md` (ADR 0007). |

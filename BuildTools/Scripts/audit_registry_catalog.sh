@@ -291,6 +291,11 @@ if ! rg -q 'T-578' "$DEP_REG" || ! rg -q 'DEPENDENCY_PER_KEY_LIVE_SSOT' "$DEP_RE
   exit 1
 fi
 
+if ! rg -q 'T-578' "$CATALOG" || ! rg -q 'DEPENDENCY_PER_KEY_LIVE_SSOT' "$CATALOG"; then
+  echo "REGISTRY_CATALOG.md must cite delegate mesh T-578 (T-583)"
+  exit 1
+fi
+
 for doc in "$CATALOG" "$DEP_REG"; do
   if rg -q 'DEPENDENCY_UNCHECKED_SENDABLE.*\*\*5\*\*' "$doc" 2>/dev/null; then
     echo "Registry docs must cite 3 dependency @unchecked sites post T-550/T-555 (T-566)"
