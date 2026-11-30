@@ -5,6 +5,8 @@ Agent start: [GOVERNANCE_SUMMARY.md](./GOVERNANCE_SUMMARY.md) · [REGISTRY_CATAL
 
 **macOS CI:** requires Homebrew `ripgrep`; scripts target **Bash 3.2** (no `mapfile`, no associative arrays). Linux agents may use newer Bash — keep scripts portable.
 
+**Sendable site buckets (**T-439**):** **3+5+8** — `audit_dependency_unchecked_sendable_sites.sh` (**3**), `audit_sendable_primitives_sites.sh` (**5**), component call-site audits **T-400–T-415** (**8**); total parity via `audit_unchecked_sendable_inventory.sh`.
+
 | Script | Enforces |
 | --- | --- |
 | `BuildTools/Scripts/audit_cocoa_component_index.sh` | `COCOA_COMPONENT_INDEX.md` matches `Cocoa/Components/` domain folders. |

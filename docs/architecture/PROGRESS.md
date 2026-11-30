@@ -1199,6 +1199,13 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 485 — Layer SSOT + audit index buckets (T-571)
+
+- **Docs:** `DEPENDENCY_UNCHECKED_SENDABLE`, `SENDABLE_PRIMITIVES`, `AUDIT_INDEX` — **T-439** **3+5+8**.
+- **Enforce:** `audit_dependency_unchecked_sendable_sites.sh`, `audit_sendable_primitives_sites.sh`, `audit_audit_index.sh`, `audit_registry_catalog.sh`.
+- **CI:** green `429a4131` ([run 46420382490](https://github.com/zmian/xcore/actions/runs/46420382490)) — batched **T-570** head proof.
+- **Verify:** `make audit-architecture`.
+
 ### Round 484 — Mesh hub + AGENTS bucket parity (T-570)
 
 - **Docs:** `GOVERNANCE_SSOT_MESHES`, `UNCHECKED_SENDABLE_SSOT_MESH`, `AGENTS.md` — **T-439** **3+5+8**.
