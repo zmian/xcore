@@ -17,11 +17,11 @@ Annotation deletion and `LockIsolated` wrappers were already ruled out for live 
 
 ## Decision
 
-1. **Do not** remove `@unchecked` from these types until associated payload types are replaced or isolated on a **MainActor-only** delivery path with tests proving strict-concurrency `build-test-lint` green.
+1. **Dependency track complete (**T-546–T-555**):** `AppPhase` and push-open delivery use plain `Sendable` snapshots; do not reintroduce `NotificationReceivedHandler` or `@unchecked` on `AppPhase`. Further `@unchecked` work is outside this ADR — see [UNCHECKED_SENDABLE_ROADMAP.md](../UNCHECKED_SENDABLE_ROADMAP.md).
 2. **Prefer** narrow, `Sendable` snapshot structs for cross-actor/event-bus delivery; keep UIKit handles on the forwarding edge (`PhaseForwarderAppDelegate`, push live engine) only.
 3. **File layout (T-544):** `AppPhase` enum + dependency registration stay in `AppPhaseClient.swift`; conformances live in `AppPhase+Conformances.swift`. Integration usage SSOT: `PhaseForwarderAppDelegate.swift` (no duplicate multi-step guides on the typealias).
 
-## Payload redesign options (not implemented)
+## Payload redesign (dependency track complete)
 
 ### `AppPhase`
 

@@ -105,6 +105,21 @@ if ! rg -q 'T-546' "$ADR_0012" || ! rg -q 'T-550' "$ADR_0012"; then
   exit 1
 fi
 
+if ! rg -q 'T-555' "$ADR_0012"; then
+  echo "adr/0012-sendable-event-payloads.md must document T-555 push snapshot slice"
+  exit 1
+fi
+
+if rg -q 'Payload redesign options (not implemented)' "$ADR_0012"; then
+  echo "ADR 0012 must not claim payload redesign not implemented (T-563)"
+  exit 1
+fi
+
+if ! rg -q 'dependency track complete' "$ADR_0012"; then
+  echo "ADR 0012 must document dependency track closure (T-563)"
+  exit 1
+fi
+
 if ! rg -q 'T-366–T-391' "$ADR_INDEX" || ! rg -q '0002 vs 0004' "$ADR_INDEX"; then
   echo "adr/README.md must document ADR 0002 vs 0004 routing (T-395)"
   exit 1

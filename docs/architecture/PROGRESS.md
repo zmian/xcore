@@ -1199,6 +1199,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 477 — ADR 0012 closure copy (T-563)
+
+- **Docs:** ADR **0012** decision + section title reflect **T-546–T-555** complete.
+- **Enforce:** `audit_registry_catalog.sh` (T-555 + closure tokens); global stale **18→17** ban in `audit_governance_metrics.sh`.
+- **Verify:** `make audit-architecture`.
+
 ### Round 476 — Component reduction budget parity (T-561–T-562)
 
 - **Docs:** `COMBINE_COMPONENT`, `VALIDATION_COMPONENT` **16→15**; `APP_PHASE_CLIENT` ADR 0012 closed.

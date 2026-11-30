@@ -182,4 +182,19 @@ if ! rg -q 'PRODUCT_GATES' "$METRICS" || ! rg -q 'T-446' "$METRICS"; then
   exit 1
 fi
 
+ARCH="$ROOT/docs/architecture"
+for stale_doc in \
+  COMBINE_COMPONENT.md \
+  VALIDATION_COMPONENT.md \
+  POPUP_COMPONENT.md \
+  CACHE_COMPONENT.md \
+  FORMATTER_CODING_FORMAT_STYLE.md; do
+  path="$ARCH/$stale_doc"
+  [[ -f "$path" ]] || continue
+  if rg -q '18→17' "$path"; then
+    echo "$stale_doc must not cite stale Sendable budget 18→17 (T-563)"
+    exit 1
+  fi
+done
+
 echo "Governance metrics audit passed."
