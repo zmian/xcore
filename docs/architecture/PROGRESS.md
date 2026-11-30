@@ -1199,6 +1199,18 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 475 — AppPhase ADR 0012 layout guard (T-560)
+
+- **Docs:** `DEPENDENCY_LAYOUT` links `APP_PHASE_CLIENT` module layout.
+- **Enforce:** `audit_dependency_layout.sh` — on-disk ADR 0012 payload files + doc index.
+- **Verify:** `make audit-architecture`.
+
+### Round 474 — Sendable budget doc parity (T-559)
+
+- **Docs:** `ARCHITECTURE_MAP`, `GOVERNANCE_SSOT_MESHES`, `COMPONENT_DOMAIN_SSOT_MESH` → budget **16**.
+- **Enforce:** `audit_registry_catalog.sh` (parity with `GOVERNANCE_METRICS`); `EVENTS_CLIENT` T-550 in shapes audit.
+- **Verify:** `make audit-architecture`.
+
 ### Round 473 — P-003 gate SSOT after T-550 (T-558)
 
 - **Docs:** `PRODUCT_GATES`, `ENTROPY_INVENTORY` — P-003 is defaults-only; `AppPhase` plain `Sendable`.

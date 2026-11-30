@@ -48,7 +48,7 @@ These keys ship **unimplemented** `liveValue` defaults in Xcore; the host app (o
 | AppMonitoring | `.unimplemented` | Analytics / crash reporting configured in the app |
 | AppStatus | `.unimplemented` | Session and app-status wiring is app-specific |
 
-`AppPhase` is not host-wired: `AppPhaseClient` is `EventsClient<AppPhase>` with package `liveValue: .live` ([P-003](./APP_PHASE_CLIENT.md)).
+`AppPhase` is not host-wired: `AppPhaseClient` is `EventsClient<AppPhase>` with package `liveValue: .live` ([P-003](./APP_PHASE_CLIENT.md)). **Module layout** (ADR **0012** payload snapshots): [APP_PHASE_CLIENT.md](./APP_PHASE_CLIENT.md) (**T-544**; layout audit **T-560**).
 
 ## Templates (not production keys)
 

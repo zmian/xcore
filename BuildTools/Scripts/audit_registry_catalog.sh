@@ -1392,6 +1392,28 @@ if ! rg -q 'T-422' "$ARCH_MAP"; then
   exit 1
 fi
 
+doc_unchecked="$(awk -F'|' 'index($2, "@unchecked Sendable in Sources/Xcore") > 0 {gsub(/^ +| +$/, "", $3); print $3; exit}' "$ROOT/docs/architecture/GOVERNANCE_METRICS.md")"
+if [[ -z "$doc_unchecked" ]]; then
+  echo "GOVERNANCE_METRICS.md must list @unchecked Sendable in Sources/Xcore"
+  exit 1
+fi
+unchecked_row="| \`@unchecked Sendable\` ($doc_unchecked) |"
+if ! rg -qF "$unchecked_row" "$ARCH_MAP"; then
+  echo "ARCHITECTURE_MAP.md Sendable state row must match GOVERNANCE_METRICS ($doc_unchecked; T-559)"
+  exit 1
+fi
+
+if ! rg -qF "${doc_unchecked} \`@unchecked\`" "$MESH_HUB"; then
+  echo "GOVERNANCE_SSOT_MESHES.md must cite @unchecked budget $doc_unchecked (T-559)"
+  exit 1
+fi
+
+comp_domain_mesh="$ROOT/docs/architecture/COMPONENT_DOMAIN_SSOT_MESH.md"
+if ! rg -qF "$unchecked_row" "$comp_domain_mesh"; then
+  echo "COMPONENT_DOMAIN_SSOT_MESH.md must cite @unchecked budget $doc_unchecked (T-559)"
+  exit 1
+fi
+
 if ! rg -q 'PRODUCT_GATES' "$ARCH_MAP" || ! rg -q 'T-446' "$ARCH_MAP" || ! rg -q 'audit_product_gates' "$ARCH_MAP"; then
   echo "ARCHITECTURE_MAP.md must link product gates state ownership (T-446; T-496)"
   exit 1

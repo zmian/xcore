@@ -136,6 +136,31 @@ if [[ ! -f "$DEPS/PushNotificationsClient/PushNotificationResponseSnapshot.swift
   exit 1
 fi
 
+APP_PHASE_DIR="$DEPS/AppPhase"
+APP_PHASE_DOC="$ROOT/docs/architecture/APP_PHASE_CLIENT.md"
+adr12_app_phase_files=(
+  AppPhaseRemoteNotificationPayload.swift
+  AppPhaseLaunchAndOpenURLPayload.swift
+  AppPhaseUserActivitySnapshot.swift
+  PhaseForwarderAppDelegate.swift
+  AppPhase+Conformances.swift
+)
+for f in "${adr12_app_phase_files[@]}"; do
+  if [[ ! -f "$APP_PHASE_DIR/$f" ]]; then
+    echo "Missing AppPhase/$f (ADR 0012 T-544)"
+    exit 1
+  fi
+  if ! rg -qF "$f" "$APP_PHASE_DOC"; then
+    echo "APP_PHASE_CLIENT.md must list AppPhase/$f (T-560)"
+    exit 1
+  fi
+done
+
+if ! rg -q 'Module layout' "$LAYOUT" || ! rg -q 'APP_PHASE_CLIENT' "$LAYOUT"; then
+  echo "DEPENDENCY_LAYOUT.md must link APP_PHASE_CLIENT module layout (T-560)"
+  exit 1
+fi
+
 subfolder_rows="$(awk '/^## Subfolders/,/^## Root-level/' "$LAYOUT" | rg '^\| `[^`]+/` \|' | wc -l | tr -d ' ')"
 root_rows="$(awk '/^## Root-level/,/^## Templates/' "$LAYOUT" | rg '^\| `[^`]+` \|' | wc -l | tr -d ' ')"
 

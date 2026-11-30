@@ -52,7 +52,7 @@ Annotation deletion and `LockIsolated` wrappers were already ruled out for live 
 
 | Slice | Task | Scope | Budget impact |
 | --- | --- | --- | --- |
-| 1 | **T-546** ✓ | `AppPhase.remoteNotificationReceived(userInfoJSON:)` + ``AppPhaseRemoteNotificationPayload``; remaining UIKit cases keep `@unchecked` | **18** until all payload slices land |
+| 1 | **T-546** ✓ | `AppPhase.remoteNotificationReceived(userInfoJSON:)` + ``AppPhaseRemoteNotificationPayload`` | **18** |
 | 2 | **T-548** ✓ | `openURL` + `launched` Sendable snapshots | **18** until `continueUserActivity` migrated |
 | 3 | **T-549** ✓ | `AppPhaseUserActivitySnapshot`; restoration hook on forwarder | **18** until T-550 |
 | 4 | **T-550** ✓ | Plain `Sendable` `AppPhase`; `AppPhaseRemoteNotificationRegistrationFailure` | **17** |

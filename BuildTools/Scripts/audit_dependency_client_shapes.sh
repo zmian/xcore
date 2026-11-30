@@ -153,6 +153,11 @@ if ! rg -q 'LAYOUT_INDEXES' "$EVENTS_CLIENT_DOC"; then
   exit 1
 fi
 
+if ! rg -q 'T-550' "$EVENTS_CLIENT_DOC" || rg -q '@unchecked Sendable` on `AppPhase' "$EVENTS_CLIENT_DOC"; then
+  echo "EVENTS_CLIENT.md must cite plain Sendable AppPhase (T-550), not @unchecked AppPhase"
+  exit 1
+fi
+
 EVENTS_CLIENT_TESTS="$ROOT/Tests/XcoreTests/Clients/EventsClientTests.swift"
 if [[ ! -f "$EVENTS_CLIENT_TESTS" ]]; then
   echo "Missing EventsClientTests.swift (EVENTS_CLIENT.md SSOT)"

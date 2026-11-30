@@ -578,3 +578,5 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-556 | **Done:** T-555 SSOT mesh (supplemental tests + push doc/audit) |
 | T-557 | **Done:** ADR 0012 closure doc mesh + variant-split layout guard |
 | T-558 | **Done:** P-003 product gate SSOT after plain `AppPhase` (T-550) |
+| T-559 | **Done:** hub maps cite `@unchecked` budget **16** + EVENTS_CLIENT guard |
+| T-560 | **Done:** AppPhase ADR 0012 payload files in layout audit |
