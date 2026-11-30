@@ -1094,6 +1094,12 @@ for token in T-520 T-523; do
   fi
 done
 
+live_wiring_row=$(rg '^\| Subfolder `\+Live` wiring' "$ENTROPY" || true)
+if [[ -z "$live_wiring_row" ]] || ! echo "$live_wiring_row" | rg -q 'T-578–T-584'; then
+  echo "ENTROPY +Live wiring row must cite delegate mesh T-578–T-584 (T-585)"
+  exit 1
+fi
+
 if ! rg -q 'site budget' "$ENTROPY" || ! rg -q 'T-439' "$ENTROPY"; then
   echo "ENTROPY_INVENTORY.md must document Sendable site budget buckets (T-442)"
   exit 1

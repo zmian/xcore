@@ -604,3 +604,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-582 | **Done:** `DEPENDENCY_REGISTRY` Sendable row + entropy cite delegate mesh; registry audit; macOS proof **`5df350dc`** |
 | T-583 | **Done:** `REGISTRY_CATALOG` + `AUDIT_INDEX` delegate mesh rows; audit guards; macOS proof **`d68ffb1d`** |
 | T-584 | **Done:** `DEPENDENCY_LIVE_WIRING` + `GOVERNANCE_SUMMARY` delegate mesh; registry audit; macOS proof **`d0b08caf`** |
+| T-585 | **Done:** P-002 budget **16** SSOT + mesh range **T-578–T-584** parity; product/audit guards; macOS proof *pending* |

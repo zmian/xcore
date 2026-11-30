@@ -1199,6 +1199,13 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 499 — P-002 budget + mesh range parity (T-585)
+
+- **Docs:** `DATE_LEGACY_FORMAT` (**16** not **18**); `ENTROPY_INVENTORY`, `AUDIT_INDEX` **T-578–T-584**.
+- **Enforce:** `audit_product_gates.sh`, `audit_audit_index.sh`.
+- **CI:** pending macOS proof after push.
+- **Verify:** `make audit-architecture`.
+
 ### Round 498 — Live wiring + quick-start mesh (T-584)
 
 - **Docs:** `DEPENDENCY_LIVE_WIRING`, `GOVERNANCE_SUMMARY` step 6, roadmap closure enforcement list.

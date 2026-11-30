@@ -106,6 +106,14 @@ for entry in "${required_pending[@]}"; do
       echo "DATE_LEGACY_FORMAT.md must link Sendable gate routing (T-450)"
       exit 1
     fi
+    if ! rg -q 'budget stays \*\*16\*\*' "$ARCH/$doc" || ! rg -q 'T-439' "$ARCH/$doc"; then
+      echo "DATE_LEGACY_FORMAT.md must cite Sendable budget 16 T-439 (T-585)"
+      exit 1
+    fi
+    if rg -q 'budget stays \*\*18\*\*' "$ARCH/$doc" || rg -q 'budget \*\*18\*\*' "$ARCH/$doc"; then
+      echo "DATE_LEGACY_FORMAT.md must not cite stale Sendable budget 18 (T-585)"
+      exit 1
+    fi
   fi
 done
 
