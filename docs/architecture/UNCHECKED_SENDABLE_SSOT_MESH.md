@@ -1,6 +1,6 @@
 # `@unchecked Sendable` documentation mesh
 
-Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Single map from **live annotations (16)** to SSOT docs and audits (T-307). Count parity: [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) + `audit_unchecked_sendable_inventory.sh`. Dependency keys: [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md).
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Single map from **live annotations (16)** to SSOT docs and audits (T-307). **Site buckets (T-439):** **3+5+8** — dependency (**T-422**) / primitives (**T-425**) / components (**T-400–T-415**). Count parity: [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) + `audit_unchecked_sendable_inventory.sh`. Dependency keys: [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md).
 
 ## By SSOT doc
 

@@ -1199,6 +1199,13 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 484 — Mesh hub + AGENTS bucket parity (T-570)
+
+- **Docs:** `GOVERNANCE_SSOT_MESHES`, `UNCHECKED_SENDABLE_SSOT_MESH`, `AGENTS.md` — **T-439** **3+5+8**.
+- **Enforce:** `audit_registry_catalog.sh`.
+- **CI:** green `dd4c2f49` ([run 46418430152](https://github.com/zmian/xcore/actions/runs/46418430152)) — batched **T-569** head proof.
+- **Verify:** `make audit-architecture`.
+
 ### Round 483 — Layout + catalog router parity (T-569)
 
 - **Docs:** `LAYOUT_INDEXES` (**16**-site mesh, **3+5+8**); `REGISTRY_CATALOG` inventory row.

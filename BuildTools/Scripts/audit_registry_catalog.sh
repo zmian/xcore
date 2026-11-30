@@ -1385,6 +1385,11 @@ if ! rg -q 'audit_dependency_unchecked_sendable_sites' "$AGENTS" || ! rg -q 'aud
   exit 1
 fi
 
+if ! rg -q '3\+5\+8' "$AGENTS" || ! rg -q 'T-439' "$AGENTS"; then
+  echo "AGENTS.md must cite Sendable site buckets T-439 3+5+8 (T-570)"
+  exit 1
+fi
+
 if ! rg -q '\*\*44\*\* checks' "$AGENTS"; then
   echo "AGENTS.md must cite 44 architecture audits (T-513)"
   exit 1
@@ -1474,6 +1479,17 @@ fi
 
 if ! rg -qF "${doc_unchecked} \`@unchecked\`" "$MESH_HUB"; then
   echo "GOVERNANCE_SSOT_MESHES.md must cite @unchecked budget $doc_unchecked (T-559)"
+  exit 1
+fi
+
+if ! rg -q '3\+5\+8' "$MESH_HUB" || ! rg -q 'T-439' "$MESH_HUB"; then
+  echo "GOVERNANCE_SSOT_MESHES must cite Sendable buckets T-439 3+5+8 (T-570)"
+  exit 1
+fi
+
+SENDABLE_MESH="$ROOT/docs/architecture/UNCHECKED_SENDABLE_SSOT_MESH.md"
+if ! rg -q '3\+5\+8' "$SENDABLE_MESH" || ! rg -q 'T-439' "$SENDABLE_MESH"; then
+  echo "UNCHECKED_SENDABLE_SSOT_MESH must cite T-439 buckets 3+5+8 (T-570)"
   exit 1
 fi
 
