@@ -529,3 +529,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-507 | Fix Pond storage review tests (`FeatureFlag.setValue`) |
 | T-508 | macOS CI proof `e53ce244` (T-506–T-507); latest-green |
 | T-509 | `audit_dependency_client_shapes` + supplemental test notes for review gating |
+| T-510 | macOS CI proof `7020b0ff` (T-509); latest-green |
