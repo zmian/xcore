@@ -110,6 +110,10 @@ elif ! rg -q 'SessionCounterPondStorage' "$SESSION_COUNTER_TEST"; then
   failures+=("SessionCounterPondStorageTests must exercise SessionCounterPondStorage")
 elif ! rg -q 'requestReviewIfNeeded' "$SESSION_COUNTER_TEST"; then
   failures+=("SessionCounterPondStorageTests must exercise requestReviewIfNeeded (T-504)")
+elif ! rg -q 'requestReviewSkipsWhenSessionCountNotOnVisitMultiple' "$SESSION_COUNTER_TEST"; then
+  failures+=("SessionCounterPondStorageTests must cover non-multiple visit gating (T-517)")
+elif ! rg -q 'FeatureFlag\.setValue' "$SESSION_COUNTER_TEST"; then
+  failures+=("SessionCounterPondStorageTests must configure visit multiple via FeatureFlag.setValue (T-507)")
 fi
 
 if ((${#failures[@]} > 0)); then

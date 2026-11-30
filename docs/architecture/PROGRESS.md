@@ -1199,6 +1199,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 438 — Pond review test guards in module placement audit (T-519)
+
+- **Enforce:** `audit_module_placement.sh` — non-multiple gating test + `FeatureFlag.setValue` on `SessionCounterPondStorageTests`.
+- **Docs:** `SESSION_COUNTER_POND_STORAGE`, `REQUEST_REVIEW_CLIENT`.
+- **Verify:** `make audit-architecture`.
+
 ### Round 437 — Review gate negative test + per-key router links (T-517)
 
 - **Test:** `SessionCounterPondStorageTests.requestReviewSkipsWhenSessionCountNotOnVisitMultiple`.

@@ -42,7 +42,7 @@ Resolved (Round 428 / **T-498**): `HapticFeedback+Live` `makeImpactFeedbackGener
 | Ad-hoc `JSONEncoder()` / `JSONDecoder()` | Was implicit scatter risk | Allowlist in [CODING_DEFAULTS.md](./CODING_DEFAULTS.md) | T-348 (`audit_coding_defaults.sh`) |
 | Pond `get` decode branches | Was triplicated in InMemory / UserDefaults / Keychain | `PondCodableStorage.readValue` | T-335 |
 | Pond `Data` direct `get` guard | Was triplicated in variants; now inside `readValue` | `PondCodableStorage.storesDataDirectly` (not in variants) | T-338 / T-342 |
-| Session count in Pond | `SessionCounterPondStorage` (`sessionCount` key) | [SESSION_COUNTER_POND_STORAGE.md](./SESSION_COUNTER_POND_STORAGE.md) | `audit_module_placement.sh` |
+| Session count in Pond | `SessionCounterPondStorage` (`sessionCount` key) | [SESSION_COUNTER_POND_STORAGE.md](./SESSION_COUNTER_POND_STORAGE.md) | `audit_module_placement.sh` (visit gating tests **T-507** / **T-517** / **T-519**) |
 | In-memory cache | `Cache` + `ReferenceBox` over `NSCache` | [CACHE_COMPONENT.md](./CACHE_COMPONENT.md) | `audit_cache_call_sites.sh` (E-009 spike **T-400**), `audit_unchecked_sendable_ci_holds.sh`, inventory budget |
 | Regex in validation rules | `RegexValidationPattern` holder | [VALIDATION_COMPONENT.md](./VALIDATION_COMPONENT.md) | `audit_validation_regex_call_sites.sh` (E-005 **T-402**), `audit_unchecked_sendable_ci_holds.sh` |
 | One-shot Combine subscriptions | `DoneSubscriberCancellables` | [COMBINE_COMPONENT.md](./COMBINE_COMPONENT.md) | `audit_combine_done_call_sites.sh` (E-006 **T-408**), `audit_unchecked_sendable_ci_holds.sh` |

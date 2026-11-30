@@ -6,7 +6,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for persisting `sessionCo
 | --- | --- |
 | `SessionCounter/SessionCounterPondStorage.swift` | Canonical `sessionCount` Pond key + `increment` / `count` + `requestReviewIfNeeded(in:requestReview:)` |
 | `SessionCounter/SessionCounterClient+Live.swift` | Calls `SessionCounterPondStorage`; no `extension Pond` |
-| `Tests/.../SessionCounterPondStorageTests.swift` | Storage + `requestReviewIfNeeded` gating ([DEPENDENCY_CLIENT_TESTS.md](./DEPENDENCY_CLIENT_TESTS.md)) |
+| `Tests/.../SessionCounterPondStorageTests.swift` | Storage + `requestReviewIfNeeded` gating (zero, non-multiple, multiple) — registry row in [DEPENDENCY_CLIENT_TESTS.md](./DEPENDENCY_CLIENT_TESTS.md); supplemental notes [DEPENDENCY_SUPPLEMENTAL_TESTS.md](./DEPENDENCY_SUPPLEMENTAL_TESTS.md) (**T-507**, **T-517**) |
 
 ## Rules for new Pond-backed clients
 
@@ -17,7 +17,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for persisting `sessionCo
 
 ## Tests
 
-Gating tests must configure `FeatureFlag.reviewPromptVisitMultipleOf` via `FeatureFlag.setValue` (see [DEPENDENCY_SUPPLEMENTAL_TESTS.md](./DEPENDENCY_SUPPLEMENTAL_TESTS.md) **T-507**). Enforced by `audit_module_placement.sh`.
+Gating tests must configure `FeatureFlag.reviewPromptVisitMultipleOf` via `FeatureFlag.setValue` (see [DEPENDENCY_SUPPLEMENTAL_TESTS.md](./DEPENDENCY_SUPPLEMENTAL_TESTS.md) **T-507**). Cover skip when count is zero, not a multiple, and fire on exact multiple (**T-517**). Enforced by `audit_module_placement.sh`.
 
 ## Related
 
