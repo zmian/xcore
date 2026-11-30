@@ -1203,7 +1203,7 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Docs:** `LAYOUT_INDEXES`, `ARCHITECTURE_MAP` — **T-578** / **T-579** routing.
 - **Enforce:** `audit_registry_catalog.sh`.
-- **CI:** pending macOS proof after push.
+- **CI:** green `0d24d007` ([run 46454020314](https://github.com/zmian/xcore/actions/runs/46454020314)); run 46450942267 cancelled (macOS runner capacity).
 - **Verify:** `make audit-architecture`.
 
 ### Round 493 — Sendable mesh per-key routing (T-579)
