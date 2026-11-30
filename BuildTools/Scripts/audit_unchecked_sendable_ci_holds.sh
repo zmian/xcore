@@ -180,8 +180,16 @@ if ! rg -q 'struct NotificationReceivedHandler: @unchecked Sendable' "$PUSH_CLIE
 fi
 
 APP_PHASE="$SOURCES/Swift/Dependencies/AppPhase/AppPhaseClient.swift"
-if ! rg -q 'enum AppPhase: @unchecked Sendable' "$APP_PHASE"; then
-  echo "AppPhase must remain @unchecked Sendable (T-291; P-003 payloads; PRODUCT_GATES)"
+if rg -q 'enum AppPhase: @unchecked Sendable' "$APP_PHASE"; then
+  echo "AppPhase must be plain Sendable after ADR 0012 T-550 (no @unchecked)"
+  fail=1
+fi
+if ! rg -q 'enum AppPhase: Sendable' "$APP_PHASE"; then
+  echo "AppPhase must conform to Sendable (T-550)"
+  fail=1
+fi
+if ! rg -q 'AppPhaseRemoteNotificationRegistrationFailure' "$SOURCES/Swift/Dependencies/AppPhase/AppPhaseRemoteNotificationPayload.swift"; then
+  echo "AppPhaseRemoteNotificationRegistrationFailure required for Sendable AppPhase (T-550)"
   fail=1
 fi
 

@@ -86,7 +86,7 @@ if ! rg -q 'T-422' "$ROADMAP" || ! rg -q 'T-425' "$ROADMAP"; then
   exit 1
 fi
 
-if ! rg -q 'T-439' "$ROADMAP" || ! rg -q '5\+5\+8' "$ROADMAP"; then
+if ! rg -q 'T-439' "$ROADMAP" || ! rg -q '4\+5\+8' "$ROADMAP"; then
   echo "UNCHECKED_SENDABLE_ROADMAP must cite site budget buckets T-439 (T-444)"
   exit 1
 fi
@@ -141,14 +141,8 @@ if ! rg -q 'audit_dependency_unchecked_sendable_sites' "$INVENTORY" || ! rg -q '
   exit 1
 fi
 
-mesh_total="$(rg -o '\*\*Total: 18\*\*' "$MESH" | wc -l | tr -d ' ')"
-if [[ "$mesh_total" -lt 1 ]]; then
-  echo "UNCHECKED_SENDABLE_SSOT_MESH.md must state Total: 18 (T-307)"
-  exit 1
-fi
-
-if [[ "$live_count" != 18 ]]; then
-  echo "Update UNCHECKED_SENDABLE_SSOT_MESH.md site counts when budget is not 18 (live=$live_count)"
+if ! rg -q "\\*\\*Total: $doc_count\\*\\*" "$MESH"; then
+  echo "UNCHECKED_SENDABLE_SSOT_MESH.md must state Total: $doc_count (live=$live_count)"
   exit 1
 fi
 

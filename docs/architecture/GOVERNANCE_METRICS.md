@@ -11,7 +11,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md) § Inventories and budgets. Hea
 | Serialized Swift Testing suites (`@Suite(.serialized)`) | 6 |
 | Production dependency keys | 14 |
 | nonisolated(unsafe) in Sources/Xcore | 0 |
-| @unchecked Sendable in Sources/Xcore | 18 |
+| @unchecked Sendable in Sources/Xcore | 17 |
 | #warning in Sources/Xcore | 0 |
 | Swift/Components domains | 14 |
 | Swift/Components root primitives | 18 |

@@ -5,7 +5,7 @@ Router: [GOVERNANCE_SUMMARY.md](./GOVERNANCE_SUMMARY.md). Entry point for **mult
 | Mesh | Scope | When to read |
 | --- | --- | --- |
 | [COMPONENT_DOMAIN_SSOT_MESH.md](./COMPONENT_DOMAIN_SSOT_MESH.md) | 14+21+3 component folders → deep docs | New domain folder or `*_COMPONENT.md` |
-| [UNCHECKED_SENDABLE_SSOT_MESH.md](./UNCHECKED_SENDABLE_SSOT_MESH.md) | 18 `@unchecked` → layer SSOT; spikes **T-400–T-415**; site budgets **T-422** / **T-425**; gates **T-446** | Sendable / concurrency edit |
+| [UNCHECKED_SENDABLE_SSOT_MESH.md](./UNCHECKED_SENDABLE_SSOT_MESH.md) | 17 `@unchecked` → layer SSOT; spikes **T-400–T-415**; site budgets **T-422** / **T-425**; gates **T-446** | Sendable / concurrency edit |
 | [PRODUCT_GATES.md](./PRODUCT_GATES.md) | **P-002** / **P-003** sign-off; Sendable budget **T-439** blockers (**T-446**) | Removal or default changes blocked by product |
 | [COMPOSITE_SSOT_MESH.md](./COMPOSITE_SSOT_MESH.md) · [COMPOSITE_REGISTRATION.md](./COMPOSITE_REGISTRATION.md) | ADR 0004 provider/fetcher dedupe (**T-349–T-354**) | Registration list / composite `init` edit |
 | [EVENTS_CLIENT.md](./EVENTS_CLIENT.md) · [APP_PHASE_CLIENT.md](./APP_PHASE_CLIENT.md) | ADR 0002 event hub (`appPhase`); not ADR 0004 lists (**T-381**) | `EventsClient` / lifecycle dependency edit |

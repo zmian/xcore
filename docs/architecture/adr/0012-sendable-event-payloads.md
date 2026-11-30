@@ -54,8 +54,8 @@ Annotation deletion and `LockIsolated` wrappers were already ruled out for live 
 | --- | --- | --- | --- |
 | 1 | **T-546** ✓ | `AppPhase.remoteNotificationReceived(userInfoJSON:)` + ``AppPhaseRemoteNotificationPayload``; remaining UIKit cases keep `@unchecked` | **18** until all payload slices land |
 | 2 | **T-548** ✓ | `openURL` + `launched` Sendable snapshots | **18** until `continueUserActivity` migrated |
-| 3 | **T-549** ✓ | `AppPhaseUserActivitySnapshot`; restoration hook on forwarder | **18** (`Result<Data,NSError>` on register) |
-| 4 | **T-550** | Attempt plain `Sendable` on `AppPhase` after slice 3; macOS CI proof T-549 | budget |
+| 3 | **T-549** ✓ | `AppPhaseUserActivitySnapshot`; restoration hook on forwarder | **18** until T-550 |
+| 4 | **T-550** ✓ | Plain `Sendable` `AppPhase`; `AppPhaseRemoteNotificationRegistrationFailure` | **17** |
 
 ## Enforcement
 

@@ -1199,6 +1199,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 469 — Plain Sendable `AppPhase` (T-550)
+
+- **Code:** `AppPhaseRemoteNotificationRegistrationFailure`; `AppPhase: Sendable` (no `@unchecked`); budget **17** (`4+5+8`).
+- **Enforce:** `audit_unchecked_sendable_ci_holds.sh`, dependency site audit **4**, inventory/metrics/catalog.
+- **Verify:** `make audit-architecture`; macOS CI on push.
+
 ### Round 468 — Launch URL JSON + CI one test worker (T-554)
 
 - **Cause:** `fda17e82` (`-parallel-testing-enabled NO`) surfaced real `launchAndOpenURLPayloadRoundTrip` crash (`Invalid type in JSON write (NSURL)`) and stream suite 300s hangs (T-054 regression).

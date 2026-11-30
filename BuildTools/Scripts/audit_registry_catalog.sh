@@ -259,8 +259,8 @@ if ! rg -q 'audit_dependency_unchecked_sendable_sites' "$DEP_UNCHECKED" || ! rg 
   exit 1
 fi
 
-if ! rg -q 'Budget \*\*18\*\*' "$DEP_UNCHECKED" || ! rg -q 'T-534' "$DEP_UNCHECKED"; then
-  echo "DEPENDENCY_UNCHECKED_SENDABLE must cite budget 18 and closed Pond track (T-540)"
+if ! rg -q 'Budget \*\*17\*\*' "$DEP_UNCHECKED" || ! rg -q 'T-534' "$DEP_UNCHECKED"; then
+  echo "DEPENDENCY_UNCHECKED_SENDABLE must cite budget 17 and closed Pond track (T-540)"
   exit 1
 fi
 
@@ -1188,7 +1188,7 @@ if ! rg -q 'T-422' "$SUMMARY" || ! rg -q 'T-425' "$SUMMARY"; then
   exit 1
 fi
 
-if ! rg -q 'T-439' "$SUMMARY" || ! rg -q '5\+5\+8' "$SUMMARY"; then
+if ! rg -q 'T-439' "$SUMMARY" || ! rg -q '4\+5\+8' "$SUMMARY"; then
   echo "GOVERNANCE_SUMMARY.md must cite Sendable site budget T-439 (T-442)"
   exit 1
 fi

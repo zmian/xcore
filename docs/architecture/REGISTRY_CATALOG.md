@@ -110,10 +110,10 @@ Single entry point for architecture artifacts on [PR #153](https://github.com/zm
 | --- | --- |
 | [ENTROPY_INVENTORY.md](./ENTROPY_INVENTORY.md) | 0 `#warning`s in `Sources/Xcore` |
 | [CONCURRENCY_INVENTORY.md](./CONCURRENCY_INVENTORY.md) | 0 `nonisolated(unsafe)` |
-| [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) | 18 `@unchecked Sendable`; site buckets **T-422** / **T-425** (**T-439**) |
+| [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) | 17 `@unchecked Sendable`; site buckets **T-422** / **T-425** (**T-439**) |
 | [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md) | Reduction queue (ADR 0007) |
 | [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) | macOS CI failed patterns (ADR 0009) |
-| [UNCHECKED_SENDABLE_SSOT_MESH.md](./UNCHECKED_SENDABLE_SSOT_MESH.md) | 18 sites → SSOT docs (T-307) |
+| [UNCHECKED_SENDABLE_SSOT_MESH.md](./UNCHECKED_SENDABLE_SSOT_MESH.md) | 17 sites → SSOT docs (T-307) |
 
 ## Product gates
 

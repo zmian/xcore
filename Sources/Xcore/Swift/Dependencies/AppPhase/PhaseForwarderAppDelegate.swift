@@ -110,7 +110,7 @@ open class PhaseForwarderAppDelegate: UIResponder, UIApplicationDelegate {
         _ application: UIApplication,
         didFailToRegisterForRemoteNotificationsWithError error: Error
     ) {
-        send(.remoteNotificationsRegistered(.failure(error as NSError)))
+        send(.remoteNotificationsRegistered(.failure(AppPhaseRemoteNotificationRegistrationFailure(error))))
     }
 
     open func application(

@@ -73,7 +73,7 @@ Hub: [EXTENSION_SSOT_MESHES.md](./EXTENSION_SSOT_MESHES.md). Component roots: [C
 | Layout / theme defaults | `Theme.default` (spacing via `s5`/`s3` at init); frozen scale on `CGFloat`; forwarders in `AppConstants` | [THEME_COMPONENT.md](./THEME_COMPONENT.md), `SPACING_SCALE.md` (ADR 0005; `audit_layout_ssot.sh`, `audit_spacing_scale.sh`, `audit_theme_test_isolation.sh`) |
 | Analytics provider hub | `Analytics` init `uniqued(\.id)` (T-349) | [ANALYTICS_COMPONENT.md](./ANALYTICS_COMPONENT.md) · [COMPOSITE_REGISTRATION.md](./COMPOSITE_REGISTRATION.md) |
 | CI test isolation | 5 runtime skips, `#if !CI` suites, `@Suite(.serialized)` catalog | `TEST_CI_POLICY.md` (`audit_ci_test_policy.sh`, `audit_governance_metrics.sh`) |
-| `@unchecked Sendable` (18) | Layer SSOT mesh | [UNCHECKED_SENDABLE_SSOT_MESH.md](./UNCHECKED_SENDABLE_SSOT_MESH.md) (`audit_unchecked_sendable_inventory.sh`, `audit_unchecked_sendable_ci_holds.sh`) |
+| `@unchecked Sendable` (17) | Layer SSOT mesh | [UNCHECKED_SENDABLE_SSOT_MESH.md](./UNCHECKED_SENDABLE_SSOT_MESH.md) (`audit_unchecked_sendable_inventory.sh`, `audit_unchecked_sendable_ci_holds.sh`) |
 | Product gates (P-002, P-003) | Index + per-gate SSOT | [PRODUCT_GATES.md](./PRODUCT_GATES.md) (**T-446**); ADR 0008 (`audit_product_gates.sh`) |
 
 ## Duplicate / parallel implementations

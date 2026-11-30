@@ -2,7 +2,7 @@
 
 Central index for architecture work that needs product input before code removal or behavior change. Agents may expand audits/docs independently; **do not** close a gate without updating this file and the linked SSOT.  
 Placement router (non-gate doc work): [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md).  
-`@unchecked Sendable` budget **18** (**T-439** **5+5+8**): [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md); some gates block reductions without product sign-off.
+`@unchecked Sendable` budget **17** (**T-439** **4+5+8**): [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md); some gates block reductions without product sign-off.
 
 | ID | Topic | SSOT | Status |
 | --- | --- | --- | --- |

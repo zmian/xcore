@@ -7,7 +7,7 @@
 import SwiftUI
 
 /// An indication of a app’s operational state.
-public enum AppPhase: @unchecked Sendable, Hashable, CustomStringConvertible {
+public enum AppPhase: Sendable, Hashable, CustomStringConvertible {
     /// Event invoked when the launch process is almost done and the app is almost
     /// ready to run.
     ///
@@ -132,7 +132,7 @@ public enum AppPhase: @unchecked Sendable, Hashable, CustomStringConvertible {
     ///
     /// [here]: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/1622958-application
     /// [and here]: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/1622962-application
-    case remoteNotificationsRegistered(Result<Data, NSError>)
+    case remoteNotificationsRegistered(Result<Data, AppPhaseRemoteNotificationRegistrationFailure>)
 
     /// Event invoked when a remote notification arrived that indicates there is
     /// data to be fetched.

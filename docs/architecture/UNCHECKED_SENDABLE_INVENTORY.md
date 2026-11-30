@@ -1,6 +1,6 @@
 # `@unchecked Sendable` inventory
 
-Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Living snapshot of deliberate Sendable erasure in `Sources/Xcore`. **Total: 18 annotations** (regenerate with `make audit-architecture`). SSOT mesh: [UNCHECKED_SENDABLE_SSOT_MESH.md](./UNCHECKED_SENDABLE_SSOT_MESH.md) (T-307).
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Living snapshot of deliberate Sendable erasure in `Sources/Xcore`. **Total: 17 annotations** (regenerate with `make audit-architecture`). SSOT mesh: [UNCHECKED_SENDABLE_SSOT_MESH.md](./UNCHECKED_SENDABLE_SSOT_MESH.md) (T-307).
 
 Agents: prefer `LockIsolated`, frozen `static let`, or `ReferenceBox` before adding new `@unchecked Sendable`. Never combine with `nonisolated(unsafe)` (ADR 0006). Reduction queue: [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md). macOS CI failures: [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md). Product gates **P-002** / **P-003** may block lowering the count — [PRODUCT_GATES.md](./PRODUCT_GATES.md) (**T-446**).
 
@@ -8,7 +8,7 @@ Agents: prefer `LockIsolated`, frozen `static let`, or `ReferenceBox` before add
 
 | Bucket | Sites | Doc | Audit |
 | --- | --- | --- | --- |
-| `Swift/Dependencies/` | 5 | [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) § Site inventory (**T-422**) | `audit_dependency_unchecked_sendable_sites.sh` |
+| `Swift/Dependencies/` | 4 | [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) § Site inventory (**T-422**) | `audit_dependency_unchecked_sendable_sites.sh` |
 | Sendable primitives (4 files) | 5 | [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md) § Site inventory (**T-425**) | `audit_sendable_primitives_sites.sh` |
 
 Component call-site spikes (**T-400–T-415**) cover the remaining **8** annotations. Do not add dependency or primitive `@unchecked` sites without updating the table, hub doc, and audit.
@@ -34,7 +34,8 @@ Hub: [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) (T-3
 | `AudioPlayerClient+Live.swift` | `LiveAudioClient` (`AVAudioPlayer` + `NSLock`; struct reverted T-254 / E-011) |
 | `PushNotificationsClient+Live.swift` | `LivePushNotificationsCenterDelegate` (`NSObject` + `UNUserNotificationCenterDelegate`; engine is `Sendable`, T-276) |
 | `PushNotificationsClient.swift` | `NotificationReceivedHandler` (non-Sendable closure storage) |
-| `AppPhaseClient.swift` | `AppPhase` enum payloads |
+
+**Resolved (T-550 / ADR 0012):** `AppPhase` is plain `Sendable` (`AppPhaseRemoteNotificationRegistrationFailure` replaces `NSError`).
 
 ## Components (shared mutable or UIKit bridges)
 

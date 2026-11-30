@@ -28,6 +28,20 @@ struct AppPhaseRemoteNotificationPayloadTests {
     }
 
     @Test
+    func remoteNotificationRegistrationFailureSnapshot() {
+        struct SampleError: Error, LocalizedError {
+            var errorDescription: String? { "device token unavailable" }
+        }
+        let failure = AppPhaseRemoteNotificationRegistrationFailure(SampleError())
+        let phase = AppPhase.remoteNotificationsRegistered(.failure(failure))
+        guard case let .remoteNotificationsRegistered(.failure(decoded)) = phase else {
+            Issue.record("expected failure case")
+            return
+        }
+        #expect(decoded.localizedDescription == failure.localizedDescription)
+    }
+
+    @Test
     func launchAndOpenURLPayloadRoundTrip() {
         let launch: [UIApplication.LaunchOptionsKey: Any] = [.url: URL(string: "https://example.com")!]
         let launchJSON = AppPhaseLaunchOptionsPayload.jsonData(from: launch)

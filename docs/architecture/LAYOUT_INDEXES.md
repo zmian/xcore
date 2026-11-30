@@ -40,7 +40,7 @@ Before adding `nonisolated(unsafe)`, `#warning`, or `@unchecked Sendable`, updat
 | Headline snapshot | [GOVERNANCE_METRICS.md](./GOVERNANCE_METRICS.md) | `audit_governance_metrics.sh` |
 | Parallel implementations / `#warning` | [ENTROPY_INVENTORY.md](./ENTROPY_INVENTORY.md) | `audit_compiler_warnings.sh` |
 | `nonisolated(unsafe)` (budget **0**) | [CONCURRENCY_INVENTORY.md](./CONCURRENCY_INVENTORY.md) | `audit_concurrency_inventory.sh` |
-| `@unchecked Sendable` (budget **18**) | [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) | `audit_unchecked_sendable_inventory.sh` |
+| `@unchecked Sendable` (budget **17**) | [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) | `audit_unchecked_sendable_inventory.sh` |
 | Sendable reduction queue | [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md) | (paired with inventory audit) |
 | macOS CI failed reductions | [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) | `audit_unchecked_sendable_ci_holds.sh` |
 | Dependency Sendable map (14 keys) | [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) | `ci_holds` + per-key `*_CLIENT.md` |
@@ -52,6 +52,6 @@ The placement router mesh (**T-224–T-244**, root primitives **T-331–T-332**)
 
 Session/review Pond track is **closed** (**T-517**–**T-534**; mesh [GOVERNANCE_SSOT_MESHES.md](./GOVERNANCE_SSOT_MESHES.md)). No further Pond doc mesh without a new ADR.
 
-Component `@unchecked` call-site audits are closed (**T-400–T-415**; **44** Linux checks). Independent **code** work follows [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md) → [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) active track (**T-419**). Budget **18**; green **macOS** CI for reductions. Do not repeat [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) patterns.
+Component `@unchecked` call-site audits are closed (**T-400–T-415**; **44** Linux checks). Independent **code** work follows [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md) → [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) active track (**T-419**). Budget **17**; green **macOS** CI for reductions. Do not repeat [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) patterns.
 
 Product sign-off still gates **P-002** / **P-003** ([PRODUCT_GATES.md](./PRODUCT_GATES.md)); document only unless product approves removal. **T-446** product/Sendable **documentation mesh is closed** (**T-492**); next levers are **code** (roadmap) or product input, not new gate-routing docs.
