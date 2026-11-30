@@ -593,4 +593,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-571 | **Done:** dependency + primitive SSOT + `AUDIT_INDEX` **3+5+8**; site audit guards; macOS proof **`429a4131`** |
 | T-572 | **Done:** component spike SSOT + `CI_EVIDENCE` **3+5+8**; registry/ci_holds guards; macOS proof **`b3189a5c`** |
 | T-573 | **Done:** close **T-439** bucket doc mesh **T-566–T-572**; `DEPENDENCY_LIVE_WIRING` + entropy/roadmap guards; macOS proof **`8e131a82`** |
-| T-574 | **In-progress:** consolidate ADR 0012 remote notification JSON through `AppPhasePayloadSnapshotEncoding`; macOS proof pending head |
+| T-574 | **Done:** ADR 0012 remote notification JSON → `AppPhasePayloadSnapshotEncoding`; audit guard; macOS proof **`ff46b160`** |

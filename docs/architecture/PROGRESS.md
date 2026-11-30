@@ -1204,7 +1204,9 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Code:** `AppPhaseRemoteNotificationPayload` uses `AppPhasePayloadSnapshotEncoding` (delete parallel `JSONSerialization` path).
 - **Test:** URL values round-trip as absolute strings.
 - **Docs:** `ENTROPY_INVENTORY`, `APP_PHASE_CLIENT.md`.
-- **Verify:** macOS `make test` + `make audit-architecture` (pending CI on head).
+- **Enforce:** `audit_dependency_client_shapes.sh` (forbid parallel JSON path).
+- **CI:** green `ff46b160` ([run 46429299124](https://github.com/zmian/xcore/actions/runs/46429299124)).
+- **Verify:** `make audit-architecture`.
 
 ### Round 487 — T-439 bucket doc mesh closure (T-573)
 

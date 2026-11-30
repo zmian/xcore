@@ -59,4 +59,4 @@ Layout hubs: [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md) · [EXTENSION_INDEXE
 
 ## macOS verification
 
-`make build` · `make test` · `make lint` · `make audit-architecture` (Xcode required). Latest **green** macOS CI: **`8e131a82`** ([run 46424164811](https://github.com/zmian/xcore/actions/runs/46424164811)) — validates ADR **0012** code (**T-546–T-555**, budget **16**) plus **T-556–T-573** (**T-439** bucket doc mesh closed; active code track per roadmap). Next: component / primitive sites per [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md).
+`make build` · `make test` · `make lint` · `make audit-architecture` (Xcode required). Latest **green** macOS CI: **`ff46b160`** ([run 46429299124](https://github.com/zmian/xcore/actions/runs/46429299124)) — ADR **0012** code (**T-546–T-555**, budget **16**) plus **T-574** snapshot encode SSOT; hygiene mesh **T-556–T-573**. Next: component / primitive sites per [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md).

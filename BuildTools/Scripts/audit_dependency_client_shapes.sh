@@ -103,6 +103,11 @@ if [[ ! -f "$DEPS/AppPhase/AppPhaseRemoteNotificationPayload.swift" ]]; then
   exit 1
 fi
 
+if ! rg -q 'AppPhasePayloadSnapshotEncoding' "$DEPS/AppPhase/AppPhaseRemoteNotificationPayload.swift"; then
+  echo "AppPhaseRemoteNotificationPayload must use AppPhasePayloadSnapshotEncoding (T-574)"
+  exit 1
+fi
+
 if ! rg -q 'launched\(launchOptionsJSON:' "$DEPS/AppPhase/AppPhaseClient.swift"; then
   echo "AppPhase.launched must use launchOptionsJSON (ADR 0012 T-548)"
   exit 1
