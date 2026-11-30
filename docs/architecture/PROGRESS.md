@@ -1203,7 +1203,7 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Docs:** `REGISTRY_CATALOG`, `AUDIT_INDEX` — **T-578**–**T-581** routing.
 - **Enforce:** `audit_audit_index.sh`, `audit_registry_catalog.sh`.
-- **CI:** pending macOS proof after push.
+- **CI:** green `d68ffb1d` ([run 46480109081](https://github.com/zmian/xcore/actions/runs/46480109081)).
 - **Verify:** `make audit-architecture`.
 
 ### Round 496 — Dependency registry delegate mesh (T-582)

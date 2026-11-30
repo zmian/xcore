@@ -602,4 +602,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-580 | **Done:** placement routers cite **T-578** delegate mesh; `audit_registry_catalog` guards; macOS proof **`0d24d007`** |
 | T-581 | **Done:** close delegate doc mesh **T-578–T-580** in roadmap + `AGENTS.md`; inventory audit; macOS proof **`841cc499`** |
 | T-582 | **Done:** `DEPENDENCY_REGISTRY` Sendable row + entropy cite delegate mesh; registry audit; macOS proof **`5df350dc`** |
-| T-583 | **Done:** `REGISTRY_CATALOG` + `AUDIT_INDEX` delegate mesh rows; audit guards; macOS proof *pending* |
+| T-583 | **Done:** `REGISTRY_CATALOG` + `AUDIT_INDEX` delegate mesh rows; audit guards; macOS proof **`d68ffb1d`** |
