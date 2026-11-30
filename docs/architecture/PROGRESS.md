@@ -1199,6 +1199,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 432 — Request review per-key SSOT (T-506)
+
+- **Docs:** `REQUEST_REVIEW_CLIENT.md` — enable vs visit-count gate split with `SessionCounterPondStorage`.
+- **Enforce:** `DEPENDENCY_REGISTRY`, `AGENTS`, layout catalog audits (**T-506**).
+- **Verify:** `make audit-architecture` local; macOS CI.
+
 ### Round 431 — Session counter review gate tests (T-504 / T-505)
 
 - **CI:** [run 46329131060](https://github.com/zmian/xcore/actions/runs/46329131060) green on **`6ba7ea46`** (**T-504**).

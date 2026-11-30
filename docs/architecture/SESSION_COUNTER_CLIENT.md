@@ -33,4 +33,5 @@ Wiring: [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md).
 ## Related
 
 - `AGENTS.md` · [DEPENDENCY_REGISTRY.md](./DEPENDENCY_REGISTRY.md) (`sessionCounter`)
+- [REQUEST_REVIEW_CLIENT.md](./REQUEST_REVIEW_CLIENT.md) — when visit gating calls `requestReview`
 - [POND_STORAGE.md](./POND_STORAGE.md)

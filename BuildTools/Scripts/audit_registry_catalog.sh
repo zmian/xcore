@@ -1178,6 +1178,11 @@ if ! rg -q 'SESSION_COUNTER_CLIENT' "$AGENTS"; then
   exit 1
 fi
 
+if ! rg -q 'REQUEST_REVIEW_CLIENT' "$AGENTS"; then
+  echo "AGENTS.md must reference REQUEST_REVIEW_CLIENT.md (T-506)"
+  exit 1
+fi
+
 if ! rg -q '0010-platform-live-delegates' "$AGENTS"; then
   echo "AGENTS.md must reference ADR 0010 platform delegates (T-289)"
   exit 1

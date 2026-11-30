@@ -5,7 +5,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for production keys whose
 | Key | File | Pattern |
 | --- | --- | --- |
 | `hapticFeedback` | `HapticFeedback/HapticFeedback+Live.swift` | `Task { @MainActor in … }`; static `LiveHapticFeedbackClient` engines |
-| `requestReview` | `RequestReview/RequestReviewClient+Live.swift` | `Task { @MainActor in … }`; `EnvironmentValues().requestReview()` |
+| `requestReview` | `RequestReview/RequestReviewClient+Live.swift` | `Task { @MainActor in … }`; `EnvironmentValues().requestReview()` — per-key gates: [REQUEST_REVIEW_CLIENT.md](./REQUEST_REVIEW_CLIENT.md) |
 
 ## Rules
 
