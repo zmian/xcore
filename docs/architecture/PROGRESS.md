@@ -1203,7 +1203,7 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Cause:** `fda17e82` (`-parallel-testing-enabled NO`) surfaced real `launchAndOpenURLPayloadRoundTrip` crash (`Invalid type in JSON write (NSURL)`) and stream suite 300s hangs (T-054 regression).
 - **Fix:** `AppPhasePayloadSnapshotEncoding.jsonPlistValue` stringifies `URL` on encode; CI uses `-maximum-parallel-testing-workers 1` with parallel testing **on** (replaces T-553).
-- **Verify:** macOS CI on push.
+- **CI:** green `2fecb739` ([run 46394100178](https://github.com/zmian/xcore/actions/runs/46394100178)).
 
 ### Round 467 — CI serial xctest (T-553)
 
