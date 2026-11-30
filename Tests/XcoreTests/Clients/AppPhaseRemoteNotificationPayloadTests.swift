@@ -39,4 +39,19 @@ struct AppPhaseRemoteNotificationPayloadTests {
         let phaseOpen = AppPhase.openURL(URL(string: "xcore://open")!, optionsJSON: openJSON)
         #expect(phaseOpen.openURLOptions?[.sourceApplication] as? String == "com.example")
     }
+
+    @Test
+    func userActivitySnapshot() {
+        let activity = NSUserActivity(activityType: "com.example.view")
+        activity.title = "Item"
+        activity.userInfo = ["id": 1]
+        let snapshot = AppPhaseUserActivitySnapshot(activity)
+        let phase = AppPhase.continueUserActivity(snapshot)
+        guard case let .continueUserActivity(decoded) = phase else {
+            Issue.record("expected continueUserActivity case")
+            return
+        }
+        #expect(decoded.activityType == "com.example.view")
+        #expect(decoded.userInfo?["id"] as? Int == 1)
+    }
 }

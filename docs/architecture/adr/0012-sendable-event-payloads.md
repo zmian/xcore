@@ -31,7 +31,7 @@ Annotation deletion and `LockIsolated` wrappers were already ruled out for live 
 | Launch | `launched(launchOptionsJSON:)` | **Done T-548** — ``AppPhaseLaunchOptionsPayload`` |
 | Remote notification | `remoteNotificationReceived(userInfoJSON:)` | **Done T-546** — ``AppPhaseRemoteNotificationPayload`` |
 | URL | `openURL(_:optionsJSON:)` | **Done T-548** — ``AppPhaseOpenURLOptionsPayload`` |
-| Continuity | `continueUserActivity(_:handler:)` | Split: `Sendable` activity token on bus; handler invoked only on `@MainActor` forwarder |
+| Continuity | `continueUserActivity(AppPhaseUserActivitySnapshot)` | **Done T-549** — handler on ``PhaseForwarderAppDelegate/handleContinueUserActivityRestoration`` |
 
 **P-003** still governs `AppPhaseClient` `testValue` / `previewValue` (`.live`); payload redesign is independent.
 
@@ -54,7 +54,8 @@ Annotation deletion and `LockIsolated` wrappers were already ruled out for live 
 | --- | --- | --- | --- |
 | 1 | **T-546** ✓ | `AppPhase.remoteNotificationReceived(userInfoJSON:)` + ``AppPhaseRemoteNotificationPayload``; remaining UIKit cases keep `@unchecked` | **18** until all payload slices land |
 | 2 | **T-548** ✓ | `openURL` + `launched` Sendable snapshots | **18** until `continueUserActivity` migrated |
-| 3 | **T-549** | `continueUserActivity` handler split (`@MainActor` edge) | — |
+| 3 | **T-549** ✓ | `AppPhaseUserActivitySnapshot`; restoration hook on forwarder | **18** (`Result<Data,NSError>` on register) |
+| 4 | **T-550** | Attempt plain `Sendable` on `AppPhase` after slice 3; macOS CI proof T-549 | budget |
 
 ## Enforcement
 

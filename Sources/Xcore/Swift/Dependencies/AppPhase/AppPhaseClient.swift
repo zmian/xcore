@@ -187,7 +187,10 @@ public enum AppPhase: @unchecked Sendable, Hashable, CustomStringConvertible {
     ///       give it a chance to perform the operation.
     ///
     /// [more info]:https://developer.apple.com/documentation/uikit/uiapplicationdelegate/1623072-application
-    case continueUserActivity(NSUserActivity, handler: ([UIUserActivityRestoring]?) -> Void)
+    ///
+    /// `UIApplicationDelegate` restoration handlers are **not** on the event bus — override
+    /// ``PhaseForwarderAppDelegate/handleContinueUserActivityRestoration(userActivity:restorationHandler:)``.
+    case continueUserActivity(AppPhaseUserActivitySnapshot)
 }
 
 // MARK: - Dependency

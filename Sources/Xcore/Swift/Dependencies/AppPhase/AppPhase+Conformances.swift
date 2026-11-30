@@ -54,8 +54,8 @@ extension AppPhase {
                 "remoteNotificationReceived"
             case let .openURL(url, optionsJSON):
                 "openURL(\(url), optionsJSON: \(optionsJSON.count) bytes)"
-            case let .continueUserActivity(userActivity, _):
-                "continueUserActivity(\(userActivity), handler: ())"
+            case let .continueUserActivity(snapshot):
+                "continueUserActivity(\(snapshot.activityType))"
         }
     }
 }
@@ -119,8 +119,8 @@ extension AppPhase {
                 return lhs == rhs
             case let (.openURL(lhs, lhsOptionsJSON), .openURL(rhs, rhsOptionsJSON)):
                 return lhs == rhs && lhsOptionsJSON == rhsOptionsJSON
-            case let (.continueUserActivity(lhsActivity, lhsBlock), .continueUserActivity(rhsActivity, rhsBlock)):
-                return lhsActivity == rhsActivity && String(reflecting: lhsBlock) == String(reflecting: rhsBlock)
+            case let (.continueUserActivity(lhs), .continueUserActivity(rhs)):
+                return lhs == rhs
             default:
                 return false
         }
@@ -149,9 +149,8 @@ extension AppPhase {
             case let .openURL(url, optionsJSON):
                 hasher.combine(url)
                 hasher.combine(optionsJSON)
-            case let .continueUserActivity(activity, block):
-                hasher.combine(activity)
-                hasher.combine(String(reflecting: block))
+            case let .continueUserActivity(snapshot):
+                hasher.combine(snapshot)
         }
     }
 }

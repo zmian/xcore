@@ -65,8 +65,8 @@ import Combine
 ///                     case let .remoteNotificationReceived(userInfoJSON):
 ///                         let userInfo = AppPhaseRemoteNotificationPayload.userInfo(fromJSON: userInfoJSON) ?? [:]
 ///                         segment.receivedRemoteNotification(userInfo)
-///                     case let .continueUserActivity(activity, _):
-///                         segment.continue(activity)
+///                     case let .continueUserActivity(snapshot):
+///                         segment.continue(snapshot)
 ///                     case let .openURL(url, optionsJSON):
 ///                         let options = AppPhaseOpenURLOptionsPayload.openURLOptions(fromJSON: optionsJSON)
 ///                         segment.open(url.maskingSensitiveQueryItems(), options: options)
@@ -142,9 +142,16 @@ open class PhaseForwarderAppDelegate: UIResponder, UIApplicationDelegate {
         continue userActivity: NSUserActivity,
         restorationHandler: @escaping ([UIUserActivityRestoring]?) -> Void
     ) -> Bool {
-        send(.continueUserActivity(userActivity, handler: restorationHandler))
+        send(.continueUserActivity(AppPhaseUserActivitySnapshot(userActivity)))
+        handleContinueUserActivityRestoration(userActivity: userActivity, restorationHandler: restorationHandler)
         return true
     }
+
+    /// Override to call `restorationHandler` with `UIUserActivityRestoring` objects (not delivered on ``AppPhaseClient``).
+    open func handleContinueUserActivityRestoration(
+        userActivity: NSUserActivity,
+        restorationHandler: @escaping ([UIUserActivityRestoring]?) -> Void
+    ) {}
 
     open func applicationProtectedDataDidBecomeAvailable(_ application: UIApplication) {
         send(.protectedDataDidBecomeAvailable)

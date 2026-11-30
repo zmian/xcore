@@ -100,8 +100,8 @@ if ! rg -q '0012-sendable-event-payloads' "$ADR_INDEX"; then
   exit 1
 fi
 
-if ! rg -q 'T-546' "$ADR_0012" || ! rg -q 'T-549' "$ADR_0012"; then
-  echo "adr/0012-sendable-event-payloads.md must queue slices through T-549 (T-548)"
+if ! rg -q 'T-546' "$ADR_0012" || ! rg -q 'T-550' "$ADR_0012"; then
+  echo "adr/0012-sendable-event-payloads.md must queue slices through T-550 (T-549)"
   exit 1
 fi
 

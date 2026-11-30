@@ -118,6 +118,16 @@ if [[ ! -f "$DEPS/AppPhase/AppPhaseLaunchAndOpenURLPayload.swift" ]]; then
   exit 1
 fi
 
+if ! rg -q 'continueUserActivity\(AppPhaseUserActivitySnapshot\)' "$DEPS/AppPhase/AppPhaseClient.swift"; then
+  echo "AppPhase.continueUserActivity must use AppPhaseUserActivitySnapshot (ADR 0012 T-549)"
+  exit 1
+fi
+
+if [[ ! -f "$DEPS/AppPhase/AppPhaseUserActivitySnapshot.swift" ]]; then
+  echo "Missing AppPhaseUserActivitySnapshot.swift (ADR 0012 T-549)"
+  exit 1
+fi
+
 if [[ ! -f "$EVENTS_CLIENT_DOC" ]]; then
   echo "Missing docs/architecture/EVENTS_CLIENT.md"
   exit 1

@@ -1199,6 +1199,13 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 463 — User activity snapshot; restoration off bus (T-549)
+
+- **Code:** `AppPhaseUserActivitySnapshot`; `handleContinueUserActivityRestoration` on forwarder.
+- **Tests:** user-activity snapshot in payload tests.
+- **Enforce:** `audit_dependency_client_shapes.sh` (**T-549**); `@unchecked` **18** (`NSError` in register result).
+- **Verify:** macOS CI on push.
+
 ### Round 462 — Launch + open-URL Sendable snapshots (T-548)
 
 - **Code:** `AppPhaseLaunchAndOpenURLPayload`; `launchOptionsJSON` / `optionsJSON` cases; edge encode in `PhaseForwarderAppDelegate`.

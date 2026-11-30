@@ -20,6 +20,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for `AppPhaseClient` (`Ev
 | `AppPhase+Conformances.swift` | `ScenePhase` bridge, `Equatable` / `Hashable`, analytics + logging |
 | `AppPhaseRemoteNotificationPayload.swift` | Sendable APNs `userInfo` JSON snapshot (**T-546**, ADR 0012) |
 | `AppPhaseLaunchAndOpenURLPayload.swift` | Launch + open-URL option snapshots (**T-548**, ADR 0012) |
+| `AppPhaseUserActivitySnapshot.swift` | Handoff snapshot (**T-549**, ADR 0012) |
 | `PhaseForwarderAppDelegate.swift` | **Integration SSOT** (delegate wiring + usage guide) |
 | `AppPhaseOperation.swift` | Delayed work tied to phases |
 
