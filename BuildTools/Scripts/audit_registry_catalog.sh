@@ -955,7 +955,7 @@ if [[ -z "$session_pond_row" ]]; then
   echo "ENTROPY_INVENTORY.md must contain Session count in Pond row"
   exit 1
 fi
-for token in T-520 T-521 T-523 audit_dependency_client_shapes; do
+for token in T-520 T-521 T-523 T-534 audit_dependency_client_shapes; do
   if ! echo "$session_pond_row" | rg -q "$token"; then
     echo "ENTROPY_INVENTORY Session count row must cite $token (T-525)"
     exit 1
@@ -1117,6 +1117,11 @@ fi
 
 if ! rg -q 'T-419' "$LAYOUT_ROUTER" || ! rg -q 'T-400–T-415' "$LAYOUT_ROUTER"; then
   echo "LAYOUT_INDEXES.md must cite Sendable component closure and dependency track (T-420)"
+  exit 1
+fi
+
+if ! rg -q 'T-534' "$LAYOUT_ROUTER" || ! rg -q 'T-517' "$LAYOUT_ROUTER"; then
+  echo "LAYOUT_INDEXES.md must declare Pond session track closed through T-534 (T-538)"
   exit 1
 fi
 
