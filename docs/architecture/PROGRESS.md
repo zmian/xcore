@@ -1203,7 +1203,7 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Enforce:** launch payload uses encode SSOT; forbid stray `JSONSerialization` under `AppPhase/`; roadmap cites **T-574–T-575**.
 - **Docs:** `UNCHECKED_SENDABLE_ROADMAP`, ADR 0012, `APP_PHASE_CLIENT`, `ENTROPY_INVENTORY`.
-- **CI:** pending macOS proof after push.
+- **CI:** green `4cf1cd60` ([run 46440160708](https://github.com/zmian/xcore/actions/runs/46440160708)).
 - **Verify:** `make audit-architecture`.
 
 ### Round 489 — ADR 0012 encode deep module (T-575)
