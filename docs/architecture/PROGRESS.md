@@ -1204,7 +1204,7 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Code:** `PushNotificationResponseSnapshot`; `.openedAppFromNotification(snapshot:)`; `finishOpenedAppFromNotificationResponse`; removed `NotificationReceivedHandler`; budget **16** (`3+5+8`).
 - **Fix:** `pendingDidReceiveCompletion` on center delegate (`80938161`); `ci_holds` T-555 guard.
 - **Enforce:** `ci_holds`, dependency site audit **3**, inventory/metrics/catalog.
-- **Verify:** `make audit-architecture`; macOS CI on `80938161`.
+- **CI:** green `bbaaef38` ([run 46404214699](https://github.com/zmian/xcore/actions/runs/46404214699)).
 
 ### Round 469 — Plain Sendable `AppPhase` (T-550)
 

@@ -574,4 +574,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-553 | **Done (superseded):** CI full serial exposed stream hangs — use T-554 |
 | T-554 | **Done:** CI one parallel worker + launch URL JSON encode; green `2fecb739` |
 | T-550 | **Done:** plain `AppPhase` `Sendable`; budget **17**; green `7375c878` |
-| T-555 | ADR 0012 slice 5: push open snapshot; budget **16**; macOS CI pending |
+| T-555 | **Done:** push open snapshot; budget **16**; green `bbaaef38` |
