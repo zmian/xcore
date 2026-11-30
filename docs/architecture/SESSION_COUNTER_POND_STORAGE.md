@@ -6,7 +6,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for persisting `sessionCo
 | --- | --- |
 | `SessionCounter/SessionCounterPondStorage.swift` | Canonical `sessionCount` Pond key + `increment` / `count` + `requestReviewIfNeeded(in:requestReview:)` |
 | `SessionCounter/SessionCounterClient+Live.swift` | Calls `SessionCounterPondStorage`; no `extension Pond` |
-| `Tests/.../SessionCounterPondStorageTests.swift` | Storage behavior ([DEPENDENCY_CLIENT_TESTS.md](./DEPENDENCY_CLIENT_TESTS.md)) |
+| `Tests/.../SessionCounterPondStorageTests.swift` | Storage + `requestReviewIfNeeded` gating ([DEPENDENCY_CLIENT_TESTS.md](./DEPENDENCY_CLIENT_TESTS.md)) |
 
 ## Rules for new Pond-backed clients
 

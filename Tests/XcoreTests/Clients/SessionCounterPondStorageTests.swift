@@ -17,4 +17,35 @@ struct SessionCounterPondStorageTests {
         SessionCounterPondStorage.increment(in: pond)
         #expect(SessionCounterPondStorage.count(in: pond) == 2)
     }
+
+    @Test
+    func requestReviewSkipsWhenSessionCountIsZero() {
+        let pond: any Pond = InMemoryPond()
+        let requested = LockIsolated(false)
+        let client = RequestReviewClient { requested.setValue(true) }
+
+        SessionCounterPondStorage.requestReviewIfNeeded(in: pond, requestReview: client)
+
+        #expect(requested.value == false)
+    }
+
+    @Test
+    func requestReviewWhenSessionCountReachesVisitMultiple() {
+        let pond: any Pond = InMemoryPond()
+        let multiple = FeatureFlag.reviewPromptVisitMultipleOf
+        guard multiple > 0 else {
+            return
+        }
+
+        for _ in 0 ..< multiple {
+            SessionCounterPondStorage.increment(in: pond)
+        }
+
+        let requested = LockIsolated(false)
+        let client = RequestReviewClient { requested.setValue(true) }
+
+        SessionCounterPondStorage.requestReviewIfNeeded(in: pond, requestReview: client)
+
+        #expect(requested.value == true)
+    }
 }

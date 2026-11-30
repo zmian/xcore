@@ -108,6 +108,8 @@ if [[ ! -f "$SESSION_COUNTER_TEST" ]]; then
   failures+=("Missing SessionCounterPondStorageTests.swift (canonical Pond storage behavior)")
 elif ! rg -q 'SessionCounterPondStorage' "$SESSION_COUNTER_TEST"; then
   failures+=("SessionCounterPondStorageTests must exercise SessionCounterPondStorage")
+elif ! rg -q 'requestReviewIfNeeded' "$SESSION_COUNTER_TEST"; then
+  failures+=("SessionCounterPondStorageTests must exercise requestReviewIfNeeded (T-504)")
 fi
 
 if ((${#failures[@]} > 0)); then
