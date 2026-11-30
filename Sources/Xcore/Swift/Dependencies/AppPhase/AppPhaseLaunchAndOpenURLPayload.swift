@@ -20,7 +20,8 @@ public enum AppPhaseLaunchOptionsPayload: Sendable {
             return nil
         }
         return Dictionary(uniqueKeysWithValues: object.map { key, value in
-            (UIApplication.LaunchOptionsKey(rawValue: key), value)
+            let launchKey = UIApplication.LaunchOptionsKey(rawValue: key)
+            return (launchKey, Self.plistValue(value, for: launchKey))
         })
     }
 }
@@ -36,8 +37,30 @@ public enum AppPhaseOpenURLOptionsPayload: Sendable {
             return [:]
         }
         return Dictionary(uniqueKeysWithValues: object.map { key, value in
-            (UIApplication.OpenURLOptionsKey(rawValue: key), value)
+            let optionKey = UIApplication.OpenURLOptionsKey(rawValue: key)
+            return (optionKey, Self.plistValue(value, for: optionKey))
         })
+    }
+
+    private static func plistValue(_ value: Any, for key: UIApplication.LaunchOptionsKey) -> Any {
+        if key == .url {
+            return coerceURL(value)
+        }
+        return value
+    }
+
+    private static func plistValue(_ value: Any, for key: UIApplication.OpenURLOptionsKey) -> Any {
+        value
+    }
+
+    private static func coerceURL(_ value: Any) -> Any {
+        if let url = value as? URL {
+            return url
+        }
+        if let string = value as? String, let url = URL(string: string) {
+            return url
+        }
+        return value
     }
 }
 

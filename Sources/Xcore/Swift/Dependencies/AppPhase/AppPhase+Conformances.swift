@@ -102,8 +102,9 @@ extension AppPhase: CustomAnalyticsValueConvertible {
 extension AppPhase {
     public static func ==(lhs: Self, rhs: Self) -> Bool {
         switch (lhs, rhs) {
+            case let (.launched(lhs), .launched(rhs)):
+                return lhs == rhs
             case
-            (.launched, .launched),
             (.active, .active),
             (.inactive, .inactive),
             (.background, .background),
@@ -132,8 +133,9 @@ extension AppPhase {
 extension AppPhase {
     public func hash(into hasher: inout Hasher) {
         switch self {
-            case .launched,
-                 .active,
+            case let .launched(json):
+                hasher.combine(json)
+            case .active,
                  .inactive,
                  .background,
                  .willEnterForeground,

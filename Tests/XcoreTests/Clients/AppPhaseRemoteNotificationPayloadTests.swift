@@ -14,7 +14,7 @@ struct AppPhaseRemoteNotificationPayloadTests {
         let userInfo: [AnyHashable: Any] = ["aps": ["alert": "hello"], "id": 42]
         let data = AppPhaseRemoteNotificationPayload.jsonData(from: userInfo)
         let decoded = AppPhaseRemoteNotificationPayload.userInfo(fromJSON: data)
-        #expect(decoded?["id"] as? Int == 42)
+        #expect((decoded?["id"] as? NSNumber)?.intValue == 42)
         #expect((decoded?["aps"] as? [String: Any])?["alert"] as? String == "hello")
     }
 
@@ -52,6 +52,6 @@ struct AppPhaseRemoteNotificationPayloadTests {
             return
         }
         #expect(decoded.activityType == "com.example.view")
-        #expect(decoded.userInfo?["id"] as? Int == 1)
+        #expect((decoded.userInfo?["id"] as? NSNumber)?.intValue == 1)
     }
 }
