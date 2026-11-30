@@ -59,15 +59,14 @@ Index: [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md).
 | File | Site | Next lever |
 | --- | --- | --- |
 | `AddressSearchClient+Live.swift` | `LiveAddressSearchCompleterDelegate` | `NSObject` + `MKLocalSearchCompleter` (T-284) |
-| `CodingFormatStyle+Formatter.swift` | `FormatterCodingFormatStyle` | `Formatter` bridge (E-010) |
 | `AudioPlayerClient+Live.swift` | `LiveAudioClient` | `AVAudioPlayer` (E-011); `NSLock` holder |
 | `PushNotificationsClient+Live.swift` | `LivePushNotificationsCenterDelegate` | `UNUserNotificationCenterDelegate` (engine `Sendable`, T-276) |
-| `AppPhaseClient.swift` | — | Plain `Sendable` (**T-550**) |
 
 ## Components
 
 | File | Site | Next lever |
 | --- | --- | --- |
+| `CodingFormatStyle+Formatter.swift` | `FormatterCodingFormatStyle` | `Formatter` bridge (E-010) — [FORMATTER_CODING_FORMAT_STYLE.md](./FORMATTER_CODING_FORMAT_STYLE.md) |
 | `Cache.swift` | `Cache`, `CacheNSCacheDelegate` | `NSCache` not `Sendable` (E-009); need `Value: Sendable` or redesign |
 | `Publisher+Extensions.swift` | `DoneSubscriberCancellables` | `AnyCancellable` set (`LockIsolated` reverted T-122) |
 | `ValidationRule+Rules.swift` | `RegexValidationPattern` | `Regex` holder (direct capture reverted T-121) |
@@ -77,6 +76,7 @@ Index: [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md).
 
 ## Resolved in this PR
 
+- `AppPhase` / `AppPhaseClient` (T-550, ADR 0012) — plain `Sendable`; not a dependency `@unchecked` site
 - `AddressSearchResult.swift` (T-113) — struct `Sendable`
 - `SessionAwareCache.swift` (T-251) — `Sendable` struct
 - `AddressSearchClient+Live.swift` (T-256) — `LiveAddressSearchClient` plain `Sendable`

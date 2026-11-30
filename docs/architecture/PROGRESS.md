@@ -1199,6 +1199,13 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 491 — Sendable roadmap bucket parity (T-577)
+
+- **Docs:** move `FormatterCodingFormatStyle` to Components; drop resolved `AppPhase` from dependency active table; **3** `+Live` rows only.
+- **Enforce:** `audit_unchecked_sendable_inventory.sh` dependency-section guards.
+- **CI:** pending macOS proof after push.
+- **Verify:** `make audit-architecture`.
+
 ### Round 490 — ADR 0012 encode track closure (T-576)
 
 - **Enforce:** launch payload uses encode SSOT; forbid stray `JSONSerialization` under `AppPhase/`; roadmap cites **T-574–T-575**.
