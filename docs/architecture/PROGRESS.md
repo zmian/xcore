@@ -1199,6 +1199,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 444 — Entropy guards for session-counter audits (T-525)
+
+- **Enforce:** `audit_registry_catalog.sh` — Session count + per-key live rows cite **T-520** / **T-521** / **T-523**.
+- **Docs:** `DEPENDENCY_PER_KEY_LIVE_SSOT` session-counter test track.
+- **Verify:** `make audit-architecture`.
+
 ### Round 443 — macOS CI proof session-counter batch (T-518 / T-524)
 
 - **CI:** green `71de1e2c` ([run 46340586587](https://github.com/zmian/xcore/actions/runs/46340586587)) — **T-517**–**T-523** (`incrementAndRequestReviewIfNeeded`, placement/per-key audits, serialized Pond tests).

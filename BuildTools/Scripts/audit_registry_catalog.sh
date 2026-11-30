@@ -934,6 +934,30 @@ if ! rg -q 'audit_dependency_supplemental_tests' "$ENTROPY"; then
   exit 1
 fi
 
+session_pond_row=$(rg '^\| Session count in Pond \|' "$ENTROPY" || true)
+if [[ -z "$session_pond_row" ]]; then
+  echo "ENTROPY_INVENTORY.md must contain Session count in Pond row"
+  exit 1
+fi
+for token in T-520 T-521 T-523 audit_dependency_client_shapes; do
+  if ! echo "$session_pond_row" | rg -q "$token"; then
+    echo "ENTROPY_INVENTORY Session count row must cite $token (T-525)"
+    exit 1
+  fi
+done
+
+perkey_row=$(rg '^\| Per-key live \+ handler doc router \|' "$ENTROPY" || true)
+if [[ -z "$perkey_row" ]]; then
+  echo "ENTROPY_INVENTORY.md must contain per-key live doc router row"
+  exit 1
+fi
+for token in T-520 T-523; do
+  if ! echo "$perkey_row" | rg -q "$token"; then
+    echo "ENTROPY_INVENTORY per-key live row must cite $token (T-525)"
+    exit 1
+  fi
+done
+
 if ! rg -q 'site budget' "$ENTROPY" || ! rg -q 'T-439' "$ENTROPY"; then
   echo "ENTROPY_INVENTORY.md must document Sendable site budget buckets (T-442)"
   exit 1
