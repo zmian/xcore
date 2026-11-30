@@ -21,7 +21,7 @@ public enum AppPhaseLaunchOptionsPayload: Sendable {
         }
         return Dictionary(uniqueKeysWithValues: object.map { key, value in
             let launchKey = UIApplication.LaunchOptionsKey(rawValue: key)
-            return (launchKey, Self.plistValue(value, for: launchKey))
+            return (launchKey, AppPhasePayloadSnapshotEncoding.launchOptionsPlistValue(value, for: launchKey))
         })
     }
 }
@@ -38,29 +38,8 @@ public enum AppPhaseOpenURLOptionsPayload: Sendable {
         }
         return Dictionary(uniqueKeysWithValues: object.map { key, value in
             let optionKey = UIApplication.OpenURLOptionsKey(rawValue: key)
-            return (optionKey, Self.plistValue(value, for: optionKey))
+            return (optionKey, value)
         })
-    }
-
-    private static func plistValue(_ value: Any, for key: UIApplication.LaunchOptionsKey) -> Any {
-        if key == .url {
-            return coerceURL(value)
-        }
-        return value
-    }
-
-    private static func plistValue(_ value: Any, for key: UIApplication.OpenURLOptionsKey) -> Any {
-        value
-    }
-
-    private static func coerceURL(_ value: Any) -> Any {
-        if let url = value as? URL {
-            return url
-        }
-        if let string = value as? String, let url = URL(string: string) {
-            return url
-        }
-        return value
     }
 }
 
@@ -77,6 +56,23 @@ enum AppPhasePayloadSnapshotEncoding {
             return object
         }
         return try? PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any]
+    }
+
+    static func launchOptionsPlistValue(_ value: Any, for key: UIApplication.LaunchOptionsKey) -> Any {
+        if key == .url {
+            return coerceURL(value)
+        }
+        return value
+    }
+
+    private static func coerceURL(_ value: Any) -> Any {
+        if let url = value as? URL {
+            return url
+        }
+        if let string = value as? String, let url = URL(string: string) {
+            return url
+        }
+        return value
     }
 }
 
