@@ -1199,6 +1199,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 516 — +LiveDelegate catalog/index mesh (T-604)
+
+- **Docs:** `DEPENDENCY_LAYOUT`, `REGISTRY_CATALOG`, `AUDIT_INDEX` cite **T-597**–**T-603** enforcement.
+- **Enforce:** `audit_registry_catalog.sh`, `audit_audit_index.sh`.
+- **Verify:** `make audit-architecture`.
+
 ### Round 515 — +LiveDelegate layout enforcement (T-603)
 
 - **Audit:** `audit_dependency_layout.sh` requires delegate files and forbids delegate types in `+Live.swift`.

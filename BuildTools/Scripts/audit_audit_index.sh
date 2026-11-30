@@ -60,4 +60,9 @@ if ! rg -q 'T-587' "$INDEX" || ! rg -q 'T-589' "$INDEX"; then
   exit 1
 fi
 
+if ! rg -q 'LiveDelegate' "$INDEX" || ! rg -q 'T-603' "$INDEX"; then
+  echo "AUDIT_INDEX.md must document +LiveDelegate layout enforcement T-603 (T-604)"
+  exit 1
+fi
+
 echo "Audit index catalog passed (${#makefile_scripts[@]} scripts)."

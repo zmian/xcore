@@ -22,7 +22,7 @@ Agent start: [GOVERNANCE_SUMMARY.md](./GOVERNANCE_SUMMARY.md) · [REGISTRY_CATAL
 | `BuildTools/Scripts/audit_swiftui_component_index.sh` | `SWIFTUI_COMPONENT_INDEX.md` matches `SwiftUI/Components/` folders. |
 | `BuildTools/Scripts/audit_swiftui_extensions_index.sh` | `SWIFTUI_EXTENSIONS_INDEX.md` matches `SwiftUI/Extensions/` layout. |
 | `BuildTools/Scripts/audit_dependency_registry.sh` | `DEPENDENCY_REGISTRY.md` total, key paths, live wiring table + host-wired rows (T-179). |
-| `BuildTools/Scripts/audit_dependency_layout.sh` | `DEPENDENCY_LAYOUT.md` totals; subfolder `+Live` split; `ROOT_INLINE_LIVE`; `HOST_WIRED`; `VARIANT_SPLIT_CLIENTS`; `DEPENDENCY_LIVE_WIRING` link (T-174–T-185, T-269). |
+| `BuildTools/Scripts/audit_dependency_layout.sh` | `DEPENDENCY_LAYOUT.md` totals; subfolder `+Live` / `+LiveDelegate` paths (**T-597**–**T-603**); `ROOT_INLINE_LIVE`; `HOST_WIRED`; `VARIANT_SPLIT_CLIENTS`; `DEPENDENCY_LIVE_WIRING` link (T-174–T-185, T-269). |
 | `BuildTools/Scripts/audit_dependency_keys.sh` | Every `DependencyKey` has `testValue`; `previewValue` when `noop`/`empty` exists (see ADR 0001–0002). |
 | `BuildTools/Scripts/audit_dependency_client_shapes.sh` | `ENTROPY_INVENTORY` client shapes: zero protocol clients; struct `AddressSearchClient`; one `EventsClient` typealias (ADR 0002; not ADR 0004 — [EVENTS_CLIENT.md](./EVENTS_CLIENT.md), **T-387**); **2** host-wired clients (`AppMonitoring`, `AppStatus`). |
 | `BuildTools/Scripts/audit_dependency_per_key_live_ssot.sh` | [DEPENDENCY_PER_KEY_LIVE_SSOT.md](./DEPENDENCY_PER_KEY_LIVE_SSOT.md) — six subfolder `+Live` per-key docs (**T-513**); **T-422** on delegate keys (**T-578**). |

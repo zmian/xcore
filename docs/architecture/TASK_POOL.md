@@ -623,3 +623,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-601 | **Done:** ADR **0010** + `DEPENDENCY_LIVE_WIRING` SSOT for `+LiveDelegate` layout; `audit_registry_catalog` guards |
 | T-602 | **Done:** Propagate `+LiveDelegate` mesh (ADR **0002**, `adr/README`, per-key router, `GOVERNANCE_SUMMARY`, `CACHE_COMPONENT`); `audit_registry_catalog` guards |
 | T-603 | **Done:** Enforce `+LiveDelegate` layout in `audit_dependency_layout.sh`; router mesh (`AGENTS`, `LAYOUT_INDEXES`, `ARCHITECTURE_MAP`, `ENTROPY`, roadmap, ADR **0010**) |
+| T-604 | **Done:** Catalog/index mesh (`DEPENDENCY_LAYOUT`, `REGISTRY_CATALOG`, `AUDIT_INDEX`); `audit_registry_catalog` + `audit_audit_index` guards |

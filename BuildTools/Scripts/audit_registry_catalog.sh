@@ -880,6 +880,17 @@ if ! rg -q 'LAYOUT_INDEXES' "$ROOT/docs/architecture/DEPENDENCY_LAYOUT.md"; then
   exit 1
 fi
 
+DEP_LAYOUT="$ROOT/docs/architecture/DEPENDENCY_LAYOUT.md"
+if ! rg -q 'LiveDelegate' "$DEP_LAYOUT" || ! rg -q 'T-597' "$DEP_LAYOUT"; then
+  echo "DEPENDENCY_LAYOUT.md must document +LiveDelegate file split T-597 (T-604)"
+  exit 1
+fi
+
+if ! rg -q 'LiveDelegate' "$CATALOG" || ! rg -q 'T-603' "$CATALOG"; then
+  echo "REGISTRY_CATALOG must document +LiveDelegate enforcement T-603 (T-604)"
+  exit 1
+fi
+
 if ! rg -q 'SPACING_SCALE' "$LAYOUT_ROUTER"; then
   echo "LAYOUT_INDEXES.md must reference SPACING_SCALE.md (T-237)"
   exit 1
