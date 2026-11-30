@@ -1199,6 +1199,13 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 496 — Dependency registry delegate mesh (T-582)
+
+- **Docs:** `DEPENDENCY_REGISTRY` layout sub-SSOT; `ENTROPY_INVENTORY` `+Live` wiring row.
+- **Enforce:** `audit_registry_catalog.sh`.
+- **CI:** pending macOS proof after push.
+- **Verify:** `make audit-architecture`.
+
 ### Round 495 — Delegate doc mesh closure (T-581)
 
 - **Docs:** `UNCHECKED_SENDABLE_ROADMAP` closed track; `AGENTS.md` per-key router (**T-578**–**T-580**).

@@ -44,7 +44,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md) § Dependency layout sub-SSOT. 
 | Legacy `*Client` folder suffix (2) | [LEGACY_DEPENDENCY_FOLDER_SUFFIX.md](./LEGACY_DEPENDENCY_FOLDER_SUFFIX.md) |
 | Supplemental tests (non-registry) | [DEPENDENCY_SUPPLEMENTAL_TESTS.md](./DEPENDENCY_SUPPLEMENTAL_TESTS.md) |
 | `+Live` sync vs async wiring | [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md) |
-| Sendable erasure on live keys | [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) — **3** site inventory **T-422** (`audit_dependency_unchecked_sendable_sites.sh`; T-304) |
+| Sendable erasure on live keys | [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) — **3** sites **T-422** (`audit_dependency_unchecked_sendable_sites.sh`); per-key § via [DEPENDENCY_PER_KEY_LIVE_SSOT.md](./DEPENDENCY_PER_KEY_LIVE_SSOT.md) (**T-578**–**T-581** mesh closed) |
 | Stateless `+Live` (pattern hub) | [STATELESS_LIVE_DEPENDENCY_CLIENTS.md](./STATELESS_LIVE_DEPENDENCY_CLIENTS.md) (E-013) |
 | Haptic feedback live engines | [HAPTIC_FEEDBACK_CLIENT.md](./HAPTIC_FEEDBACK_CLIENT.md) (**T-498** impact styles, **T-511**) |
 | Request review live + visit gating split | [REQUEST_REVIEW_CLIENT.md](./REQUEST_REVIEW_CLIENT.md) · [SESSION_COUNTER_POND_STORAGE.md](./SESSION_COUNTER_POND_STORAGE.md) (**T-506**) |
