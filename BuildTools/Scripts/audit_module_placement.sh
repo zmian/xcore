@@ -101,6 +101,12 @@ elif rg -q 'func requestReviewIfNeeded' "$SESSION_COUNTER_LIVE"; then
   failures+=("SessionCounterClient+Live must not define requestReviewIfNeeded (T-502)")
 elif ! rg -q 'func requestReviewIfNeeded' "$SESSION_COUNTER_STORAGE"; then
   failures+=("SessionCounterPondStorage must define requestReviewIfNeeded (T-502)")
+elif ! rg -q 'incrementAndRequestReviewIfNeeded' "$SESSION_COUNTER_STORAGE"; then
+  failures+=("SessionCounterPondStorage must define incrementAndRequestReviewIfNeeded (T-520)")
+elif ! rg -q 'incrementAndRequestReviewIfNeeded' "$SESSION_COUNTER_LIVE"; then
+  failures+=("SessionCounterClient+Live must call incrementAndRequestReviewIfNeeded (T-520)")
+elif rg -q 'SessionCounterPondStorage\.increment\(in: pond\)' "$SESSION_COUNTER_LIVE"; then
+  failures+=("SessionCounterClient+Live must not call increment without incrementAndRequestReviewIfNeeded (T-520)")
 fi
 
 SESSION_COUNTER_TEST="$ROOT/Tests/XcoreTests/Clients/SessionCounterPondStorageTests.swift"
@@ -114,6 +120,8 @@ elif ! rg -q 'requestReviewSkipsWhenSessionCountNotOnVisitMultiple' "$SESSION_CO
   failures+=("SessionCounterPondStorageTests must cover non-multiple visit gating (T-517)")
 elif ! rg -q 'FeatureFlag\.setValue' "$SESSION_COUNTER_TEST"; then
   failures+=("SessionCounterPondStorageTests must configure visit multiple via FeatureFlag.setValue (T-507)")
+elif ! rg -q 'incrementAndRequestReviewIfNeeded' "$SESSION_COUNTER_TEST"; then
+  failures+=("SessionCounterPondStorageTests must exercise incrementAndRequestReviewIfNeeded (T-521)")
 fi
 
 if ((${#failures[@]} > 0)); then

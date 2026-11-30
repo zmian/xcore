@@ -537,6 +537,7 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-515 | `GOVERNANCE_SSOT_MESHES` per-key live row; live docs **44** audits |
 | T-516 | macOS CI proof `41b0f392` (T-515); latest-green |
 | T-517 | Review gate negative path test + entropy/router doc links (**T-513** hub) |
-| T-518 | macOS CI proof T-517+T-519 on branch head (pending) |
+| T-518 | macOS CI proof T-517–T-521 on branch head (pending) |
 | T-519 | `audit_module_placement` enforces T-507/T-517 Pond review tests |
 | T-520 | `incrementAndRequestReviewIfNeeded` + per-key live audit guard |
+| T-521 | Combined increment API test + `audit_module_placement` **T-520** guards |

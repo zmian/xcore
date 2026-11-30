@@ -12,7 +12,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for persisting `sessionCo
 
 1. Add a dedicated `*PondStorage.swift` (or similarly named helper) in the client folder.
 2. Keep Pond key strings and read/write logic there — not in `+Live` via `extension Pond`.
-3. Session-count-driven App Store review gating lives on `SessionCounterPondStorage.requestReviewIfNeeded`, not in `+Live`.
+3. Session-count-driven App Store review gating lives on `SessionCounterPondStorage.requestReviewIfNeeded`, not in `+Live`. Live unlock/increment paths call `incrementAndRequestReviewIfNeeded` only (**T-520**).
 4. Enforced by `audit_module_placement.sh`.
 
 ## Tests

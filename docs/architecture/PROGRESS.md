@@ -1199,6 +1199,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 440 — Combined Pond increment API test + placement guards (T-521)
+
+- **Test:** `incrementAndRequestReviewIfNeededFiresReviewOnVisitMultiple`.
+- **Enforce:** `audit_module_placement.sh` mirrors **T-520** `+Live` / test coverage.
+- **Verify:** `make audit-architecture`.
+
 ### Round 439 — Pond increment+review canonical API (T-520)
 
 - **Code:** `SessionCounterPondStorage.incrementAndRequestReviewIfNeeded`; `+Live` delegates (no paired increment/gate calls).
