@@ -1199,6 +1199,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 465 — Serialize MainActorTests for parallel CI (T-551)
+
+- **Cause:** `MainActor.runImmediately` + `UIScreen` from background `sync` under parallel Swift Testing → simulator mass-fail (0s on Clone 1).
+- **Fix:** `@Suite(.serialized)` on `MainActorTests.swift`; `TEST_CI_POLICY` / metrics **6** serialized suites.
+- **Verify:** `make audit-architecture`; macOS CI on push.
+
 ### Round 464 — ADR 0012 macOS CI fixes (T-548/T-549)
 
 - **Code:** iOS 26 non-failable `LaunchOptionsKey`/`OpenURLOptionsKey` decode; optional `userInfo` unwrap; URL plist coercion; `launched` `==`/`hash` use `launchOptionsJSON`.
