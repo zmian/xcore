@@ -34,7 +34,7 @@ public struct AppPhaseUserActivitySnapshot: Sendable, Hashable {
         title = userActivity.title
         webpageURL = userActivity.webpageURL
         targetContentIdentifier = userActivity.targetContentIdentifier
-        userInfoJSON = AppPhaseRemoteNotificationPayload.jsonData(from: userActivity.userInfo)
+        userInfoJSON = AppPhaseRemoteNotificationPayload.jsonData(from: userActivity.userInfo ?? [:])
     }
 
     public var userInfo: [AnyHashable: Any]? {

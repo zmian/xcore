@@ -19,9 +19,8 @@ public enum AppPhaseLaunchOptionsPayload: Sendable {
         guard let data, !data.isEmpty, let object = AppPhasePayloadSnapshotEncoding.plist(fromJSON: data) else {
             return nil
         }
-        return Dictionary(uniqueKeysWithValues: object.compactMap { key, value -> (UIApplication.LaunchOptionsKey, Any)? in
-            guard let launchKey = UIApplication.LaunchOptionsKey(rawValue: key) else { return nil }
-            return (launchKey, value)
+        return Dictionary(uniqueKeysWithValues: object.map { key, value in
+            (UIApplication.LaunchOptionsKey(rawValue: key), value)
         })
     }
 }
@@ -36,9 +35,8 @@ public enum AppPhaseOpenURLOptionsPayload: Sendable {
         guard !data.isEmpty, let object = AppPhasePayloadSnapshotEncoding.plist(fromJSON: data) else {
             return [:]
         }
-        return Dictionary(uniqueKeysWithValues: object.compactMap { key, value -> (UIApplication.OpenURLOptionsKey, Any)? in
-            guard let optionKey = UIApplication.OpenURLOptionsKey(rawValue: key) else { return nil }
-            return (optionKey, value)
+        return Dictionary(uniqueKeysWithValues: object.map { key, value in
+            (UIApplication.OpenURLOptionsKey(rawValue: key), value)
         })
     }
 }
