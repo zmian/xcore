@@ -113,7 +113,7 @@ private final class LivePushNotificationsClient: Sendable {
                 status = .notDetermined
         }
 
-        // Send the status updates to the events stream if it's different then the last
+        // Send the status updates to the events stream if it's different than the last
         // one.
         let changed = currentAuthorizationStatus.withValue { last in
             guard status != last else { return false }

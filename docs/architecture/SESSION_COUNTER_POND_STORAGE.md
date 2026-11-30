@@ -15,8 +15,13 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for persisting `sessionCo
 3. Session-count-driven App Store review gating lives on `SessionCounterPondStorage.requestReviewIfNeeded`, not in `+Live`.
 4. Enforced by `audit_module_placement.sh`.
 
+## Tests
+
+Gating tests must configure `FeatureFlag.reviewPromptVisitMultipleOf` via `FeatureFlag.setValue` (see [DEPENDENCY_SUPPLEMENTAL_TESTS.md](./DEPENDENCY_SUPPLEMENTAL_TESTS.md) **T-507**). Enforced by `audit_module_placement.sh`.
+
 ## Related
 
+- [REQUEST_REVIEW_CLIENT.md](./REQUEST_REVIEW_CLIENT.md) — live enable gate vs visit gating here
 - [SESSION_COUNTER_CLIENT.md](./SESSION_COUNTER_CLIENT.md) — live engine + E-007 wiring
 - [POND_STORAGE.md](./POND_STORAGE.md) — `pond` dependency + placement rules
 - [DEPENDENCY_LAYOUT.md](./DEPENDENCY_LAYOUT.md) — `SessionCounter/` row

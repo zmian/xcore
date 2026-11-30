@@ -1199,6 +1199,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 433 — Review SSOT enforcement + supplemental tests (T-509)
+
+- **Code:** Push notifications comment typo (`than` not `then`).
+- **Docs/enforce:** `REQUEST_REVIEW_CLIENT` ↔ `audit_dependency_client_shapes`; supplemental tests + Pond storage test notes (**T-507**).
+- **Verify:** `make audit-architecture` local; macOS CI.
+
 ### Round 432 — Request review per-key SSOT (T-506–T-508)
 
 - **CI:** [run 46331652283](https://github.com/zmian/xcore/actions/runs/46331652283) green on **`e53ce244`** (**T-506**–**T-507**).
