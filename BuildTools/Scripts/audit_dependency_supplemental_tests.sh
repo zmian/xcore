@@ -20,6 +20,19 @@ if ! rg 'EventsClientTests' "$DOC" | rg -q 'ADR 0002' || ! rg 'EventsClientTests
   exit 1
 fi
 
+if ! rg -q 'SessionCounterPondStorageTests' "$DOC" || \
+   ! rg 'SessionCounterPondStorageTests' "$DOC" | rg -q 'SESSION_COUNTER_POND_STORAGE' || \
+   ! rg 'SessionCounterPondStorageTests' "$DOC" | rg -q 'T-521'; then
+  echo "DEPENDENCY_SUPPLEMENTAL_TESTS.md must index SessionCounterPondStorageTests with SESSION_COUNTER_POND_STORAGE and T-521 (T-532)"
+  exit 1
+fi
+
+pond_tests="$ROOT/Tests/XcoreTests/Clients/SessionCounterPondStorageTests.swift"
+if [[ ! -f "$pond_tests" ]] || ! rg -qF '@Suite(.serialized)' "$pond_tests"; then
+  echo "SessionCounterPondStorageTests must exist with @Suite(.serialized) — T-523 (T-532)"
+  exit 1
+fi
+
 errors=0
 while IFS='|' read -r _ path _; do
   path="$(echo "$path" | tr -d '`' | sed 's/^ *//;s/ *$//')"

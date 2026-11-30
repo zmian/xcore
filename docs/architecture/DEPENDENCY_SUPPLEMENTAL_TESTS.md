@@ -9,8 +9,8 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Tests that exercise dependency
 | `Tests/XcoreTests/Clients/LiveAddressSearchClientTests.swift` | Live MapKit engine (`#if !CI`) |
 | `Tests/XcoreTests/Clients/AppStatus+SessionStateTests.swift` | `AppStatus.SessionState` transitions (paired with `AppStatusClientTests`) |
 | `Tests/XcoreTests/DependencyKeyDefaultsTests.swift` | Default `testValue` inertness (`sessionCounter`, etc.) |
-| `Tests/XcoreTests/Clients/SessionCounterPondStorageTests.swift` | Pond count + review gating; `@Suite(.serialized)` for `FeatureFlag` (**T-523**); `FeatureFlag.setValue` for `reviewPromptVisitMultipleOf` (**T-507**, **T-517**, **T-521**) |
+| `Tests/XcoreTests/Clients/SessionCounterPondStorageTests.swift` | `SESSION_COUNTER_POND_STORAGE` Pond count + review ([SESSION_COUNTER_CLIENT.md](./SESSION_COUNTER_CLIENT.md)); `@Suite(.serialized)` (**T-523**); `FeatureFlag.setValue` (**T-521**, **T-517**) |
 
 ## Enforcement
 
-`audit_dependency_supplemental_tests.sh` verifies listed paths exist and this doc references `DEPENDENCY_CLIENT_TESTS.md`.
+`audit_dependency_supplemental_tests.sh` verifies listed paths exist, `DEPENDENCY_CLIENT_TESTS` link, EventsClient ADR note (**T-387**), and `SessionCounterPondStorageTests` index + serialized suite on disk (**T-532**).

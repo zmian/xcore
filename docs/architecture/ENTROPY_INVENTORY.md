@@ -85,7 +85,7 @@ Resolved (Round 428 / **T-498**): `HapticFeedback+Live` `makeImpactFeedbackGener
 | Dependency client shapes | `audit_dependency_client_shapes.sh` — one `EventsClient` typealias (ADR 0002; not ADR 0004, **T-389**); P-001; host-wired T-178; live guards T-276–T-281 |
 | Live client SSOT mesh | `GOVERNANCE_SUMMARY.md` + `audit_registry_catalog.sh` (T-282) |
 | Dependency client tests | `audit_dependency_client_tests.sh` (`DEPENDENCY_CLIENT_TESTS.md`, T-198+) |
-| Supplemental dependency tests | `audit_dependency_supplemental_tests.sh` (`DEPENDENCY_SUPPLEMENTAL_TESTS.md`, T-216) |
+| Supplemental dependency tests | `audit_dependency_supplemental_tests.sh` (`DEPENDENCY_SUPPLEMENTAL_TESTS.md`, T-216; `SessionCounterPondStorageTests` + serialized suite **T-532**) |
 | Dependency `@unchecked` sites | `audit_dependency_unchecked_sendable_sites.sh` (`DEPENDENCY_UNCHECKED_SENDABLE.md` § Site inventory, **T-422**) |
 | Sendable primitive `@unchecked` sites | `audit_sendable_primitives_sites.sh` (`SENDABLE_PRIMITIVES.md` § Site inventory, **T-425**) |
 | Module placement / unimplemented copy | `audit_module_placement.sh` |

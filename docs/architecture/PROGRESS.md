@@ -1199,9 +1199,15 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 451 — Supplemental tests Pond enforcement; architecture map links (T-532)
+
+- **Enforce:** `audit_dependency_supplemental_tests.sh` guards `SESSION_COUNTER_POND_STORAGE` index + `@Suite(.serialized)` on disk.
+- **Docs:** `DEPENDENCY_SUPPLEMENTAL_TESTS`, `ARCHITECTURE_MAP` DI row (**T-521**–**T-523**), `ENTROPY_INVENTORY`.
+- **Verify:** `make audit-architecture`.
+
 ### Round 450 — macOS CI proof T-529 on branch head (T-531)
 
-- **CI:** green `a16144ee` ([run 46347651173](https://github.com/zmian/xcore/actions/runs/46347651173)).
+- **CI:** green `a16144ee` ([run 46347651173](https://github.com/zmian/xcore/actions/runs/46347651173)); head `c2bf427a` ([run 46349262328](https://github.com/zmian/xcore/actions/runs/46349262328)).
 - **Docs:** `GOVERNANCE_SUMMARY` latest-green aligned to head.
 - **Verify:** `make audit-architecture`.
 

@@ -59,4 +59,4 @@ Layout hubs: [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md) · [EXTENSION_INDEXE
 
 ## macOS verification
 
-`make build` · `make test` · `make lint` · `make audit-architecture` (Xcode required). Latest green macOS CI on this branch: **`a16144ee`** ([run 46347651173](https://github.com/zmian/xcore/actions/runs/46347651173)) — **T-529** Pond review mesh guards (+ **T-531** proof). Prior substantive: **`51c17f94`** ([run 46344428460](https://github.com/zmian/xcore/actions/runs/46344428460)) (**T-527**); code **`71de1e2c`** (**T-517**–**T-523**). `@unchecked Sendable` budget unchanged at **18**; see [PROGRESS.md](./PROGRESS.md).
+`make build` · `make test` · `make lint` · `make audit-architecture` (Xcode required). Latest green macOS CI on this branch: **`c2bf427a`** ([run 46349262328](https://github.com/zmian/xcore/actions/runs/46349262328)) — **T-531** proof (**T-529** mesh). Prior substantive: **`a16144ee`** ([run 46347651173](https://github.com/zmian/xcore/actions/runs/46347651173)); code **`71de1e2c`** (**T-517**–**T-523**). **T-532** supplemental Pond guards pending macOS proof. `@unchecked Sendable` budget unchanged at **18**; see [PROGRESS.md](./PROGRESS.md).
