@@ -939,6 +939,12 @@ if ! rg -q 'audit_dependency_supplemental_tests' "$ENTROPY"; then
   exit 1
 fi
 
+supp_tests_row=$(rg '^\| Supplemental dependency tests \|' "$ENTROPY" || true)
+if [[ -z "$supp_tests_row" ]] || ! echo "$supp_tests_row" | rg -q 'T-532'; then
+  echo "ENTROPY supplemental tests row must cite T-532 Pond guards (T-534)"
+  exit 1
+fi
+
 session_pond_row=$(rg '^\| Session count in Pond \|' "$ENTROPY" || true)
 if [[ -z "$session_pond_row" ]]; then
   echo "ENTROPY_INVENTORY.md must contain Session count in Pond row"
@@ -1325,6 +1331,11 @@ fi
 
 if ! rg -q 'HOST_WIRED_DEPENDENCY_CLIENTS' "$ARCH_MAP"; then
   echo "ARCHITECTURE_MAP.md must link HOST_WIRED_DEPENDENCY_CLIENTS.md (T-214)"
+  exit 1
+fi
+
+if ! rg -q 'SESSION_COUNTER_CLIENT' "$ARCH_MAP" || ! rg -q 'REQUEST_REVIEW_CLIENT' "$ARCH_MAP" || ! rg -q 'DEPENDENCY_SUPPLEMENTAL_TESTS' "$ARCH_MAP"; then
+  echo "ARCHITECTURE_MAP.md DI row must link session/review clients and supplemental tests (T-532; T-534)"
   exit 1
 fi
 

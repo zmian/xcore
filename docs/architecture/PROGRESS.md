@@ -1199,6 +1199,13 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 452 — macOS proof T-532; registry mesh guards (T-533, T-534)
+
+- **CI:** green `5c0ea106` ([run 46350844929](https://github.com/zmian/xcore/actions/runs/46350844929)).
+- **Enforce:** `audit_registry_catalog.sh` supplemental **T-532** + `ARCHITECTURE_MAP` session/review links (**T-534**).
+- **Docs:** `GOVERNANCE_SUMMARY` latest-green; session Pond track closed **T-517**–**T-534**.
+- **Verify:** `make audit-architecture`.
+
 ### Round 451 — Supplemental tests Pond enforcement; architecture map links (T-532)
 
 - **Enforce:** `audit_dependency_supplemental_tests.sh` guards `SESSION_COUNTER_POND_STORAGE` index + `@Suite(.serialized)` on disk.
