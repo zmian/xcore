@@ -1199,11 +1199,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
-### Round 429 — Session counter review gate SSOT read (T-500)
+### Round 429 — Session counter review gate SSOT read (T-500 / T-501)
 
+- **CI:** [run 46326190288](https://github.com/zmian/xcore/actions/runs/46326190288) green on **`0e12a031`** (**T-500**).
 - **Code:** `requestReviewIfNeeded` reads `SessionCounterPondStorage.count` once (was 3× per unlock).
 - **Docs:** `ENTROPY_INVENTORY` records **T-498** haptic fix.
-- **Verify:** `make audit-architecture` local; macOS CI.
+- **Verify:** `make audit-architecture`; latest-green.
 
 ### Round 428 — Haptic impact style canonical wiring (T-498 / T-499)
 
