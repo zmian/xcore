@@ -97,6 +97,10 @@ elif ! rg -q 'SessionCounterPondStorage' "$SESSION_COUNTER_LIVE"; then
   failures+=("SessionCounterClient+Live must delegate Pond storage to SessionCounterPondStorage")
 elif rg -q 'extension Pond' "$SESSION_COUNTER_LIVE"; then
   failures+=("SessionCounterClient+Live must not extend Pond (use SessionCounterPondStorage)")
+elif rg -q 'func requestReviewIfNeeded' "$SESSION_COUNTER_LIVE"; then
+  failures+=("SessionCounterClient+Live must not define requestReviewIfNeeded (T-502)")
+elif ! rg -q 'func requestReviewIfNeeded' "$SESSION_COUNTER_STORAGE"; then
+  failures+=("SessionCounterPondStorage must define requestReviewIfNeeded (T-502)")
 fi
 
 SESSION_COUNTER_TEST="$ROOT/Tests/XcoreTests/Clients/SessionCounterPondStorageTests.swift"

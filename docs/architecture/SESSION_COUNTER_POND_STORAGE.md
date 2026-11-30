@@ -4,7 +4,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for persisting `sessionCo
 
 | Artifact | Role |
 | --- | --- |
-| `SessionCounter/SessionCounterPondStorage.swift` | Canonical `sessionCount` Pond key + `increment` / `count` APIs |
+| `SessionCounter/SessionCounterPondStorage.swift` | Canonical `sessionCount` Pond key + `increment` / `count` + `requestReviewIfNeeded(in:requestReview:)` |
 | `SessionCounter/SessionCounterClient+Live.swift` | Calls `SessionCounterPondStorage`; no `extension Pond` |
 | `Tests/.../SessionCounterPondStorageTests.swift` | Storage behavior ([DEPENDENCY_CLIENT_TESTS.md](./DEPENDENCY_CLIENT_TESTS.md)) |
 
@@ -12,7 +12,8 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for persisting `sessionCo
 
 1. Add a dedicated `*PondStorage.swift` (or similarly named helper) in the client folder.
 2. Keep Pond key strings and read/write logic there — not in `+Live` via `extension Pond`.
-3. Enforced by `audit_module_placement.sh`.
+3. Session-count-driven App Store review gating lives on `SessionCounterPondStorage.requestReviewIfNeeded`, not in `+Live`.
+4. Enforced by `audit_module_placement.sh`.
 
 ## Related
 

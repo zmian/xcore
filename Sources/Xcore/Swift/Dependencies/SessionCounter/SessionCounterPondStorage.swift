@@ -18,4 +18,25 @@ enum SessionCounterPondStorage {
         let currentValue = count(in: pond)
         try? pond.set(countKey, value: currentValue + 1)
     }
+
+    /// Requests an App Store review when the persisted session count matches
+    /// `FeatureFlag.reviewPromptVisitMultipleOf` (and `RequestReviewClient.live`
+    /// still honors `FeatureFlag.reviewPromptEnabled`).
+    static func requestReviewIfNeeded(
+        in pond: Pond,
+        requestReview: RequestReviewClient
+    ) {
+        let multipleOfValue = FeatureFlag.reviewPromptVisitMultipleOf
+        let sessionCount = count(in: pond)
+
+        guard
+            multipleOfValue > 0,
+            sessionCount > 0,
+            sessionCount.isMultiple(of: multipleOfValue)
+        else {
+            return
+        }
+
+        requestReview()
+    }
 }

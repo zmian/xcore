@@ -35,7 +35,7 @@ private struct LiveSessionCounterClient: Sendable {
 
             for await status in appStatus.receive.values where status == .session(.unlocked) {
                 SessionCounterPondStorage.increment(in: pond)
-                Self.requestReviewIfNeeded(pond: pond, requestReview: requestReview)
+                SessionCounterPondStorage.requestReviewIfNeeded(in: pond, requestReview: requestReview)
             }
         })
     }
@@ -46,24 +46,6 @@ private struct LiveSessionCounterClient: Sendable {
 
     fileprivate func increment() {
         SessionCounterPondStorage.increment(in: pond)
-        Self.requestReviewIfNeeded(pond: pond, requestReview: requestReview)
-    }
-
-    private static func requestReviewIfNeeded(
-        pond: Pond,
-        requestReview: RequestReviewClient
-    ) {
-        let multipleOfValue = FeatureFlag.reviewPromptVisitMultipleOf
-        let sessionCount = SessionCounterPondStorage.count(in: pond)
-
-        guard
-            multipleOfValue > 0,
-            sessionCount > 0,
-            sessionCount.isMultiple(of: multipleOfValue)
-        else {
-            return
-        }
-
-        requestReview()
+        SessionCounterPondStorage.requestReviewIfNeeded(in: pond, requestReview: requestReview)
     }
 }

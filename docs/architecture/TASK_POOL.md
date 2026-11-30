@@ -521,3 +521,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-499 | macOS CI proof `54afc5ed` (T-498); latest-green |
 | T-500 | Session counter single Pond count read in `requestReviewIfNeeded` |
 | T-501 | macOS CI proof `0e12a031` (T-500); latest-green |
+| T-502 | `requestReviewIfNeeded` on `SessionCounterPondStorage` (not `+Live`) |
