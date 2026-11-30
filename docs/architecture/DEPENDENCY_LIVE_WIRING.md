@@ -31,16 +31,16 @@ return .init(
 
 **Proven:** `PushNotificationsClient.live`, `AddressSearchClient.live` (live engine is `Sendable`; `UNUserNotificationCenter` / MapKit `Delegate` types stay `@unchecked NSObject`; capture is method/closure reference — contrast E-007 session counter). **T-555:** UIKit `didReceive` completion stays on `LivePushNotificationsCenterDelegate` (`pendingDidReceiveCompletion`); `finishOpenedAppFromNotificationResponse` forwards to the delegate — never `LockIsolated` on the engine for that closure (E-012).
 
-## Platform delegates (file-private)
+## Platform delegates (`+LiveDelegate.swift`)
 
-When UIKit/MapKit requires an `NSObject` delegate, use a **named** file-private type on the `+Live.swift` file — not a nested `Delegate` inside the engine type:
+When UIKit/MapKit requires an `NSObject` delegate, use a **named** `Live…Delegate` in `*+LiveDelegate.swift` — not a nested `Delegate` inside the engine type (**T-597**, **T-598**). macOS proof **`4cab0561`** ([run 46528025887](https://github.com/zmian/xcore/actions/runs/46528025887)).
 
-| Key | Delegate type |
-| --- | --- |
-| `pushNotifications` | `LivePushNotificationsCenterDelegate` |
-| `addressSearch` | `LiveAddressSearchCompleterDelegate` |
+| Key | Delegate type | File |
+| --- | --- | --- |
+| `pushNotifications` | `LivePushNotificationsCenterDelegate` | `PushNotificationsClient+LiveDelegate.swift` |
+| `addressSearch` | `LiveAddressSearchCompleterDelegate` | `AddressSearchClient+LiveDelegate.swift` |
 
-Shape guards: `audit_unchecked_sendable_ci_holds.sh` (push/address engine + delegate; T-276, T-284). ADR: [0010-platform-live-delegates.md](./adr/0010-platform-live-delegates.md). Per-key SSOT: [PUSH_NOTIFICATIONS_CLIENT.md](./PUSH_NOTIFICATIONS_CLIENT.md), [ADDRESS_SEARCH_CLIENT.md](./ADDRESS_SEARCH_CLIENT.md), [AUDIO_PLAYER_CLIENT.md](./AUDIO_PLAYER_CLIENT.md) — each § `@unchecked` site (**T-422**, doc mesh **T-578**–**T-581** via [DEPENDENCY_PER_KEY_LIVE_SSOT.md](./DEPENDENCY_PER_KEY_LIVE_SSOT.md)).
+Shape guards: `audit_unchecked_sendable_ci_holds.sh` (delegate file path; engine in `+Live`; T-276, T-284, T-597). ADR: [0010-platform-live-delegates.md](./adr/0010-platform-live-delegates.md). Per-key SSOT: [PUSH_NOTIFICATIONS_CLIENT.md](./PUSH_NOTIFICATIONS_CLIENT.md), [ADDRESS_SEARCH_CLIENT.md](./ADDRESS_SEARCH_CLIENT.md), [AUDIO_PLAYER_CLIENT.md](./AUDIO_PLAYER_CLIENT.md) — each § `@unchecked` site (**T-422**, doc mesh **T-578**–**T-581** via [DEPENDENCY_PER_KEY_LIVE_SSOT.md](./DEPENDENCY_PER_KEY_LIVE_SSOT.md)).
 
 ## Do not
 

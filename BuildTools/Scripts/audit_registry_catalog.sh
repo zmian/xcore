@@ -1256,6 +1256,16 @@ if ! rg -q 'T-589' "$LIVE_WIRING"; then
   exit 1
 fi
 
+if ! rg -q 'LiveDelegate' "$LIVE_WIRING" || ! rg -q 'T-597' "$LIVE_WIRING"; then
+  echo "DEPENDENCY_LIVE_WIRING must document +LiveDelegate split T-597 (T-601)"
+  exit 1
+fi
+
+if ! rg -q 'LiveDelegate' "$ADR_0010" || ! rg -q 'T-597' "$ADR_0010"; then
+  echo "ADR 0010 must document +LiveDelegate file split T-597 (T-601)"
+  exit 1
+fi
+
 if ! rg -q 'serialized suites' "$CATALOG"; then
   echo "REGISTRY_CATALOG.md must document serialized suites on TEST_CI_POLICY row"
   exit 1

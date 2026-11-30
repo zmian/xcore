@@ -1199,6 +1199,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 513 — ADR 0010 +LiveDelegate SSOT (T-601)
+
+- **Docs:** `adr/0010`, `DEPENDENCY_LIVE_WIRING` match **T-597–T-599** file layout.
+- **Enforce:** `audit_registry_catalog.sh`.
+- **Verify:** `make audit-architecture`.
+
 ### Round 512 — macOS proof +LiveDelegate splits (T-600)
 
 - **CI:** macOS green **`4cab0561`** [run 46528025887](https://github.com/zmian/xcore/actions/runs/46528025887) (**T-597–T-599**).
