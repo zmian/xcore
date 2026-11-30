@@ -1235,6 +1235,22 @@ if [[ -z "$live_wiring_row" ]] || ! echo "$live_wiring_row" | rg -q 'T-597'; the
   exit 1
 fi
 
+if ! rg -q 'E-011' "$ENTROPY" || ! rg -q 'T-607' "$ENTROPY"; then
+  echo "ENTROPY_INVENTORY must document E-011 code queue T-607 (T-608)"
+  exit 1
+fi
+
+if ! rg -q 'T-607' "$ARCH_MAP" || ! rg -q 'E-011' "$ARCH_MAP"; then
+  echo "ARCHITECTURE_MAP must cite T-607 pivot and E-011 (T-608)"
+  exit 1
+fi
+
+AUDIO_PLAYER_DOC="$ROOT/docs/architecture/AUDIO_PLAYER_CLIENT.md"
+if ! rg -q 'E-011' "$AUDIO_PLAYER_DOC" || ! rg -q 'T-608' "$AUDIO_PLAYER_DOC"; then
+  echo "AUDIO_PLAYER_CLIENT must document E-011 design queue T-608"
+  exit 1
+fi
+
 if ! rg -q 'site budget' "$ENTROPY" || ! rg -q 'T-439' "$ENTROPY"; then
   echo "ENTROPY_INVENTORY.md must document Sendable site budget buckets (T-442)"
   exit 1

@@ -627,3 +627,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-605 | **Done:** `GOVERNANCE_SSOT_MESHES` + `DEPENDENCY_REGISTRY` cite `+LiveDelegate` **T-597**–**T-604**; catalog guards |
 | T-606 | **Done:** macOS proof **`f1afe414`** [run 46531112631](https://github.com/zmian/xcore/actions/runs/46531112631) for **T-601–T-604** on `GOVERNANCE_SUMMARY` |
 | T-607 | **Done:** Active-track pivot — declare **+LiveDelegate** arc **closed T-597–T-606**; next code **E-011** / product gates |
+| T-608 | **Done:** E-011 design queue on `AUDIO_PLAYER_CLIENT`; entropy + arch map cite **T-607**; catalog guards |

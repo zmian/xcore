@@ -22,6 +22,15 @@ Closure field: `play` (`AudioFile`).
 
 Do not mark `LiveAudioClient` plain `Sendable` or bridge `AVAudioPlayer` with `LockIsolated` alone (E-011).
 
+### E-011 design queue (**T-608**)
+
+| Attempt | Pattern | macOS CI | Verdict |
+| --- | --- | --- | --- |
+| T-254 | `Sendable` struct + `LockIsolated<AVAudioPlayer?>` | failed `f9df3b6d` | Rejected — `withValue` / player capture ([UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) **E-011**) |
+| Current | `LiveAudioClient` + `NSLock` + `LockIsolated` on `.live` only (**E-007**) | green at split track **`4cab0561`** | **Canonical** until a new design passes CI |
+
+Next budget drop requires a **new** concurrency story for `AVAudioPlayer` (not a reopen of T-254). Product gates: [PRODUCT_GATES.md](./PRODUCT_GATES.md).
+
 Wiring: [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md).
 
 ## `@unchecked` site (**T-422**)
