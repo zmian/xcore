@@ -13,17 +13,17 @@ import UserNotifications
 final class LivePushNotificationsCenterDelegate: NSObject, UNUserNotificationCenterDelegate, @unchecked Sendable {
     typealias Event = PushNotificationsClient.Event
 
-    fileprivate let stream: AsyncPassthroughStream<Event>
+    let stream: AsyncPassthroughStream<Event>
     @Dependency(\.appPhase) private var appPhase
     private var pendingDidReceiveCompletion: (() -> Void)?
-    fileprivate var openedFromNotification: (PushNotificationResponseSnapshot) -> Void = { _ in }
+    var openedFromNotification: (PushNotificationResponseSnapshot) -> Void = { _ in }
 
     init(stream: AsyncPassthroughStream<Event>) {
         self.stream = stream
         super.init()
     }
 
-    fileprivate func finishOpenedNotificationResponse() {
+    func finishOpenedNotificationResponse() {
         pendingDidReceiveCompletion?()
         pendingDidReceiveCompletion = nil
     }

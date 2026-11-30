@@ -618,3 +618,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-596 | **Done:** Active-track pivot — hubs cite **closed T-587–T-594**; dependency `@unchecked` code track only; audit guards |
 | T-597 | **Done:** Split `LiveAddressSearchCompleterDelegate` → `AddressSearchClient+LiveDelegate.swift`; `ci_holds` + inventory audits; macOS proof pending |
 | T-598 | **Done:** Split `LivePushNotificationsCenterDelegate` → `PushNotificationsClient+LiveDelegate.swift`; parity with **T-597**; macOS proof pending |
+| T-599 | **Done:** Fix delegate cross-file access (`fileprivate` → module visibility) after push delegate split |
