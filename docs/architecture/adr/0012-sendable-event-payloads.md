@@ -53,7 +53,7 @@ Annotation deletion and `LockIsolated` wrappers were already ruled out for live 
 | Slice | Task | Scope | Budget impact |
 | --- | --- | --- | --- |
 | 1 | **T-546** ✓ | `AppPhase.remoteNotificationReceived(userInfoJSON:)` + ``AppPhaseRemoteNotificationPayload``; remaining UIKit cases keep `@unchecked` | **18** until all payload slices land |
-| 2 | **T-547** | Next: `openURL` / `launched` snapshots (see table above) | — |
+| 2 | **T-548** | `openURL` + `launched` Sendable snapshots (mirror `AppPhaseRemoteNotificationPayload`) | **18** until enum plain `Sendable` |
 
 ## Enforcement
 

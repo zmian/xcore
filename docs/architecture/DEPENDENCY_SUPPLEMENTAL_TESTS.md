@@ -10,6 +10,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Tests that exercise dependency
 | `Tests/XcoreTests/Clients/AppStatus+SessionStateTests.swift` | `AppStatus.SessionState` transitions (paired with `AppStatusClientTests`) |
 | `Tests/XcoreTests/DependencyKeyDefaultsTests.swift` | Default `testValue` inertness (`sessionCounter`, etc.) |
 | `Tests/XcoreTests/Clients/SessionCounterPondStorageTests.swift` | `SESSION_COUNTER_POND_STORAGE` Pond count + review ([SESSION_COUNTER_CLIENT.md](./SESSION_COUNTER_CLIENT.md)); `@Suite(.serialized)` (**T-523**); `FeatureFlag.setValue` (**T-521**, **T-517**) |
+| `Tests/XcoreTests/Clients/AppPhaseRemoteNotificationPayloadTests.swift` | ADR 0012 remote-notification JSON snapshot (**T-546**, [APP_PHASE_CLIENT.md](./APP_PHASE_CLIENT.md)) |
 
 ## Enforcement
 

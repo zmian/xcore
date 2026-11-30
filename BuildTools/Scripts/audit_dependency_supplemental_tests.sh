@@ -33,6 +33,12 @@ if [[ ! -f "$pond_tests" ]] || ! rg -qF '@Suite(.serialized)' "$pond_tests"; the
   exit 1
 fi
 
+if ! rg -q 'AppPhaseRemoteNotificationPayloadTests' "$DOC" || \
+   ! rg 'AppPhaseRemoteNotificationPayloadTests' "$DOC" | rg -q 'T-546'; then
+  echo "DEPENDENCY_SUPPLEMENTAL_TESTS.md must index AppPhaseRemoteNotificationPayloadTests (T-546; T-547)"
+  exit 1
+fi
+
 errors=0
 while IFS='|' read -r _ path _; do
   path="$(echo "$path" | tr -d '`' | sed 's/^ *//;s/ *$//')"
