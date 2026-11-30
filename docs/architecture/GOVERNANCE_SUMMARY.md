@@ -59,4 +59,4 @@ Layout hubs: [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md) · [EXTENSION_INDEXE
 
 ## macOS verification
 
-`make build` · `make test` · `make lint` · `make audit-architecture` (Xcode required). Latest **green** macOS CI: **`2fecb739`** ([run 46394100178](https://github.com/zmian/xcore/actions/runs/46394100178)) — **T-548/T-549** ADR 0012 payloads + **T-551–T-554** CI stability (one simulator destination, one parallel test worker, launch `URL` JSON encode). Active: [adr/0012-sendable-event-payloads.md](./adr/0012-sendable-event-payloads.md) **T-550** plain `Sendable` on `AppPhase` (**17** `@unchecked`). Pending: see [PROGRESS.md](./PROGRESS.md).
+`make build` · `make test` · `make lint` · `make audit-architecture` (Xcode required). Latest **green** macOS CI: **`7375c878`** ([run 46400108041](https://github.com/zmian/xcore/actions/runs/46400108041)) — ADR 0012 **T-546–T-550** (plain `Sendable` `AppPhase`, **17** `@unchecked`) + **T-551–T-554** CI stability. Next: [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md) (**NotificationReceivedHandler** / component sites).
