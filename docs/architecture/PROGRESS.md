@@ -1199,6 +1199,14 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 458 — Sendable payload ADR; AppPhase module split (T-544)
+
+- **Code:** `AppPhase+Conformances.swift`; drop duplicate integration guide from `AppPhaseClient.swift` (SSOT `PhaseForwarderAppDelegate`).
+- **Docs:** ADR **0012** (`AppPhase` / `NotificationReceivedHandler` payload redesign queue); `APP_PHASE_CLIENT`, roadmap, adr index.
+- **Enforce:** `audit_dependency_client_shapes.sh`, `audit_registry_catalog.sh` (**T-544**).
+- **Note:** `@unchecked` budget **18** unchanged (ci_holds; implementation is next).
+- **Verify:** `make audit-architecture`.
+
 ### Round 457 — macOS proof T-542 (T-543)
 
 - **CI:** green `8ea0195f` ([run 46358458007](https://github.com/zmian/xcore/actions/runs/46358458007)).

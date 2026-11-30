@@ -12,6 +12,17 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for `AppPhaseClient` (`Ev
 | `testValue` | **`.live`** (exception) |
 | `previewValue` | **`.live`** (exception) |
 
+## Module layout (**T-544**)
+
+| File | Responsibility |
+| --- | --- |
+| `AppPhaseClient.swift` | `AppPhase` enum, `AppPhaseClient` typealias, `DependencyValues` |
+| `AppPhase+Conformances.swift` | `ScenePhase` bridge, `Equatable` / `Hashable`, analytics + logging |
+| `PhaseForwarderAppDelegate.swift` | **Integration SSOT** (delegate wiring + usage guide) |
+| `AppPhaseOperation.swift` | Delayed work tied to phases |
+
+Sendable reduction levers (not implemented): [adr/0012-sendable-event-payloads.md](./adr/0012-sendable-event-payloads.md).
+
 ## Why test uses `.live`
 
 `AppPhase` drives lifecycle integration (delegate forwarding, delayed operations, stream receivers). Tests that assert real phase transitions need a functional hub:

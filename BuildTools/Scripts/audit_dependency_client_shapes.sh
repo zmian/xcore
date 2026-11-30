@@ -77,6 +77,22 @@ if ! rg -q 'typealias AppPhaseClient = EventsClient' "$DEPS/AppPhase/AppPhaseCli
   exit 1
 fi
 
+APP_PHASE_CONFORMANCES="$DEPS/AppPhase/AppPhase+Conformances.swift"
+if [[ ! -f "$APP_PHASE_CONFORMANCES" ]]; then
+  echo "Missing AppPhase+Conformances.swift (T-544 module split)"
+  exit 1
+fi
+
+if rg -q '// 1\. Create AppDelegate to send events' "$DEPS/AppPhase/AppPhaseClient.swift"; then
+  echo "AppPhaseClient.swift must not duplicate integration guide (SSOT: PhaseForwarderAppDelegate, T-544)"
+  exit 1
+fi
+
+if ! rg -q 'PhaseForwarderAppDelegate' "$DEPS/AppPhase/AppPhaseClient.swift"; then
+  echo "AppPhaseClient.swift must point integration SSOT to PhaseForwarderAppDelegate (T-544)"
+  exit 1
+fi
+
 if [[ ! -f "$EVENTS_CLIENT_DOC" ]]; then
   echo "Missing docs/architecture/EVENTS_CLIENT.md"
   exit 1

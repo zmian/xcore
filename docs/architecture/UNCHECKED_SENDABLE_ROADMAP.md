@@ -12,7 +12,7 @@ Events/composites doc mesh **T-366–T-391** is closed ([TASK_POOL.md](./TASK_PO
 | Priority | Site | Requirement |
 | --- | --- | --- |
 | Dependency | Live clients + handlers (**5** sites) | Per-key SSOT + `ci_holds` — [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) (**T-419**, **T-422**) |
-| Product / API | `NotificationReceivedHandler`, `AppPhase` | Payload APIs (T-290, T-291; **P-003** is dependency defaults only) |
+| Product / API | `NotificationReceivedHandler`, `AppPhase` | Payload APIs (T-290, T-291; **P-003** defaults only); design queue [adr/0012-sendable-event-payloads.md](./adr/0012-sendable-event-payloads.md) (**T-544**) |
 | Product | `Date.LegacyFormatStyle` | Removal gate **P-002** blocks Cache `Value: Sendable` migration |
 | Keep | Primitives E-003–E-004 | Conditional `@unchecked` — [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md) |
 | Done | Component call-site spikes | **T-400–T-415** — [§ below](#component-call-site-spikes-closed-t-400t-415) |

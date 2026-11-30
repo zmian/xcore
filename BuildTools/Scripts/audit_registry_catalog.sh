@@ -89,6 +89,17 @@ if ! rg -q '0011-pond-codable-storage' "$ADR_INDEX"; then
   exit 1
 fi
 
+ADR_0012="$ROOT/docs/architecture/adr/0012-sendable-event-payloads.md"
+if [[ ! -f "$ADR_0012" ]]; then
+  echo "Missing adr/0012-sendable-event-payloads.md (T-544)"
+  exit 1
+fi
+
+if ! rg -q '0012-sendable-event-payloads' "$ADR_INDEX"; then
+  echo "adr/README.md must list ADR 0012 (T-544)"
+  exit 1
+fi
+
 if ! rg -q 'T-366–T-391' "$ADR_INDEX" || ! rg -q '0002 vs 0004' "$ADR_INDEX"; then
   echo "adr/README.md must document ADR 0002 vs 0004 routing (T-395)"
   exit 1
@@ -183,6 +194,11 @@ fi
 APP_PHASE="$ROOT/docs/architecture/APP_PHASE_CLIENT.md"
 if ! rg -q 'COMPOSITE_REGISTRATION' "$APP_PHASE" || ! rg -q 'T-349–T-354' "$APP_PHASE"; then
   echo "APP_PHASE_CLIENT.md must link composite policy T-349–T-354 (T-369)"
+  exit 1
+fi
+
+if ! rg -q '0012-sendable-event-payloads' "$APP_PHASE"; then
+  echo "APP_PHASE_CLIENT.md must link ADR 0012 Sendable payloads (T-544)"
   exit 1
 fi
 
