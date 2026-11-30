@@ -1203,7 +1203,7 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Docs:** `DATE_LEGACY_FORMAT` (**16** not **18**); `ENTROPY_INVENTORY`, `AUDIT_INDEX` **T-578–T-584**.
 - **Enforce:** `audit_product_gates.sh`, `audit_audit_index.sh`.
-- **CI:** pending macOS proof after push.
+- **CI:** macOS green **`c50702b9`** ([run 46489675730](https://github.com/zmian/xcore/actions/runs/46489675730)); fix commit for `GOVERNANCE_SUMMARY` **T-583** token.
 - **Verify:** `make audit-architecture`.
 
 ### Round 498 — Live wiring + quick-start mesh (T-584)
