@@ -835,6 +835,11 @@ if ! rg -q 'T-492' "$LAYOUT_ROUTER" || ! rg -q 'documentation mesh is closed' "$
   exit 1
 fi
 
+if ! rg -q 'T-587–T-588' "$LAYOUT_ROUTER"; then
+  echo "LAYOUT_INDEXES must cite pending gate doc mesh T-587–T-588 (T-589)"
+  exit 1
+fi
+
 if ! rg -q 'T-492' "$SUMMARY"; then
   echo "GOVERNANCE_SUMMARY.md must declare T-446 doc mesh closed (T-492)"
   exit 1
@@ -932,6 +937,11 @@ fi
 
 if ! rg -q 'T-588' "$ROOT/docs/architecture/PRODUCT_GATES.md"; then
   echo "PRODUCT_GATES.md must cite P-003 defaults mesh T-588 (T-588)"
+  exit 1
+fi
+
+if ! rg -q 'T-587–T-588' "$ROOT/docs/architecture/PRODUCT_GATES.md"; then
+  echo "PRODUCT_GATES.md must cite pending gate mesh T-587–T-588 (T-589)"
   exit 1
 fi
 
@@ -1370,6 +1380,11 @@ fi
 
 if ! rg -q 'T-578–T-584' "$SUMMARY" || ! rg -q 'T-583' "$SUMMARY" || ! rg -q 'T-585' "$SUMMARY"; then
   echo "GOVERNANCE_SUMMARY.md must cite delegate mesh T-578–T-584, T-583 catalog, T-585 P-002 (T-586)"
+  exit 1
+fi
+
+if ! rg -q 'T-587' "$SUMMARY" || ! rg -q 'T-588' "$SUMMARY"; then
+  echo "GOVERNANCE_SUMMARY.md must cite product gate mesh T-587/T-588 (T-589)"
   exit 1
 fi
 

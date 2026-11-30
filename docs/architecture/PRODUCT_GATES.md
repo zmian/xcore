@@ -4,9 +4,11 @@ Central index for architecture work that needs product input before code removal
 Placement router (non-gate doc work): [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md).  
 `@unchecked Sendable` budget **16** (**T-439** **3+5+8**): [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md); some gates block reductions without product sign-off.
 
+Pending gate **documentation** meshes **closed T-587–T-588** (**T-446** routing **T-492**); code removal / default changes still need product sign-off below.
+
 | ID | Topic | SSOT | Status |
 | --- | --- | --- | --- |
-| P-002 | Remove `Date.LegacyFormatStyle` | [DATE_LEGACY_FORMAT.md](./DATE_LEGACY_FORMAT.md) | Pending — blocks Cache `Value: Sendable`; budget **16** SSOT **T-585** (**T-439** **3+5+8**) |
+| P-002 | Remove `Date.LegacyFormatStyle` | [DATE_LEGACY_FORMAT.md](./DATE_LEGACY_FORMAT.md) | Pending — blocks Cache `Value: Sendable`; budget **16** SSOT **T-585**; doc mesh **T-587** (**T-439** **3+5+8**) |
 | P-003 | `AppPhaseClient` `testValue` / `previewValue` `.live` | [APP_PHASE_CLIENT.md](./APP_PHASE_CLIENT.md) | Pending — dependency defaults only (`AppPhase` plain `Sendable`, **T-550**); doc mesh **T-588** |
 
 ## Resolved gates
@@ -17,4 +19,4 @@ Placement router (non-gate doc work): [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md).
 
 ## Enforcement
 
-`audit_product_gates.sh` verifies this index matches the SSOT files referenced above. macOS CI holds for Sendable reductions: [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) ([adr/0009-unchecked-sendable-ci-holds.md](./adr/0009-unchecked-sendable-ci-holds.md); **T-446** mesh **T-490**).
+`audit_product_gates.sh` verifies this index matches the SSOT files referenced above (**T-587** / **T-588**). macOS CI holds for Sendable reductions: [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) ([adr/0009-unchecked-sendable-ci-holds.md](./adr/0009-unchecked-sendable-ci-holds.md); **T-446** mesh **T-490**).

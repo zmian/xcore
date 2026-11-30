@@ -39,6 +39,11 @@ if ! rg -q 'T-588' "$GATES" || ! rg -q 'T-550' "$GATES"; then
   exit 1
 fi
 
+if ! rg -q 'T-587' "$GATES" || ! rg -q 'T-587–T-588' "$GATES"; then
+  echo "PRODUCT_GATES.md must cite pending gate doc mesh T-587–T-588 (T-589)"
+  exit 1
+fi
+
 if ! rg -q 'UNCHECKED_SENDABLE_CI_EVIDENCE' "$GATES" || ! rg -q '0009-unchecked-sendable-ci-holds' "$GATES"; then
   echo "PRODUCT_GATES.md must link ADR 0009 / CI evidence (T-490)"
   exit 1

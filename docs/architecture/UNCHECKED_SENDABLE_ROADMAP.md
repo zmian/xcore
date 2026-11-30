@@ -12,7 +12,7 @@ Events/composites doc mesh **T-366–T-391** is closed ([TASK_POOL.md](./TASK_PO
 | Priority | Site | Requirement |
 | --- | --- | --- |
 | Dependency | Live clients + delegates (**3** sites) | Doc mesh **closed T-578–T-584**; code track + `ci_holds` — [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) (**T-419**, **T-422**) |
-| Product | **P-002** / **P-003** | Legacy Date removal; `AppPhaseClient` test defaults — [PRODUCT_GATES.md](./PRODUCT_GATES.md) |
+| Product | **P-002** / **P-003** | Doc mesh **closed T-587–T-588**; removals still blocked — [PRODUCT_GATES.md](./PRODUCT_GATES.md) |
 | Keep | Primitives E-003–E-004 | Conditional `@unchecked` — [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md) |
 | Done | Component call-site spikes | **T-400–T-415** — [§ below](#component-call-site-spikes-closed-t-400t-415) |
 | Done | ADR 0012 dependency payloads | **T-546–T-563** — [§ below](#adr-0012-dependency-payloads-closed-t-546t-563) |
@@ -41,6 +41,13 @@ Budget changes require green macOS CI plus [UNCHECKED_SENDABLE_INVENTORY.md](./U
 - **T-581:** roadmap + `AGENTS.md` closure declaration.
 - **T-582:** [DEPENDENCY_REGISTRY.md](./DEPENDENCY_REGISTRY.md) Sendable row; **T-583:** [REGISTRY_CATALOG.md](./REGISTRY_CATALOG.md) + [AUDIT_INDEX.md](./AUDIT_INDEX.md); **T-584:** [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md) + [GOVERNANCE_SUMMARY.md](./GOVERNANCE_SUMMARY.md).
 - **Enforce:** `audit_dependency_per_key_live_ssot.sh`, `audit_dependency_unchecked_sendable_sites.sh`, `audit_registry_catalog.sh`, `audit_audit_index.sh`, `audit_unchecked_sendable_inventory.sh`, `DEPENDENCY_LIVE_WIRING.md` (**T-584**). Do not scatter delegate doc rows without updating those audits.
+
+## Pending product gates (doc mesh closed **T-587–T-588**)
+
+- **T-587:** [DATE_LEGACY_FORMAT.md](./DATE_LEGACY_FORMAT.md) / **P-002** budget **16** SSOT (**T-585**).
+- **T-588:** [APP_PHASE_CLIENT.md](./APP_PHASE_CLIENT.md) / **P-003** defaults scope (**T-550**, **T-558**).
+- macOS green **`6d28ea10`** ([run 46510876669](https://github.com/zmian/xcore/actions/runs/46510876669)).
+- **Removal / default changes** remain product-blocked — [PRODUCT_GATES.md](./PRODUCT_GATES.md).
 
 ## P-002 budget SSOT (closed **T-585–T-586**)
 

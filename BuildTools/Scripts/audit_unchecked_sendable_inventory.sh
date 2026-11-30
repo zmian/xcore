@@ -131,6 +131,11 @@ if ! rg -q 'P-003 product-gate mesh' "$ROADMAP" || ! rg -q 'T-588' "$ROADMAP"; t
   exit 1
 fi
 
+if ! rg -q 'Pending product gates' "$ROADMAP" || ! rg -q 'T-587–T-588' "$ROADMAP"; then
+  echo "UNCHECKED_SENDABLE_ROADMAP must document pending gate mesh T-587–T-588 (T-589)"
+  exit 1
+fi
+
 if rg -q 'handlers \(6 sites\)' "$ROADMAP"; then
   echo "UNCHECKED_SENDABLE_ROADMAP must not cite 6 dependency sites (budget is 3; T-566)"
   exit 1
