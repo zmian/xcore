@@ -209,6 +209,11 @@ if ! rg -q 'LivePushNotificationsClient' "$PUSH_NOTIFICATIONS_DOC"; then
   exit 1
 fi
 
+if ! rg -q 'finishOpenedAppFromNotificationResponse' "$PUSH_NOTIFICATIONS_DOC" || ! rg -q 'PushNotificationResponseSnapshot' "$PUSH_NOTIFICATIONS_DOC"; then
+  echo "PUSH_NOTIFICATIONS_CLIENT.md must document T-555 snapshot + finish closure"
+  exit 1
+fi
+
 if ! rg -q 'public struct PushNotificationsClient: Sendable' "$DEPS/PushNotificationsClient/PushNotificationsClient.swift"; then
   echo "PushNotificationsClient must be a public struct client (ADR 0002)"
   exit 1

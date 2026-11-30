@@ -121,6 +121,12 @@ if ! rg -q 'class LivePushNotificationsCenterDelegate: NSObject, UNUserNotificat
   fail=1
 fi
 
+PUSH_LIVE="$SOURCES/Swift/Dependencies/PushNotificationsClient/PushNotificationsClient+Live.swift"
+if ! rg -q 'pendingDidReceiveCompletion' "$PUSH_LIVE" || ! rg -q 'finishOpenedNotificationResponse' "$PUSH_LIVE"; then
+  echo "Push didReceive completion must live on LivePushNotificationsCenterDelegate (T-555; E-012)"
+  fail=1
+fi
+
 if rg -q 'class LivePushNotificationsClient: NSObject' "$SOURCES/Swift/Dependencies/PushNotificationsClient/PushNotificationsClient+Live.swift"; then
   echo "LivePushNotificationsClient must not subclass NSObject (T-276)"
   fail=1

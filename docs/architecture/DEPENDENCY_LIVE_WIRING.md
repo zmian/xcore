@@ -29,7 +29,7 @@ return .init(
 )
 ```
 
-**Proven:** `PushNotificationsClient.live`, `AddressSearchClient.live` (live engine is `Sendable`; `UNUserNotificationCenter` / MapKit `Delegate` types stay `@unchecked NSObject`; capture is method/closure reference — contrast E-007 session counter).
+**Proven:** `PushNotificationsClient.live`, `AddressSearchClient.live` (live engine is `Sendable`; `UNUserNotificationCenter` / MapKit `Delegate` types stay `@unchecked NSObject`; capture is method/closure reference — contrast E-007 session counter). **T-555:** UIKit `didReceive` completion stays on `LivePushNotificationsCenterDelegate` (`pendingDidReceiveCompletion`); `finishOpenedAppFromNotificationResponse` forwards to the delegate — never `LockIsolated` on the engine for that closure (E-012).
 
 ## Platform delegates (file-private)
 
