@@ -59,4 +59,4 @@ Layout hubs: [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md) · [EXTENSION_INDEXE
 
 ## macOS verification
 
-`make build` · `make test` · `make lint` · `make audit-architecture` (Xcode required). Latest green macOS CI on this branch: **`51c17f94`** ([run 46344428460](https://github.com/zmian/xcore/actions/runs/46344428460)) — **T-527** per-key live Pond test-track guards (+ **T-528** proof). Prior: **`0eda3e2a`** ([run 46343045542](https://github.com/zmian/xcore/actions/runs/46343045542)) (**T-526**); code **`71de1e2c`** (**T-517**–**T-523**). `@unchecked Sendable` budget unchanged at **18**; see [PROGRESS.md](./PROGRESS.md).
+`make build` · `make test` · `make lint` · `make audit-architecture` (Xcode required). Latest green macOS CI on this branch: **`a2305946`** ([run 46345863222](https://github.com/zmian/xcore/actions/runs/46345863222)) — **T-528** latest-green docs (+ **T-529** mesh). Prior substantive: **`51c17f94`** ([run 46344428460](https://github.com/zmian/xcore/actions/runs/46344428460)) (**T-527**); code **`71de1e2c`** (**T-517**–**T-523**). `@unchecked Sendable` budget unchanged at **18**; see [PROGRESS.md](./PROGRESS.md).

@@ -28,7 +28,8 @@ Wiring: [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md).
 
 - `audit_unchecked_sendable_ci_holds.sh` — E-007 holder on `.live`.
 - `audit_dependency_client_shapes.sh` — this doc + `Sendable` live struct.
-- `audit_module_placement.sh` — Pond storage placement + `incrementAndRequestReviewIfNeeded` on `+Live` (**T-520** / **T-521**).
+- `audit_module_placement.sh` — Pond storage placement + `incrementAndRequestReviewIfNeeded` on `+Live` (**T-520** / **T-521** / **T-523** serialized tests).
+- `audit_dependency_per_key_live_ssot.sh` — index + Pond SSOT guards (**T-527**).
 
 ## Related
 

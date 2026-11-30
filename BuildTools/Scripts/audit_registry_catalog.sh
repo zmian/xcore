@@ -359,6 +359,11 @@ if ! rg -q 'DEPENDENCY_PER_KEY_LIVE_SSOT' "$MESH_HUB" || ! rg -q 'T-513' "$MESH_
   exit 1
 fi
 
+if ! rg -q 'SESSION_COUNTER_POND_STORAGE' "$MESH_HUB" || ! rg -q 'T-520' "$MESH_HUB"; then
+  echo "GOVERNANCE_SSOT_MESHES.md must cite Pond review track on per-key row (T-529)"
+  exit 1
+fi
+
 if ! rg -q 'COMPOSITE_REGISTRATION' "$AGENTS"; then
   echo "AGENTS.md must reference COMPOSITE_REGISTRATION.md (T-354)"
   exit 1

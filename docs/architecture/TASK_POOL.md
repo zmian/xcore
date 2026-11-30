@@ -548,3 +548,5 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-526 | macOS CI proof `ba5f7a42` (T-524–T-525); batched latest-green |
 | T-527 | `audit_dependency_per_key_live_ssot` guards T-521/T-523; review client enforcement |
 | T-528 | macOS CI proof `51c17f94` (T-526 + T-527); batched latest-green |
+| T-529 | `GOVERNANCE_SSOT_MESHES` Pond review track + registry audit guard |
+| T-530 | macOS CI proof `a2305946` (T-528 + T-529); batched latest-green |

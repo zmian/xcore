@@ -1199,6 +1199,18 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 449 — macOS CI proof T-528 mesh batch (T-530)
+
+- **CI:** green `a2305946` ([run 46345863222](https://github.com/zmian/xcore/actions/runs/46345863222)) — **T-528** + **T-529**.
+- **Docs:** `GOVERNANCE_SUMMARY` latest-green.
+- **Verify:** `make audit-architecture`.
+
+### Round 448 — Mesh index for Pond review dual-gate track (T-529)
+
+- **Docs:** `GOVERNANCE_SSOT_MESHES` per-key row cites **T-520**–**T-528**; `SESSION_COUNTER_CLIENT` enforcement links.
+- **Enforce:** `audit_registry_catalog.sh` (**T-529**).
+- **Verify:** `make audit-architecture`.
+
 ### Round 447 — macOS CI proof T-526/T-527 (T-528)
 
 - **CI:** green `51c17f94` ([run 46344428460](https://github.com/zmian/xcore/actions/runs/46344428460)) — **T-527** audit guards; prior **`0eda3e2a`** ([run 46343045542](https://github.com/zmian/xcore/actions/runs/46343045542)) (**T-526**).
