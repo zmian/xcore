@@ -43,4 +43,17 @@ done < <(rg -l '\.done\s*\{' "$SOURCES" --glob '*.swift' 2>/dev/null || true)
   exit 1
 }
 
+METRICS="$ROOT/docs/architecture/GOVERNANCE_METRICS.md"
+doc_unchecked="$(awk -F'|' 'index($2, "@unchecked Sendable in Sources/Xcore") > 0 {gsub(/^ +| +$/, "", $3); print $3; exit}' "$METRICS")"
+next_unchecked=$((doc_unchecked - 1))
+arrow="**${doc_unchecked}→${next_unchecked}**"
+if ! rg -qF "budget ${arrow}" "$DOC"; then
+  echo "COMBINE_COMPONENT.md must cite reduction budget ${doc_unchecked}→${next_unchecked} (T-561)"
+  exit 1
+fi
+if rg -q '18→17' "$DOC"; then
+  echo "COMBINE_COMPONENT.md must not cite stale budget 18→17 (T-561)"
+  exit 1
+fi
+
 echo "Combine done call-site audit passed ($live_production production site(s); E-006 spike)."

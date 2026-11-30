@@ -88,6 +88,10 @@ for entry in "${required_pending[@]}"; do
       echo "APP_PHASE_CLIENT.md must link Sendable gate routing (T-451)"
       exit 1
     fi
+    if ! rg -q 'T-546–T-550' "$ARCH/$doc" || ! rg -q 'payload track closed' "$ARCH/$doc"; then
+      echo "APP_PHASE_CLIENT.md must document ADR 0012 closure (T-562)"
+      exit 1
+    fi
   fi
   if [[ "$id" == "P-002" ]]; then
     if ! rg -q 'ENTROPY_INVENTORY' "$ARCH/$doc"; then

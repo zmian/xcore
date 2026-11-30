@@ -28,7 +28,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for `Swift/Components/Com
 
 ### Reduction options (do not retry E-006 `LockIsolated`)
 
-1. **Require explicit `AnyCancellable` storage** — deprecate `done`; budget **18→17** if holder deleted and proven on macOS CI.
+1. **Require explicit `AnyCancellable` storage** — deprecate `done`; budget **16→15** if holder deleted and proven on macOS CI.
 2. **`@MainActor` one-shot helper** — new API without global cancellable set; migration path for external adopters.
 3. **Keep holder** — budget unchanged; this audit prevents silent spread until a redesign ships.
 

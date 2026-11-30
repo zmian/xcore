@@ -24,7 +24,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for `AppPhaseClient` (`Ev
 | `PhaseForwarderAppDelegate.swift` | **Integration SSOT** (delegate wiring + usage guide) |
 | `AppPhaseOperation.swift` | Delayed work tied to phases |
 
-Sendable reduction levers (not implemented): [adr/0012-sendable-event-payloads.md](./adr/0012-sendable-event-payloads.md).
+ADR **0012** dependency payload track closed (**T-546–T-550**); [adr/0012-sendable-event-payloads.md](./adr/0012-sendable-event-payloads.md). Product gate **P-003** governs defaults only.
 
 ## Why test uses `.live`
 

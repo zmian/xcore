@@ -29,7 +29,7 @@ Budget reduction requires a Swift/stdlib change or a redesigned rule API (e.g. p
 
 ### Reduction options (do not delete holder while typed API remains)
 
-1. **Remove `regex(Regex<Output>)` overload** — drops `RegexValidationPattern` and **18→17** if no downstream consumers; breaking public API; requires green macOS CI (inverse of E-005 revert pattern — prove removal, not direct capture).
+1. **Remove `regex(Regex<Output>)` overload** — drops `RegexValidationPattern`; budget **16→15** if no downstream consumers; breaking public API; requires green macOS CI (inverse of E-005 revert pattern — prove removal, not direct capture).
 2. **Keep typed API; add `@available` deprecation** — budget unchanged until removal ships.
 3. **Opaque sendable token** — new type erasing `Regex` behind module-internal storage; new design + CI only (do not retry T-116 delete without API plan).
 
