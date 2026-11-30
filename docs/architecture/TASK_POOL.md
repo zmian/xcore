@@ -558,4 +558,6 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-536 | Pond track closure in mesh hub + ENTROPY; registry guards |
 | T-537 | macOS CI proof `65775346` (T-536); latest-green on head |
 | T-538 | `LAYOUT_INDEXES` Pond closure queue; registry + entropy guards |
-| T-539 | macOS CI proof after T-538 push |
+| T-539 | macOS CI proof `400642cc` (T-538); latest-green on head |
+| T-540 | Sendable roadmap Pond closure + budget 18; registry guards |
+| T-541 | macOS CI proof after T-540 push |

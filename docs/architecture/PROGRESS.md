@@ -1199,6 +1199,13 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 455 — macOS proof T-538; Sendable active-track pivot (T-539, T-540)
+
+- **CI:** green `400642cc` ([run 46355571623](https://github.com/zmian/xcore/actions/runs/46355571623)).
+- **Docs:** `UNCHECKED_SENDABLE_ROADMAP` + `DEPENDENCY_UNCHECKED_SENDABLE` cite Pond closure; fix budget **18** typo.
+- **Enforce:** `audit_registry_catalog.sh` roadmap/dependency Sendable pivot (**T-540**).
+- **Verify:** `make audit-architecture`.
+
 ### Round 454 — macOS proof T-536; layout queue Pond closure (T-537, T-538)
 
 - **CI:** green `65775346` ([run 46354130277](https://github.com/zmian/xcore/actions/runs/46354130277)).

@@ -238,6 +238,17 @@ if ! rg -q 'audit_dependency_unchecked_sendable_sites' "$DEP_UNCHECKED" || ! rg 
   exit 1
 fi
 
+if ! rg -q 'Budget \*\*18\*\*' "$DEP_UNCHECKED" || ! rg -q 'T-534' "$DEP_UNCHECKED"; then
+  echo "DEPENDENCY_UNCHECKED_SENDABLE must cite budget 18 and closed Pond track (T-540)"
+  exit 1
+fi
+
+SENDABLE_ROADMAP="$ROOT/docs/architecture/UNCHECKED_SENDABLE_ROADMAP.md"
+if ! rg -q 'T-534' "$SENDABLE_ROADMAP" || ! rg -q 'T-517' "$SENDABLE_ROADMAP"; then
+  echo "UNCHECKED_SENDABLE_ROADMAP must cite closed Pond track T-517–T-534 (T-540)"
+  exit 1
+fi
+
 if ! rg -q 'UNCHECKED_SENDABLE_SSOT_MESH' "$CATALOG"; then
   echo "REGISTRY_CATALOG.md must document UNCHECKED_SENDABLE_SSOT_MESH.md (T-307)"
   exit 1

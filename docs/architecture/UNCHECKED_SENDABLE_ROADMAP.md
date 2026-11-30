@@ -7,7 +7,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Agent queue for lowering the b
 
 ## Active code track (post T-395)
 
-Events/composites doc mesh **T-366–T-391** is closed ([TASK_POOL.md](./TASK_POOL.md)). Do **not** retry E-001–E-013 patterns without a new API design. Eligible next work:
+Events/composites doc mesh **T-366–T-391** is closed ([TASK_POOL.md](./TASK_POOL.md)). Session/review Pond enforcement **T-517**–**T-534** is closed ([LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md)). Do **not** retry E-001–E-013 patterns without a new API design. Eligible next work:
 
 | Priority | Site | Requirement |
 | --- | --- | --- |
