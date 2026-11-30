@@ -42,13 +42,13 @@ Do not change wiring or annotations here without updating the per-key SSOT doc a
 
 `audit_dependency_unchecked_sendable_sites.sh` budgets **3** `@unchecked Sendable` annotations under `Sources/Xcore/Swift/Dependencies/`:
 
-| Symbol | File |
-| --- | --- |
-| `LiveAudioClient` | `AudioPlayerClient+Live.swift` |
-| `LivePushNotificationsCenterDelegate` | `PushNotificationsClient+Live.swift` |
-| `LiveAddressSearchCompleterDelegate` | `AddressSearchClient+Live.swift` |
+| Symbol | File | Per-key SSOT |
+| --- | --- | --- |
+| `LiveAudioClient` | `AudioPlayerClient+Live.swift` | [AUDIO_PLAYER_CLIENT.md](./AUDIO_PLAYER_CLIENT.md) § `@unchecked` site (**T-578**) |
+| `LivePushNotificationsCenterDelegate` | `PushNotificationsClient+Live.swift` | [PUSH_NOTIFICATIONS_CLIENT.md](./PUSH_NOTIFICATIONS_CLIENT.md) § `@unchecked` site |
+| `LiveAddressSearchCompleterDelegate` | `AddressSearchClient+Live.swift` | [ADDRESS_SEARCH_CLIENT.md](./ADDRESS_SEARCH_CLIENT.md) § `@unchecked` site |
 
-Do not add dependency `@unchecked` sites without updating this table, per-key SSOT, and the audit.
+Do not add dependency `@unchecked` sites without updating this table, per-key SSOT (`DEPENDENCY_PER_KEY_LIVE_SSOT.md`), and `audit_dependency_unchecked_sendable_sites.sh`.
 
 ## Active track (post T-415, T-419)
 

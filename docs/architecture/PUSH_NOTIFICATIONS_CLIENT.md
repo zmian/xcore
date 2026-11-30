@@ -27,8 +27,17 @@ Closure fields: `authorizationStatus`, `events`, `register`, `unregister`, `open
 
 Wiring: [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md) (async direct capture, **E-012** — no `LockIsolated` holder).
 
+## `@unchecked` site (**T-422**)
+
+| Symbol | File | Inventory |
+| --- | --- | --- |
+| `LivePushNotificationsCenterDelegate` | `PushNotificationsClient+Live.swift` | [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) § Site inventory |
+
+Budgeted by `audit_dependency_unchecked_sendable_sites.sh` (**3** dependency sites).
+
 ## Enforcement
 
+- `audit_dependency_unchecked_sendable_sites.sh` — `LivePushNotificationsCenterDelegate` listed (**T-422**).
 - `audit_unchecked_sendable_ci_holds.sh` — `LivePushNotificationsClient: Sendable`; `LivePushNotificationsCenterDelegate`; `PushNotificationResponseSnapshot`; forbid `NSObject` on engine (T-276, T-285).
 - `audit_dependency_client_shapes.sh` — this doc + struct client (engine/delegate: `ci_holds`).
 - `audit_dependency_layout.sh` — `+Live` in `PushNotificationsClient+Live.swift`.

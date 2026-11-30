@@ -24,8 +24,17 @@ Do not mark `LiveAudioClient` plain `Sendable` or bridge `AVAudioPlayer` with `L
 
 Wiring: [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md).
 
+## `@unchecked` site (**T-422**)
+
+| Symbol | File | Inventory |
+| --- | --- | --- |
+| `LiveAudioClient` | `AudioPlayerClient+Live.swift` | [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) § Site inventory |
+
+Budgeted by `audit_dependency_unchecked_sendable_sites.sh` (**3** dependency sites).
+
 ## Enforcement
 
+- `audit_dependency_unchecked_sendable_sites.sh` — `LiveAudioClient` listed (**T-422**).
 - `audit_unchecked_sendable_ci_holds.sh` — E-007 holder on `.live`; E-011 engine shape.
 - `audit_dependency_client_shapes.sh` — this doc + struct client (live engine shape: `ci_holds` for E-007/E-011).
 - `audit_dependency_layout.sh` — `+Live` in `AudioPlayerClient+Live.swift`.

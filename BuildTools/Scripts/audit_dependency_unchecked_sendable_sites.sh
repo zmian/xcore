@@ -53,4 +53,27 @@ if ! rg -q '3\+5\+8' "$DOC" || ! rg -q 'T-439' "$DOC"; then
   exit 1
 fi
 
+ARCH_ROOT="$ROOT/docs/architecture"
+per_key_site_docs=(
+  "ADDRESS_SEARCH_CLIENT.md:LiveAddressSearchCompleterDelegate"
+  "AUDIO_PLAYER_CLIENT.md:LiveAudioClient"
+  "PUSH_NOTIFICATIONS_CLIENT.md:LivePushNotificationsCenterDelegate"
+)
+
+for entry in "${per_key_site_docs[@]}"; do
+  file="${entry%%:*}"
+  symbol="${entry##*:}"
+  path="$ARCH_ROOT/$file"
+  if [[ ! -f "$path" ]]; then
+    echo "Missing $file for per-key site mesh (T-578)"
+    exit 1
+  fi
+  for token in T-422 audit_dependency_unchecked_sendable_sites "$symbol"; do
+    if ! rg -q "$token" "$path"; then
+      echo "$file must document $token for dependency site inventory mesh (T-578)"
+      exit 1
+    fi
+  done
+done
+
 echo "Dependency @unchecked Sendable site audit passed ($live_sites site(s); T-422)."

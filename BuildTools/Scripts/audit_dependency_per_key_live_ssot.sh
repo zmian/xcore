@@ -67,6 +67,11 @@ if ! rg -q 'T-521' "$DOC" || ! rg -q 'T-523' "$DOC"; then
   exit 1
 fi
 
+if ! rg -q 'T-422' "$DOC"; then
+  echo "DEPENDENCY_PER_KEY_LIVE_SSOT.md must cite T-422 on @unchecked delegate keys (T-578)"
+  exit 1
+fi
+
 if ! rg -qF '@Suite(.serialized)' "$POND_SESSION_DOC"; then
   echo "SESSION_COUNTER_POND_STORAGE.md must document @Suite(.serialized) (T-523)"
   exit 1

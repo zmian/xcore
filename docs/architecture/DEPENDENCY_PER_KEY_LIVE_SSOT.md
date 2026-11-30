@@ -6,10 +6,10 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Before editing a subfolder `+L
 
 | Key | Per-key SSOT | Notes |
 | --- | --- | --- |
-| `addressSearch` | [ADDRESS_SEARCH_CLIENT.md](./ADDRESS_SEARCH_CLIENT.md) | Nested `Client/`; T-284 delegate |
-| `audioPlayer` | [AUDIO_PLAYER_CLIENT.md](./AUDIO_PLAYER_CLIENT.md) | E-007 + E-011 |
+| `addressSearch` | [ADDRESS_SEARCH_CLIENT.md](./ADDRESS_SEARCH_CLIENT.md) | Nested `Client/`; T-284 delegate; `@unchecked` row **T-422** |
+| `audioPlayer` | [AUDIO_PLAYER_CLIENT.md](./AUDIO_PLAYER_CLIENT.md) | E-007 + E-011; `@unchecked` row **T-422** |
 | `hapticFeedback` | [HAPTIC_FEEDBACK_CLIENT.md](./HAPTIC_FEEDBACK_CLIENT.md) | E-013; impact styles **T-498** |
-| `pushNotifications` | [PUSH_NOTIFICATIONS_CLIENT.md](./PUSH_NOTIFICATIONS_CLIENT.md) | T-276 engine; variant split |
+| `pushNotifications` | [PUSH_NOTIFICATIONS_CLIENT.md](./PUSH_NOTIFICATIONS_CLIENT.md) | T-276 engine; variant split; `@unchecked` row **T-422** |
 | `requestReview` | [REQUEST_REVIEW_CLIENT.md](./REQUEST_REVIEW_CLIENT.md) | Enable gate on `+Live`; visit gate on [SESSION_COUNTER_POND_STORAGE.md](./SESSION_COUNTER_POND_STORAGE.md) |
 | `sessionCounter` | [SESSION_COUNTER_CLIENT.md](./SESSION_COUNTER_CLIENT.md) · [SESSION_COUNTER_POND_STORAGE.md](./SESSION_COUNTER_POND_STORAGE.md) | E-007; Pond SSOT **T-502**; `+Live` calls `incrementAndRequestReviewIfNeeded` only (**T-520**); Pond review tests **T-507** / **T-517** / **T-521**; `@Suite(.serialized)` **T-523** |
 

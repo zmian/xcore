@@ -1199,6 +1199,13 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 492 — Per-key delegate site inventory mesh (T-578)
+
+- **Docs:** `ADDRESS_SEARCH_CLIENT`, `AUDIO_PLAYER_CLIENT`, `PUSH_NOTIFICATIONS_CLIENT` § `@unchecked` site (**T-422**); hub + per-key index cross-links.
+- **Enforce:** `audit_dependency_unchecked_sendable_sites.sh`, `audit_dependency_per_key_live_ssot.sh`.
+- **CI:** pending macOS proof after push.
+- **Verify:** `make audit-architecture`.
+
 ### Round 491 — Sendable roadmap bucket parity (T-577)
 
 - **Docs:** move `FormatterCodingFormatStyle` to Components; drop resolved `AppPhase` from dependency active table; **3** `+Live` rows only.
