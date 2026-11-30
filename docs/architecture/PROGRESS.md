@@ -1199,11 +1199,13 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
-### Round 430 — Session counter review gate SSOT module (T-502)
+### Round 430 — Session counter review gate SSOT module (T-502 / T-503)
 
+- **CI:** [run 46327629307](https://github.com/zmian/xcore/actions/runs/46327629307) green on **`7c0fc396`** (**T-502**).
 - **Code:** Move `requestReviewIfNeeded` to `SessionCounterPondStorage` (canonical Pond SSOT); `+Live` delegates.
+- **Enforce:** `audit_module_placement.sh` bans gate logic on `+Live` (**T-502**).
 - **Docs:** `SESSION_COUNTER_POND_STORAGE.md`, `SESSION_COUNTER_CLIENT.md`.
-- **Verify:** `make audit-architecture` local; macOS CI.
+- **Verify:** `make audit-architecture`; latest-green.
 
 ### Round 429 — Session counter review gate SSOT read (T-500 / T-501)
 

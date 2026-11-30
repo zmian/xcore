@@ -59,4 +59,4 @@ Layout hubs: [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md) · [EXTENSION_INDEXE
 
 ## macOS verification
 
-`make build` · `make test` · `make lint` · `make audit-architecture` (Xcode required). Latest green macOS CI on this branch: **`0e12a031`** ([run 46326190288](https://github.com/zmian/xcore/actions/runs/46326190288)) — **T-500** session counter Pond read; **T-498** haptic impact styles. Prior substantive: **`54afc5ed`** ([run 46325059238](https://github.com/zmian/xcore/actions/runs/46325059238)) (**T-496**–**T-499**). `@unchecked Sendable` budget unchanged at **18**; see [PROGRESS.md](./PROGRESS.md).
+`make build` · `make test` · `make lint` · `make audit-architecture` (Xcode required). Latest green macOS CI on this branch: **`7c0fc396`** ([run 46327629307](https://github.com/zmian/xcore/actions/runs/46327629307)) — **T-502** session counter review gating on `SessionCounterPondStorage`. Prior substantive: **`0e12a031`** ([run 46326190288](https://github.com/zmian/xcore/actions/runs/46326190288)) (**T-498**–**T-501**). `@unchecked Sendable` budget unchanged at **18**; see [PROGRESS.md](./PROGRESS.md).
