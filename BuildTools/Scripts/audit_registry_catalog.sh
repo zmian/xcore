@@ -299,6 +299,16 @@ if ! rg -q 'Budget \*\*16\*\*' "$DEP_UNCHECKED" || ! rg -q 'T-534' "$DEP_UNCHECK
   exit 1
 fi
 
+if ! rg -q 'T-607' "$DEP_UNCHECKED" || ! rg -q 'T-608' "$DEP_UNCHECKED"; then
+  echo "DEPENDENCY_UNCHECKED_SENDABLE must cite T-607 pivot and E-011 T-608 (T-610)"
+  exit 1
+fi
+
+if ! rg -q 'T-608' "$CATALOG" || ! rg -q 'E-011' "$CATALOG"; then
+  echo "REGISTRY_CATALOG must cite AUDIO_PLAYER E-011 design queue T-608 (T-610)"
+  exit 1
+fi
+
 DEP_REG="$ROOT/docs/architecture/DEPENDENCY_REGISTRY.md"
 
 if ! rg -q 'T-578' "$DEP_REG" || ! rg -q 'DEPENDENCY_PER_KEY_LIVE_SSOT' "$DEP_REG"; then

@@ -1199,6 +1199,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 521 — Dependency Sendable hub pivot (T-610)
+
+- **Docs:** `DEPENDENCY_UNCHECKED_SENDABLE`, `REGISTRY_CATALOG` cite **T-607**/**T-608**.
+- **Enforce:** `audit_registry_catalog.sh`.
+- **Verify:** `make audit-architecture`.
+
 ### Round 520 — E-011 design queue SSOT (T-608)
 
 - **Docs:** `AUDIO_PLAYER_CLIENT` E-011 table; `ENTROPY_INVENTORY` code queue row; `ARCHITECTURE_MAP` Sendable pivot.
