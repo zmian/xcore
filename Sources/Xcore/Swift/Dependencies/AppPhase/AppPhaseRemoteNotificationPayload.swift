@@ -7,7 +7,7 @@
 import Foundation
 
 /// Sendable registration failure captured from `application(_:didFailToRegisterForRemoteNotificationsWithError:)` (ADR 0012 **T-550**).
-public struct AppPhaseRemoteNotificationRegistrationFailure: Sendable, Hashable, Equatable, CustomStringConvertible {
+public struct AppPhaseRemoteNotificationRegistrationFailure: Error, Sendable, Hashable, Equatable, CustomStringConvertible {
     public let domain: String
     public let code: Int
     public let localizedDescription: String
