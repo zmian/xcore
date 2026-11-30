@@ -541,3 +541,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-519 | `audit_module_placement` enforces T-507/T-517 Pond review tests |
 | T-520 | `incrementAndRequestReviewIfNeeded` + per-key live audit guard |
 | T-521 | Combined increment API test + `audit_module_placement` **T-520** guards |
+| T-522 | `audit_dependency_client_shapes` **T-520** doc guard; review visit path SSOT |

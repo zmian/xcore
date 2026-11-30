@@ -20,7 +20,7 @@ Closure: `callAsFunction()` — StoreKit review prompt.
 | `RequestReviewClient.live` | Stateless **E-013** — `Task { @MainActor in … }`; `EnvironmentValues().requestReview()` |
 | `FeatureFlag.reviewPromptEnabled` | **Enable gate** checked only in `RequestReviewClient+Live.swift` |
 
-Visit-count gating (**when** to call `requestReview()`) is **not** in `+Live`; it lives on [SESSION_COUNTER_POND_STORAGE.md](./SESSION_COUNTER_POND_STORAGE.md) (`requestReviewIfNeeded`) and is invoked from [SESSION_COUNTER_CLIENT.md](./SESSION_COUNTER_CLIENT.md) after Pond increments.
+Visit-count gating (**when** to call `requestReview()`) is **not** in `+Live`; it lives on [SESSION_COUNTER_POND_STORAGE.md](./SESSION_COUNTER_POND_STORAGE.md) (`requestReviewIfNeeded` inside `incrementAndRequestReviewIfNeeded`, **T-520**). [SESSION_COUNTER_CLIENT.md](./SESSION_COUNTER_CLIENT.md) `+Live` calls only the combined Pond API.
 
 Pattern hub: [STATELESS_LIVE_DEPENDENCY_CLIENTS.md](./STATELESS_LIVE_DEPENDENCY_CLIENTS.md) (E-013; haptic + review).
 

@@ -193,6 +193,11 @@ if ! rg -q 'audit_dependency_client_shapes' "$SESSION_COUNTER_DOC"; then
   exit 1
 fi
 
+if ! rg -q 'incrementAndRequestReviewIfNeeded' "$SESSION_COUNTER_DOC"; then
+  echo "SESSION_COUNTER_CLIENT.md must document incrementAndRequestReviewIfNeeded live wiring (T-520)"
+  exit 1
+fi
+
 if [[ ! -f "$REQUEST_REVIEW_DOC" ]]; then
   echo "Missing docs/architecture/REQUEST_REVIEW_CLIENT.md (T-506)"
   exit 1

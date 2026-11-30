@@ -28,7 +28,7 @@ Wiring: [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md).
 
 - `audit_unchecked_sendable_ci_holds.sh` — E-007 holder on `.live`.
 - `audit_dependency_client_shapes.sh` — this doc + `Sendable` live struct.
-- `audit_module_placement.sh` — Pond storage file placement (ADR 0002).
+- `audit_module_placement.sh` — Pond storage placement + `incrementAndRequestReviewIfNeeded` on `+Live` (**T-520** / **T-521**).
 
 ## Related
 

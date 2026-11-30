@@ -1199,6 +1199,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 441 — Session counter shape doc guard for T-520 (T-522)
+
+- **Enforce:** `audit_dependency_client_shapes.sh` — `SESSION_COUNTER_CLIENT.md` cites `incrementAndRequestReviewIfNeeded`.
+- **Docs:** `SESSION_COUNTER_CLIENT`, `REQUEST_REVIEW_CLIENT` visit-gate call path.
+- **Verify:** `make audit-architecture`.
+
 ### Round 440 — Combined Pond increment API test + placement guards (T-521)
 
 - **Test:** `incrementAndRequestReviewIfNeededFiresReviewOnVisitMultiple`.
