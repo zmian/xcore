@@ -1199,6 +1199,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 506 — Product-gate metrics router (T-593)
+
+- **Docs:** `GOVERNANCE_METRICS.md` cites mesh **T-589**.
+- **Enforce:** `audit_governance_metrics.sh`.
+- **Verify:** `make audit-architecture`.
+
 ### Round 505 — Product-gate layer SSOT mesh (T-592)
 
 - **Docs:** `CONCURRENCY_INVENTORY`, `UNCHECKED_SENDABLE_SSOT_MESH`, `UNCHECKED_SENDABLE_INVENTORY`, `adr/0008`, `LAYOUT_INDEXES`.

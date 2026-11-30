@@ -182,6 +182,11 @@ if ! rg -q 'PRODUCT_GATES' "$METRICS" || ! rg -q 'T-446' "$METRICS"; then
   exit 1
 fi
 
+if ! rg -q 'T-589' "$METRICS"; then
+  echo "GOVERNANCE_METRICS.md must cite product-gate doc mesh T-589 (T-593)"
+  exit 1
+fi
+
 if ! rg -q '3\+5\+8' "$METRICS" || ! rg -q 'T-439' "$METRICS"; then
   echo "GOVERNANCE_METRICS.md must document Sendable site buckets 3+5+8 (T-568)"
   exit 1
