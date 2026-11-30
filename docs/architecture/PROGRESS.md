@@ -1203,8 +1203,8 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Docs:** `DEPENDENCY_REGISTRY` layout sub-SSOT; `ENTROPY_INVENTORY` `+Live` wiring row.
 - **Enforce:** `audit_registry_catalog.sh`.
-- **CI:** pending macOS proof after push.
-- **Verify:** `make audit-architecture`.
+- **CI:** macOS proof pending (`0f463216`); runner acquisition failures on runs 46466081958 / 46469181320 / 46472436074. Latest branch green: `841cc499` ([run 46461387643](https://github.com/zmian/xcore/actions/runs/46461387643)).
+- **Verify:** `make audit-architecture` (44/44 on agent VM).
 
 ### Round 495 — Delegate doc mesh closure (T-581)
 
