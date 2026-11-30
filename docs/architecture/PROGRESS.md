@@ -1199,6 +1199,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 445 — macOS CI proof doc/audit batch (T-526)
+
+- **CI:** green `ba5f7a42` ([run 46341936111](https://github.com/zmian/xcore/actions/runs/46341936111)) — **T-524**–**T-525** (entropy registry guards; per-key live index).
+- **Docs:** `GOVERNANCE_SUMMARY` latest-green.
+- **Verify:** `make audit-architecture`.
+
 ### Round 444 — Entropy guards for session-counter audits (T-525)
 
 - **Enforce:** `audit_registry_catalog.sh` — Session count + per-key live rows cite **T-520** / **T-521** / **T-523**.
