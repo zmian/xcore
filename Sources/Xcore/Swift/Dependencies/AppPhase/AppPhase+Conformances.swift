@@ -145,7 +145,7 @@ extension AppPhase {
             case let .remoteNotificationsRegistered(value):
                 hasher.combine(value)
             case let .remoteNotificationReceived(value):
-                hasher.combine(String(reflecting: value))
+                hasher.combine(value)
             case let .openURL(url, options):
                 hasher.combine(url)
                 hasher.combine(String(reflecting: options))

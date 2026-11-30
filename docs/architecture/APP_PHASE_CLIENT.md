@@ -18,6 +18,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for `AppPhaseClient` (`Ev
 | --- | --- |
 | `AppPhaseClient.swift` | `AppPhase` enum, `AppPhaseClient` typealias, `DependencyValues` |
 | `AppPhase+Conformances.swift` | `ScenePhase` bridge, `Equatable` / `Hashable`, analytics + logging |
+| `AppPhaseRemoteNotificationPayload.swift` | Sendable APNs `userInfo` JSON snapshot (**T-546**, ADR 0012) |
 | `PhaseForwarderAppDelegate.swift` | **Integration SSOT** (delegate wiring + usage guide) |
 | `AppPhaseOperation.swift` | Delayed work tied to phases |
 

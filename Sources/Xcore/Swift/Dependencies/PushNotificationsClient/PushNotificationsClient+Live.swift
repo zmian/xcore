@@ -56,7 +56,9 @@ private final class LivePushNotificationsCenterDelegate: NSObject, UNUserNotific
         withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void
     ) {
         let userInfo = notification.request.content.userInfo
-        appPhase.send(.remoteNotificationReceived(userInfo: userInfo))
+        appPhase.send(.remoteNotificationReceived(
+            userInfoJSON: AppPhaseRemoteNotificationPayload.jsonData(from: userInfo)
+        ))
         completionHandler([.banner])
     }
 }

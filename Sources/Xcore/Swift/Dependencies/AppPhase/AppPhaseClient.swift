@@ -142,7 +142,10 @@ public enum AppPhase: @unchecked Sendable, Hashable, CustomStringConvertible {
     /// See documentation for [more info].
     ///
     /// [more info]: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/1623013-application
-    case remoteNotificationReceived(userInfo: [AnyHashable: Any])
+    ///
+    /// Payload is a `Sendable` JSON snapshot (``AppPhaseRemoteNotificationPayload``); decode with
+    /// ``AppPhase/remoteNotificationUserInfo`` on receive.
+    case remoteNotificationReceived(userInfoJSON: Data)
 
     // MARK: - Opening a URL-Specified Resource
 

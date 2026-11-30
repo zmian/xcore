@@ -93,6 +93,16 @@ if ! rg -q 'PhaseForwarderAppDelegate' "$DEPS/AppPhase/AppPhaseClient.swift"; th
   exit 1
 fi
 
+if ! rg -q 'remoteNotificationReceived\(userInfoJSON:' "$DEPS/AppPhase/AppPhaseClient.swift"; then
+  echo "AppPhase.remoteNotificationReceived must use userInfoJSON Data (ADR 0012 T-546)"
+  exit 1
+fi
+
+if [[ ! -f "$DEPS/AppPhase/AppPhaseRemoteNotificationPayload.swift" ]]; then
+  echo "Missing AppPhaseRemoteNotificationPayload.swift (ADR 0012 T-546)"
+  exit 1
+fi
+
 if [[ ! -f "$EVENTS_CLIENT_DOC" ]]; then
   echo "Missing docs/architecture/EVENTS_CLIENT.md"
   exit 1

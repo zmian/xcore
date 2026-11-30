@@ -62,7 +62,8 @@ import Combine
 ///                         segment.registeredForRemoteNotifications(withDeviceToken: token)
 ///                     case let .remoteNotificationsRegistered(.failure(error)):
 ///                         segment.failedToRegisterForRemoteNotificationsWithError(error)
-///                     case let .remoteNotificationReceived(userInfo):
+///                     case let .remoteNotificationReceived(userInfoJSON):
+///                         let userInfo = AppPhaseRemoteNotificationPayload.userInfo(fromJSON: userInfoJSON) ?? [:]
 ///                         segment.receivedRemoteNotification(userInfo)
 ///                     case let .continueUserActivity(activity, _):
 ///                         segment.continue(activity)
@@ -116,7 +117,9 @@ open class PhaseForwarderAppDelegate: UIResponder, UIApplicationDelegate {
         didReceiveRemoteNotification userInfo: [AnyHashable: Any],
         fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void
     ) {
-        send(.remoteNotificationReceived(userInfo: userInfo))
+        send(.remoteNotificationReceived(
+            userInfoJSON: AppPhaseRemoteNotificationPayload.jsonData(from: userInfo)
+        ))
         completionHandler(.noData)
     }
 

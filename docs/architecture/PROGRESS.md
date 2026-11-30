@@ -1199,6 +1199,13 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 460 — AppPhase remote notification Sendable snapshot (T-546)
+
+- **Code:** `AppPhaseRemoteNotificationPayload`; `remoteNotificationReceived(userInfoJSON:)`; edge encode in `PhaseForwarderAppDelegate` + push live.
+- **Tests:** `AppPhaseRemoteNotificationPayloadTests`.
+- **Enforce:** `audit_dependency_client_shapes.sh` (**T-546**); `@unchecked` budget **18** (other `AppPhase` payloads remain).
+- **Verify:** `make audit-architecture`; macOS CI required on push.
+
 ### Round 459 — macOS proof T-544 (T-545)
 
 - **CI:** green `c457c27a` ([run 46362029647](https://github.com/zmian/xcore/actions/runs/46362029647)).

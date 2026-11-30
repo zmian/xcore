@@ -29,7 +29,7 @@ Annotation deletion and `LockIsolated` wrappers were already ruled out for live 
 | --- | --- | --- |
 | Scene-aligned | `active`, `inactive`, `background`, … | Already `Sendable` |
 | Launch | `launched(launchOptions:)` | `LaunchOptionsSnapshot` with `Sendable` primitives only, or drop options from bus |
-| Remote notification | `remoteNotificationReceived(userInfo:)` | `Data` JSON blob or typed `Sendable` dictionary wrapper |
+| Remote notification | `remoteNotificationReceived(userInfoJSON:)` | **Done T-546** — ``AppPhaseRemoteNotificationPayload`` |
 | URL | `openURL(_:options:)` | URL + `Sendable` options bag (String keys + `Sendable` values) |
 | Continuity | `continueUserActivity(_:handler:)` | Split: `Sendable` activity token on bus; handler invoked only on `@MainActor` forwarder |
 
@@ -52,7 +52,8 @@ Annotation deletion and `LockIsolated` wrappers were already ruled out for live 
 
 | Slice | Task | Scope | Budget impact |
 | --- | --- | --- | --- |
-| 1 | **T-546** | `AppPhase.remoteNotificationReceived` → `Sendable` `Data` (JSON) snapshot on delegate edge; deprecate `[AnyHashable: Any]` case in same PR only when macOS CI allows plain `Sendable` on `AppPhase` | **−1** when enum drops `@unchecked` |
+| 1 | **T-546** ✓ | `AppPhase.remoteNotificationReceived(userInfoJSON:)` + ``AppPhaseRemoteNotificationPayload``; remaining UIKit cases keep `@unchecked` | **18** until all payload slices land |
+| 2 | **T-547** | Next: `openURL` / `launched` snapshots (see table above) | — |
 
 ## Enforcement
 

@@ -565,4 +565,5 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-543 | macOS CI proof `8ea0195f` (T-542); latest-green on head |
 | T-544 | ADR 0012 + AppPhase module split; budget **18** (ci_holds block annotation delete) |
 | T-545 | macOS CI proof `c457c27a` (T-544); latest-green on head |
-| T-546 | **Ready:** implement ADR 0012 payload slice 1 (macOS proof when budget drops) |
+| T-546 | ADR 0012 slice 1: `userInfoJSON` + payload SSOT (budget **18**) |
+| T-547 | **Ready:** ADR 0012 slice 2 / macOS proof T-546 on head |

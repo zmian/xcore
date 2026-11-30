@@ -65,7 +65,7 @@ import Foundation
 ///                         segment.registeredForRemoteNotifications(withDeviceToken: token)
 ///                     case let .remoteNotificationsRegistered(.failure(error)):
 ///                         segment.failedToRegisterForRemoteNotificationsWithError(error)
-///                     case let .remoteNotificationReceived(userInfo):
+///                     case .remoteNotificationReceived:
 ///                         segment.receivedRemoteNotification(userInfo)
 ///                     case let .continueUserActivity(activity, _):
 ///                         segment.continue(activity)
