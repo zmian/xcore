@@ -160,7 +160,7 @@ if echo "$roadmap_dependency_section" | rg -q 'AppPhaseClient\.swift'; then
   echo "AppPhase is resolved; remove from dependency active roadmap table (T-577)"
   exit 1
 fi
-dep_site_rows="$(echo "$roadmap_dependency_section" | rg 'Client\+Live\.swift' || true)"
+dep_site_rows="$(echo "$roadmap_dependency_section" | rg 'Client\+Live(Delegate)?\.swift' || true)"
 dep_site_count="$(echo "$dep_site_rows" | rg -c . || true)"
 if [[ "${dep_site_count:-0}" -ne 3 ]]; then
   echo "Dependency roadmap table must list exactly 3 +Live @unchecked sites (got ${dep_site_count:-0}; T-577)"

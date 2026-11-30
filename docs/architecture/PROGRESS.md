@@ -1199,6 +1199,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 510 — Address search live delegate file split (T-597)
+
+- **Code:** `AddressSearchClient+LiveDelegate.swift` (`@unchecked` site unchanged).
+- **Docs/audits:** `ADDRESS_SEARCH_CLIENT`, inventories, `audit_unchecked_sendable_ci_holds.sh`, roadmap count guard.
+- **Verify:** `make audit-architecture`; macOS `make build` pending.
+
 ### Round 509 — Active track pivot post product-gate mesh (T-596)
 
 - **Docs:** `GOVERNANCE_SUMMARY`, `LAYOUT_INDEXES`, `TASK_POOL`, `UNCHECKED_SENDABLE_ROADMAP` — mesh **closed T-587–T-594**.

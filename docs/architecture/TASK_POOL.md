@@ -616,3 +616,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-594 | **Done:** Per-gate SSOT + ADR **0007**/**0009** + live wiring + CI evidence cite mesh **T-589**; audits |
 | T-595 | **Done:** macOS proof **`22860fdc`** [run 46519577933](https://github.com/zmian/xcore/actions/runs/46519577933) for product-gate mesh **T-589–T-594** on `GOVERNANCE_SUMMARY` + roadmap |
 | T-596 | **Done:** Active-track pivot — hubs cite **closed T-587–T-594**; dependency `@unchecked` code track only; audit guards |
+| T-597 | **Done:** Split `LiveAddressSearchCompleterDelegate` → `AddressSearchClient+LiveDelegate.swift`; `ci_holds` + inventory audits; macOS proof pending |

@@ -181,41 +181,6 @@ public final class LiveAddressSearchClient: Sendable {
     }
 }
 
-// MARK: - Completer delegate
-
-private final class LiveAddressSearchCompleterDelegate: NSObject, MKLocalSearchCompleterDelegate, @unchecked Sendable {
-    private let searchCompleter = LockIsolated(MKLocalSearchCompleter())
-    private let onResults: @Sendable ([AddressSearchResult]) -> Void
-
-    init(onResults: @escaping @Sendable ([AddressSearchResult]) -> Void) {
-        self.onResults = onResults
-        super.init()
-        searchCompleter.withValue { completer in
-            completer.delegate = self
-            completer.resultTypes = .address
-        }
-    }
-
-    func completerDidUpdateResults(_ completer: MKLocalSearchCompleter) {
-        onResults(completer.results.map(AddressSearchResult.init))
-    }
-
-    func completer(_ completer: MKLocalSearchCompleter, didFailWithError error: Error) {
-        onResults([])
-    }
-
-    var query: String {
-        get { searchCompleter.withValue { $0.queryFragment } }
-        set {
-            searchCompleter.withValue { $0.queryFragment = newValue }
-        }
-    }
-
-    deinit {
-        searchCompleter.withValue { $0.cancel() }
-    }
-}
-
 // MARK: - Helpers
 
 extension PostalAddress {

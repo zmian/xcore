@@ -32,7 +32,7 @@ The public `protocol AddressSearchClient` and `NoopAddressSearchClient` / `Unimp
 
 | Symbol | File | Inventory |
 | --- | --- | --- |
-| `LiveAddressSearchCompleterDelegate` | `AddressSearchClient+Live.swift` | [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) § Site inventory |
+| `LiveAddressSearchCompleterDelegate` | `AddressSearchClient+LiveDelegate.swift` | [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) § Site inventory |
 
 Budgeted by `audit_dependency_unchecked_sendable_sites.sh` (**3** dependency sites). Do not add `@unchecked` here without updating that hub.
 
@@ -41,7 +41,7 @@ Budgeted by `audit_dependency_unchecked_sendable_sites.sh` (**3** dependency sit
 - `audit_dependency_unchecked_sendable_sites.sh` — `LiveAddressSearchCompleterDelegate` listed (**T-422**).
 - `audit_unchecked_sendable_ci_holds.sh` — `LiveAddressSearchClient: Sendable`; `LiveAddressSearchCompleterDelegate` (T-284); no nested `Delegate` (T-285).
 - `audit_dependency_client_shapes.sh` — zero protocol clients; struct `AddressSearchClient` (engine/delegate: `ci_holds`).
-- `audit_dependency_layout.sh` — only `AddressSearch/Client/` may nest client sources; `live` in `AddressSearchClient+Live.swift` (T-187–T-188).
+- `audit_dependency_layout.sh` — only `AddressSearch/Client/` may nest client sources; `live` in `AddressSearchClient+Live.swift`; delegate in `AddressSearchClient+LiveDelegate.swift` (**T-597**).
 - `audit_product_gates.sh` — resolved **P-001** row in `PRODUCT_GATES.md` links this doc.
 - `TEST_CI_POLICY.md` + `audit_ci_test_policy.sh` — `LiveAddressSearchClientTests` compile-excluded on CI.
 

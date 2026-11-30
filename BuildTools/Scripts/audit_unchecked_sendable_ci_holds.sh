@@ -148,18 +148,20 @@ if rg -q 'LockIsolated\(LiveAddressSearchClient' "$SOURCES/Swift/Dependencies/Ad
 fi
 
 ADDRESS_LIVE="$SOURCES/Swift/Dependencies/AddressSearch/Client/AddressSearchClient+Live.swift"
+ADDRESS_CLIENT_DIR="$SOURCES/Swift/Dependencies/AddressSearch/Client"
+ADDRESS_DELEGATE="$ADDRESS_CLIENT_DIR/AddressSearchClient+LiveDelegate.swift"
 
 if ! rg -q 'class LiveAddressSearchClient: Sendable' "$ADDRESS_LIVE"; then
   echo "LiveAddressSearchClient must be Sendable with NSObject delegate split (T-256)"
   fail=1
 fi
 
-if ! rg -q 'class LiveAddressSearchCompleterDelegate: NSObject, MKLocalSearchCompleterDelegate, @unchecked Sendable' "$ADDRESS_LIVE"; then
-  echo "LiveAddressSearchCompleterDelegate must be @unchecked NSObject (T-284)"
+if [[ ! -f "$ADDRESS_DELEGATE" ]] || ! rg -q 'class LiveAddressSearchCompleterDelegate: NSObject, MKLocalSearchCompleterDelegate, @unchecked Sendable' "$ADDRESS_DELEGATE"; then
+  echo "LiveAddressSearchCompleterDelegate must be @unchecked NSObject in AddressSearchClient+LiveDelegate.swift (T-284; T-597)"
   fail=1
 fi
 
-if rg -q 'class Delegate: NSObject' "$ADDRESS_LIVE"; then
+if rg -q 'class Delegate: NSObject' "$ADDRESS_CLIENT_DIR" --glob '*.swift'; then
   echo "Address search must not use nested Delegate type (T-285)"
   fail=1
 fi
