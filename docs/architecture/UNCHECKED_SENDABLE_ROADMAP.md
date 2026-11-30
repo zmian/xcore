@@ -11,12 +11,12 @@ Events/composites doc mesh **T-366–T-391** is closed ([TASK_POOL.md](./TASK_PO
 
 | Priority | Site | Requirement |
 | --- | --- | --- |
-| Dependency | Live clients + delegates (**3** sites) | Doc mesh **closed T-578–T-580**; code track + `ci_holds` — [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) (**T-419**, **T-422**) |
+| Dependency | Live clients + delegates (**3** sites) | Doc mesh **closed T-578–T-584**; code track + `ci_holds` — [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) (**T-419**, **T-422**) |
 | Product | **P-002** / **P-003** | Legacy Date removal; `AppPhaseClient` test defaults — [PRODUCT_GATES.md](./PRODUCT_GATES.md) |
 | Keep | Primitives E-003–E-004 | Conditional `@unchecked` — [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md) |
 | Done | Component call-site spikes | **T-400–T-415** — [§ below](#component-call-site-spikes-closed-t-400t-415) |
 | Done | ADR 0012 dependency payloads | **T-546–T-563** — [§ below](#adr-0012-dependency-payloads-closed-t-546t-563) |
-| Done | Dependency delegate doc mesh | **T-578–T-580** — [§ below](#dependency-delegate-doc-mesh-closed-t-578t-580) |
+| Done | Dependency delegate doc mesh | **T-578–T-584** — [§ below](#dependency-delegate-doc-mesh-closed-t-578t-584) |
 
 Budget changes require green macOS CI plus [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) and [GOVERNANCE_METRICS.md](./GOVERNANCE_METRICS.md).
 
@@ -33,12 +33,13 @@ Budget changes require green macOS CI plus [UNCHECKED_SENDABLE_INVENTORY.md](./U
 - **Enforce:** `audit_dependency_client_shapes.sh` (encode file SSOT; `JSONSerialization` confined to encoding module); `audit_dependency_layout.sh`.
 - macOS green **`cc145e4a`** ([run 46436158565](https://github.com/zmian/xcore/actions/runs/46436158565)).
 
-## Dependency delegate doc mesh (closed **T-578–T-580**)
+## Dependency delegate doc mesh (closed **T-578–T-584**)
 
 - **T-578:** per-key CLIENT docs § `@unchecked` site (**T-422**); `audit_dependency_unchecked_sendable_sites.sh`.
 - **T-579:** [UNCHECKED_SENDABLE_SSOT_MESH.md](./UNCHECKED_SENDABLE_SSOT_MESH.md) + [GOVERNANCE_SSOT_MESHES.md](./GOVERNANCE_SSOT_MESHES.md).
 - **T-580:** [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md) + [ARCHITECTURE_MAP.md](./ARCHITECTURE_MAP.md) + `AGENTS.md`.
-- **T-582:** [DEPENDENCY_REGISTRY.md](./DEPENDENCY_REGISTRY.md) Sendable row; **T-583:** [REGISTRY_CATALOG.md](./REGISTRY_CATALOG.md) + [AUDIT_INDEX.md](./AUDIT_INDEX.md).
+- **T-581:** roadmap + `AGENTS.md` closure declaration.
+- **T-582:** [DEPENDENCY_REGISTRY.md](./DEPENDENCY_REGISTRY.md) Sendable row; **T-583:** [REGISTRY_CATALOG.md](./REGISTRY_CATALOG.md) + [AUDIT_INDEX.md](./AUDIT_INDEX.md); **T-584:** [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md) + [GOVERNANCE_SUMMARY.md](./GOVERNANCE_SUMMARY.md).
 - **Enforce:** `audit_dependency_per_key_live_ssot.sh`, `audit_dependency_unchecked_sendable_sites.sh`, `audit_registry_catalog.sh`, `audit_audit_index.sh`, `audit_unchecked_sendable_inventory.sh`, `DEPENDENCY_LIVE_WIRING.md` (**T-584**). Do not scatter delegate doc rows without updating those audits.
 
 ## T-439 bucket doc mesh (closed **T-566–T-572**)
