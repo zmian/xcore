@@ -60,5 +60,6 @@ Annotation deletion and `LockIsolated` wrappers were already ruled out for live 
 
 ## Enforcement
 
-- `audit_registry_catalog.sh` — ADR 0012 listed; `APP_PHASE_CLIENT.md` links ADR 0012 (**T-544**); slice **T-546** row above (**T-545** proof).
+- `audit_registry_catalog.sh` — ADR 0012 listed; `APP_PHASE_CLIENT.md` links ADR 0012 (**T-544**); slice **T-546** row above (**T-545** proof); roadmap cites closed encode track **T-574–T-575** (**T-576**).
+- `audit_dependency_client_shapes.sh` — payload JSON encode/decode via ``AppPhasePayloadSnapshotEncoding`` only; `JSONSerialization` confined to that file (**T-574**, **T-575**, **T-576**).
 - `audit_unchecked_sendable_ci_holds.sh` — `PushNotificationResponseSnapshot` + plain `AppPhase`; forbid `NotificationReceivedHandler`.

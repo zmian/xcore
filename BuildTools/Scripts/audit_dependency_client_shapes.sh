@@ -118,6 +118,18 @@ if rg -q 'enum AppPhasePayloadSnapshotEncoding' "$DEPS/AppPhase/AppPhaseLaunchAn
   exit 1
 fi
 
+if ! rg -q 'AppPhasePayloadSnapshotEncoding' "$DEPS/AppPhase/AppPhaseLaunchAndOpenURLPayload.swift"; then
+  echo "AppPhaseLaunchAndOpenURLPayload must use AppPhasePayloadSnapshotEncoding (T-576)"
+  exit 1
+fi
+
+app_phase_json_violations=$(rg -l 'JSONSerialization' "$DEPS/AppPhase" 2>/dev/null | rg -v 'AppPhasePayloadSnapshotEncoding\.swift$' || true)
+if [[ -n "$app_phase_json_violations" ]]; then
+  echo "JSONSerialization in AppPhase/ only allowed in AppPhasePayloadSnapshotEncoding.swift (T-576)"
+  echo "$app_phase_json_violations"
+  exit 1
+fi
+
 if ! rg -q 'launched\(launchOptionsJSON:' "$DEPS/AppPhase/AppPhaseClient.swift"; then
   echo "AppPhase.launched must use launchOptionsJSON (ADR 0012 T-548)"
   exit 1

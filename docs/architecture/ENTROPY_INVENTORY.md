@@ -34,7 +34,7 @@ Resolved (Round 428 / **T-498**): `HapticFeedback+Live` `makeImpactFeedbackGener
 | Address search client | Struct + live engine; nested `Client/` folder | Struct `AddressSearchClient` | **T-107** / **P-001** resolved (`ADDRESS_SEARCH_CLIENT.md`; layout T-187) |
 | Date formatting | Modern `FormatStyle` vs `Date.LegacyFormatStyle` | Modern APIs | P-002 (`DATE_LEGACY_FORMAT.md`); blocks Cache Sendable (**T-446**) |
 | App phase dependency defaults | `testValue` / `previewValue` `.live` vs `.unimplemented` | Documented exception | P-003 (`APP_PHASE_CLIENT.md`); `AppPhase` plain `Sendable` (**T-550**) — defaults only |
-| ADR 0012 snapshot JSON encode | Was parallel `JSONSerialization` in `AppPhaseRemoteNotificationPayload` | `AppPhasePayloadSnapshotEncoding.swift` | **T-574** / **T-575** — SSOT file; launch/open-URL/remote/user-activity payloads |
+| ADR 0012 snapshot JSON encode | Was parallel `JSONSerialization` in `AppPhaseRemoteNotificationPayload` | `AppPhasePayloadSnapshotEncoding.swift` | **T-574**–**T-575** closed; `audit_dependency_client_shapes.sh` (**T-576**) |
 | Storage | `Pond` vs future Shared | [POND_STORAGE.md](./POND_STORAGE.md) | See tracked debt below |
 | Pond `set` encoding branches | Was triplicated in InMemory / UserDefaults / Keychain | `PondCodableStorage.writePayload` | T-334 |
 | Pond `set` `PondCodableWrite` switch | Was triplicated switch in variant `set` | `PondCodableStorage.applyWrite` | T-341 (`audit_registry_catalog.sh`) |

@@ -25,6 +25,13 @@ Budget changes require green macOS CI plus [UNCHECKED_SENDABLE_INVENTORY.md](./U
 - **Hygiene:** per-key docs, layout guards, product-gate SSOT, bucket mesh (**T-556–T-573**); macOS green **`8e131a82`** ([run 46424164811](https://github.com/zmian/xcore/actions/runs/46424164811)).
 - **ADR:** [adr/0012-sendable-event-payloads.md](./adr/0012-sendable-event-payloads.md). Do not reopen without a new ADR.
 
+## ADR 0012 encode SSOT (closed **T-574–T-575**)
+
+- **T-574:** `AppPhaseRemoteNotificationPayload` uses shared encode/decode (no parallel `JSONSerialization` path).
+- **T-575:** ``AppPhasePayloadSnapshotEncoding`` deep module; launch/open-URL payloads call into it only.
+- **Enforce:** `audit_dependency_client_shapes.sh` (encode file SSOT; `JSONSerialization` confined to encoding module); `audit_dependency_layout.sh`.
+- macOS green **`cc145e4a`** ([run 46436158565](https://github.com/zmian/xcore/actions/runs/46436158565)).
+
 ## T-439 bucket doc mesh (closed **T-566–T-572**)
 
 - **Scope:** **3+5+8** parity on routers, metrics, arch map, mesh hub, `AGENTS.md`, layer SSOT, component spikes, `AUDIT_INDEX`, `DEPENDENCY_LIVE_WIRING`, and CI evidence.

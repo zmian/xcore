@@ -1199,6 +1199,13 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 490 — ADR 0012 encode track closure (T-576)
+
+- **Enforce:** launch payload uses encode SSOT; forbid stray `JSONSerialization` under `AppPhase/`; roadmap cites **T-574–T-575**.
+- **Docs:** `UNCHECKED_SENDABLE_ROADMAP`, ADR 0012, `APP_PHASE_CLIENT`, `ENTROPY_INVENTORY`.
+- **CI:** pending macOS proof after push.
+- **Verify:** `make audit-architecture`.
+
 ### Round 489 — ADR 0012 encode deep module (T-575)
 
 - **Code:** `AppPhasePayloadSnapshotEncoding.swift`; remove inline enum from `AppPhaseLaunchAndOpenURLPayload.swift`.
