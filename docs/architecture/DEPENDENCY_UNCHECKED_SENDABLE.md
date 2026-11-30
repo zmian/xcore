@@ -54,7 +54,7 @@ Do not add dependency `@unchecked` sites without updating this table, per-key SS
 
 Component `@unchecked` call-site audits are closed (**T-400–T-415**). Remaining **16** package annotations include **3** dependency sites (platform delegates). Agents:
 
-1. Read per-key SSOT before editing `+Live` or handler types ([DEPENDENCY_PER_KEY_LIVE_SSOT.md](./DEPENDENCY_PER_KEY_LIVE_SSOT.md), **T-513**).
+1. Read per-key SSOT before editing `+Live` or handler types ([DEPENDENCY_PER_KEY_LIVE_SSOT.md](./DEPENDENCY_PER_KEY_LIVE_SSOT.md), **T-513**); `@unchecked` delegate rows mesh with this hub (**T-422**, **T-578**).
 2. Do not re-apply E-007/E-011–E-013 patterns from [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md).
 3. Budget **16** requires macOS CI + inventory updates; **P-002** / **P-003** may block some levers — [PRODUCT_GATES.md](./PRODUCT_GATES.md) (**T-446**). Session/review Pond mesh **closed** (**T-517**–**T-534**); no Pond doc work without a new ADR.
 4. Product payload redesign queue: [adr/0012-sendable-event-payloads.md](./adr/0012-sendable-event-payloads.md) (**T-544**); prefer over re-trying E-rows.

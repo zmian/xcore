@@ -142,6 +142,11 @@ if ! rg -q 'audit_dependency_unchecked_sendable_sites' "$MESH" || ! rg -q 'audit
   exit 1
 fi
 
+if ! rg -q 'T-578' "$MESH" || ! rg -q 'DEPENDENCY_PER_KEY_LIVE_SSOT' "$MESH"; then
+  echo "UNCHECKED_SENDABLE_SSOT_MESH must document per-key delegate mesh T-578"
+  exit 1
+fi
+
 if ! rg -q 'PRODUCT_GATES' "$MESH" || ! rg -q 'T-446' "$MESH"; then
   echo "UNCHECKED_SENDABLE_SSOT_MESH must link product gates T-446 (T-454)"
   exit 1

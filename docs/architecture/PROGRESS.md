@@ -1199,6 +1199,13 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 493 — Sendable mesh per-key routing (T-579)
+
+- **Docs:** `UNCHECKED_SENDABLE_SSOT_MESH`, `GOVERNANCE_SSOT_MESHES`, `DEPENDENCY_UNCHECKED_SENDABLE` agent rule.
+- **Enforce:** `audit_unchecked_sendable_inventory.sh`, `audit_registry_catalog.sh`.
+- **CI:** pending macOS proof after push.
+- **Verify:** `make audit-architecture`.
+
 ### Round 492 — Per-key delegate site inventory mesh (T-578)
 
 - **Docs:** `ADDRESS_SEARCH_CLIENT`, `AUDIO_PLAYER_CLIENT`, `PUSH_NOTIFICATIONS_CLIENT` § `@unchecked` site (**T-422**); hub + per-key index cross-links.

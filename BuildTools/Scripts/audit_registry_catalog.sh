@@ -1530,6 +1530,11 @@ if ! rg -q '3\+5\+8' "$SENDABLE_MESH" || ! rg -q 'T-439' "$SENDABLE_MESH"; then
   exit 1
 fi
 
+if ! rg -q 'T-578' "$SENDABLE_MESH" || ! rg -q 'T-578' "$MESH_HUB"; then
+  echo "Sendable mesh hub docs must cite per-key delegate mesh T-578 (T-579)"
+  exit 1
+fi
+
 comp_domain_mesh="$ROOT/docs/architecture/COMPONENT_DOMAIN_SSOT_MESH.md"
 if ! rg -qF "$unchecked_row" "$comp_domain_mesh"; then
   echo "COMPONENT_DOMAIN_SSOT_MESH.md must cite @unchecked budget $doc_unchecked (T-559)"
