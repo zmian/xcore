@@ -624,3 +624,5 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-602 | **Done:** Propagate `+LiveDelegate` mesh (ADR **0002**, `adr/README`, per-key router, `GOVERNANCE_SUMMARY`, `CACHE_COMPONENT`); `audit_registry_catalog` guards |
 | T-603 | **Done:** Enforce `+LiveDelegate` layout in `audit_dependency_layout.sh`; router mesh (`AGENTS`, `LAYOUT_INDEXES`, `ARCHITECTURE_MAP`, `ENTROPY`, roadmap, ADR **0010**) |
 | T-604 | **Done:** Catalog/index mesh (`DEPENDENCY_LAYOUT`, `REGISTRY_CATALOG`, `AUDIT_INDEX`); `audit_registry_catalog` + `audit_audit_index` guards |
+| T-605 | **Done:** `GOVERNANCE_SSOT_MESHES` + `DEPENDENCY_REGISTRY` cite `+LiveDelegate` **T-597**–**T-604**; catalog guards |
+| T-606 | **Done:** macOS proof **`f1afe414`** [run 46531112631](https://github.com/zmian/xcore/actions/runs/46531112631) for **T-601–T-604** on `GOVERNANCE_SUMMARY` |

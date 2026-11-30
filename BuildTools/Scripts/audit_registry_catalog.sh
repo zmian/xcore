@@ -306,6 +306,11 @@ if ! rg -q 'T-578' "$DEP_REG" || ! rg -q 'DEPENDENCY_PER_KEY_LIVE_SSOT' "$DEP_RE
   exit 1
 fi
 
+if ! rg -q 'LiveDelegate' "$DEP_REG" || ! rg -q 'T-597' "$DEP_REG"; then
+  echo "DEPENDENCY_REGISTRY.md must document +LiveDelegate T-597 (T-605)"
+  exit 1
+fi
+
 if ! rg -q 'T-578' "$CATALOG" || ! rg -q 'DEPENDENCY_PER_KEY_LIVE_SSOT' "$CATALOG"; then
   echo "REGISTRY_CATALOG.md must cite delegate mesh T-578 (T-583)"
   exit 1
@@ -501,6 +506,11 @@ fi
 
 if ! rg -q 'DEPENDENCY_PER_KEY_LIVE_SSOT' "$MESH_HUB" || ! rg -q 'T-513' "$MESH_HUB"; then
   echo "GOVERNANCE_SSOT_MESHES.md must list DEPENDENCY_PER_KEY_LIVE_SSOT (T-515)"
+  exit 1
+fi
+
+if ! rg -q 'LiveDelegate' "$MESH_HUB" || ! rg -q 'T-597' "$MESH_HUB"; then
+  echo "GOVERNANCE_SSOT_MESHES must document +LiveDelegate T-597 (T-605)"
   exit 1
 fi
 

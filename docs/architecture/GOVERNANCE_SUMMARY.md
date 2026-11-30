@@ -59,4 +59,4 @@ Layout hubs: [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md) · [EXTENSION_INDEXE
 
 ## macOS verification
 
-`make build` · `make test` · `make lint` · `make audit-architecture` (Xcode required). Latest **green** macOS CI: **`4cab0561`** ([run 46528025887](https://github.com/zmian/xcore/actions/runs/46528025887)) — dependency `+LiveDelegate` splits **T-597–T-599**; budget **16**. Prior doc mesh green **`22860fdc`** (**T-587–T-594**). Next: **P-002** / **P-003** or `ci_holds`-safe code per [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md).
+`make build` · `make test` · `make lint` · `make audit-architecture` (Xcode required). Latest **green** macOS CI: **`f1afe414`** ([run 46531112631](https://github.com/zmian/xcore/actions/runs/46531112631)) — `+LiveDelegate` track **T-597–T-604** (splits **T-597–T-599** at **`4cab0561`**); budget **16**. Prior doc mesh green **`22860fdc`** (**T-587–T-594**). Next: **P-002** / **P-003** or `ci_holds`-safe code per [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md).

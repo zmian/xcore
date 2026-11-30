@@ -48,7 +48,7 @@ Budget changes require green macOS CI plus [UNCHECKED_SENDABLE_INVENTORY.md](./U
 - **T-597–T-599:** `AddressSearchClient+LiveDelegate.swift`, `PushNotificationsClient+LiveDelegate.swift`; cross-file access fix.
 - **T-600–T-602:** SSOT mesh (ADR **0010**, **0002**, routers, per-key index, `GOVERNANCE_SUMMARY`).
 - **T-603:** `audit_dependency_layout.sh` requires delegate files and forbids `Live…Delegate` types in `+Live.swift`; `AGENTS.md`, `LAYOUT_INDEXES`, `ARCHITECTURE_MAP`, `ENTROPY_INVENTORY`.
-- macOS green **`4cab0561`** ([run 46528025887](https://github.com/zmian/xcore/actions/runs/46528025887)) for splits; doc commits since do not change budget **16**.
+- macOS green **`4cab0561`** ([run 46528025887](https://github.com/zmian/xcore/actions/runs/46528025887)) for splits; macOS green **`f1afe414`** ([run 46531112631](https://github.com/zmian/xcore/actions/runs/46531112631)) for **T-601**–**T-604** doc/audit track; budget **16**.
 
 ## Pending product gates (doc mesh closed **T-587–T-588**)
 

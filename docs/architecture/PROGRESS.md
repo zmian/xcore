@@ -1199,6 +1199,16 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 518 — macOS proof +LiveDelegate doc track (T-606)
+
+- **CI:** macOS green **`f1afe414`** [run 46531112631](https://github.com/zmian/xcore/actions/runs/46531112631) (**T-601**–**T-604**).
+
+### Round 517 — +LiveDelegate registry/mesh hub (T-605)
+
+- **Docs:** `GOVERNANCE_SSOT_MESHES`, `DEPENDENCY_REGISTRY` layout row cites **T-597**–**T-604**.
+- **Enforce:** `audit_registry_catalog.sh`.
+- **Verify:** `make audit-architecture`.
+
 ### Round 516 — +LiveDelegate catalog/index mesh (T-604)
 
 - **Docs:** `DEPENDENCY_LAYOUT`, `REGISTRY_CATALOG`, `AUDIT_INDEX` cite **T-597**–**T-603** enforcement.
