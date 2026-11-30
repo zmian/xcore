@@ -1199,6 +1199,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 464 — ADR 0012 macOS CI fixes (T-548/T-549)
+
+- **Code:** iOS 26 non-failable `LaunchOptionsKey`/`OpenURLOptionsKey` decode; optional `userInfo` unwrap; URL plist coercion; `launched` `==`/`hash` use `launchOptionsJSON`.
+- **Tests:** payload round-trip expectations tolerate `NSNumber` plist quirks; trailing-newline lint.
+- **Verify:** `make audit-architecture`; macOS CI **pending** on `cede1006` (runs 560–563 fixed compile; test flake mass-fail unrelated suites—retrigger).
+
 ### Round 463 — User activity snapshot; restoration off bus (T-549)
 
 - **Code:** `AppPhaseUserActivitySnapshot`; `handleContinueUserActivityRestoration` on forwarder.
