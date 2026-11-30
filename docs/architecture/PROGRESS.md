@@ -1199,6 +1199,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 511 — Push notifications live delegate file split (T-598)
+
+- **Code:** `PushNotificationsClient+LiveDelegate.swift` (`@unchecked` site unchanged).
+- **Docs/audits:** `PUSH_NOTIFICATIONS_CLIENT`, inventories, `ci_holds`.
+- **Verify:** `make audit-architecture`; macOS pending (batched with **T-597**).
+
 ### Round 510 — Address search live delegate file split (T-597)
 
 - **Code:** `AddressSearchClient+LiveDelegate.swift` (`@unchecked` site unchanged).

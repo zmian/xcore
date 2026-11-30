@@ -126,14 +126,16 @@ if ! rg -q 'class LivePushNotificationsClient: Sendable' "$SOURCES/Swift/Depende
   fail=1
 fi
 
-if ! rg -q 'class LivePushNotificationsCenterDelegate: NSObject, UNUserNotificationCenterDelegate, @unchecked Sendable' "$SOURCES/Swift/Dependencies/PushNotificationsClient/PushNotificationsClient+Live.swift"; then
-  echo "LivePushNotificationsCenterDelegate must be @unchecked NSObject (T-276)"
+PUSH_LIVE="$SOURCES/Swift/Dependencies/PushNotificationsClient/PushNotificationsClient+Live.swift"
+PUSH_DELEGATE="$SOURCES/Swift/Dependencies/PushNotificationsClient/PushNotificationsClient+LiveDelegate.swift"
+
+if [[ ! -f "$PUSH_DELEGATE" ]] || ! rg -q 'class LivePushNotificationsCenterDelegate: NSObject, UNUserNotificationCenterDelegate, @unchecked Sendable' "$PUSH_DELEGATE"; then
+  echo "LivePushNotificationsCenterDelegate must be @unchecked NSObject in PushNotificationsClient+LiveDelegate.swift (T-276; T-598)"
   fail=1
 fi
 
-PUSH_LIVE="$SOURCES/Swift/Dependencies/PushNotificationsClient/PushNotificationsClient+Live.swift"
-if ! rg -q 'pendingDidReceiveCompletion' "$PUSH_LIVE" || ! rg -q 'finishOpenedNotificationResponse' "$PUSH_LIVE"; then
-  echo "Push didReceive completion must live on LivePushNotificationsCenterDelegate (T-555; E-012)"
+if ! rg -q 'pendingDidReceiveCompletion' "$PUSH_DELEGATE" || ! rg -q 'finishOpenedNotificationResponse' "$PUSH_DELEGATE"; then
+  echo "Push didReceive completion must live on LivePushNotificationsCenterDelegate (T-555; E-012; T-598)"
   fail=1
 fi
 

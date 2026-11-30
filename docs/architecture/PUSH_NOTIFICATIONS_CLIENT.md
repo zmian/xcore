@@ -31,7 +31,7 @@ Wiring: [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md) (async direct c
 
 | Symbol | File | Inventory |
 | --- | --- | --- |
-| `LivePushNotificationsCenterDelegate` | `PushNotificationsClient+Live.swift` | [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) § Site inventory |
+| `LivePushNotificationsCenterDelegate` | `PushNotificationsClient+LiveDelegate.swift` | [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) § Site inventory |
 
 Budgeted by `audit_dependency_unchecked_sendable_sites.sh` (**3** dependency sites).
 
@@ -40,7 +40,7 @@ Budgeted by `audit_dependency_unchecked_sendable_sites.sh` (**3** dependency sit
 - `audit_dependency_unchecked_sendable_sites.sh` — `LivePushNotificationsCenterDelegate` listed (**T-422**).
 - `audit_unchecked_sendable_ci_holds.sh` — `LivePushNotificationsClient: Sendable`; `LivePushNotificationsCenterDelegate`; `PushNotificationResponseSnapshot`; forbid `NSObject` on engine (T-276, T-285).
 - `audit_dependency_client_shapes.sh` — this doc + struct client (engine/delegate: `ci_holds`).
-- `audit_dependency_layout.sh` — `+Live` in `PushNotificationsClient+Live.swift`.
+- `audit_dependency_layout.sh` — `+Live` in `PushNotificationsClient+Live.swift`; delegate in `PushNotificationsClient+LiveDelegate.swift` (**T-598**).
 
 ## Related
 
