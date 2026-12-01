@@ -93,12 +93,12 @@ if ! rg -q 'PUSH_NOTIFICATION_CENTER_HOST_INTEGRATION' "$DOC"; then
 fi
 
 PUSH_DOC="$ROOT/docs/architecture/PUSH_NOTIFICATIONS_CLIENT.md"
-if ! rg -q 'LiveConfiguration' "$DOC" || ! rg -q 'T-700' "$DOC"; then
-  echo "DEPENDENCY_PER_KEY_LIVE_SSOT.md must cite push LiveConfiguration T-700 (T-701)"
+if ! rg -q 'T-717' "$DOC" || ! rg -q 'P-004' "$DOC"; then
+  echo "DEPENDENCY_PER_KEY_LIVE_SSOT.md must cite push P-004 closure T-717"
   exit 1
 fi
-if ! rg -q 'LiveConfiguration' "$PUSH_DOC" || ! rg -q 'T-700' "$PUSH_DOC"; then
-  echo "PUSH_NOTIFICATIONS_CLIENT.md must document LiveConfiguration T-700 (T-701)"
+if ! rg -q 'T-717' "$PUSH_DOC" || ! rg -q 'PushNotificationCenterRouting' "$PUSH_DOC"; then
+  echo "PUSH_NOTIFICATIONS_CLIENT.md must document P-004 closure T-717"
   exit 1
 fi
 

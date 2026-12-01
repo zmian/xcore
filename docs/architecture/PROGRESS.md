@@ -3111,7 +3111,7 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 ### Round 566 — Cache Value Sendable (T-655)
 
 - **Code:** `Cache.swift` — `Value: Sendable`, plain `Sendable`; `ci_holds` updated.
-- **Docs/mesh:** budget **9→8** (**2+5+1**); inventories, metrics, ADR **0007**, spike docs.
+- **Docs/mesh:** budget **9→8** (**1+5+1**); inventories, metrics, ADR **0007**, spike docs.
 - **Note:** **1** component `@unchecked` remains (`CacheNSCacheDelegate`); macOS CI required.
 
 ### Round 567 — macOS ImageMemoryCache fix (T-656)
@@ -3138,7 +3138,7 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 ### Round 571 — CacheNSCacheDelegate removal (T-660)
 
 - **Code:** `Cache.swift` — remove `CacheNSCacheDelegate` + `willEvictValue` (zero call sites).
-- **Docs/mesh:** budget **9→8** (**2+5+1**); inventories, metrics, ADR **0007**, spike docs; ADR **0010** naming note.
+- **Docs/mesh:** budget **9→8** (**1+5+1**); inventories, metrics, ADR **0007**, spike docs; ADR **0010** naming note.
 - **Enforce:** audit scripts + `make audit-architecture` **44/44**.
 
 ### Round 572 — macOS green T-660 (T-661)
@@ -3149,7 +3149,7 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 ### Round 573 — FormatterCache SSOT (T-662)
 
 - **Code:** `LegacyFormatStyle` uses shared `Date._cache` (one `FormatterCache` / `NSCache`).
-- **Docs:** `ENTROPY_INVENTORY` date row budget **8**; `audit_registry_catalog.sh` anti-regression.
+- **Docs:** `ENTROPY_INVENTORY` date row budget **7**; `audit_registry_catalog.sh` anti-regression.
 - **Concurrency mesh:** colocated `nonisolated(unsafe)` **3→2**.
 
 ### Round 574 — macOS green T-662 (T-663)
@@ -3352,3 +3352,10 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 ### Round 613 — P-005 Example baseline audit (T-716)
 
 - **Audit:** `audit_product_gates.sh` requires `AddressFormReducer` `observe` / `updateQuery`.
+
+### Round 614 — P-004 closure push delegate (T-717)
+
+- **Code:** delete `PushNotificationsClient+LiveDelegate.swift`; host-only `LivePushNotificationsClient`; drop `LiveConfiguration` / `live(configuration:)`.
+- **Example/tests:** default `.live`; host routing via Example delegate.
+- **Docs/audits:** inventory **7** (**1+5+1**); **P-004** → resolved in [PRODUCT_GATES.md](./PRODUCT_GATES.md); `make audit-architecture` **44/44** (Linux).
+- **CI:** pending macOS on push.

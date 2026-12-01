@@ -9,14 +9,12 @@ import SwiftUI
 import UserNotifications
 
 extension PushNotificationsClient {
-    /// Returns the live variant of `PushNotificationsClient`.
+    /// Returns the live variant of ``PushNotificationsClient``.
+    ///
+    /// The host must install a ``UNUserNotificationCenterDelegate`` that forwards
+    /// through ``PushNotificationCenterRouting`` (see package host integration doc, **P-004**).
     public static var live: Self {
-        live(configuration: .packageDelegate)
-    }
-
-    /// Returns a live client with optional center-delegate wiring (**P-004**).
-    public static func live(configuration: LiveConfiguration) -> Self {
-        let client = LivePushNotificationsClient(configuration: configuration)
+        let client = LivePushNotificationsClient()
 
         return .init(
             authorizationStatus: client.authorizationStatus,
@@ -39,22 +37,11 @@ private final class LivePushNotificationsClient: Sendable {
 
     private var center: UNUserNotificationCenter { .current() }
     fileprivate let stream = AsyncPassthroughStream<Event>()
-    private let centerDelegate: LivePushNotificationsCenterDelegate?
     private let hostOpenedResponseCompletion = LockIsolated<(@Sendable () -> Void)?>(nil)
     private let notificationTask = LockIsolated<Task<Void, Never>?>(nil)
     private let currentAuthorizationStatus = LockIsolated(AuthorizationStatus.notDetermined)
 
-    init(configuration: PushNotificationsClient.LiveConfiguration = .packageDelegate) {
-        if configuration.assignsNotificationCenterDelegate {
-            let centerDelegate = LivePushNotificationsCenterDelegate(stream: stream)
-            self.centerDelegate = centerDelegate
-            centerDelegate.openedFromNotification = { [weak self] snapshot in
-                self?.deliverOpenedAppFromNotification(snapshot: snapshot)
-            }
-            UNUserNotificationCenter.current().delegate = centerDelegate
-        } else {
-            self.centerDelegate = nil
-        }
+    init() {
         addObserver()
     }
 
@@ -64,12 +51,7 @@ private final class LivePushNotificationsClient: Sendable {
 
     private func addObserver() {
         notificationTask.setValue(Task {
-            // On foreground, get authorization status in case user goes into the System
-            // Settings and toggled the notifications settings.
             for await _ in NotificationCenter.async(UIApplication.willEnterForegroundNotification) {
-                // Get the latest authorization status so that `events` stream can receives
-                // the latest authorization status after the app enters foreground (If user
-                // toggles the notification settings in the system Settings.app).
                 _ = await authorizationStatus()
             }
         })
@@ -92,8 +74,6 @@ private final class LivePushNotificationsClient: Sendable {
                 status = .notDetermined
         }
 
-        // Send the status updates to the events stream if it's different than the last
-        // one.
         let changed = currentAuthorizationStatus.withValue { last in
             guard status != last else { return false }
             last = status
@@ -123,8 +103,6 @@ private final class LivePushNotificationsClient: Sendable {
                     stream.send(.requestedAuthorization(.failure(error as NSError)))
                 }
 
-                // Get the latest authorization status so that `events` stream can receives
-                // the latest authorization status after the register call.
                 _ = await authorizationStatus()
             case .authorized:
                 registerForRemoteNotifications(true)
@@ -165,8 +143,6 @@ private final class LivePushNotificationsClient: Sendable {
             return stored
         }) {
             completion()
-        } else {
-            centerDelegate?.finishOpenedNotificationResponse()
         }
     }
 

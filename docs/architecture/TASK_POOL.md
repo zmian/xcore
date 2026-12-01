@@ -676,17 +676,17 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-652 | **Done:** `FormatterCache` colocated `NSCache` — decouple **P-002** path from `Cache<…>`; audit **1** site |
 | T-653 | **Done:** P-002 / entropy / roadmap mesh **T-652**; product + registry audits |
 | T-654 | **Done:** `ImageMemoryCache` in `ImageFetcher+Default`; **0** production `Cache<…>`; P-002 scope narrowed |
-| T-655 | **Done:** `Cache<Value: Sendable>` plain `Sendable`; budget **9→8** (**2+5+1**); macOS proof → CI |
+| T-655 | **Done:** `Cache<Value: Sendable>` plain `Sendable`; budget **9→8** (**1+5+1**); macOS proof → CI |
 | T-656 | **Done:** `ImageMemoryCache` drop `Sendable` (E-009c); macOS proof → CI |
 | T-657 | **Done:** `FormatterCache` drop `Sendable` (E-009d); macOS proof → CI |
 | T-658 | **Done:** Revert **T-655** plain `Cache` `Sendable` (E-009e); `Value: Sendable` retained; budget **8→9** (**2+5+2**); colocated cache statics; audits + mesh |
 | T-659 | **Done:** macOS **`7065ed1b`** green; `GOVERNANCE_SUMMARY` latest-green |
-| T-660 | **Done:** Remove `CacheNSCacheDelegate` + `willEvictValue`; budget **9→8** (**2+5+1**); mesh + audits |
+| T-660 | **Done:** Remove `CacheNSCacheDelegate` + `willEvictValue`; budget **9→8** (**1+5+1**); mesh + audits |
 | T-661 | **Done:** macOS **`63d8b60c`** green; `GOVERNANCE_SUMMARY` latest-green |
-| T-662 | **Done:** Single `Date._cache` `FormatterCache` (drop duplicate `LegacyFormatStyle.cache`); ENTROPY date row budget **8** |
+| T-662 | **Done:** Single `Date._cache` `FormatterCache` (drop duplicate `LegacyFormatStyle.cache`); ENTROPY date row budget **7** |
 | T-663 | **Done:** macOS **`ed49fe31`** green; `GOVERNANCE_SUMMARY` latest-green |
 | T-664 | **Reverted:** `@MainActor` `LiveAddressSearchCompleterDelegate` without `@unchecked` (E-014; macOS CI) |
-| T-665 | **Done:** Revert **T-664**; document E-014; budget stays **8** |
+| T-665 | **Done:** Revert **T-664**; document E-014; budget stays **7** |
 | T-666 | **Done:** macOS **`c46522b7`** green; `GOVERNANCE_SUMMARY` latest-green |
 | T-667 | **Reverted:** `@MainActor` + `@unchecked` delegate; drop `LockIsolated(completer)` (E-014) |
 | T-668 | **Done:** Revert **T-667**; extend E-014 |
@@ -723,6 +723,7 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-711 | **Done:** push test host completion via `LockIsolated` (Swift 6; run 46628645468) |
 | T-710 | **Done:** `LivePushNotificationsClient` init assigns `centerDelegate` before `self`-capturing closure (macOS build on `0b9b65ba`) |
 | T-716 | **Done:** `audit_product_gates.sh` enforces AddressForm observe baseline (**P-005**) |
+| T-717 | **Done:** remove push `+LiveDelegate`; host-only live; **P-004** resolved; budget **8→7**; `make audit-architecture` |
 | T-715 | **Done:** `audit_product_gates.sh` enforces Example **P-004** wiring; [run 46648994200](https://github.com/zmian/xcore/actions/runs/46648994200) |
 | T-714 | **Done:** `GOVERNANCE_SUMMARY` macOS line fix; tip `58537655` |
 | T-713 | **Done:** Example host notification delegate (**P-004**); [run 46640816073](https://github.com/zmian/xcore/actions/runs/46640816073) / `72cdbae7` |

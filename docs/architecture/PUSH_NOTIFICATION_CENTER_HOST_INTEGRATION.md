@@ -1,6 +1,6 @@
 # Push notification center host integration (P-004)
 
-Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for migrating to a host-owned `UNUserNotificationCenter.delegate` per [adr/0013-host-notification-center-delegate.md](./adr/0013-host-notification-center-delegate.md). Product gate **P-004** must close before deleting `PushNotificationsClient+LiveDelegate.swift`.
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for host-owned `UNUserNotificationCenter.delegate` per [adr/0013-host-notification-center-delegate.md](./adr/0013-host-notification-center-delegate.md). **P-004** closed **T-717** — package `+LiveDelegate` deleted; budget **8→7**.
 
 ## Routing SSOT (package)
 
@@ -11,22 +11,16 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for migrating to a host-o
 | `PushNotificationCenterRouting.foregroundPresentationOptions` | Pass to `completionHandler` on present |
 | ``PushNotificationsClient/finishOpenedAppFromNotificationResponse()`` | After handling `.openedAppFromNotification` |
 
-Live client today still assigns `center.delegate` in `LivePushNotificationsClient.init()` until Example (and downstream apps) adopt the sketch below and **P-004** closes.
+Package ``live`` does **not** assign `center.delegate` (**T-717**). Host + Example must install a delegate using the sketch below.
 
-## Package live contract (today)
+## Host live contract
 
-| Step | `LivePushNotificationsClient` / `LivePushNotificationsCenterDelegate` |
+| Step | Host + `LivePushNotificationsClient` |
 | --- | --- |
-| Launch | `UNUserNotificationCenter.current().delegate = centerDelegate` in `init()` |
-| Open tap | `openedAppSnapshot` → `openedFromNotification` → `stream.send(.openedAppFromNotification(snapshot:))` |
-| Foreground present | `PushNotificationCenterRouting.foregroundAppPhase(for:)` → `appPhase.send` |
-| Finish response | ``PushNotificationsClient/finishOpenedAppFromNotificationResponse()`` → `centerDelegate.finishOpenedNotificationResponse()` |
-
-## Required package delta (**P-004**, before delegate deletion)
-
-1. **Opt-in wiring** — **landed T-700:** ``PushNotificationsClient/live(configuration:)`` with ``LiveConfiguration/hostDelegate`` skips package `center.delegate` assignment; dependency ``liveValue`` stays ``.live`` (package delegate) until Example migrates.
-2. **Open delivery** — **landed T-690:** ``PushNotificationsClient/deliverOpenedAppFromNotification(snapshot:)`` (live client) emits the same ``Event/openedAppFromNotification(snapshot:)`` event as the package delegate.
-3. **Finish** — **landed T-695:** ``registerOpenedNotificationResponseCompletion(_:)`` + ``finishOpenedAppFromNotificationResponse()`` invoke the host `didReceive` completion when registered; otherwise package delegate pending completion (today).
+| Launch | Host sets `UNUserNotificationCenter.current().delegate` |
+| Open tap | Routing → ``deliverOpenedAppFromNotification`` → `events` stream |
+| Foreground present | Routing → `AppPhase` |
+| Finish response | ``finishOpenedAppFromNotificationResponse()`` after handling the event |
 
 ## Host delegate sketch (app target)
 
@@ -63,13 +57,13 @@ final class AppNotificationCenterDelegate: NSObject, UNUserNotificationCenterDel
 // `.openedAppFromNotification` (invokes registered host completion when using this sketch).
 ```
 
-Install at launch: `UNUserNotificationCenter.current().delegate = appDelegate.notificationCenterDelegate`. Register live push with host wiring, e.g. `$0.pushNotifications = .live(configuration: .hostDelegate)` in app launch / dependency preparation. **Example reference (**T-713**):** `Example/Helpers/ExampleAppDelegate.swift` + `prepareDependencies` in `Example/App.swift`; ``PhaseForwarderAppDelegate`` + scene-phase forward (see [APP_PHASE_CLIENT.md](./APP_PHASE_CLIENT.md)).
+Install at launch: `UNUserNotificationCenter.current().delegate = appDelegate.notificationCenterDelegate`. Default dependency ``liveValue`` is host-only ``.live``. **Example reference (**T-713** / **T-717**):** `Example/Helpers/ExampleAppDelegate.swift` + ``ExampleNotificationCenterDelegate``; ``PhaseForwarderAppDelegate`` (see [APP_PHASE_CLIENT.md](./APP_PHASE_CLIENT.md)).
 
 ## Closure checklist (**P-004**)
 
-1. Example implements host delegate and stops relying on package `center.delegate` assignment. **Landmark T-713** — `hostDelegate` + `ExampleNotificationCenterDelegate`; package `+LiveDelegate` remains until step 3.
-2. `pushNotifications` open-event + `finishOpenedAppFromNotificationResponse` behavior unchanged (ADR **0012**).
-3. Delete `LivePushNotificationsCenterDelegate`; budget **8→7**.
+1. **Done T-713** — Example host delegate + routing.
+2. **Done** — ADR **0012** event/finish semantics unchanged.
+3. **Done T-717** — `LivePushNotificationsCenterDelegate` removed; budget **8→7**.
 
 ## Enforcement (pre-closure)
 

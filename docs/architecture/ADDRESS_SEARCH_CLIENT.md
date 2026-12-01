@@ -36,7 +36,7 @@ The public `protocol AddressSearchClient` and `NoopAddressSearchClient` / `Unimp
 | --- | --- | --- |
 | `LiveAddressSearchCompleterDelegate` | `AddressSearchClient+LiveDelegate.swift` | [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) § Site inventory |
 
-Budgeted by `audit_dependency_unchecked_sendable_sites.sh` (**2** dependency `@unchecked` sites — delegates only; **T-627**). Do not add `@unchecked` here without updating that hub.
+Budgeted by `audit_dependency_unchecked_sendable_sites.sh` (**1** dependency `@unchecked` site — delegate only; **T-717** / **T-627**). Do not add `@unchecked` here without updating that hub.
 
 ## Enforcement
 
@@ -55,7 +55,7 @@ Closure requires product confirmation that async `MKLocalSearch` (or revised `ob
 
 ## Sendable coupling (P-005)
 
-While **P-005** is open, `LiveAddressSearchCompleterDelegate` stays in the **2** dependency `@unchecked` budget (**T-422**). Index: [PRODUCT_GATES.md](./PRODUCT_GATES.md) (**T-676**).
+While **P-005** is open, `LiveAddressSearchCompleterDelegate` stays in the **1** dependency `@unchecked` budget (**T-422**). Index: [PRODUCT_GATES.md](./PRODUCT_GATES.md) (**T-676**).
 
 ## Enforcement (P-005)
 

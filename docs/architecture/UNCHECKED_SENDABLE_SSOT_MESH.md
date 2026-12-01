@@ -1,18 +1,18 @@
 # `@unchecked Sendable` documentation mesh
 
-Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Single map from **live annotations (8)** to SSOT docs and audits (T-307). **Site buckets (T-439):** **2+5+1** — dependency (**T-422**) / primitives (**T-425**) / components (**T-400–T-415**). Count parity: [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) + `audit_unchecked_sendable_inventory.sh`. Dependency keys: [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md).
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Single map from **live annotations (7)** to SSOT docs and audits (T-307). **Site buckets (T-439):** **1+5+1** — dependency (**T-422**) / primitives (**T-425**) / components (**T-400–T-415**). Count parity: [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) + `audit_unchecked_sendable_inventory.sh`. Dependency keys: [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md).
 
 ## By SSOT doc
 
 | SSOT | Sites (count) | Enforcement |
 | --- | --- | --- |
-| [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) | Push delegate (`+LiveDelegate`), address delegate (`+LiveDelegate`) (**2**); **+LiveEngine** arc **closed T-619**; E-011 **closed T-627** | `audit_dependency_unchecked_sendable_sites.sh` (**T-422**); **T-578** per-key §; **T-597**–**T-603** / **T-611** layout; `ci_holds`; **P-003** **T-446** (**T-451**) |
+| [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) | Address delegate (`+LiveDelegate`) (**1**); push host routing (**T-717**); **+LiveEngine** arc **closed T-619**; E-011 **closed T-627** | `audit_dependency_unchecked_sendable_sites.sh` (**T-422**); **T-578** per-key §; **T-597**–**T-603** / **T-611** layout; `ci_holds`; **P-003** **T-446** (**T-451**) |
 | [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md) | `AssociatedObjectKey`, `ReferenceBox`, `MutableReferenceBox`, `Weak`, `ValuePublisher` (5) | `audit_sendable_primitives_sites.sh` (**T-425**); E-003, E-004 in `ci_holds` |
 | [CACHE_COMPONENT.md](./CACHE_COMPONENT.md) | `Cache` class (**1**); `Value: Sendable` **T-655**; class `@unchecked` **T-658** / E-009e; delegate removed **T-660** | E-009 / E-009e; `audit_cache_call_sites.sh` (**T-400**; **T-654**); **P-002** **T-446** (**T-459**); `ci_holds` |
 | [POND_STORAGE.md](./POND_STORAGE.md) | — (**0**; E-002 **T-641**; E-002b **T-643**) | `audit_pond_userdefaults_call_sites.sh` (**T-415**); `ci_holds` |
 | [POPUP_COMPONENT.md](./POPUP_COMPONENT.md) | — (**0**; E-001 **closed T-639**) | `audit_popup_transition_call_sites.sh` (**T-412**); forbid `TransitionStorage` |
 
-**Total: 8** — every live `@unchecked` site must appear in exactly one budget row above.
+**Total: 7** (live=7) — every live `@unchecked` site must appear in exactly one budget row above.
 
 ## Resolved ADR 0012 (no `@unchecked` mesh row)
 

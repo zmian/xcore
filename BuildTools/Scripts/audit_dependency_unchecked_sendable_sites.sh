@@ -6,7 +6,7 @@ ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 DOC="$ROOT/docs/architecture/DEPENDENCY_UNCHECKED_SENDABLE.md"
 DEPS="$ROOT/Sources/Xcore/Swift/Dependencies"
 
-expected_sites=2
+expected_sites=1
 
 if [[ ! -f "$DOC" || ! -d "$DEPS" ]]; then
   echo "DEPENDENCY_UNCHECKED_SENDABLE.md or Swift/Dependencies missing"
@@ -21,7 +21,6 @@ for token in 'Site inventory' T-422 audit_dependency_unchecked_sendable_sites; d
 done
 
 required=(
-  LivePushNotificationsCenterDelegate
   LiveAddressSearchCompleterDelegate
 )
 
@@ -57,8 +56,8 @@ fi
   exit 1
 }
 
-if ! rg -q '2\+5\+1' "$DOC" || ! rg -q 'T-439' "$DOC"; then
-  echo "DEPENDENCY_UNCHECKED_SENDABLE.md must cite package buckets T-439 2\+5\+1 (T-660)"
+if ! rg -q '1\+5\+1' "$DOC" || ! rg -q 'T-439' "$DOC"; then
+  echo "DEPENDENCY_UNCHECKED_SENDABLE.md must cite package buckets T-439 1\+5\+1 (T-717)"
   exit 1
 fi
 
@@ -66,7 +65,7 @@ ARCH_ROOT="$ROOT/docs/architecture"
 per_key_site_docs=(
   "ADDRESS_SEARCH_CLIENT.md:LiveAddressSearchCompleterDelegate"
   "AUDIO_PLAYER_CLIENT.md:LiveAudioClient"
-  "PUSH_NOTIFICATIONS_CLIENT.md:LivePushNotificationsCenterDelegate"
+  "PUSH_NOTIFICATIONS_CLIENT.md:PushNotificationCenterRouting"
 )
 
 for entry in "${per_key_site_docs[@]}"; do

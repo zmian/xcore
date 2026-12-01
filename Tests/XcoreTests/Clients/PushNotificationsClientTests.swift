@@ -89,10 +89,5 @@ struct PushNotificationsClientTests {
         #expect(finished.value)
     }
 
-    @Test
-    func liveConfigurationHostDelegateDoesNotAssignPackageCenterDelegate() {
-        #expect(PushNotificationsClient.LiveConfiguration.hostDelegate.assignsNotificationCenterDelegate == false)
-        #expect(PushNotificationsClient.LiveConfiguration.packageDelegate.assignsNotificationCenterDelegate == true)
-    }
 }
 #endif

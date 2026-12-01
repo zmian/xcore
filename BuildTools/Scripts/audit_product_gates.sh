@@ -9,11 +9,11 @@ ARCH="$ROOT/docs/architecture"
 required_pending=(
   "P-002:DATE_LEGACY_FORMAT.md"
   "P-003:APP_PHASE_CLIENT.md"
-  "P-004:PUSH_NOTIFICATIONS_CLIENT.md"
   "P-005:ADDRESS_SEARCH_CLIENT.md"
 )
 required_resolved=(
   "P-001:ADDRESS_SEARCH_CLIENT.md"
+  "P-004:PUSH_NOTIFICATIONS_CLIENT.md"
 )
 
 if [[ ! -f "$GATES" ]]; then
@@ -31,7 +31,7 @@ if ! rg -q 'T-439' "$GATES" || ! rg -q 'UNCHECKED_SENDABLE_ROADMAP' "$GATES"; th
   exit 1
 fi
 
-if ! rg -q 'T-585' "$GATES" || ! rg -q 'budget \*\*8\*\*' "$GATES"; then
+if ! rg -q 'T-585' "$GATES" || ! rg -q 'budget **7**' "$GATES"; then
   echo "PRODUCT_GATES.md P-002 must cite budget 8 SSOT through T-660 (T-660)"
   exit 1
 fi
@@ -138,8 +138,12 @@ for entry in "${required_pending[@]}"; do
       echo "DATE_LEGACY_FORMAT.md must link Sendable gate routing (T-450)"
       exit 1
     fi
-    if ! rg -q 'budget stays \*\*8\*\*' "$ARCH/$doc" || ! rg -q 'T-439' "$ARCH/$doc"; then
-      echo "DATE_LEGACY_FORMAT.md must cite Sendable budget 8 T-439 (T-660)"
+    if ! rg -q 'budget stays \*\*7\*\*' "$ARCH/$doc" || ! rg -q 'T-439' "$ARCH/$doc"; then
+      echo "DATE_LEGACY_FORMAT.md must cite Sendable budget 7 T-439 (T-717)"
+      exit 1
+    fi
+    if rg -q 'budget stays \*\*8\*\*' "$ARCH/$doc"; then
+      echo "DATE_LEGACY_FORMAT.md must not cite stale Sendable budget 8 (T-717)"
       exit 1
     fi
     if rg -q 'budget stays \*\*18\*\*' "$ARCH/$doc" || rg -q 'budget \*\*18\*\*' "$ARCH/$doc"; then
@@ -192,8 +196,8 @@ for entry in "${required_pending[@]}"; do
       echo "PUSH_NOTIFICATIONS_CLIENT.md must document registerOpenedNotificationResponseCompletion (T-695)"
       exit 1
     fi
-    if ! rg -q 'LiveConfiguration' "$ARCH/$doc" || ! rg -q 'T-700' "$ARCH/$doc"; then
-      echo "PUSH_NOTIFICATIONS_CLIENT.md must document LiveConfiguration (T-701)"
+    if ! rg -q 'T-717' "$ARCH/$doc" || ! rg -q 'PushNotificationCenterRouting' "$ARCH/$doc"; then
+      echo "PUSH_NOTIFICATIONS_CLIENT.md must document P-004 closure T-717"
       exit 1
     fi
   fi
@@ -232,8 +236,8 @@ if [[ ! -f "$OBSERVE_MIGRATION" ]] || ! rg -qF 'from(completions:' "$OBSERVE_MIG
 fi
 
 HOST_INTEGRATION="$ARCH/PUSH_NOTIFICATION_CENTER_HOST_INTEGRATION.md"
-if [[ ! -f "$HOST_INTEGRATION" ]] || ! rg -q 'LiveConfiguration' "$HOST_INTEGRATION" || ! rg -q 'T-700' "$HOST_INTEGRATION"; then
-  echo "PUSH_NOTIFICATION_CENTER_HOST_INTEGRATION.md must document LiveConfiguration (T-701)"
+if [[ ! -f "$HOST_INTEGRATION" ]] || ! rg -q 'T-717' "$HOST_INTEGRATION" || ! rg -q 'ExampleNotificationCenterDelegate' "$HOST_INTEGRATION"; then
+  echo "PUSH_NOTIFICATION_CENTER_HOST_INTEGRATION.md must document P-004 closure T-717"
   exit 1
 fi
 
@@ -266,8 +270,8 @@ done
 
 EXAMPLE_APP="$ROOT/Example/App.swift"
 EXAMPLE_HOST="$ROOT/Example/Helpers/ExampleAppDelegate.swift"
-if [[ ! -f "$EXAMPLE_APP" ]] || ! rg -qF '.live(configuration: .hostDelegate)' "$EXAMPLE_APP"; then
-  echo "Example/App.swift must register pushNotifications .hostDelegate (P-004 T-713)"
+if [[ ! -f "$EXAMPLE_APP" ]]; then
+  echo "Missing Example/App.swift"
   exit 1
 fi
 if [[ ! -f "$EXAMPLE_HOST" ]]; then

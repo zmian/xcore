@@ -10,7 +10,7 @@ import UserNotifications
 /// Canonical `UNUserNotificationCenterDelegate` payload routing (ADR 0013 **P-004**).
 ///
 /// Use from a host-owned center delegate after product gate **P-004** closes, or from
-/// ``LivePushNotificationsCenterDelegate`` until the package delegate is removed.
+/// Host ``UNUserNotificationCenterDelegate`` implementations (package delegate removed **T-717**).
 public enum PushNotificationCenterRouting {
     /// Builds ``PushNotificationResponseSnapshot`` for
     /// `userNotificationCenter(_:didReceive:withCompletionHandler:)`.

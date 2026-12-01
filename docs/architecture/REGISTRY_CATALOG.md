@@ -14,7 +14,7 @@ Single entry point for architecture artifacts on [PR #153](https://github.com/zm
 | [DEPENDENCY_REGISTRY.md](./DEPENDENCY_REGISTRY.md) | 14 production keys + live wiring; § composite vs DI boundary (**T-366**); not ADR 0004 lists |
 | [DEPENDENCY_LAYOUT.md](./DEPENDENCY_LAYOUT.md) | Folder layout; `+Live` / `+LiveEngine` / `+LiveDelegate` / root inline / host-wired (`audit_dependency_layout.sh`, **T-603**, **T-611**–**T-612**) |
 | [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md) | Sync holders + `+LiveEngine` (**T-611**–**T-612**); async capture; platform `+LiveDelegate` (**T-597**–**T-603**; E-007 / E-012) |
-| [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) | `@unchecked` map for registry keys; **2** site inventory (**T-627**; `audit_dependency_unchecked_sendable_sites.sh`, **T-422**); per-key mesh **T-578**–**T-581** |
+| [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) | `@unchecked` map for registry keys; **1** site inventory (**T-627**; `audit_dependency_unchecked_sendable_sites.sh`, **T-422**); per-key mesh **T-578**–**T-581** |
 | [DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md](./DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md) | Ranked **8→7** levers; **E-014** guardrails (**T-669**) |
 | [PUSH_NOTIFICATION_CENTER_HOST_INTEGRATION.md](./PUSH_NOTIFICATION_CENTER_HOST_INTEGRATION.md) | **P-004** host delegate migration sketch (**T-685**) |
 | [ADDRESS_SEARCH_OBSERVE_MIGRATION.md](./ADDRESS_SEARCH_OBSERVE_MIGRATION.md) | **P-005** completer removal sketch (**T-686**) |
@@ -33,7 +33,7 @@ Single entry point for architecture artifacts on [PR #153](https://github.com/zm
 | [EVENTS_CLIENT.md](./EVENTS_CLIENT.md) | `EventsClient` template (ADR 0002); `AppPhaseClient`; not ADR 0004 composite (**T-379**) |
 | [ADDRESS_SEARCH_CLIENT.md](./ADDRESS_SEARCH_CLIENT.md) | Address search struct client; **P-005** / ADR **0014** (**T-676**) |
 | [PUSH_NOTIFICATIONS_CLIENT.md](./PUSH_NOTIFICATIONS_CLIENT.md) | Push live + routing SSOT; **P-004** / ADR **0013** (**T-672**) |
-| [AUDIO_PLAYER_CLIENT.md](./AUDIO_PLAYER_CLIENT.md) | Audio sync holder + `+LiveEngine` (**T-611**); E-011 queue (**T-608**); **closed T-627** |
+| [AUDIO_PLAYER_CLIENT.md](./AUDIO_PLAYER_CLIENT.md) | Audio sync holder + `+LiveEngine` (**T-611**); **E-011** queue (**T-608**); **closed T-627** |
 | [SESSION_COUNTER_CLIENT.md](./SESSION_COUNTER_CLIENT.md) | Session counter E-007 + `+LiveEngine` (**T-612**); Sendable struct (T-281) |
 | [STATELESS_LIVE_DEPENDENCY_CLIENTS.md](./STATELESS_LIVE_DEPENDENCY_CLIENTS.md) | Stateless `+Live` pattern hub E-013 (T-282) |
 | [HAPTIC_FEEDBACK_CLIENT.md](./HAPTIC_FEEDBACK_CLIENT.md) | Haptic engines + impact `FeedbackStyle` wiring (T-511) |
@@ -113,7 +113,7 @@ Single entry point for architecture artifacts on [PR #153](https://github.com/zm
 | --- | --- |
 | [ENTROPY_INVENTORY.md](./ENTROPY_INVENTORY.md) | 0 `#warning`s in `Sources/Xcore` |
 | [CONCURRENCY_INVENTORY.md](./CONCURRENCY_INVENTORY.md) | 2 `nonisolated(unsafe)` (colocated cache statics **T-658** / **T-662**) |
-| [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) | 8 `@unchecked Sendable`; **T-439** **2+5+1** (**T-422** / **T-425**; **T-658** E-009e; **T-660**; **T-643** E-002b) |
+| [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) | 7 `@unchecked Sendable`; **T-439** **1+5+1** (**T-422** / **T-425**; **T-658** E-009e; **T-660**; **T-643** E-002b) |
 | [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md) | Reduction queue (ADR 0007) |
 | [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) | macOS CI failed patterns (ADR 0009) |
 | [UNCHECKED_SENDABLE_SSOT_MESH.md](./UNCHECKED_SENDABLE_SSOT_MESH.md) | 16 sites → SSOT docs (T-307) |

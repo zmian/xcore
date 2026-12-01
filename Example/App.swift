@@ -17,11 +17,6 @@ struct XcoreApp: App {
     #endif
 
     init() {
-        #if os(iOS)
-        prepareDependencies {
-            $0.pushNotifications = .live(configuration: .hostDelegate)
-        }
-        #endif
         SwizzleManager.start()
         Theme.start()
         Font.configureDefaultAppTypeface()

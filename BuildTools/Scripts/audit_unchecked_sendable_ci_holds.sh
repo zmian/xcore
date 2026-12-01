@@ -26,8 +26,8 @@ if ! rg -q 'T-589' "$EVIDENCE"; then
   exit 1
 fi
 
-if ! rg -q '2\+5\+1' "$EVIDENCE" || ! rg -q 'T-439' "$EVIDENCE"; then
-  echo "UNCHECKED_SENDABLE_CI_EVIDENCE.md must cite package buckets T-439 2\+5\+1 (T-660)"
+if ! rg -q '1\+5\+1' "$EVIDENCE" || ! rg -q 'T-439' "$EVIDENCE"; then
+  echo "UNCHECKED_SENDABLE_CI_EVIDENCE.md must cite package buckets T-439 1\+5\+1 (T-660)"
   exit 1
 fi
 
@@ -210,22 +210,16 @@ if ! rg -q 'class LivePushNotificationsClient: Sendable' "$SOURCES/Swift/Depende
   fail=1
 fi
 
-PUSH_LIVE="$SOURCES/Swift/Dependencies/PushNotificationsClient/PushNotificationsClient+Live.swift"
 PUSH_DELEGATE="$SOURCES/Swift/Dependencies/PushNotificationsClient/PushNotificationsClient+LiveDelegate.swift"
-
-if [[ ! -f "$PUSH_DELEGATE" ]] || ! rg -q 'class LivePushNotificationsCenterDelegate: NSObject, UNUserNotificationCenterDelegate, @unchecked Sendable' "$PUSH_DELEGATE"; then
-  echo "LivePushNotificationsCenterDelegate must be @unchecked NSObject in PushNotificationsClient+LiveDelegate.swift (T-276; T-598)"
+if [[ -f "$PUSH_DELEGATE" ]]; then
+  echo "PushNotificationsClient+LiveDelegate.swift must be removed (P-004 T-717)"
   fail=1
 fi
 
+PUSH_LIVE="$SOURCES/Swift/Dependencies/PushNotificationsClient/PushNotificationsClient+Live.swift"
 PUSH_ROUTING="$SOURCES/Swift/Dependencies/PushNotificationsClient/PushNotificationCenterRouting.swift"
 if [[ ! -f "$PUSH_ROUTING" ]] || ! rg -q 'enum PushNotificationCenterRouting' "$PUSH_ROUTING"; then
   echo "Missing PushNotificationCenterRouting.swift SSOT (T-673; ADR 0013)"
-  fail=1
-fi
-
-if ! rg -q 'PushNotificationCenterRouting' "$PUSH_DELEGATE"; then
-  echo "LivePushNotificationsCenterDelegate must route via PushNotificationCenterRouting (T-673)"
   fail=1
 fi
 
@@ -234,20 +228,8 @@ if ! rg -qF 'foregroundAppPhase(userInfo:' "$PUSH_ROUTING" || \
   echo "PushNotificationCenterRouting must expose foregroundAppPhase userInfo + notification APIs (T-682)"
   fail=1
 fi
-
-if ! rg -q 'pendingDidReceiveCompletion' "$PUSH_DELEGATE" || ! rg -q 'finishOpenedNotificationResponse' "$PUSH_DELEGATE"; then
-  echo "Push didReceive completion must live on LivePushNotificationsCenterDelegate (T-555; E-012; T-598)"
-  fail=1
-fi
-
-PUSH_LIVE="$SOURCES/Swift/Dependencies/PushNotificationsClient/PushNotificationsClient+Live.swift"
 if ! rg -q 'func deliverOpenedAppFromNotification' "$PUSH_LIVE"; then
   echo "LivePushNotificationsClient must expose deliverOpenedAppFromNotification (T-690)"
-  fail=1
-fi
-
-if ! rg -Uq 'openedFromNotification = \{[^}]*deliverOpenedAppFromNotification' "$PUSH_LIVE"; then
-  echo "Center delegate must forward opens via deliverOpenedAppFromNotification (T-690)"
   fail=1
 fi
 
@@ -256,8 +238,8 @@ if ! rg -q 'hostOpenedResponseCompletion' "$PUSH_LIVE" || ! rg -q 'registerOpene
   fail=1
 fi
 
-if ! rg -q 'assignsNotificationCenterDelegate' "$PUSH_LIVE" || ! rg -qF '.delegate = centerDelegate' "$PUSH_LIVE"; then
-  echo "LivePushNotificationsClient must gate package center delegate assignment (T-700)"
+if rg -qF '.delegate = centerDelegate' "$PUSH_LIVE" || rg -q 'LivePushNotificationsCenterDelegate' "$PUSH_LIVE"; then
+  echo "LivePushNotificationsClient must not assign package center delegate (P-004 T-717)"
   fail=1
 fi
 

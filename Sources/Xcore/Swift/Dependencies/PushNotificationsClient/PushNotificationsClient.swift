@@ -195,27 +195,6 @@ extension PushNotificationsClient {
     }
 }
 
-// MARK: - Live configuration
-
-extension PushNotificationsClient {
-    /// Options for ``live(configuration:)`` (**P-004** migration).
-    public struct LiveConfiguration: Sendable, Equatable {
-        /// When `true`, `.live` installs ``LivePushNotificationsCenterDelegate`` as ``UNUserNotificationCenter/current()``.delegate.
-        public var assignsNotificationCenterDelegate: Bool
-
-        /// Creates live configuration (default: package-installed center delegate).
-        public init(assignsNotificationCenterDelegate: Bool = true) {
-            self.assignsNotificationCenterDelegate = assignsNotificationCenterDelegate
-        }
-
-        /// Default: package owns the notification center delegate until the host migrates.
-        public static let packageDelegate = LiveConfiguration()
-
-        /// Host owns ``UNUserNotificationCenterDelegate`` (see package host integration doc, **P-004**).
-        public static let hostDelegate = LiveConfiguration(assignsNotificationCenterDelegate: false)
-    }
-}
-
 // MARK: - Dependency
 
 extension DependencyValues {

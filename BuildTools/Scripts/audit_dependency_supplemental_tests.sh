@@ -77,8 +77,8 @@ if ! rg -qF '@Suite(.serialized)' "$push_client_tests"; then
   exit 1
 fi
 
-if ! rg -q 'liveConfigurationHostDelegateDoesNotAssignPackageCenterDelegate' "$push_client_tests"; then
-  echo "PushNotificationsClientTests must include liveConfigurationHostDelegateDoesNotAssignPackageCenterDelegate (T-700)"
+if ! rg -q 'registerThenFinishInvokesCompletion' "$push_client_tests"; then
+  echo "PushNotificationsClientTests must include registerThenFinishInvokesCompletion (T-711)"
   exit 1
 fi
 

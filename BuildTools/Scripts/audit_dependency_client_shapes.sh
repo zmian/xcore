@@ -264,8 +264,8 @@ if ! rg -q 'registerOpenedNotificationResponseCompletion' "$PUSH_NOTIFICATIONS_D
   exit 1
 fi
 
-if ! rg -q 'LiveConfiguration' "$PUSH_NOTIFICATIONS_DOC" || ! rg -qF 'live(configuration:' "$PUSH_NOTIFICATIONS_DOC"; then
-  echo "PUSH_NOTIFICATIONS_CLIENT.md must document LiveConfiguration (T-700)"
+if ! rg -q 'T-717' "$PUSH_NOTIFICATIONS_DOC" || ! rg -q 'PushNotificationCenterRouting' "$PUSH_NOTIFICATIONS_DOC"; then
+  echo "PUSH_NOTIFICATIONS_CLIENT.md must document P-004 closure T-717 host routing"
   exit 1
 fi
 
@@ -281,13 +281,17 @@ if ! rg -q 'registerOpenedNotificationResponseCompletion' "$PUSH_CLIENT"; then
 fi
 
 PUSH_LIVE="$DEPS/PushNotificationsClient/PushNotificationsClient+Live.swift"
-if ! rg -q 'struct LiveConfiguration' "$PUSH_CLIENT" || ! rg -qF 'live(configuration:' "$PUSH_LIVE"; then
-  echo "PushNotificationsClient must expose LiveConfiguration + live(configuration:) (T-700)"
+if rg -q 'struct LiveConfiguration' "$PUSH_CLIENT" || rg -qF 'live(configuration:' "$PUSH_LIVE"; then
+  echo "PushNotificationsClient must not expose LiveConfiguration after P-004 closure (T-717)"
+  exit 1
+fi
+if [[ -f "$DEPS/PushNotificationsClient/PushNotificationsClient+LiveDelegate.swift" ]]; then
+  echo "PushNotificationsClient+LiveDelegate.swift must be removed (T-717)"
   exit 1
 fi
 
-if ! rg -q 'pendingDidReceiveCompletion' "$PUSH_NOTIFICATIONS_DOC" || ! rg -q 'LivePushNotificationsCenterDelegate' "$PUSH_NOTIFICATIONS_DOC"; then
-  echo "PUSH_NOTIFICATIONS_CLIENT.md must document T-555 completion on center delegate"
+if ! rg -q 'registerOpenedNotificationResponseCompletion' "$PUSH_NOTIFICATIONS_DOC" || ! rg -q 'finishOpenedAppFromNotificationResponse' "$PUSH_NOTIFICATIONS_DOC"; then
+  echo "PUSH_NOTIFICATIONS_CLIENT.md must document host completion path (T-695)"
   exit 1
 fi
 

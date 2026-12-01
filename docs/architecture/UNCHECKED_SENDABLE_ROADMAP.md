@@ -1,24 +1,26 @@
 # `@unchecked Sendable` reduction roadmap
 
-Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Agent queue for lowering the budget in [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) (ADR 0007; site buckets **T-439**: **2+5+1**).  
-**Open annotations: 8** (must match `make audit-architecture`).  
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Agent queue for lowering the budget in [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) (ADR 0007; site buckets **T-439**: **1+5+1**).  
+**Open annotations: 7** (must match `make audit-architecture`).  
 **CI holds:** do not re-attempt patterns in [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) (`audit_unchecked_sendable_ci_holds.sh`, incl. E-009 `Cache`).  
 **Product gates:** [PRODUCT_GATES.md](./PRODUCT_GATES.md) (**T-446**; **P-002**–**P-005**; **P-004** /**T-672**; **P-005** /**T-676**).
 
-## Active code track (post T-395)
+## Active code track (post T-395, T-419)
 
 Events/composites doc mesh **T-366–T-391** is closed ([TASK_POOL.md](./TASK_POOL.md)). Session/review Pond enforcement **T-517**–**T-534** is closed ([LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md)). ADR **0012** dependency payloads **T-546–T-563** is closed — [§ below](#adr-0012-dependency-payloads-closed-t-546t-563). Do **not** retry E-001–E-013 patterns without a new API design. Eligible next work:
 
 | Priority | Site | Requirement |
 | --- | --- | --- |
 | Done | **E-011** `LiveAudioClient` | **T-627** — [AUDIO_PLAYER_CLIENT.md](./AUDIO_PLAYER_CLIENT.md); budget **16→15** |
-| Dependency | Platform delegates (**2** sites) | **+LiveDelegate** **closed T-597–T-606**; **T-419** ranked **8→7**: [DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md](./DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md) (**T-669**); **P-004** / **P-005** — [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) (**T-422**) |
+| Done | Push host delegate (**P-004**) | **T-717** — package `+LiveDelegate` removed; budget **8→7** rank **1** |
+| Dependency | Platform delegate (**1** site) | Address **P-005** — [DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md](./DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md) rank **2** |
 | Product | **P-002** / **P-003** | Doc mesh **closed T-587–T-594** (**T-595**); removals still blocked — [PRODUCT_GATES.md](./PRODUCT_GATES.md) |
 | Keep | Primitives E-003–E-004 | Conditional `@unchecked` — [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md) |
 | Done | Component call-site spikes | **T-400–T-415** — [§ below](#component-call-site-spikes-closed-t-400t-415) |
 | Done | ADR 0012 dependency payloads | **T-546–T-563** — [§ below](#adr-0012-dependency-payloads-closed-t-546t-563) |
 | Done | Dependency delegate doc mesh | **T-578–T-584** — [§ below](#dependency-delegate-doc-mesh-closed-t-578t-584) |
 | Done | Product gate doc mesh | **T-587–T-594** — [§ below](#pending-product-gates-doc-mesh-closed-t-587t-588) |
+| Done | Platform `+LiveDelegate` file split | **closed T-597–T-606** — [§ below](#platform-livedelegate-file-split-closed-t-597t-603); push site removed **T-717** |
 | Done | E-007 `+LiveEngine` file split | **T-611**–**T-618** — [§ below](#e-007-liveengine-file-split-closed-t-611t-618) |
 | Done | **E-006** `Publisher.done(_:)` | **T-633** — [COMBINE_COMPONENT.md](./COMBINE_COMPONENT.md); budget **15→14** |
 | Done | **E-010** `FormatterCodingFormatStyle` | **T-635** — [FORMATTER_CODING_FORMAT_STYLE.md](./FORMATTER_CODING_FORMAT_STYLE.md); budget **14→13** |
@@ -67,9 +69,9 @@ Ordered work for parallel agents lowering component `@unchecked` annotations (**
 - **T-582:** [DEPENDENCY_REGISTRY.md](./DEPENDENCY_REGISTRY.md) Sendable row; **T-583:** [REGISTRY_CATALOG.md](./REGISTRY_CATALOG.md) + [AUDIT_INDEX.md](./AUDIT_INDEX.md); **T-584:** [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md) + [GOVERNANCE_SUMMARY.md](./GOVERNANCE_SUMMARY.md).
 - **Enforce:** `audit_dependency_per_key_live_ssot.sh`, `audit_dependency_unchecked_sendable_sites.sh`, `audit_registry_catalog.sh`, `audit_audit_index.sh`, `audit_unchecked_sendable_inventory.sh`, `DEPENDENCY_LIVE_WIRING.md` (**T-584**). Do not scatter delegate doc rows without updating those audits.
 
-## Platform `+LiveDelegate` file split (closed **T-597–T-603**)
+## Platform `+LiveDelegate` file split (closed T-597–T-606)
 
-- **T-597–T-599:** `AddressSearchClient+LiveDelegate.swift`, `PushNotificationsClient+LiveDelegate.swift`; cross-file access fix.
+- **T-597–T-603:** `AddressSearchClient+LiveDelegate.swift` (+ push split, removed **T-717**); cross-file access fix; `audit_dependency_layout.sh` (**T-603**).
 - **T-600–T-602:** SSOT mesh (ADR **0010**, **0002**, routers, per-key index, `GOVERNANCE_SUMMARY`).
 - **T-603:** `audit_dependency_layout.sh` requires delegate files and forbids `Live…Delegate` types in `+Live.swift`; `AGENTS.md`, `LAYOUT_INDEXES`, `ARCHITECTURE_MAP`, `ENTROPY_INVENTORY`.
 - macOS green **`4cab0561`** ([run 46528025887](https://github.com/zmian/xcore/actions/runs/46528025887)) for splits; macOS green **`f1afe414`** (**T-601**–**T-604**); macOS green **`e5bea2dd`** ([run 46536579008](https://github.com/zmian/xcore/actions/runs/46536579008)) for **T-607**–**T-610** pivot; budget **16**.
@@ -120,7 +122,7 @@ Ordered work for parallel agents lowering component `@unchecked` annotations (**
 ## E-011 `LiveAudioClient` (closed **T-627**)
 
 - **Code:** plain `Sendable` `LiveAudioClient` + `@MainActor` `LiveAudioPlayerSession` (not T-254).
-- **Enforce:** `audit_unchecked_sendable_ci_holds.sh`, `audit_dependency_unchecked_sendable_sites.sh` (**2** dependency `@unchecked` sites).
+- **Enforce:** `audit_unchecked_sendable_ci_holds.sh`, `audit_dependency_unchecked_sendable_sites.sh` (**1** dependency `@unchecked` site; **T-717**).
 - macOS green **`e0391d82`** ([run 46550837226](https://github.com/zmian/xcore/actions/runs/46550837226)); budget **16→15**.
 
 ## Pending product gates (doc mesh closed **T-587–T-588**)
@@ -172,7 +174,7 @@ Index: [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md).
 | File | Site | Next lever |
 | --- | --- | --- |
 | `AddressSearchClient+LiveDelegate.swift` | `LiveAddressSearchCompleterDelegate` | Rank **2** — [ADDRESS_SEARCH_OBSERVE_MIGRATION.md](./ADDRESS_SEARCH_OBSERVE_MIGRATION.md) (**T-686**); [adr/0014](./adr/0014-address-search-without-completer.md) **P-005** (**T-676**); **E-014** |
-| `PushNotificationsClient+LiveDelegate.swift` | `LivePushNotificationsCenterDelegate` | Rank **1** — [PUSH_NOTIFICATION_CENTER_HOST_INTEGRATION.md](./PUSH_NOTIFICATION_CENTER_HOST_INTEGRATION.md) (**T-685** / **T-700**); [adr/0013](./adr/0013-host-notification-center-delegate.md) **P-004**; `PushNotificationCenterRouting` (**T-673**) |
+| *(removed T-717)* | `LivePushNotificationsCenterDelegate` | **P-004** closed — host `PushNotificationCenterRouting`; [PUSH_NOTIFICATIONS_CLIENT.md](./PUSH_NOTIFICATIONS_CLIENT.md) |
 
 ## Components
 

@@ -418,8 +418,8 @@ if [[ ! -f "$ADDRESS_LIVE_DELEGATE" ]]; then
 fi
 
 PUSH_LIVE_DELEGATE="$DEPS/PushNotificationsClient/PushNotificationsClient+LiveDelegate.swift"
-if [[ ! -f "$PUSH_LIVE_DELEGATE" ]]; then
-  echo "Missing PushNotificationsClient+LiveDelegate.swift (T-598)"
+if [[ -f "$PUSH_LIVE_DELEGATE" ]]; then
+  echo "PushNotificationsClient+LiveDelegate.swift must be removed after P-004 closure (T-717)"
   exit 1
 fi
 

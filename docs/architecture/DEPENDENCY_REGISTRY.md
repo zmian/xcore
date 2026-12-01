@@ -44,7 +44,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md) § Dependency layout sub-SSOT. 
 | Legacy `*Client` folder suffix (2) | [LEGACY_DEPENDENCY_FOLDER_SUFFIX.md](./LEGACY_DEPENDENCY_FOLDER_SUFFIX.md) |
 | Supplemental tests (non-registry) | [DEPENDENCY_SUPPLEMENTAL_TESTS.md](./DEPENDENCY_SUPPLEMENTAL_TESTS.md) |
 | `+Live` sync vs async wiring | [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md) |
-| Sendable erasure on live keys | [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) — **2** sites **T-422** (**T-627**; `audit_dependency_unchecked_sendable_sites.sh`); per-key § via [DEPENDENCY_PER_KEY_LIVE_SSOT.md](./DEPENDENCY_PER_KEY_LIVE_SSOT.md) (**T-578**–**T-581** mesh closed) |
+| Sendable erasure on live keys | [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) — **1** site **T-422** (**T-717** / **T-627**; `audit_dependency_unchecked_sendable_sites.sh`); per-key § via [DEPENDENCY_PER_KEY_LIVE_SSOT.md](./DEPENDENCY_PER_KEY_LIVE_SSOT.md) (**T-578**–**T-581** mesh closed) |
 | Stateless `+Live` (pattern hub) | [STATELESS_LIVE_DEPENDENCY_CLIENTS.md](./STATELESS_LIVE_DEPENDENCY_CLIENTS.md) (E-013) |
 | Haptic feedback live engines | [HAPTIC_FEEDBACK_CLIENT.md](./HAPTIC_FEEDBACK_CLIENT.md) (**T-498** impact styles, **T-511**) |
 | Request review live + visit gating split | [REQUEST_REVIEW_CLIENT.md](./REQUEST_REVIEW_CLIENT.md) · [SESSION_COUNTER_POND_STORAGE.md](./SESSION_COUNTER_POND_STORAGE.md) (**T-506**) |
@@ -74,7 +74,7 @@ Implementation patterns (sync `LockIsolated` holder vs async direct capture): [D
 | `addressSearch` | `.live` | Nested `Client/` + `*+Live.swift` + `*+LiveDelegate.swift` (**T-597**; observe mapping **T-702**) |
 | `audioPlayer`, `sessionCounter` | `.live` | `*+Live.swift` + `*+LiveEngine.swift` (E-007; **T-611**–**T-612**) |
 | `hapticFeedback`, `requestReview` | `.live` | Subfolder `*+Live.swift` (or `HapticFeedback+Live.swift`; E-013) |
-| `pushNotifications` | `.live` · `live(configuration:)` | Subfolder `*+Live.swift` + `*+LiveDelegate.swift` + optional `+Noop` / `+Unimplemented` (**T-185**, **T-598**; host wiring **T-700**) |
+| `pushNotifications` | `.live` | Subfolder `*+Live.swift` only; **P-004** closed **T-717** — `PushNotificationCenterRouting` host delegate; optional `+Noop` / `+Unimplemented` (**T-185**) |
 | `imageColor`, `openURL`, `pasteboard`, `qrCode` | `.live` | Root `*Client.swift` (inline `live`) |
 | `pond` | `.live` | `SwiftUI/Components/Pond/` (ADR 0003) |
 
