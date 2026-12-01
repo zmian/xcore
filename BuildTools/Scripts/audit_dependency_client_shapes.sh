@@ -253,9 +253,19 @@ if ! rg -q 'deliverOpenedAppFromNotification' "$PUSH_NOTIFICATIONS_DOC"; then
   exit 1
 fi
 
+if ! rg -q 'registerOpenedNotificationResponseCompletion' "$PUSH_NOTIFICATIONS_DOC"; then
+  echo "PUSH_NOTIFICATIONS_CLIENT.md must document registerOpenedNotificationResponseCompletion (T-695)"
+  exit 1
+fi
+
 PUSH_CLIENT="$DEPS/PushNotificationsClient/PushNotificationsClient.swift"
 if ! rg -q 'deliverOpenedAppFromNotification' "$PUSH_CLIENT"; then
   echo "PushNotificationsClient must expose deliverOpenedAppFromNotification (T-690)"
+  exit 1
+fi
+
+if ! rg -q 'registerOpenedNotificationResponseCompletion' "$PUSH_CLIENT"; then
+  echo "PushNotificationsClient must expose registerOpenedNotificationResponseCompletion (T-695)"
   exit 1
 fi
 

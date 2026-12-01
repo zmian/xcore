@@ -12,7 +12,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Canonical shape and live engin
 | Variants | `.live`, `.noop`, `.unimplemented` (folder split) |
 | Platform | `#if canImport(UserNotifications)` |
 
-Closure fields: `authorizationStatus`, `events`, `register`, `unregister`, `openAppSettings`, `finishOpenedAppFromNotificationResponse`, `deliverOpenedAppFromNotification` (**T-690** / **P-004** host path).
+Closure fields: `authorizationStatus`, `events`, `register`, `unregister`, `openAppSettings`, `finishOpenedAppFromNotificationResponse`, `deliverOpenedAppFromNotification`, `registerOpenedNotificationResponseCompletion` (**T-690** / **T-695**; **P-004** host path).
 
 ### Notification open payload (ADR 0012 **T-555**)
 

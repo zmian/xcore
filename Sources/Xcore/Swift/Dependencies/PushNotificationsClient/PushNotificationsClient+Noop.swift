@@ -17,7 +17,8 @@ extension PushNotificationsClient {
             unregister: {},
             openAppSettings: {},
             finishOpenedAppFromNotificationResponse: {},
-            deliverOpenedAppFromNotification: { _ in }
+            deliverOpenedAppFromNotification: { _ in },
+            registerOpenedNotificationResponseCompletion: { _ in }
         )
     }
 }

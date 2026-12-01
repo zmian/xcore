@@ -20,7 +20,8 @@ extension PushNotificationsClient {
             unregister: client.unregister,
             openAppSettings: client.openAppSettings,
             finishOpenedAppFromNotificationResponse: client.finishOpenedAppFromNotificationResponse,
-            deliverOpenedAppFromNotification: client.deliverOpenedAppFromNotification
+            deliverOpenedAppFromNotification: client.deliverOpenedAppFromNotification,
+            registerOpenedNotificationResponseCompletion: client.registerOpenedNotificationResponseCompletion
         )
     }
 }
@@ -34,6 +35,7 @@ private final class LivePushNotificationsClient: Sendable {
     private var center: UNUserNotificationCenter { .current() }
     fileprivate let stream = AsyncPassthroughStream<Event>()
     private let centerDelegate: LivePushNotificationsCenterDelegate
+    private let hostOpenedResponseCompletion = LockIsolated<(() -> Void)?>(nil)
     private let notificationTask = LockIsolated<Task<Void, Never>?>(nil)
     private let currentAuthorizationStatus = LockIsolated(AuthorizationStatus.notDetermined)
 
@@ -141,8 +143,21 @@ private final class LivePushNotificationsClient: Sendable {
     }
 
     @Sendable
+    func registerOpenedNotificationResponseCompletion(_ completion: @escaping @Sendable () -> Void) {
+        hostOpenedResponseCompletion.setValue(completion)
+    }
+
+    @Sendable
     func finishOpenedAppFromNotificationResponse() {
-        centerDelegate.finishOpenedNotificationResponse()
+        if let completion = hostOpenedResponseCompletion.withValue({
+            let stored = $0
+            $0 = nil
+            return stored
+        }) {
+            completion()
+        } else {
+            centerDelegate.finishOpenedNotificationResponse()
+        }
     }
 
     private func registerForRemoteNotifications(_ register: Bool) {

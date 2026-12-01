@@ -3281,3 +3281,9 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 
 - **Test:** injected-client `deliverOpenedAppFromNotificationForwardsSnapshot` (Swift 6 sending); live path enforced in `ci_holds`.
 - **CI:** green **`6ff91853`** ([run 46616026172](https://github.com/zmian/xcore/actions/runs/46616026172)) — **T-690** deliver API + test fixes.
+
+### Round 600 — Host finish completion prep (T-695)
+
+- **Code:** ``registerOpenedNotificationResponseCompletion``; live `finish` prefers host completion.
+- **Test:** `PushNotificationsClientTests.liveFinishInvokesRegisteredHostCompletion`.
+- **Docs/enforce:** host integration SSOT; `ci_holds` / client shapes / product gates.

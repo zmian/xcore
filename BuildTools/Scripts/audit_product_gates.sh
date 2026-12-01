@@ -188,6 +188,10 @@ for entry in "${required_pending[@]}"; do
       echo "PUSH_NOTIFICATIONS_CLIENT.md must document deliverOpenedAppFromNotification (T-690)"
       exit 1
     fi
+    if ! rg -q 'registerOpenedNotificationResponseCompletion' "$ARCH/$doc"; then
+      echo "PUSH_NOTIFICATIONS_CLIENT.md must document registerOpenedNotificationResponseCompletion (T-695)"
+      exit 1
+    fi
   fi
   if [[ "$id" == "P-005" ]]; then
     if ! rg -q '0014-address-search-without-completer' "$ARCH/$doc"; then

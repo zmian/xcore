@@ -56,6 +56,11 @@ public struct PushNotificationsClient: Sendable {
     /// host-owned ``UNUserNotificationCenterDelegate`` after **P-004**).
     public var deliverOpenedAppFromNotification: @Sendable (PushNotificationResponseSnapshot) -> Void
 
+    /// Stores the UIKit `didReceive` completion when the host owns ``UNUserNotificationCenterDelegate`` (live;
+    /// **P-004** prep). Call before ``deliverOpenedAppFromNotification``; ``finishOpenedAppFromNotificationResponse()``
+    /// invokes the registered handler when present.
+    public var registerOpenedNotificationResponseCompletion: @Sendable (@escaping @Sendable () -> Void) -> Void
+
     /// Creates a client for managing push notification-related activities.
     ///
     /// - Parameters:
@@ -73,6 +78,8 @@ public struct PushNotificationsClient: Sendable {
     ///     user’s notification response after processing ``Event/openedAppFromNotification(snapshot:)``.
     ///   - deliverOpenedAppFromNotification: The closure to emit an open-notification event
     ///     (live client; used by host center delegates per ADR **0013**).
+    ///   - registerOpenedNotificationResponseCompletion: The closure to register a host `didReceive`
+    ///     completion (live client; **P-004** prep).
     public init(
         authorizationStatus: @escaping @Sendable () async -> AuthorizationStatus,
         events: @escaping @Sendable () -> some AsyncSequence<Event, Never>,
@@ -80,7 +87,8 @@ public struct PushNotificationsClient: Sendable {
         unregister: @escaping @Sendable () -> Void,
         openAppSettings: @escaping @Sendable () -> Void,
         finishOpenedAppFromNotificationResponse: @escaping @Sendable () -> Void,
-        deliverOpenedAppFromNotification: @escaping @Sendable (PushNotificationResponseSnapshot) -> Void
+        deliverOpenedAppFromNotification: @escaping @Sendable (PushNotificationResponseSnapshot) -> Void,
+        registerOpenedNotificationResponseCompletion: @escaping @Sendable (@escaping @Sendable () -> Void) -> Void
     ) {
         self.authorizationStatus = authorizationStatus
         self.events = events
@@ -89,6 +97,7 @@ public struct PushNotificationsClient: Sendable {
         self.openAppSettings = openAppSettings
         self.finishOpenedAppFromNotificationResponse = finishOpenedAppFromNotificationResponse
         self.deliverOpenedAppFromNotification = deliverOpenedAppFromNotification
+        self.registerOpenedNotificationResponseCompletion = registerOpenedNotificationResponseCompletion
     }
 }
 

@@ -26,7 +26,7 @@ Live client today still assigns `center.delegate` in `LivePushNotificationsClien
 
 1. **Opt-in wiring** — `.live` must not assign `center.delegate` when the host owns the center (default may stay package-owned until Example migrates; see ADR **0013**).
 2. **Open delivery** — **landed T-690:** ``PushNotificationsClient/deliverOpenedAppFromNotification(snapshot:)`` (live client) emits the same ``Event/openedAppFromNotification(snapshot:)`` event as the package delegate.
-3. **Finish** — ``finishOpenedAppFromNotificationResponse()`` must invoke the host delegate's pending `didReceive` completion (or host calls system completion directly per app policy).
+3. **Finish** — **landed T-695:** ``registerOpenedNotificationResponseCompletion(_:)`` + ``finishOpenedAppFromNotificationResponse()`` invoke the host `didReceive` completion when registered; otherwise package delegate pending completion (today).
 
 ## Host delegate sketch (app target)
 
@@ -37,14 +37,13 @@ import Xcore
 final class AppNotificationCenterDelegate: NSObject, UNUserNotificationCenterDelegate {
     @Dependency(\.pushNotifications) private var pushNotifications
     @Dependency(\.appPhase) private var appPhase
-    private var pendingDidReceiveCompletion: (() -> Void)?
 
     func userNotificationCenter(
         _ center: UNUserNotificationCenter,
         didReceive response: UNNotificationResponse,
         withCompletionHandler completionHandler: @escaping () -> Void
     ) {
-        pendingDidReceiveCompletion = completionHandler
+        pushNotifications.registerOpenedNotificationResponseCompletion(completionHandler)
         let snapshot = PushNotificationCenterRouting.openedAppSnapshot(from: response)
         pushNotifications.deliverOpenedAppFromNotification(snapshot)
     }
@@ -58,14 +57,10 @@ final class AppNotificationCenterDelegate: NSObject, UNUserNotificationCenterDel
         completionHandler(PushNotificationCenterRouting.foregroundPresentationOptions)
     }
 
-    func finishPendingResponse() {
-        pendingDidReceiveCompletion?()
-        pendingDidReceiveCompletion = nil
-    }
 }
 
 // Consumers call `pushNotifications.finishOpenedAppFromNotificationResponse()` after handling
-// `.openedAppFromNotification` (same contract as today; retargeted to host pending completion).
+// `.openedAppFromNotification` (invokes registered host completion when using this sketch).
 ```
 
 Install at launch: `UNUserNotificationCenter.current().delegate = appDelegate.notificationCenterDelegate`. Combine with ``PhaseForwarderAppDelegate`` (see [APP_PHASE_CLIENT.md](./APP_PHASE_CLIENT.md)) when Example adds `@UIApplicationDelegateAdaptor` — today `Example/App.swift` is SwiftUI-only without a forwarder.

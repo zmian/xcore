@@ -22,7 +22,8 @@ struct PushNotificationsClientTests {
                 unregister: {},
                 openAppSettings: {},
                 finishOpenedAppFromNotificationResponse: {},
-                deliverOpenedAppFromNotification: { _ in }
+                deliverOpenedAppFromNotification: { _ in },
+                registerOpenedNotificationResponseCompletion: { _ in }
             )
         } operation: {
             @Dependency(\.pushNotifications) var pushNotifications
@@ -55,6 +56,20 @@ struct PushNotificationsClientTests {
 
         client.deliverOpenedAppFromNotification(snapshot)
         #expect(captured.value == snapshot)
+    }
+
+    @Test
+    func liveFinishInvokesRegisteredHostCompletion() async {
+        let finished = LockIsolated(false)
+
+        await withDependencies {
+            $0.pushNotifications = .live
+        } operation: {
+            @Dependency(\.pushNotifications) var pushNotifications
+            pushNotifications.registerOpenedNotificationResponseCompletion { finished.setValue(true) }
+            pushNotifications.finishOpenedAppFromNotificationResponse()
+            #expect(finished.value)
+        }
     }
 }
 #endif

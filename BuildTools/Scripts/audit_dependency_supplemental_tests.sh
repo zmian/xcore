@@ -67,6 +67,11 @@ if [[ ! -f "$push_client_tests" ]] || ! rg -q 'deliverOpenedAppFromNotificationF
   exit 1
 fi
 
+if ! rg -q 'liveFinishInvokesRegisteredHostCompletion' "$push_client_tests"; then
+  echo "PushNotificationsClientTests must include liveFinishInvokesRegisteredHostCompletion (T-695)"
+  exit 1
+fi
+
 errors=0
 while IFS='|' read -r _ path _; do
   path="$(echo "$path" | tr -d '`' | sed 's/^ *//;s/ *$//')"

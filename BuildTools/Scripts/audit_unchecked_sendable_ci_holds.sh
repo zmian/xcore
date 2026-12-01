@@ -251,6 +251,11 @@ if ! rg -Uq 'openedFromNotification = \{[^}]*deliverOpenedAppFromNotification' "
   fail=1
 fi
 
+if ! rg -q 'hostOpenedResponseCompletion' "$PUSH_LIVE" || ! rg -q 'registerOpenedNotificationResponseCompletion' "$PUSH_LIVE"; then
+  echo "LivePushNotificationsClient must support host opened-response completion (T-695)"
+  fail=1
+fi
+
 if rg -q 'class LivePushNotificationsClient: NSObject' "$SOURCES/Swift/Dependencies/PushNotificationsClient/PushNotificationsClient+Live.swift"; then
   echo "LivePushNotificationsClient must not subclass NSObject (T-276)"
   fail=1
