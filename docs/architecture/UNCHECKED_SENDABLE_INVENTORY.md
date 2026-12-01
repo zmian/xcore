@@ -1,6 +1,6 @@
 # `@unchecked Sendable` inventory
 
-Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Living snapshot of deliberate Sendable erasure in `Sources/Xcore`. **Total: 13 annotations** (regenerate with `make audit-architecture`). **Site buckets (T-439):** **2+5+6** — dependency / primitives / components (§ below). SSOT mesh: [UNCHECKED_SENDABLE_SSOT_MESH.md](./UNCHECKED_SENDABLE_SSOT_MESH.md) (T-307).
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Living snapshot of deliberate Sendable erasure in `Sources/Xcore`. **Total: 12 annotations** (regenerate with `make audit-architecture`). **Site buckets (T-439):** **2+5+5** — dependency / primitives / components (§ below). SSOT mesh: [UNCHECKED_SENDABLE_SSOT_MESH.md](./UNCHECKED_SENDABLE_SSOT_MESH.md) (T-307).
 
 Agents: prefer `LockIsolated`, frozen `static let`, or `ReferenceBox` before adding new `@unchecked Sendable`. Never combine with `nonisolated(unsafe)` (ADR 0006). Reduction queue: [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md). macOS CI failures: [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md). Product gates **P-002** / **P-003** may block lowering the count — [PRODUCT_GATES.md](./PRODUCT_GATES.md) (**T-446**; doc mesh **T-587–T-589**).
 
@@ -11,7 +11,7 @@ Agents: prefer `LockIsolated`, frozen `static let`, or `ReferenceBox` before add
 | `Swift/Dependencies/` | 2 | [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) § Site inventory (**T-422**) | `audit_dependency_unchecked_sendable_sites.sh` |
 | Sendable primitives (4 files) | 5 | [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md) § Site inventory (**T-425**) | `audit_sendable_primitives_sites.sh` |
 
-Component call-site spikes (**T-400–T-415**) cover the remaining **6** component annotations. Do not add dependency or primitive `@unchecked` sites without updating the table, hub doc, and audit.
+Component call-site spikes (**T-400–T-415**) cover the remaining **5** component annotations. Do not add dependency or primitive `@unchecked` sites without updating the table, hub doc, and audit.
 
 ## Canonical primitives (conditional conformance)
 
@@ -41,7 +41,6 @@ Hub: [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) (T-3
 | --- | --- |
 | `Popup.swift` | `TransitionStorage` — [POPUP_COMPONENT.md](./POPUP_COMPONENT.md) (E-001; plain `Sendable` reverted T-088) |
 | `Cache.swift` | `Cache` + `CacheNSCacheDelegate` — [CACHE_COMPONENT.md](./CACHE_COMPONENT.md) (`LockIsolated` reverted T-257 / E-009; T-294–T-297) |
-| `ValidationRule+Rules.swift` | `RegexValidationPattern` — [VALIDATION_COMPONENT.md](./VALIDATION_COMPONENT.md) (direct capture reverted T-121 / E-005) |
 | `PondKey.swift` / `Pond+UserDefaults.swift` | Pond storage — [POND_STORAGE.md](./POND_STORAGE.md) (E-002; T-302) |
 
 **Resolved (Round 86):** `AddressSearchClient` is a struct client; live engine marked `@unchecked Sendable` for closure wiring (T-107). Deletes public protocol + conformer types.
@@ -79,6 +78,8 @@ Hub: [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) (T-3
 **Resolved (Round 545 / T-633):** `Publisher.done(_:)` uses per-call `DoneSubscriptionLifetime` (no global `@unchecked` holder); budget **15→14** (**2+5+7**).
 
 **Resolved (Round 546 / T-635):** `FormatterCodingFormatStyle` removed; tests use `.string` `DateFormatter` closures; budget **14→13** (**2+5+6**).
+
+**Resolved (Round 548 / T-637):** `RegexValidationPattern` removed with `regex(Regex)` overload; budget **13→12** (**2+5+5**).
 
 **Resolved (Round 229 / T-256):** `LiveAddressSearchClient` is plain `Sendable` (`LiveAddressSearchCompleterDelegate` stays `@unchecked`) (budget **19→18**).
 

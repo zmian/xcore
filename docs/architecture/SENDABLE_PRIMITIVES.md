@@ -1,6 +1,6 @@
 # Sendable primitives (`@unchecked` conditional)
 
-Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for **shared wrapper types** that use conditional `@unchecked Sendable` when a stored value is only `Sendable` at use sites (T-303). Package-wide budget **13** (**T-439** **2+5+6** — **5** primitive sites, § Site inventory **T-425**). These are not domain folders — they live in Components roots, Combine, or Cocoa protocols.
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for **shared wrapper types** that use conditional `@unchecked Sendable` when a stored value is only `Sendable` at use sites (T-303). Package-wide budget **12** (**T-439** **2+5+5** — **5** primitive sites, § Site inventory **T-425**). These are not domain folders — they live in Components roots, Combine, or Cocoa protocols.
 
 | Location | Type | Why `@unchecked` | CI |
 | --- | --- | --- | --- |

@@ -3005,7 +3005,7 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 ## Next scheduled work (task pool excerpt)
 
-See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–T-555**) and hygiene (**T-556–T-558**) are on this branch; next levers: **P-002** / **P-003** (defaults), `@unchecked Sendable` budget **13** — [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md).
+See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–T-555**) and hygiene (**T-556–T-558**) are on this branch; next levers: **P-002** / **P-003** (defaults), `@unchecked Sendable` budget **12** — [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md).
 
 ### Round 546 — E-010 formatter removal (T-635)
 
@@ -3016,3 +3016,8 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 ### Round 547 — E-010 macOS proof (T-636)
 
 - **Verify:** macOS green **`eeb86b22`** [46557974088](https://github.com/zmian/xcore/actions/runs/46557974088); canonical green in `GOVERNANCE_SUMMARY.md`.
+
+### Round 548 — E-005 regex holder removal (T-637)
+
+- **Delete:** `RegexValidationPattern` and `ValidationRule.regex(Regex)` (0 call sites; string `regex` retained).
+- **Budget:** **13→12** (**2+5+5**); macOS CI proof → **T-638**.

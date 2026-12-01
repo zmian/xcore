@@ -26,15 +26,20 @@ if ! rg -q 'T-589' "$EVIDENCE"; then
   exit 1
 fi
 
-if ! rg -q '2\+5\+6' "$EVIDENCE" || ! rg -q 'T-439' "$EVIDENCE"; then
-  echo "UNCHECKED_SENDABLE_CI_EVIDENCE.md must cite package buckets T-439 2+5+6 (T-635)"
+if ! rg -q '2\+5\+5' "$EVIDENCE" || ! rg -q 'T-439' "$EVIDENCE"; then
+  echo "UNCHECKED_SENDABLE_CI_EVIDENCE.md must cite package buckets T-439 2+5+5 (T-637)"
   exit 1
 fi
 
 fail=0
 
-if ! rg -q 'RegexValidationPattern' "$SOURCES/Swift/Components/Validation/ValidationRule+Rules.swift"; then
-  echo "Missing RegexValidationPattern holder (CI E-005; see UNCHECKED_SENDABLE_CI_EVIDENCE.md)"
+if rg -q 'RegexValidationPattern' "$SOURCES" --glob '*.swift' 2>/dev/null; then
+  echo "Must not reintroduce RegexValidationPattern (E-005 closed T-637)"
+  fail=1
+fi
+
+if rg -q 'func regex<.*Regex<' "$SOURCES/Swift/Components/Validation/ValidationRule+Rules.swift" 2>/dev/null; then
+  echo "ValidationRule.regex(Regex) removed T-637; use regex(String) (E-005)"
   fail=1
 fi
 

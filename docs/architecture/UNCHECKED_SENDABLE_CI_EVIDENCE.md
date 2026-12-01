@@ -1,6 +1,6 @@
 # `@unchecked Sendable` — macOS CI evidence
 
-Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for reduction attempts that **failed** `build-test-lint` on GitHub Actions (strict concurrency). Package budget **13** (**T-439** **2+5+6**). Agents must not re-apply these patterns without a new lever (API redesign, not `LockIsolated` alone). E-011 closed T-627 (`LiveAudioClient` plain `Sendable`) — see [AUDIO_PLAYER_CLIENT.md](./AUDIO_PLAYER_CLIENT.md).
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for reduction attempts that **failed** `build-test-lint` on GitHub Actions (strict concurrency). Package budget **12** (**T-439** **2+5+5**). Agents must not re-apply these patterns without a new lever (API redesign, not `LockIsolated` alone). E-011 closed T-627 (`LiveAudioClient` plain `Sendable`) — see [AUDIO_PLAYER_CLIENT.md](./AUDIO_PLAYER_CLIENT.md).
 
 | ID | Site | Attempt | CI failure | Tasks |
 | --- | --- | --- | --- | --- |
@@ -8,7 +8,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for reduction attempts th
 | E-002 | `UserDefaultsPond` | plain `Sendable` | `UserDefaults` not `Sendable` | T-115; [POND_STORAGE.md](./POND_STORAGE.md) T-302 |
 | E-003 | `AssociatedObjectKey` | plain `Sendable` | `UnsafeRawPointer` stored property | T-118; [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md) |
 | E-004 | `ValuePublisher` | conditional `Sendable` | `CurrentValueSubject` stored property | T-119; [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md) |
-| E-005 | `ValidationRule.regex(Regex)` | delete `RegexValidationPattern` | `Regex<Output>` capture in `@Sendable` closure | T-116, T-121 |
+| E-005 | `ValidationRule.regex(Regex)` | delete `RegexValidationPattern` | `Regex<Output>` capture in `@Sendable` closure | T-116, T-121; **removed overload T-637** — [VALIDATION_COMPONENT.md](./VALIDATION_COMPONENT.md) |
 | E-006 | `Publisher.done` | `LockIsolated<Set<AnyCancellable>>` | `AnyCancellable` not `Sendable` in `@Sendable` closure | T-117, T-122 |
 | E-006b | `Publisher.done` global holder | `DoneSubscriberCancellables` `@unchecked` | superseded — per-call `DoneSubscriptionLifetime` (**T-633**) |
 | E-006c | `Publisher.done` nested holder | `final class` inside generic `done` | `cannot be nested in generic function`; use file-private class (**T-634**) |

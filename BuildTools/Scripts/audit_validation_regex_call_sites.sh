@@ -27,8 +27,13 @@ if ! rg -q 'audit_validation_regex_call_sites' "$DOC"; then
   exit 1
 fi
 
-if ! rg -q 'RegexValidationPattern' "$rules_file"; then
-  echo "RegexValidationPattern holder required (E-005; audit_unchecked_sendable_ci_holds.sh)"
+if rg -q 'RegexValidationPattern' "$rules_file"; then
+  echo "RegexValidationPattern removed T-637 (E-005 closed)"
+  exit 1
+fi
+
+if rg -q 'func regex<.*Regex<' "$rules_file" 2>/dev/null; then
+  echo "ValidationRule.regex(Regex) must stay removed (T-637)"
   exit 1
 fi
 
