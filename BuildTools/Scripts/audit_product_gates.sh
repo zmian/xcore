@@ -264,4 +264,23 @@ for entry in "${required_resolved[@]}"; do
   fi
 done
 
+EXAMPLE_APP="$ROOT/Example/App.swift"
+EXAMPLE_HOST="$ROOT/Example/Helpers/ExampleAppDelegate.swift"
+if [[ ! -f "$EXAMPLE_APP" ]] || ! rg -qF '.live(configuration: .hostDelegate)' "$EXAMPLE_APP"; then
+  echo "Example/App.swift must register pushNotifications .hostDelegate (P-004 T-713)"
+  exit 1
+fi
+if [[ ! -f "$EXAMPLE_HOST" ]]; then
+  echo "Missing Example/Helpers/ExampleAppDelegate.swift (P-004 T-713)"
+  exit 1
+fi
+if ! rg -q 'ExampleNotificationCenterDelegate' "$EXAMPLE_HOST" || ! rg -qF 'PushNotificationCenterRouting.openedAppSnapshot' "$EXAMPLE_HOST"; then
+  echo "Example host delegate must route via PushNotificationCenterRouting (P-004 T-713)"
+  exit 1
+fi
+if ! rg -q 'PhaseForwarderAppDelegate' "$EXAMPLE_HOST"; then
+  echo "Example must use PhaseForwarderAppDelegate (P-004 T-713)"
+  exit 1
+fi
+
 echo "Product gates audit passed (${#required_pending[@]} pending, ${#required_resolved[@]} resolved)."

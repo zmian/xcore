@@ -63,7 +63,7 @@ While **P-004** is open, `LivePushNotificationsCenterDelegate` remains in the **
 
 ## Enforcement (P-004)
 
-`audit_product_gates.sh` — **P-004** row links this doc. Until closure: `audit_dependency_unchecked_sendable_sites.sh`, `audit_unchecked_sendable_ci_holds.sh`, `audit_dependency_layout.sh` (delegate file required).
+`audit_product_gates.sh` — **P-004** row links this doc; enforces Example `hostDelegate` + `PushNotificationCenterRouting` (**T-715** / **T-713**). Until closure: `audit_dependency_unchecked_sendable_sites.sh`, `audit_unchecked_sendable_ci_holds.sh`, `audit_dependency_layout.sh` (delegate file required).
 
 ## Related
 

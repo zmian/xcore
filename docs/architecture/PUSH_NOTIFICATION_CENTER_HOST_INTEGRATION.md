@@ -76,6 +76,7 @@ Install at launch: `UNUserNotificationCenter.current().delegate = appDelegate.no
 - [PUSH_NOTIFICATIONS_CLIENT.md](./PUSH_NOTIFICATIONS_CLIENT.md) § **P-004**
 - `audit_product_gates.sh` — **P-004** row
 - `audit_unchecked_sendable_ci_holds.sh` — `PushNotificationCenterRouting` + live delegate routing
+- `audit_product_gates.sh` — Example **P-004** reference wiring (**T-715**)
 
 ## Related
 
