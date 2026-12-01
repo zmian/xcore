@@ -1199,6 +1199,19 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 538 — macOS proof + agent routing (T-625, T-626)
+
+- **Docs:** `GOVERNANCE_SUMMARY` latest green **`064c0070`** (**T-622**–**T-624**); **T-625** `AGENTS` + CI evidence → **T-622**.
+- **Enforce:** `audit_registry_catalog.sh`.
+- **Verify:** `make audit-architecture` (**44/44**); macOS [46548047354](https://github.com/zmian/xcore/actions/runs/46548047354).
+- **Next:** **T-627** E-011 code spike.
+
+### Round 537 — Agent routing for E-011 gate (T-625)
+
+- **Docs:** `AGENTS.md`, `UNCHECKED_SENDABLE_CI_EVIDENCE` cite **T-622** exploration gate.
+- **Enforce:** `audit_registry_catalog.sh` (**T-625** guards).
+- **Verify:** `make audit-architecture` (**44/44**).
+
 ### Round 536 — ADR 0009 E-011 gate routing (T-624)
 
 - **Docs:** `adr/0009`, `REGISTRY_CATALOG` AUDIO_PLAYER row.

@@ -644,3 +644,6 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-622 | **Done:** E-011 agent exploration gate on `AUDIO_PLAYER_CLIENT`; Sendable mesh |
 | T-623 | **Done:** `DEPENDENCY_UNCHECKED_SENDABLE` active track → **T-619** / **T-622** |
 | T-624 | **Done:** ADR **0009** + `REGISTRY_CATALOG` cite E-011 gate **T-622** |
+| T-625 | **Done:** `AGENTS.md` + `UNCHECKED_SENDABLE_CI_EVIDENCE` route **T-622**; `audit_registry_catalog.sh` |
+| T-626 | **Done:** macOS proof **`064c0070`** [run 46548047354](https://github.com/zmian/xcore/actions/runs/46548047354) — **T-622**–**T-624**; `GOVERNANCE_SUMMARY` |
+| T-627 | **Open:** E-011 `LiveAudioClient` concurrency spike — budget **16→15** per **T-622** |

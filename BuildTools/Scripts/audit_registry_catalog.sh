@@ -1793,6 +1793,17 @@ if ! rg -q 'LiveEngine' "$AGENTS" || ! rg -q 'T-611' "$AGENTS"; then
   exit 1
 fi
 
+if ! rg -q 'T-622' "$AGENTS" || ! rg -q 'exploration gate' "$AGENTS"; then
+  echo "AGENTS.md must cite E-011 exploration gate T-622 (T-625)"
+  exit 1
+fi
+
+CI_EVIDENCE="$ROOT/docs/architecture/UNCHECKED_SENDABLE_CI_EVIDENCE.md"
+if ! rg -q 'T-622' "$CI_EVIDENCE" || ! rg -q 'exploration gate' "$CI_EVIDENCE"; then
+  echo "UNCHECKED_SENDABLE_CI_EVIDENCE must cite E-011 exploration gate T-622 (T-625)"
+  exit 1
+fi
+
 if ! rg -q 'LiveDelegate' "$AGENTS" || ! rg -q 'T-597' "$AGENTS"; then
   echo "AGENTS.md must document +LiveDelegate file split T-597 (T-603)"
   exit 1
