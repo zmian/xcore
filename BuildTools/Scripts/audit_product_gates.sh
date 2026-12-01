@@ -170,6 +170,10 @@ for entry in "${required_pending[@]}"; do
       echo "PUSH_NOTIFICATIONS_CLIENT.md must document foregroundAppPhase(userInfo:) (T-682)"
       exit 1
     fi
+    if ! rg -q 'PUSH_NOTIFICATION_CENTER_HOST_INTEGRATION' "$ARCH/$doc"; then
+      echo "PUSH_NOTIFICATIONS_CLIENT.md must link host integration SSOT (T-685)"
+      exit 1
+    fi
   fi
   if [[ "$id" == "P-005" ]]; then
     if ! rg -q '0014-address-search-without-completer' "$ARCH/$doc"; then

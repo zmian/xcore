@@ -3230,3 +3230,9 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 ### Round 589 — Routing API enforcement (T-683 / T-684)
 
 - **Enforce:** `ci_holds` + `audit_product_gates` for **T-682** routing surface; ADR **0013** host note.
+- **CI:** green **`e46a3700`** ([run 46601842087](https://github.com/zmian/xcore/actions/runs/46601842087)).
+
+### Round 590 — Host integration SSOT (T-685)
+
+- **Docs:** [PUSH_NOTIFICATION_CENTER_HOST_INTEGRATION.md](./PUSH_NOTIFICATION_CENTER_HOST_INTEGRATION.md); ADR **0013** + `PUSH_NOTIFICATIONS_CLIENT` mesh; registry catalog row.
+- **Enforce:** `audit_product_gates` — **P-004** links host integration doc.

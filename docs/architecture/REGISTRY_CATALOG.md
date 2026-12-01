@@ -16,6 +16,7 @@ Single entry point for architecture artifacts on [PR #153](https://github.com/zm
 | [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md) | Sync holders + `+LiveEngine` (**T-611**–**T-612**); async capture; platform `+LiveDelegate` (**T-597**–**T-603**; E-007 / E-012) |
 | [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) | `@unchecked` map for registry keys; **2** site inventory (**T-627**; `audit_dependency_unchecked_sendable_sites.sh`, **T-422**); per-key mesh **T-578**–**T-581** |
 | [DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md](./DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md) | Ranked **8→7** levers; **E-014** guardrails (**T-669**) |
+| [PUSH_NOTIFICATION_CENTER_HOST_INTEGRATION.md](./PUSH_NOTIFICATION_CENTER_HOST_INTEGRATION.md) | **P-004** host delegate migration sketch (**T-685**) |
 | [ROOT_DEPENDENCY_CLIENTS.md](./ROOT_DEPENDENCY_CLIENTS.md) | Four root inline `live` clients; `OpenURLClient.live` naming (T-176) |
 | [HOST_WIRED_DEPENDENCY_CLIENTS.md](./HOST_WIRED_DEPENDENCY_CLIENTS.md) | `appMonitoring` / `appStatus`; package `liveValue: .unimplemented` (T-177) |
 | [VARIANT_SPLIT_CLIENTS.md](./VARIANT_SPLIT_CLIENTS.md) | `PushNotificationsClient` `+Noop` / `+Unimplemented` split (T-185) |
