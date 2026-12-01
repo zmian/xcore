@@ -98,6 +98,11 @@ if [[ ! -f "$live_address_tests" ]] || ! rg -q 'suggestionResultsEmptyForBlankQu
   exit 1
 fi
 
+if ! rg 'LiveAddressSearchClientTests' "$DOC" | rg -q 'T-737' || ! rg 'LiveAddressSearchClientTests' "$DOC" | rg -q 'addressSearchRequest'; then
+  echo "DEPENDENCY_SUPPLEMENTAL_TESTS must cite LiveAddressSearchClientTests T-737 addressSearchRequest (T-740)"
+  exit 1
+fi
+
 if ! rg -q 'AddressSearchResultTests' "$DOC" || ! rg 'AddressSearchResultTests' "$DOC" | rg -q 'T-705'; then
   echo "DEPENDENCY_SUPPLEMENTAL_TESTS.md must index AddressSearchResultTests (T-706)"
   exit 1

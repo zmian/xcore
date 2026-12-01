@@ -3446,3 +3446,8 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 
 - **Docs:** ADR **0014**, `DEPENDENCY_UNCHECKED_SENDABLE`, `DEPENDENCY_PER_KEY_LIVE_SSOT` cite **T-737** `addressSearchRequest`.
 - **Audit:** `audit_registry_catalog`, `audit_dependency_per_key_live_ssot` (**T-739**).
+
+### Round 632 — P-005 agent router mesh (T-740)
+
+- **Docs:** `GOVERNANCE_SSOT_MESHES`, `DEPENDENCY_REGISTRY`, `GOVERNANCE_SUMMARY` observe migration link; supplemental tests index **T-737**.
+- **Audit:** `audit_registry_catalog`, `audit_dependency_supplemental_tests` (**T-740**).

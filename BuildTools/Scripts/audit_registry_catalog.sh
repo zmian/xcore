@@ -436,6 +436,10 @@ if ! rg -q 'T-728' "$DEP_REG" || ! rg -qF 'fromCompletionDisplayStrings' "$ROOT/
   echo "DEPENDENCY_REGISTRY must cite address mapper T-728 supplemental tests (T-729)"
   exit 1
 fi
+if ! rg -q 'T-737' "$DEP_REG" || ! rg -q 'addressSearchRequest' "$DEP_REG"; then
+  echo "DEPENDENCY_REGISTRY must cite address request SSOT T-737 (T-740)"
+  exit 1
+fi
 
 if ! rg -q 'T-578' "$CATALOG" || ! rg -q 'DEPENDENCY_PER_KEY_LIVE_SSOT' "$CATALOG"; then
   echo "REGISTRY_CATALOG.md must cite delegate mesh T-578 (T-583)"
@@ -691,6 +695,15 @@ fi
 
 if ! rg -q 'T-532' "$MESH_HUB" || ! rg -q 'T-534' "$MESH_HUB"; then
   echo "GOVERNANCE_SSOT_MESHES.md must cite closed Pond track through T-534 and supplemental T-532 (T-536)"
+  exit 1
+fi
+
+if ! rg -q 'ADDRESS_SEARCH_OBSERVE_MIGRATION' "$MESH_HUB" || ! rg -q 'T-733' "$MESH_HUB"; then
+  echo "GOVERNANCE_SSOT_MESHES must cite ADDRESS_SEARCH_OBSERVE_MIGRATION T-733 (T-740)"
+  exit 1
+fi
+if ! rg -q 'T-737' "$MESH_HUB" || ! rg -q 'addressSearchRequest' "$MESH_HUB"; then
+  echo "GOVERNANCE_SSOT_MESHES must cite P-005 prep T-737 addressSearchRequest (T-740)"
   exit 1
 fi
 
@@ -1861,6 +1874,10 @@ if ! rg -q 'd32758c1' "$SUMMARY" || ! rg -q '46685295434' "$SUMMARY"; then
 fi
 if ! rg -q 'T-737' "$SUMMARY" || ! rg -q 'T-733' "$SUMMARY"; then
   echo "GOVERNANCE_SUMMARY must cite P-005 prep T-737 latest green (T-738)"
+  exit 1
+fi
+if ! rg -q 'ADDRESS_SEARCH_OBSERVE_MIGRATION' "$SUMMARY"; then
+  echo "GOVERNANCE_SUMMARY must link ADDRESS_SEARCH_OBSERVE_MIGRATION (P-005 T-740)"
   exit 1
 fi
 
