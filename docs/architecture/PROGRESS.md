@@ -3287,3 +3287,7 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 - **Code:** ``registerOpenedNotificationResponseCompletion``; live `finish` prefers host completion.
 - **Test:** `PushNotificationsClientTests.liveFinishInvokesRegisteredHostCompletion`.
 - **Docs/enforce:** host integration SSOT; `ci_holds` / client shapes / product gates.
+
+### Round 601 — Sendable host completion (T-696)
+
+- **Code:** `LockIsolated<(@Sendable () -> Void)?>` for host finish path (macOS **0dfb06bf**).

@@ -35,7 +35,7 @@ private final class LivePushNotificationsClient: Sendable {
     private var center: UNUserNotificationCenter { .current() }
     fileprivate let stream = AsyncPassthroughStream<Event>()
     private let centerDelegate: LivePushNotificationsCenterDelegate
-    private let hostOpenedResponseCompletion = LockIsolated<(() -> Void)?>(nil)
+    private let hostOpenedResponseCompletion = LockIsolated<(@Sendable () -> Void)?>(nil)
     private let notificationTask = LockIsolated<Task<Void, Never>?>(nil)
     private let currentAuthorizationStatus = LockIsolated(AuthorizationStatus.notDetermined)
 
