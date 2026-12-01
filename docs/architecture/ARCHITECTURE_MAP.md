@@ -83,7 +83,7 @@ Hub: [EXTENSION_SSOT_MESHES.md](./EXTENSION_SSOT_MESHES.md). Component roots: [C
 | Unique elements by key | `Collection.uniqued`, `uniqued(_:)` | **Canonical** — single helper |
 | Composite provider registration | Analytics, FeatureFlagProvider, ImageFetcher | **Shared dedupe SSOT** — ADR 0004 [COMPOSITE_REGISTRATION.md](./COMPOSITE_REGISTRATION.md) · `audit_composite_registration.sh` (**T-349–T-354**) |
 | Lifecycle event hub | `EventsClient` / `AppPhaseClient` | **Canonical** — ADR 0002 [EVENTS_CLIENT.md](./EVENTS_CLIENT.md); not ADR 0004 composite (**T-381**) |
-| Address search | Struct `AddressSearchClient` + `LiveAddressSearchClient` engine | **Canonical** (T-107) |
+| Address search | Struct `AddressSearchClient` + `LiveAddressSearchClient` engine; completer delegate until **P-005** — [ADDRESS_SEARCH_OBSERVE_MIGRATION.md](./ADDRESS_SEARCH_OBSERVE_MIGRATION.md) (**T-686**; prep **T-733**/**T-737**) | **Canonical** (T-107); delegate removal gated |
 | Top view controller | `UIApplication.topViewController` + `UIWindow.topViewController` | **Layered** — window delegates to application helper |
 
 ## Verification entrypoints

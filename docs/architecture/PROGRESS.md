@@ -3483,3 +3483,9 @@ See [TASK_POOL.md](./TASK_POOL.md). **`@unchecked` budget **7**** (**T-439** **1
 
 - **Docs:** `LAYOUT_INDEXES`, ADR **0008** link observe migration + **T-733**/**T-737**.
 - **Audit:** `audit_registry_catalog` (**T-747**).
+
+### Round 638 — architecture map + ADR index (T-749)
+
+- **Docs:** `ARCHITECTURE_MAP`, `adr/README` cite **P-005** prep **T-733**/**T-737**.
+- **Audit:** `audit_registry_catalog` (**T-749**).
+- **CI:** **T-748** pending green on **`46a640a6`** (after **T-747**).

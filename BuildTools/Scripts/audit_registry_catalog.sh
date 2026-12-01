@@ -181,6 +181,11 @@ if ! rg -q '0014-address-search-without-completer' "$ADR_INDEX"; then
   exit 1
 fi
 
+if ! rg '0014-address-search' "$ADR_INDEX" | rg -q 'T-733' || ! rg '0014-address-search' "$ADR_INDEX" | rg -q 'T-737'; then
+  echo "adr/README must cite P-005 prep T-733/T-737 on ADR 0014 row (T-749)"
+  exit 1
+fi
+
 if ! rg -q 'P-005' "$ADR_0014" || ! rg -q 'T-676' "$ADR_0014"; then
   echo "ADR 0014 must document P-005 product gate (T-676)"
   exit 1
@@ -836,6 +841,11 @@ fi
 
 if ! rg -q 'ENTROPY_INVENTORY' "$ARCH_MAP"; then
   echo "ARCHITECTURE_MAP.md must reference ENTROPY_INVENTORY.md (T-330)"
+  exit 1
+fi
+
+if ! rg -q 'ADDRESS_SEARCH_OBSERVE_MIGRATION' "$ARCH_MAP" || ! rg -q 'T-737' "$ARCH_MAP"; then
+  echo "ARCHITECTURE_MAP must cite P-005 observe migration T-737 (T-749)"
   exit 1
 fi
 
