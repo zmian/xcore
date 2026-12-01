@@ -709,3 +709,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-685 | **Done:** host integration SSOT doc (**P-004**) |
 | T-686 | **Done:** observe migration SSOT doc (**P-005**) |
 | T-687 | **Done:** spike / per-key / registry mesh for migration SSOTs |
+| T-688 | **Done:** `PRODUCT_GATES` + dependency hub link migration SSOTs |

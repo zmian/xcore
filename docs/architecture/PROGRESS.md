@@ -3246,3 +3246,8 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 
 - **Docs:** `DEPENDENCY_PLATFORM_DELEGATE_SPIKE`, `DEPENDENCY_PER_KEY_LIVE_SSOT`, `UNCHECKED_SENDABLE_ROADMAP` link rank **1** / **2** migration SSOTs.
 - **Enforce:** `audit_registry_catalog.sh`, `audit_dependency_per_key_live_ssot.sh`.
+
+### Round 593 — Product gate index mesh (T-688)
+
+- **Docs:** `PRODUCT_GATES` **P-004** / **P-005** rows; `DEPENDENCY_UNCHECKED_SENDABLE` hub table.
+- **Enforce:** `audit_product_gates.sh` on gate index migration links.

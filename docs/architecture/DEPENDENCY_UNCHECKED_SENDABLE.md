@@ -6,8 +6,8 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Hub for **Sendable erasure ins
 
 | Key | Annotation | Role | Live wiring | Per-key SSOT |
 | --- | --- | --- | --- | --- |
-| `pushNotifications` | `LivePushNotificationsCenterDelegate` | `UNUserNotificationCenterDelegate` | E-012 async capture; engine `Sendable` | [PUSH_NOTIFICATIONS_CLIENT.md](./PUSH_NOTIFICATIONS_CLIENT.md) (T-276) |
-| `addressSearch` | `LiveAddressSearchCompleterDelegate` | `MKLocalSearchCompleterDelegate` | E-012 async capture; engine `Sendable` | [ADDRESS_SEARCH_CLIENT.md](./ADDRESS_SEARCH_CLIENT.md) (T-284) |
+| `pushNotifications` | `LivePushNotificationsCenterDelegate` | `UNUserNotificationCenterDelegate` | E-012 async capture; engine `Sendable` | [PUSH_NOTIFICATIONS_CLIENT.md](./PUSH_NOTIFICATIONS_CLIENT.md) (T-276); **P-004** → [PUSH_NOTIFICATION_CENTER_HOST_INTEGRATION.md](./PUSH_NOTIFICATION_CENTER_HOST_INTEGRATION.md) |
+| `addressSearch` | `LiveAddressSearchCompleterDelegate` | `MKLocalSearchCompleterDelegate` | E-012 async capture; engine `Sendable` | [ADDRESS_SEARCH_CLIENT.md](./ADDRESS_SEARCH_CLIENT.md) (T-284); **P-005** → [ADDRESS_SEARCH_OBSERVE_MIGRATION.md](./ADDRESS_SEARCH_OBSERVE_MIGRATION.md) |
 
 ## Keys with **no** package `@unchecked` (live engines)
 

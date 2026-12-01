@@ -87,6 +87,16 @@ if ! rg -q 'P-004' "$ROOT/docs/architecture/DEPENDENCY_UNCHECKED_SENDABLE.md" ||
   exit 1
 fi
 
+if ! rg -q 'PUSH_NOTIFICATION_CENTER_HOST_INTEGRATION' "$ROOT/docs/architecture/DEPENDENCY_UNCHECKED_SENDABLE.md"; then
+  echo "DEPENDENCY_UNCHECKED_SENDABLE.md must link push host integration SSOT (T-688)"
+  exit 1
+fi
+
+if ! rg -q 'ADDRESS_SEARCH_OBSERVE_MIGRATION' "$ROOT/docs/architecture/DEPENDENCY_UNCHECKED_SENDABLE.md"; then
+  echo "DEPENDENCY_UNCHECKED_SENDABLE.md must link address observe migration SSOT (T-688)"
+  exit 1
+fi
+
 if ! rg -q '0013-host-notification-center-delegate' "$ROOT/docs/architecture/DEPENDENCY_UNCHECKED_SENDABLE.md"; then
   echo "DEPENDENCY_UNCHECKED_SENDABLE.md must link ADR 0013 (T-679)"
   exit 1
