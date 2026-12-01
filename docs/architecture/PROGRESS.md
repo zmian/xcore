@@ -3056,3 +3056,7 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 ### Round 555 — E-002b macOS proof (T-644)
 
 - **Verify:** macOS green **`a23354bd`** [46566820618](https://github.com/zmian/xcore/actions/runs/46566820618); canonical green in `GOVERNANCE_SUMMARY.md`.
+
+### Round 556 — Sendable router budget mesh (T-645)
+
+- **Docs:** layer SSOT routers cite package budget **9** (**2+5+2**) post **T-643**; `ENTROPY_INVENTORY` P-002 row aligned.
