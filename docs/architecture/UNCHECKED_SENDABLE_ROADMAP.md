@@ -12,7 +12,7 @@ Events/composites doc mesh **T-366–T-391** is closed ([TASK_POOL.md](./TASK_PO
 | Priority | Site | Requirement |
 | --- | --- | --- |
 | Done | **E-011** `LiveAudioClient` | **T-627** — [AUDIO_PLAYER_CLIENT.md](./AUDIO_PLAYER_CLIENT.md); budget **16→15** |
-| Dependency | Platform delegates (**2** sites) | **+LiveDelegate** **closed T-597–T-606** — [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) (**T-419**, **T-422**) |
+| Dependency | Platform delegates (**2** sites) | **+LiveDelegate** **closed T-597–T-606**; **T-419** ranked **8→7**: [DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md](./DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md) (**T-669**); **P-004** / **P-005** — [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) (**T-422**) |
 | Product | **P-002** / **P-003** | Doc mesh **closed T-587–T-594** (**T-595**); removals still blocked — [PRODUCT_GATES.md](./PRODUCT_GATES.md) |
 | Keep | Primitives E-003–E-004 | Conditional `@unchecked` — [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md) |
 | Done | Component call-site spikes | **T-400–T-415** — [§ below](#component-call-site-spikes-closed-t-400t-415) |
@@ -171,8 +171,8 @@ Index: [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md).
 
 | File | Site | Next lever |
 | --- | --- | --- |
-| `AddressSearchClient+LiveDelegate.swift` | `LiveAddressSearchCompleterDelegate` | Rank **2** — [DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md](./DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md); **E-014** blocks `@MainActor` on class |
-| `PushNotificationsClient+LiveDelegate.swift` | `LivePushNotificationsCenterDelegate` | Rank **1** — spike doc; `UNUserNotificationCenterDelegate` (T-276) |
+| `AddressSearchClient+LiveDelegate.swift` | `LiveAddressSearchCompleterDelegate` | Rank **2** — [adr/0014](./adr/0014-address-search-without-completer.md) **P-005** (**T-676**); **E-014** |
+| `PushNotificationsClient+LiveDelegate.swift` | `LivePushNotificationsCenterDelegate` | Rank **1** — [adr/0013](./adr/0013-host-notification-center-delegate.md) **P-004**; `PushNotificationCenterRouting` (**T-673**) |
 
 ## Components
 

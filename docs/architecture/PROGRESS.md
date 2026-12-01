@@ -3201,3 +3201,11 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 
 - **ADR:** address search without completer delegate (rank **2** **8→7**).
 - **Enforce:** supplemental routing test audit; **P-005** product gate.
+
+### Round 584 — Delegate roadmap mesh (T-677)
+
+- **Docs:** `UNCHECKED_SENDABLE_ROADMAP` / `REGISTRY_CATALOG` — **P-004** / **P-005** ADR links; **T-419** / **T-607** audit parity.
+
+### Round 585 — macOS CI proof (T-678)
+
+- **CI:** green **`67122f3c`** ([run 46591681268](https://github.com/zmian/xcore/actions/runs/46591681268)) — routing SSOT + delegate gates.
