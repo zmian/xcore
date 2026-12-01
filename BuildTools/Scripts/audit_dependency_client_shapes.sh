@@ -224,7 +224,7 @@ if ! rg -q 'public struct AddressSearchClient: Sendable' "$DEPS/AddressSearch/Cl
 fi
 
 ADDRESS_RESULT="$DEPS/AddressSearch/Client/AddressSearchResult.swift"
-if ! rg -q 'static func from(completions:' "$ADDRESS_RESULT" || ! rg -q 'from(completions:' "$ADDRESS_SEARCH_DOC"; then
+if ! rg -qF 'static func from(completions:' "$ADDRESS_RESULT" || ! rg -qF 'from(completions:' "$ADDRESS_SEARCH_DOC"; then
   echo "AddressSearchResult.from(completions:) SSOT required (T-702)"
   exit 1
 fi
