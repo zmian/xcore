@@ -3215,3 +3215,8 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 - **Docs:** `DEPENDENCY_UNCHECKED_SENDABLE`, `GOVERNANCE_SSOT_MESHES`, per-key live router — **P-004** / **P-005** / ADR **0013**.
 - **Enforce:** inventory audit cites **P-004** / **P-005**.
 - **CI:** green **`c75cb1cb`** ([run 46594571356](https://github.com/zmian/xcore/actions/runs/46594571356)) — **T-680**.
+
+### Round 587 — ADR 0008 gate mesh (T-681)
+
+- **Docs:** ADR **0008**, `UNCHECKED_SENDABLE_CI_EVIDENCE`, registry catalog — **P-004** / **P-005**.
+- **CI:** green **`2a2486ea`** ([run 46596497167](https://github.com/zmian/xcore/actions/runs/46596497167)).
