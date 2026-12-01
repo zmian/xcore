@@ -1199,6 +1199,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 527 — `+LiveEngine` live-wiring SSOT table (T-615)
+
+- **Docs:** `DEPENDENCY_LIVE_WIRING` § Sync engines; `DEPENDENCY_UNCHECKED_SENDABLE` active track; `GOVERNANCE_SSOT_MESHES`.
+- **Enforce:** `audit_registry_catalog.sh`.
+- **Verify:** `make audit-architecture`.
+
 ### Round 526 — macOS proof T-611–T-613 (T-614)
 
 - **CI:** macOS green **`57e7ae81`** [run 46541650184](https://github.com/zmian/xcore/actions/runs/46541650184) for `+LiveEngine` code + mesh.

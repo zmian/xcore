@@ -14,7 +14,18 @@ return .init {
 }
 ```
 
-**Proven:** `SessionCounterClient.live`, `AudioPlayerClient.live` (engine stays `@unchecked` when holding non-Sendable AVFoundation state; see E-011). Engine type is in `AudioPlayerClient+LiveEngine.swift` (**T-611**); holder wiring in `+Live.swift`.
+**Proven:** `SessionCounterClient.live`, `AudioPlayerClient.live` (engine stays `@unchecked` when holding non-Sendable AVFoundation state; see E-011). Holder wiring stays in `+Live.swift`; engine types live in `+LiveEngine.swift` (**T-611**–**T-614**).
+
+## Sync engines (`+LiveEngine.swift`) (**T-611**–**T-614**)
+
+When using the E-007 `LockIsolated` holder, put the **live engine** in `*+LiveEngine.swift` — not in `*+Live.swift` (mirrors `+LiveDelegate` locality). macOS proof **`57e7ae81`** ([run 46541650184](https://github.com/zmian/xcore/actions/runs/46541650184)).
+
+| Key | Engine type | File |
+| --- | --- | --- |
+| `audioPlayer` | `LiveAudioClient` | `AudioPlayerClient+LiveEngine.swift` |
+| `sessionCounter` | `LiveSessionCounterClient` | `SessionCounterClient+LiveEngine.swift` |
+
+Shape guards: `audit_dependency_layout.sh`, `audit_dependency_client_shapes.sh`, `audit_unchecked_sendable_ci_holds.sh` (E-007 holder). SSOT: [DEPENDENCY_LAYOUT.md](./DEPENDENCY_LAYOUT.md) § Sync `+LiveEngine`; [AUDIO_PLAYER_CLIENT.md](./AUDIO_PLAYER_CLIENT.md), [SESSION_COUNTER_CLIENT.md](./SESSION_COUNTER_CLIENT.md).
 
 ## Async closures — direct engine capture (E-012)
 

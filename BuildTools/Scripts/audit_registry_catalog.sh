@@ -1133,6 +1133,23 @@ if ! rg -q 'LAYOUT_INDEXES' "$ENTROPY"; then
   exit 1
 fi
 
+if ! rg -q 'T-611' "$LIVE_WIRING" || ! rg -q 'Sync engines' "$LIVE_WIRING" || ! rg -q 'LiveEngine' "$LIVE_WIRING"; then
+  echo "DEPENDENCY_LIVE_WIRING must document Sync engines +LiveEngine T-611 (T-615)"
+  exit 1
+fi
+
+DEP_UNCHECKED="$ROOT/docs/architecture/DEPENDENCY_UNCHECKED_SENDABLE.md"
+if ! rg -q 'T-614' "$DEP_UNCHECKED" || ! rg -q 'LiveEngine' "$DEP_UNCHECKED"; then
+  echo "DEPENDENCY_UNCHECKED_SENDABLE active track must cite closed +LiveEngine T-614 (T-615)"
+  exit 1
+fi
+
+SSOT_MESHES="$ROOT/docs/architecture/GOVERNANCE_SSOT_MESHES.md"
+if ! rg -q 'T-611' "$SSOT_MESHES" || ! rg -q 'LiveEngine' "$SSOT_MESHES"; then
+  echo "GOVERNANCE_SSOT_MESHES must cite +LiveEngine T-611 (T-615)"
+  exit 1
+fi
+
 if ! rg -q 'DEPENDENCY_LIVE_WIRING' "$ENTROPY"; then
   echo "ENTROPY_INVENTORY.md must reference +Live wiring mesh (T-283)"
   exit 1
