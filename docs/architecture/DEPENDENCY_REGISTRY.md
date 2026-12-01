@@ -33,7 +33,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md) § Dependency layout sub-SSOT. 
 
 | Pattern | Doc |
 | --- | --- |
-| Folder `+Live` / `+LiveDelegate` / root inline / host-wired | [DEPENDENCY_LAYOUT.md](./DEPENDENCY_LAYOUT.md) (**T-597**–**T-604**) |
+| Folder `+Live` / `+LiveEngine` / `+LiveDelegate` / root inline / host-wired | [DEPENDENCY_LAYOUT.md](./DEPENDENCY_LAYOUT.md) (**T-597**–**T-604**; **T-611**–**T-612**) |
 | Address search struct client (`Client/` nest) | [ADDRESS_SEARCH_CLIENT.md](./ADDRESS_SEARCH_CLIENT.md) (P-001) |
 | Push notifications live split | [PUSH_NOTIFICATIONS_CLIENT.md](./PUSH_NOTIFICATIONS_CLIENT.md) (T-276) |
 | Audio player live holder | [AUDIO_PLAYER_CLIENT.md](./AUDIO_PLAYER_CLIENT.md) (T-280) |

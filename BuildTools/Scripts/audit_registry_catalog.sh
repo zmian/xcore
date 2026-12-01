@@ -89,6 +89,11 @@ if ! rg -q 'LiveDelegate' "$ADR_INDEX" || ! rg -q 'T-597' "$ADR_INDEX"; then
   exit 1
 fi
 
+if ! rg -q 'LiveEngine' "$ADR_INDEX" || ! rg -q 'T-611' "$ADR_INDEX"; then
+  echo "adr/README must cross-reference +LiveEngine T-611 (T-617)"
+  exit 1
+fi
+
 if ! rg -q '0011-pond-codable-storage' "$ADR_INDEX"; then
   echo "adr/README.md must list ADR 0011 (T-336)"
   exit 1
@@ -318,6 +323,11 @@ fi
 
 if ! rg -q 'LiveDelegate' "$DEP_REG" || ! rg -q 'T-597' "$DEP_REG"; then
   echo "DEPENDENCY_REGISTRY.md must document +LiveDelegate T-597 (T-605)"
+  exit 1
+fi
+
+if ! rg -q 'LiveEngine' "$DEP_REG" || ! rg -q 'T-611' "$DEP_REG"; then
+  echo "DEPENDENCY_REGISTRY.md must document +LiveEngine T-611 (T-617)"
   exit 1
 fi
 

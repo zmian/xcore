@@ -1199,6 +1199,16 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 530 — Registry + adr index `+LiveEngine` (T-617)
+
+- **Docs:** `DEPENDENCY_REGISTRY` layout router, `adr/README` ADR **0010** title.
+- **Enforce:** `audit_registry_catalog.sh`.
+- **Verify:** `make audit-architecture`.
+
+### Round 529 — macOS proof T-615–T-616 (T-618)
+
+- **CI:** macOS green **`c3bcb5da`** [run 46544694936](https://github.com/zmian/xcore/actions/runs/46544694936).
+
 ### Round 528 — ADR 0010 + AGENTS `+LiveEngine` cross-ref (T-616)
 
 - **Docs:** `adr/0010` distinguishes delegates vs E-007 `+LiveEngine`; `AGENTS.md` placement rules.

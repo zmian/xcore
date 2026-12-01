@@ -60,4 +60,4 @@ Layout hubs: [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md) · [EXTENSION_INDEXE
 
 ## macOS verification
 
-`make build` · `make test` · `make lint` · `make audit-architecture` (Xcode required). Latest **green** macOS CI: **`57e7ae81`** ([run 46541650184](https://github.com/zmian/xcore/actions/runs/46541650184)) — **T-611**–**T-613** `+LiveEngine` splits + mesh; budget **16**. Prior **`e5bea2dd`** (**T-607**–**T-610**; splits **`4cab0561`**). Next: **P-002** / **P-003** or **E-011** design per [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md).
+`make build` · `make test` · `make lint` · `make audit-architecture` (Xcode required). Latest **green** macOS CI: **`c3bcb5da`** ([run 46544694936](https://github.com/zmian/xcore/actions/runs/46544694936)) — **T-615**–**T-616** mesh + ADR cross-ref; budget **16**. Prior **`57e7ae81`** (**T-611**–**T-613** `+LiveEngine` code). Prior **`e5bea2dd`** (**T-607**–**T-610**). Next: **P-002** / **P-003** or **E-011** design per [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md).
