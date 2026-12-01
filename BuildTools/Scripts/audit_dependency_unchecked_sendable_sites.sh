@@ -83,6 +83,10 @@ for entry in "${per_key_site_docs[@]}"; do
       exit 1
     fi
   done
+  if rg -q '\*\*3\*\* dependency' "$path"; then
+    echo "$file must not cite stale 3 dependency @unchecked sites (T-631)"
+    exit 1
+  fi
 done
 
 echo "Dependency @unchecked Sendable site audit passed ($live_sites site(s); T-422)."

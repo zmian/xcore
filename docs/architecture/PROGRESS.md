@@ -1217,6 +1217,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Enforce:** `audit_dependency_per_key_live_ssot.sh` (**T-630** guards).
 - **Verify:** `make audit-architecture`.
 
+### Round 543 — Dependency bucket **3→2** mesh (T-631)
+
+- **Docs:** ADR **0007**, registry catalog, `AUDIT_INDEX`, per-key CLIENT site counts — **2** delegate sites post **T-627**.
+- **Enforce:** `audit_registry_catalog.sh`, `audit_dependency_unchecked_sendable_sites.sh` (**T-631** guards).
+- **Verify:** `make audit-architecture`.
+
 ### Round 540 — macOS proof E-011 (T-628)
 
 - **Docs:** `GOVERNANCE_SUMMARY`, `AUDIO_PLAYER_CLIENT`, roadmap — **`e0391d82`** green.

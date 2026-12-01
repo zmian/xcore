@@ -34,7 +34,7 @@ The public `protocol AddressSearchClient` and `NoopAddressSearchClient` / `Unimp
 | --- | --- | --- |
 | `LiveAddressSearchCompleterDelegate` | `AddressSearchClient+LiveDelegate.swift` | [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) § Site inventory |
 
-Budgeted by `audit_dependency_unchecked_sendable_sites.sh` (**3** dependency sites). Do not add `@unchecked` here without updating that hub.
+Budgeted by `audit_dependency_unchecked_sendable_sites.sh` (**2** dependency `@unchecked` sites — delegates only; **T-627**). Do not add `@unchecked` here without updating that hub.
 
 ## Enforcement
 

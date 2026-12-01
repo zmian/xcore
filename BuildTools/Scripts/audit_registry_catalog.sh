@@ -336,9 +336,13 @@ if ! rg -q 'T-578' "$CATALOG" || ! rg -q 'DEPENDENCY_PER_KEY_LIVE_SSOT' "$CATALO
   exit 1
 fi
 
-for doc in "$CATALOG" "$DEP_REG"; do
+for doc in "$CATALOG" "$DEP_REG" "$INDEX"; do
   if rg -q 'DEPENDENCY_UNCHECKED_SENDABLE.*\*\*5\*\*' "$doc" 2>/dev/null; then
     echo "Registry docs must cite 3 dependency @unchecked sites post T-550/T-555 (T-566)"
+    exit 1
+  fi
+  if rg -q 'DEPENDENCY_UNCHECKED_SENDABLE.*\*\*3\*\*' "$doc" 2>/dev/null; then
+    echo "Registry docs must cite 2 dependency @unchecked sites post T-627 (T-631)"
     exit 1
   fi
 done
@@ -1386,6 +1390,16 @@ fi
 
 if rg -q '\*\*5\*\* `Swift/Dependencies/' "$ADR0007"; then
   echo "ADR 0007 must cite 3 Swift/Dependencies Sendable bucket post T-550/T-555 (T-566)"
+  exit 1
+fi
+
+if rg -q '\*\*3\*\* `Swift/Dependencies/' "$ADR0007"; then
+  echo "ADR 0007 must cite 2 Swift/Dependencies Sendable bucket post T-627 (T-631)"
+  exit 1
+fi
+
+if ! rg -q '\*\*2\*\* `Swift/Dependencies/' "$ADR0007" || ! rg -q 'T-627' "$ADR0007"; then
+  echo "ADR 0007 must cite 2 dependency @unchecked sites and T-627 (T-631)"
   exit 1
 fi
 

@@ -28,7 +28,7 @@ Agent start: [GOVERNANCE_SUMMARY.md](./GOVERNANCE_SUMMARY.md) · [REGISTRY_CATAL
 | `BuildTools/Scripts/audit_dependency_per_key_live_ssot.sh` | [DEPENDENCY_PER_KEY_LIVE_SSOT.md](./DEPENDENCY_PER_KEY_LIVE_SSOT.md) — six subfolder `+Live` per-key docs (**T-513**); **T-422** on delegate keys (**T-578**). |
 | `BuildTools/Scripts/audit_dependency_client_tests.sh` | `DEPENDENCY_CLIENT_TESTS.md` — 14 keys, on-disk paths; `appPhase` event hub SSOT (ADR 0002 vs 0004, **T-387**). |
 | `BuildTools/Scripts/audit_dependency_supplemental_tests.sh` | `DEPENDENCY_SUPPLEMENTAL_TESTS.md` — non-registry dependency test paths. |
-| `BuildTools/Scripts/audit_dependency_unchecked_sendable_sites.sh` | `DEPENDENCY_UNCHECKED_SENDABLE.md` — **3** `@unchecked` sites; per-key CLIENT § mesh (**T-422**, **T-578**). |
+| `BuildTools/Scripts/audit_dependency_unchecked_sendable_sites.sh` | `DEPENDENCY_UNCHECKED_SENDABLE.md` — **2** `@unchecked` sites (**T-627**); per-key CLIENT § mesh (**T-422**, **T-578**). |
 | `BuildTools/Scripts/audit_sendable_primitives_sites.sh` | `SENDABLE_PRIMITIVES.md` — **5** conditional `@unchecked` sites in **4** primitive files (**T-425**). |
 | `BuildTools/Scripts/audit_concurrency_inventory.sh` | `nonisolated(unsafe)` count matches `CONCURRENCY_INVENTORY.md`. |
 | `BuildTools/Scripts/audit_unchecked_sendable_inventory.sh` | `@unchecked Sendable` count matches `UNCHECKED_SENDABLE_INVENTORY.md` (ADR 0007). |

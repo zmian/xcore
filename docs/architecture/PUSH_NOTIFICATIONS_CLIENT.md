@@ -33,7 +33,7 @@ Wiring: [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md) (async direct c
 | --- | --- | --- |
 | `LivePushNotificationsCenterDelegate` | `PushNotificationsClient+LiveDelegate.swift` | [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) § Site inventory |
 
-Budgeted by `audit_dependency_unchecked_sendable_sites.sh` (**3** dependency sites).
+Budgeted by `audit_dependency_unchecked_sendable_sites.sh` (**2** dependency `@unchecked` sites — delegates only; **T-627**).
 
 ## Enforcement
 
