@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Associated-object key pattern (ADR 0006): UInt8 tokens; colocated cache statics only (T-658).
+# Associated-object key pattern (ADR 0006): UInt8 tokens; colocated cache statics only (T-658; **2** sites post **T-662**).
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
@@ -30,8 +30,8 @@ if rg -q 'nonisolated\(unsafe\)' "$SOURCES" --glob '*.swift' 2>/dev/null; then
   done < <(rg -l 'nonisolated\(unsafe\)' "$SOURCES" --glob '*.swift' 2>/dev/null || true)
 
   unsafe_live="$(rg -c 'nonisolated\(unsafe\)' "$SOURCES" --glob '*.swift' | awk -F: '{s+=$2} END {print s+0}')"
-  if [[ "$unsafe_live" -ne 3 ]]; then
-    echo "Expected exactly 3 nonisolated(unsafe) colocated cache statics (T-658); found $unsafe_live"
+  if [[ "$unsafe_live" -ne 2 ]]; then
+    echo "Expected exactly 2 nonisolated(unsafe) colocated cache statics (T-662); found $unsafe_live"
     rg -n 'nonisolated\(unsafe\)' "$SOURCES" --glob '*.swift'
     exit 1
   fi
