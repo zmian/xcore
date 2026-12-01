@@ -3391,3 +3391,13 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 
 - **Code:** `AddressSearchResult.fromCompletionDisplayStrings` shared with `from(completions:)`; supplemental tests.
 - **Audit:** `audit_dependency_client_shapes` / supplemental tests (**T-728**); **P-005** prep only (delegate unchanged).
+
+### Round 621 — P-005 mapper mesh (T-729)
+
+- **Docs:** observe migration + `DEPENDENCY_REGISTRY` cite `fromCompletionDisplayStrings` (**T-728**).
+- **Audit:** `audit_product_gates` / `audit_registry_catalog` (**T-729**).
+
+### Round 622 — macOS proof T-728 (T-730)
+
+- **CI:** [run 46663694328](https://github.com/zmian/xcore/actions/runs/46663694328) on **`92640c54`** — **green** (**T-728** mapper tests).
+- **Docs:** `GOVERNANCE_SUMMARY` / `UNCHECKED_SENDABLE_CI_EVIDENCE` latest-green updated.

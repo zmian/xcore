@@ -16,7 +16,7 @@ Example (`AddressFormReducer`) calls `observe(state.id)` on appear, `updateQuery
 
 | API | Behavior |
 | --- | --- |
-| `observe(id:)` | Registers `LiveAddressSearchCompleterDelegate` in per-id `delegates` map; yields `AddressSearchResult.from(completions:)` (**T-702**) |
+| `observe(id:)` | Registers `LiveAddressSearchCompleterDelegate` in per-id `delegates` map; yields `AddressSearchResult.from(completions:)` (**T-702**; row mapper `fromCompletionDisplayStrings` **T-728**) |
 | `updateQuery(_:id:)` | Updates completer query for that session id |
 | Termination | Clears delegate entry for id |
 
@@ -48,7 +48,7 @@ public func updateQuery(_ query: String, id: UUID) {
 }
 ```
 
-`scheduleSearch` should call existing `perform(request:)` / result mapping used by `query`, with debounce aligned to Example UX (product picks interval during **P-005**).
+`scheduleSearch` should call existing `perform(request:)` / result mapping used by `query`, with debounce aligned to Example UX (product picks interval during **P-005**). Map suggestion rows through `AddressSearchResult.fromCompletionDisplayStrings` when title/subtitle pairs are known (**T-728**).
 
 ## Closure checklist (**P-005**)
 

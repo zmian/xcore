@@ -424,6 +424,10 @@ if ! rg -q 'T-702' "$DEP_REG" || ! rg -qF 'from(completions:' "$ROOT/docs/archit
   echo "DEPENDENCY_REGISTRY must cite address observe mapping T-702 (T-705)"
   exit 1
 fi
+if ! rg -q 'T-728' "$DEP_REG" || ! rg -qF 'fromCompletionDisplayStrings' "$ROOT/docs/architecture/DEPENDENCY_SUPPLEMENTAL_TESTS.md"; then
+  echo "DEPENDENCY_REGISTRY must cite address mapper T-728 supplemental tests (T-729)"
+  exit 1
+fi
 
 if ! rg -q 'T-578' "$CATALOG" || ! rg -q 'DEPENDENCY_PER_KEY_LIVE_SSOT' "$CATALOG"; then
   echo "REGISTRY_CATALOG.md must cite delegate mesh T-578 (T-583)"
