@@ -700,3 +700,5 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-676 | **Done:** ADR **0014** + **P-005** address completer gate |
 | T-677 | **Done:** roadmap/catalog delegate lever mesh |
 | T-678 | **Done:** latest-green **`67122f3c`** post **T-673**–**T-676** |
+| T-679 | **Done:** dependency hub **P-004**/**P-005** mesh + inventory audit |
+| T-680 | **Done:** latest-green **`c75cb1cb`** |

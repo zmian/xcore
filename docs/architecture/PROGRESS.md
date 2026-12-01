@@ -3209,3 +3209,9 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 ### Round 585 — macOS CI proof (T-678)
 
 - **CI:** green **`67122f3c`** ([run 46591681268](https://github.com/zmian/xcore/actions/runs/46591681268)) — routing SSOT + delegate gates.
+
+### Round 586 — Dependency hub gate mesh (T-679)
+
+- **Docs:** `DEPENDENCY_UNCHECKED_SENDABLE`, `GOVERNANCE_SSOT_MESHES`, per-key live router — **P-004** / **P-005** / ADR **0013**.
+- **Enforce:** inventory audit cites **P-004** / **P-005**.
+- **CI:** green **`c75cb1cb`** ([run 46594571356](https://github.com/zmian/xcore/actions/runs/46594571356)) — **T-680**.

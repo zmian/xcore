@@ -81,6 +81,17 @@ if ! rg -q 'DEPENDENCY_PLATFORM_DELEGATE_SPIKE' "$ROOT/docs/architecture/DEPENDE
   exit 1
 fi
 
+if ! rg -q 'P-004' "$ROOT/docs/architecture/DEPENDENCY_UNCHECKED_SENDABLE.md" || \
+   ! rg -q 'P-005' "$ROOT/docs/architecture/DEPENDENCY_UNCHECKED_SENDABLE.md"; then
+  echo "DEPENDENCY_UNCHECKED_SENDABLE.md must cite P-004/P-005 delegate gates (T-679)"
+  exit 1
+fi
+
+if ! rg -q '0013-host-notification-center-delegate' "$ROOT/docs/architecture/DEPENDENCY_UNCHECKED_SENDABLE.md"; then
+  echo "DEPENDENCY_UNCHECKED_SENDABLE.md must link ADR 0013 (T-679)"
+  exit 1
+fi
+
 if ! rg -q 'DEPENDENCY_PLATFORM_DELEGATE_SPIKE' "$ROADMAP"; then
   echo "UNCHECKED_SENDABLE_ROADMAP must link DEPENDENCY_PLATFORM_DELEGATE_SPIKE (T-669)"
   exit 1

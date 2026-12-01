@@ -51,14 +51,14 @@ Do not add dependency `@unchecked` sites without updating this table, per-key SS
 
 ## Active track (post T-415, T-419)
 
-Component `@unchecked` call-site audits are closed (**T-400–T-415**). `+LiveDelegate` file split **closed T-597–T-606**; E-007 **`+LiveEngine`** **closed T-611**–**T-619** (**T-607** pivot); **E-011** design queue **T-608** **closed T-627** (`LiveAudioClient` plain `Sendable`). Remaining **8** package annotations include **2** dependency `@unchecked` sites (delegates only). **Next levers:** dependency delegates (**8→7**); **P-003** — [PRODUCT_GATES.md](./PRODUCT_GATES.md). Agents:
+Component `@unchecked` call-site audits are closed (**T-400–T-415**). `+LiveDelegate` file split **closed T-597–T-606**; E-007 **`+LiveEngine`** **closed T-611**–**T-619** (**T-607** pivot); **E-011** design queue **T-608** **closed T-627** (`LiveAudioClient` plain `Sendable`). Remaining **8** package annotations include **2** dependency `@unchecked` sites (delegates only). **Next levers:** **P-004** / **P-005** delegate removal (**8→7**) — [PRODUCT_GATES.md](./PRODUCT_GATES.md) (**T-672**, **T-676**). Agents:
 
 1. Read per-key SSOT before editing `+Live`, `+LiveEngine`, `+LiveDelegate`, or handler types ([DEPENDENCY_PER_KEY_LIVE_SSOT.md](./DEPENDENCY_PER_KEY_LIVE_SSOT.md), **T-513**); delegate rows mesh with this hub (**T-422**, **T-578**).
 2. Do not re-apply E-007/E-011–E-013 patterns from [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md).
-3. Budget **8** requires macOS CI + inventory updates (**T-660** package total); **P-002** / **P-003** may block some levers — [PRODUCT_GATES.md](./PRODUCT_GATES.md) (**T-446**; doc mesh **T-587–T-589**).
+3. Budget **8** requires macOS CI + inventory updates (**T-660** package total); **P-002**–**P-005** may block levers — [PRODUCT_GATES.md](./PRODUCT_GATES.md) (**T-446**; mesh **T-589**; delegate gates **T-672** / **T-676**).
 4. Session/review Pond mesh **closed** (**T-517**–**T-534**); no Pond doc work without a new ADR.
 5. Product payload redesign queue: [adr/0012-sendable-event-payloads.md](./adr/0012-sendable-event-payloads.md) (**T-544**); prefer over re-trying E-rows.
-6. Platform delegate reduction queue: [DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md](./DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md) (**T-669**); do not re-apply **E-014**.
+6. Platform delegate reduction queue: [DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md](./DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md) (**T-669**); **P-004** [adr/0013](./adr/0013-host-notification-center-delegate.md) + `PushNotificationCenterRouting` (**T-673**); **P-005** [adr/0014](./adr/0014-address-search-without-completer.md); do not re-apply **E-014**.
 
 ## Related
 
