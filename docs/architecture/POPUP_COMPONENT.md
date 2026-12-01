@@ -1,6 +1,6 @@
 # Popup component
 
-Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for `SwiftUI/Components/Popup/` — presentation windows, styles, and dismiss plumbing (T-300). Package `@unchecked` budget **9** (**T-439** **2+5+2**); **0** of **3** component sites — **E-001 closed T-639**.
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for `SwiftUI/Components/Popup/` — presentation windows, styles, and dismiss plumbing (T-300). Package `@unchecked` budget **8** (**T-439** **2+5+1**); **0** of **3** component sites — **E-001 closed T-639**.
 
 | Artifact | Role |
 | --- | --- |
@@ -25,7 +25,7 @@ macOS green **`ab22bd76`** ([run 46562412760](https://github.com/zmian/xcore/act
 | --- | --- | --- |
 | `View+Popup.swift` | **1** | `.transition(style.transition.anyTransition)` |
 
-Package-wide further reductions cite budget **9→8** — rank **1** [CACHE_COMPONENT.md](./CACHE_COMPONENT.md) (**P-002**).
+Package-wide further reductions cite budget **8→7** — rank **1** [CACHE_COMPONENT.md](./CACHE_COMPONENT.md) (**P-002**).
 
 ## Related
 

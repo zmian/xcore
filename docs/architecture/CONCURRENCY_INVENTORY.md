@@ -57,6 +57,6 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Snapshot for reducing concurre
 
 ## `@unchecked Sendable` (separate budget)
 
-Aside from **3** colocated cache statics (**T-658**), remaining concurrency entropy is mostly **`@unchecked Sendable`** (**9** = **2+5+2**, **T-439**). Product gates **P-002** / **P-003** can block reductions — [PRODUCT_GATES.md](./PRODUCT_GATES.md) (**T-446**; doc mesh **T-587–T-589**). Index: [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md).
+Aside from **3** colocated cache statics (**T-658**), remaining concurrency entropy is mostly **`@unchecked Sendable`** (**8** = **2+5+1**, **T-439**; **T-660**). Product gates **P-002** / **P-003** can block reductions — [PRODUCT_GATES.md](./PRODUCT_GATES.md) (**T-446**; doc mesh **T-587–T-589**). Index: [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md).
 
 Regressions: `BuildTools/Scripts/audit_concurrency_inventory.sh` compares live count to the total in this file's first paragraph.

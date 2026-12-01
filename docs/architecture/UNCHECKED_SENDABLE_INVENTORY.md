@@ -1,6 +1,6 @@
 # `@unchecked Sendable` inventory
 
-Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Living snapshot of deliberate Sendable erasure in `Sources/Xcore`. **Total: 9 annotations** (regenerate with `make audit-architecture`). **Site buckets (T-439):** **2+5+2** — dependency / primitives / components (§ below). SSOT mesh: [UNCHECKED_SENDABLE_SSOT_MESH.md](./UNCHECKED_SENDABLE_SSOT_MESH.md) (T-307).
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Living snapshot of deliberate Sendable erasure in `Sources/Xcore`. **Total: 8 annotations** (regenerate with `make audit-architecture`). **Site buckets (T-439):** **2+5+1** — dependency / primitives / components (§ below). SSOT mesh: [UNCHECKED_SENDABLE_SSOT_MESH.md](./UNCHECKED_SENDABLE_SSOT_MESH.md) (T-307).
 
 Agents: prefer `LockIsolated`, frozen `static let`, or `ReferenceBox` before adding new `@unchecked Sendable`. Never combine with `nonisolated(unsafe)` (ADR 0006). Reduction queue: [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md). macOS CI failures: [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md). Product gates **P-002** / **P-003** may block lowering the count — [PRODUCT_GATES.md](./PRODUCT_GATES.md) (**T-446**; doc mesh **T-587–T-589**).
 
@@ -11,7 +11,7 @@ Agents: prefer `LockIsolated`, frozen `static let`, or `ReferenceBox` before add
 | `Swift/Dependencies/` | 2 | [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) § Site inventory (**T-422**) | `audit_dependency_unchecked_sendable_sites.sh` |
 | Sendable primitives (4 files) | 5 | [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md) § Site inventory (**T-425**) | `audit_sendable_primitives_sites.sh` |
 
-Component call-site spikes (**T-400–T-415**) cover the remaining **2** component annotations (`Cache`, `CacheNSCacheDelegate`). Do not add dependency or primitive `@unchecked` sites without updating the table, hub doc, and audit.
+Component call-site spikes (**T-400–T-415**) cover the remaining **1** component annotation (`Cache` class only; **T-660** removed `CacheNSCacheDelegate`). Do not add dependency or primitive `@unchecked` sites without updating the table, hub doc, and audit.
 
 ## Canonical primitives (conditional conformance)
 
@@ -39,7 +39,9 @@ Hub: [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) (T-3
 
 | Location | Role |
 | --- | --- |
-| `Cache.swift` | `Cache` class `@unchecked` when `Value: Sendable` (stored `NSCache`; **T-658** reverts plain `Sendable` **T-655** / E-009e) + `CacheNSCacheDelegate` — [CACHE_COMPONENT.md](./CACHE_COMPONENT.md) |
+| `Cache.swift` | `Cache` class `@unchecked` when `Value: Sendable` (stored `NSCache`; **T-658** / E-009e) — [CACHE_COMPONENT.md](./CACHE_COMPONENT.md) |
+
+**Resolved (Round 571 / T-660):** `CacheNSCacheDelegate` and `willEvictValue` removed (zero call sites); budget **9→8** (**2+5+1**).
 
 **Resolved (Round 86):** `AddressSearchClient` is a struct client; live engine marked `@unchecked Sendable` for closure wiring (T-107). Deletes public protocol + conformer types.
 

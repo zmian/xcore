@@ -1,6 +1,6 @@
 # Package `*.live` wiring patterns
 
-Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for how subfolder `*+Live.swift` files wire `static var live` in macOS CI (strict concurrency). Package `@unchecked` budget **9** (**T-439** **2+5+2**; **2** dependency sites in [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md)). Evidence table: [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md). Product gates blocking some Sendable levers: [PRODUCT_GATES.md](./PRODUCT_GATES.md) (**T-446**; doc mesh **T-587–T-589**).
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for how subfolder `*+Live.swift` files wire `static var live` in macOS CI (strict concurrency). Package `@unchecked` budget **8** (**T-439** **2+5+1**; **2** dependency sites in [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md)). Evidence table: [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md). Product gates blocking some Sendable levers: [PRODUCT_GATES.md](./PRODUCT_GATES.md) (**T-446**; doc mesh **T-587–T-589**).
 
 ## Sync closures — `LockIsolated` holder (E-007)
 

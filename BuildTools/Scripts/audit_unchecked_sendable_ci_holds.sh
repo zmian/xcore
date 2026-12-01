@@ -26,8 +26,8 @@ if ! rg -q 'T-589' "$EVIDENCE"; then
   exit 1
 fi
 
-if ! rg -q '2\+5\+2' "$EVIDENCE" || ! rg -q 'T-439' "$EVIDENCE"; then
-  echo "UNCHECKED_SENDABLE_CI_EVIDENCE.md must cite package buckets T-439 2\+5\+2 (T-658)"
+if ! rg -q '2\+5\+1' "$EVIDENCE" || ! rg -q 'T-439' "$EVIDENCE"; then
+  echo "UNCHECKED_SENDABLE_CI_EVIDENCE.md must cite package buckets T-439 2\+5\+1 (T-660)"
   exit 1
 fi
 
@@ -146,8 +146,8 @@ if ! rg -q 'E-009d' "$EVIDENCE" || ! rg -q 'FormatterCache' "$EVIDENCE"; then
 fi
 
 CACHE="$SOURCES/Swift/Components/Cache/Cache.swift"
-if ! rg -q 'class CacheNSCacheDelegate<.*>: NSObject, NSCacheDelegate, @unchecked Sendable' "$CACHE"; then
-  echo "CacheNSCacheDelegate must be @unchecked NSObject (T-294)"
+if rg -q 'CacheNSCacheDelegate' "$CACHE"; then
+  echo "CacheNSCacheDelegate removed — budget 9→8 (T-660)"
   fail=1
 fi
 

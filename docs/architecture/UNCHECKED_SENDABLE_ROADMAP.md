@@ -1,7 +1,7 @@
 # `@unchecked Sendable` reduction roadmap
 
-Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Agent queue for lowering the budget in [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) (ADR 0007; site buckets **T-439**: **2+5+2**).  
-**Open annotations: 9** (must match `make audit-architecture`).  
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Agent queue for lowering the budget in [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) (ADR 0007; site buckets **T-439**: **2+5+1**).  
+**Open annotations: 8** (must match `make audit-architecture`).  
 **CI holds:** do not re-attempt patterns in [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) (`audit_unchecked_sendable_ci_holds.sh`, incl. E-009 `Cache`).  
 **Product gates:** [PRODUCT_GATES.md](./PRODUCT_GATES.md) (**T-446**; **P-002**, **P-003**).
 
@@ -31,7 +31,7 @@ Budget changes require green macOS CI plus [UNCHECKED_SENDABLE_INVENTORY.md](./U
 
 ## Component spike queue (T-632)
 
-Ordered work for parallel agents lowering the **2** remaining component `@unchecked` annotations (**T-439** bucket; **E-006** **closed T-633**; **E-010** **closed T-635**; **E-005** **closed T-637**; **E-001** **closed T-639**; **E-002** **closed T-641**; **E-002b** **closed T-643**). Each item needs a **new** API design — not a repeat of [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) (`audit_unchecked_sendable_ci_holds.sh`). Budget drops require green **macOS** CI plus inventory/metrics updates.
+Ordered work for parallel agents lowering component `@unchecked` annotations (**T-439** bucket; **1** component site remains post **T-660**; **E-006** **closed T-633**; **E-010** **closed T-635**; **E-005** **closed T-637**; **E-001** **closed T-639**; **E-002** **closed T-641**; **E-002b** **closed T-643**). Each item needs a **new** API design — not a repeat of [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) (`audit_unchecked_sendable_ci_holds.sh`). Budget drops require green **macOS** CI plus inventory/metrics updates.
 
 | Rank | Row | E-row | Call-site audit | SSOT |
 | --- | --- | --- | --- | --- |
@@ -41,7 +41,7 @@ Ordered work for parallel agents lowering the **2** remaining component `@unchec
 | Done | `Popup` / `TransitionStorage` (removed) | E-001 **T-639** | `audit_popup_transition_call_sites.sh` (**T-412**) | [POPUP_COMPONENT.md](./POPUP_COMPONENT.md) |
 | Done | `Pond+UserDefaults` / `UserDefaultsPond` | E-002 **T-641** | `audit_pond_userdefaults_call_sites.sh` (**T-415**) | [POND_STORAGE.md](./POND_STORAGE.md) |
 | Done | `PondKey` / `Storage` | **T-643** | inventory | [POND_STORAGE.md](./POND_STORAGE.md) |
-| Done | `Cache` / `CacheNSCacheDelegate` | E-009 / E-009e **T-658** | `audit_cache_call_sites.sh` (**T-400**; **T-654**) | [CACHE_COMPONENT.md](./CACHE_COMPONENT.md); **`Value: Sendable`** **T-655**; class `@unchecked` **T-658** |
+| Done | `Cache` / `CacheNSCacheDelegate` (removed) | **T-660**; E-009e **T-658** | `audit_cache_call_sites.sh` (**T-400**; **T-654**) | [CACHE_COMPONENT.md](./CACHE_COMPONENT.md); **`Value: Sendable`** **T-655**; class `@unchecked` **T-658** |
 
 **Out of scope here:** dependency delegates (**2** sites — [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md)); sendable primitives (**5** — [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md)).
 
@@ -180,7 +180,7 @@ Spike order: [§ Component spike queue (T-632)](#component-spike-queue-t-632).
 
 | File | Site | Next lever |
 | --- | --- | --- |
-| `Cache.swift` | `Cache`, `CacheNSCacheDelegate` | `NSCache` not `Sendable` (E-009); need `Value: Sendable` or redesign |
+| `Cache.swift` | `Cache` class only (**T-660**) | `NSCache` not `Sendable` (E-009e); plain `Sendable` failed **T-658** |
 
 ## Resolved in this PR
 

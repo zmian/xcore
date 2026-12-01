@@ -31,17 +31,8 @@ public final class Cache<Key: Sendable & Hashable, Value: Sendable>: @unchecked 
     /// [thread safe]: https://developer.apple.com/documentation/foundation/nscache
     private let storage = NSCache<ReferenceBox<Key>, ReferenceBox<Value>>()
 
-    /// NSObject delegate for `NSCache` eviction callbacks.
-    private let delegate: CacheNSCacheDelegate<Value>
-
     /// Creates an instance of `Cache`.
-    ///
-    /// - Parameter willEvictValue: The action to perform when an value is about to
-    ///   be evicted or removed from the cache.
-    public init(willEvictValue: (@Sendable (Value) -> Void)? = nil) {
-        self.delegate = .init(willEvictValue: willEvictValue)
-        storage.delegate = delegate
-    }
+    public init() {}
 
     /// The name of the cache.
     ///
@@ -119,26 +110,5 @@ public final class Cache<Key: Sendable & Hashable, Value: Sendable>: @unchecked 
     public var evictsValuesWithDiscardedContent: Bool {
         get { storage.evictsObjectsWithDiscardedContent }
         set { storage.evictsObjectsWithDiscardedContent = newValue }
-    }
-}
-
-// MARK: - NSCache delegate
-
-private final class CacheNSCacheDelegate<Value: Sendable>: NSObject, NSCacheDelegate, @unchecked Sendable {
-    let willEvictValue: (@Sendable (Value) -> Void)?
-
-    init(willEvictValue: (@Sendable (Value) -> Void)?) {
-        self.willEvictValue = willEvictValue
-    }
-
-    func cache(_ cache: NSCache<AnyObject, AnyObject>, willEvictObject obj: Any) {
-        guard
-            let willEvictValue = willEvictValue,
-            let value = (obj as? ReferenceBox<Value>)?.value
-        else {
-            return
-        }
-
-        willEvictValue(value)
     }
 }

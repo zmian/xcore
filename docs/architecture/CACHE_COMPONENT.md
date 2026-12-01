@@ -1,23 +1,23 @@
 # Cache component
 
-Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for `Swift/Components/Cache/` — thread-safe in-memory storage over `NSCache` (T-297). Package `@unchecked` budget **9** (**T-439** **2+5+2**); this doc covers **2** of **3** component sites (`Cache` class + `CacheNSCacheDelegate`; **T-658** / E-009e).
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for `Swift/Components/Cache/` — thread-safe in-memory storage over `NSCache` (T-297). Package `@unchecked` budget **8** (**T-439** **2+5+1**); this doc covers the sole remaining component site (`Cache` class; **T-658** / E-009e; delegate removed **T-660**).
 
 | Artifact | Role |
 | --- | --- |
-| `Cache/Cache.swift` | `Cache<Key, Value: Sendable>` (`@unchecked Sendable` class **T-658**; `Value: Sendable` **T-655**) + `CacheNSCacheDelegate` |
+| `Cache/Cache.swift` | `Cache<Key, Value: Sendable>` (`@unchecked Sendable` class **T-658**; `Value: Sendable` **T-655**) |
 | `ReferenceBox` (Components root) | Boxed keys/values for `NSCache` object keys |
-| `Tests/XcoreTests/CacheTests.swift` | Subscript, limits, eviction callback |
+| `Tests/XcoreTests/CacheTests.swift` | Subscript and limits |
 
 ## Design
 
 - **Keys** must be `Sendable & Hashable`; **values** must be `Sendable` (**T-655**). Non-`Sendable` reference types use colocated `NSCache` in the owning module (**T-652** / **T-654**).
 - **Thread safety** comes from `NSCache`; the public `Cache` type stays `@unchecked Sendable` with stored `NSCache` (E-009e; plain `Sendable` failed CI **T-655**).
-- **Eviction:** optional `@Sendable (Value) -> Void` via `NSCacheDelegate` on file-private `CacheNSCacheDelegate` (`@unchecked` — `NSObject` bridge).
+- **Eviction:** `NSCache` evicts under memory pressure only; **T-660** removed `willEvictValue` and `CacheNSCacheDelegate` (zero call sites).
 
 ## Do not
 
 - Wrap `NSCache` in `LockIsolated` — reverted on macOS CI (**E-009**, T-257).
-- Reintroduce nested type names like `Delegate` for the `NSObject` bridge; use `CacheNSCacheDelegate`.
+- Reintroduce `CacheNSCacheDelegate` or nested `Delegate` `NSObject` bridges — removed **T-660** (ADR **0010** naming example retired).
 - Store non-`Sendable` `Value` in `Cache` — use a module-local cache holder instead.
 - Retry plain `Sendable` on the `Cache` class without removing stored `NSCache` (E-009e).
 
@@ -25,12 +25,9 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for `Swift/Components/Cac
 
 | Annotation | Reason | Enforcement |
 | --- | --- | --- |
-| `Cache` class | stored `NSCache` when `Value: Sendable` | `audit_unchecked_sendable_ci_holds.sh` (E-009e **T-658**) |
-| `CacheNSCacheDelegate` | `NSObject` + `NSCacheDelegate` | `audit_unchecked_sendable_ci_holds.sh` (T-295) |
+| `Cache` class | stored `NSCache` when `Value: Sendable` | `audit_unchecked_sendable_ci_holds.sh` (E-009e **T-658**; forbid `CacheNSCacheDelegate` **T-660**) |
 
-Package-wide reduction **9→8** requires dropping one of the two `@unchecked` sites or redesigning eviction / storage — do not retry E-009 `LockIsolated` alone.
-
-Further package-wide reductions cite budget **9→8** pending delegate redesign.
+Package-wide reduction **8→7** is on dependency platform delegates ([DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md)) or sendable primitives — not a repeat of E-009 `LockIsolated` alone.
 
 ## Call-site inventory (T-400 / E-009 spike)
 

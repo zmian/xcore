@@ -89,7 +89,7 @@ Single entry point for architecture artifacts on [PR #153](https://github.com/zm
 | [SHAPES_COMPONENT.md](./SHAPES_COMPONENT.md) | Shapes (T-325) |
 | [TOOLBAR_CONTENT_COMPONENT.md](./TOOLBAR_CONTENT_COMPONENT.md) | Toolbar content (T-325) |
 | [COMPONENT_INDEX.md](./COMPONENT_INDEX.md) | 14 `Swift/Components` domains |
-| [CACHE_COMPONENT.md](./CACHE_COMPONENT.md) | `Cache` + `CacheNSCacheDelegate`; E-009 (T-297) |
+| [CACHE_COMPONENT.md](./CACHE_COMPONENT.md) | `Cache` class; E-009 / **T-660** (T-297) |
 | [VALIDATION_COMPONENT.md](./VALIDATION_COMPONENT.md) | `RegexValidationPattern`; E-005 (T-298) |
 | [COMBINE_COMPONENT.md](./COMBINE_COMPONENT.md) | `DoneSubscriberCancellables`; E-006 (T-299) |
 | [POPUP_COMPONENT.md](./POPUP_COMPONENT.md) | `Popup.Transition`; E-001 **closed T-639** |
@@ -110,7 +110,7 @@ Single entry point for architecture artifacts on [PR #153](https://github.com/zm
 | --- | --- |
 | [ENTROPY_INVENTORY.md](./ENTROPY_INVENTORY.md) | 0 `#warning`s in `Sources/Xcore` |
 | [CONCURRENCY_INVENTORY.md](./CONCURRENCY_INVENTORY.md) | 3 `nonisolated(unsafe)` (colocated cache statics **T-658**) |
-| [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) | 9 `@unchecked Sendable`; **T-439** **2+5+2** (**T-422** / **T-425**; **T-658** E-009e; **T-643** E-002b) |
+| [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) | 8 `@unchecked Sendable`; **T-439** **2+5+1** (**T-422** / **T-425**; **T-658** E-009e; **T-660**; **T-643** E-002b) |
 | [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md) | Reduction queue (ADR 0007) |
 | [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) | macOS CI failed patterns (ADR 0009) |
 | [UNCHECKED_SENDABLE_SSOT_MESH.md](./UNCHECKED_SENDABLE_SSOT_MESH.md) | 16 sites → SSOT docs (T-307) |

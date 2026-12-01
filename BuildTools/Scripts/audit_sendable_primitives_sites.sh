@@ -52,8 +52,8 @@ done
   exit 1
 }
 
-if ! rg -q '2\+5\+2' "$DOC" || ! rg -q 'T-439' "$DOC"; then
-  echo "SENDABLE_PRIMITIVES.md must cite package buckets T-439 2\+5\+2 (T-658)"
+if ! rg -q '2\+5\+1' "$DOC" || ! rg -q 'T-439' "$DOC"; then
+  echo "SENDABLE_PRIMITIVES.md must cite package buckets T-439 2\+5\+1 (T-660)"
   exit 1
 fi
 
