@@ -283,4 +283,14 @@ if ! rg -q 'PhaseForwarderAppDelegate' "$EXAMPLE_HOST"; then
   exit 1
 fi
 
+EXAMPLE_ADDRESS="$ROOT/Example/Views/AddressForm/AddressFormReducer.swift"
+if [[ ! -f "$EXAMPLE_ADDRESS" ]] || ! rg -q '\.observe\(' "$EXAMPLE_ADDRESS"; then
+  echo "AddressFormReducer must call addressSearch.observe (P-005 baseline)"
+  exit 1
+fi
+if ! rg -q 'updateQuery\(' "$EXAMPLE_ADDRESS"; then
+  echo "AddressFormReducer must call addressSearch.updateQuery (P-005 baseline)"
+  exit 1
+fi
+
 echo "Product gates audit passed (${#required_pending[@]} pending, ${#required_resolved[@]} resolved)."

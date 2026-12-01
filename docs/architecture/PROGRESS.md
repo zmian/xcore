@@ -3347,3 +3347,8 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 ### Round 612 — P-004 Example enforcement (T-715)
 
 - **Audit:** `audit_product_gates.sh` requires Example `hostDelegate` + routing SSOT.
+- **CI:** [run 46648994200](https://github.com/zmian/xcore/actions/runs/46648994200) on `39a42e3c` — **green**.
+
+### Round 613 — P-005 Example baseline audit (T-716)
+
+- **Audit:** `audit_product_gates.sh` requires `AddressFormReducer` `observe` / `updateQuery`.

@@ -59,7 +59,7 @@ public func updateQuery(_ query: String, id: UUID) {
 ## Enforcement (pre-closure)
 
 - [ADDRESS_SEARCH_CLIENT.md](./ADDRESS_SEARCH_CLIENT.md) § **P-005**
-- `audit_product_gates.sh` — **P-005** row
+- `audit_product_gates.sh` — **P-005** row; Example `AddressFormReducer` observe contract (**T-716**)
 - `audit_unchecked_sendable_ci_holds.sh` — forbids **E-014** on delegate file
 
 ## Related

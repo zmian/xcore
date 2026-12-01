@@ -59,7 +59,7 @@ While **P-005** is open, `LiveAddressSearchCompleterDelegate` stays in the **2**
 
 ## Enforcement (P-005)
 
-`audit_product_gates.sh` — **P-005** row links this doc. Until closure: `audit_dependency_unchecked_sendable_sites.sh`, `audit_unchecked_sendable_ci_holds.sh`, `audit_dependency_layout.sh` (delegate file required).
+`audit_product_gates.sh` — **P-005** row links this doc; enforces `AddressFormReducer` `observe` / `updateQuery` baseline (**T-716**). Until closure: `audit_dependency_unchecked_sendable_sites.sh`, `audit_unchecked_sendable_ci_holds.sh`, `audit_dependency_layout.sh` (delegate file required).
 
 ## Related
 
