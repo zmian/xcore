@@ -9,17 +9,17 @@ internal import MapKit
 
 // MARK: - Completer delegate
 
-/// `@MainActor` MapKit completer bridge; `@unchecked` retained (**E-014**; **T-667** drops inner `LockIsolated`).
-@MainActor
 final class LiveAddressSearchCompleterDelegate: NSObject, MKLocalSearchCompleterDelegate, @unchecked Sendable {
-    private let completer = MKLocalSearchCompleter()
+    private let searchCompleter = LockIsolated(MKLocalSearchCompleter())
     private let onResults: @Sendable ([AddressSearchResult]) -> Void
 
     init(onResults: @escaping @Sendable ([AddressSearchResult]) -> Void) {
         self.onResults = onResults
         super.init()
-        completer.delegate = self
-        completer.resultTypes = .address
+        searchCompleter.withValue { completer in
+            completer.delegate = self
+            completer.resultTypes = .address
+        }
     }
 
     func completerDidUpdateResults(_ completer: MKLocalSearchCompleter) {
@@ -31,11 +31,13 @@ final class LiveAddressSearchCompleterDelegate: NSObject, MKLocalSearchCompleter
     }
 
     var query: String {
-        get { completer.queryFragment }
-        set { completer.queryFragment = newValue }
+        get { searchCompleter.withValue { $0.queryFragment } }
+        set {
+            searchCompleter.withValue { $0.queryFragment = newValue }
+        }
     }
 
     deinit {
-        completer.cancel()
+        searchCompleter.withValue { $0.cancel() }
     }
 }

@@ -20,7 +20,7 @@ Call sites use unlabeled closure invocation (e.g. `observe(sessionID)`, `updateQ
 | Type | Role |
 | --- | --- |
 | `LiveAddressSearchClient` | `Sendable` MapKit/Contacts engine wired by `AddressSearchClient.live` (public for `supportedRegions` tests) |
-| `LiveAddressSearchCompleterDelegate` | `@MainActor` + `@unchecked` `NSObject` + `MKLocalSearchCompleterDelegate` (**T-667**; inner `LockIsolated` removed post **E-014**) |
+| `LiveAddressSearchCompleterDelegate` | `@unchecked` `NSObject` + `MKLocalSearchCompleterDelegate` for `observe` sessions |
 
 Wiring: [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md) (async direct capture, **E-012**).
 

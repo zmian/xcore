@@ -686,4 +686,3 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-664 | **Reverted:** `@MainActor` `LiveAddressSearchCompleterDelegate` without `@unchecked` (E-014; macOS CI) |
 | T-665 | **Done:** Revert **T-664**; document E-014; budget stays **8** |
 | T-666 | **Done:** macOS **`c46522b7`** green; `GOVERNANCE_SUMMARY` latest-green |
-| T-667 | **Done:** `@MainActor` `LiveAddressSearchCompleterDelegate`; drop `LockIsolated(MKLocalSearchCompleter)`; macOS proof → CI |

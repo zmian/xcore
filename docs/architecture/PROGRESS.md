@@ -3167,8 +3167,3 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 
 - **CI:** green **`c46522b7`** ([run 46583453765](https://github.com/zmian/xcore/actions/runs/46583453765)).
 - **Docs:** `GOVERNANCE_SUMMARY.md` latest-green row.
-
-### Round 577 — AddressSearch completer locality (T-667)
-
-- **Code:** `@MainActor` delegate + direct `MKLocalSearchCompleter` (no nested `LockIsolated`); `observe` / `updateQuery` hop to main.
-- **Docs:** `ADDRESS_SEARCH_CLIENT.md`; `ci_holds` **T-667** / **E-014**.
