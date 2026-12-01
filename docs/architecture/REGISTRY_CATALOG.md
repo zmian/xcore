@@ -109,7 +109,7 @@ Single entry point for architecture artifacts on [PR #153](https://github.com/zm
 | Doc | Budget |
 | --- | --- |
 | [ENTROPY_INVENTORY.md](./ENTROPY_INVENTORY.md) | 0 `#warning`s in `Sources/Xcore` |
-| [CONCURRENCY_INVENTORY.md](./CONCURRENCY_INVENTORY.md) | 3 `nonisolated(unsafe)` (colocated cache statics **T-658**) |
+| [CONCURRENCY_INVENTORY.md](./CONCURRENCY_INVENTORY.md) | 2 `nonisolated(unsafe)` (colocated cache statics **T-658** / **T-662**) |
 | [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) | 8 `@unchecked Sendable`; **T-439** **2+5+1** (**T-422** / **T-425**; **T-658** E-009e; **T-660**; **T-643** E-002b) |
 | [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md) | Reduction queue (ADR 0007) |
 | [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) | macOS CI failed patterns (ADR 0009) |
