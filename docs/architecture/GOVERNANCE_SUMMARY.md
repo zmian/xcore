@@ -60,4 +60,4 @@ Layout hubs: [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md) · [EXTENSION_INDEXE
 
 ## macOS verification
 
-`make build` · `make test` · `make lint` · `make audit-architecture` (Xcode required). Latest **green** macOS CI: **`8aa77134`** ([prior run](https://github.com/zmian/xcore/actions/runs/46548047354) on **`064c0070`**) — doc mesh only; budget was **16**. **T-627** code pending macOS proof (**T-628**). Prior **`c3bcb5da`** (**T-615**–**T-616**). Next: component / product levers per [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md).
+`make build` · `make test` · `make lint` · `make audit-architecture` (Xcode required). Latest **green** macOS CI: **`e0391d82`** ([run 46550837226](https://github.com/zmian/xcore/actions/runs/46550837226)) — **T-627** E-011 `LiveAudioClient`; budget **15** (**2+5+8**). Prior **`064c0070`** (**T-622**–**T-624** doc). Prior **`c3bcb5da`** (**T-615**–**T-616**). Next: component sites / **P-002** / **P-003** per [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md).

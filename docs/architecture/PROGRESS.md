@@ -1204,7 +1204,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Code:** `LiveAudioClient: Sendable` + `@MainActor` `LiveAudioPlayerSession` (not T-254).
 - **Docs/mesh:** budget **15** (**2+5+8**); dependency hub, inventories, audits.
 - **Verify:** `make audit-architecture` (**44/44**).
-- **Next:** macOS CI proof **T-628**.
+- **macOS:** [46550837226](https://github.com/zmian/xcore/actions/runs/46550837226) (**T-628**).
+
+### Round 540 — macOS proof E-011 (T-628)
+
+- **Docs:** `GOVERNANCE_SUMMARY`, `AUDIO_PLAYER_CLIENT`, roadmap — **`e0391d82`** green.
+- **Verify:** prior Linux **44/44** on **T-627** commit.
 
 ### Round 538 — macOS proof + agent routing (T-625, T-626)
 

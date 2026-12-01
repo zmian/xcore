@@ -63,7 +63,7 @@ Budget changes require green macOS CI plus [UNCHECKED_SENDABLE_INVENTORY.md](./U
 
 - **Code:** plain `Sendable` `LiveAudioClient` + `@MainActor` `LiveAudioPlayerSession` (not T-254).
 - **Enforce:** `audit_unchecked_sendable_ci_holds.sh`, `audit_dependency_unchecked_sendable_sites.sh` (**2** dependency `@unchecked` sites).
-- macOS proof: pending this push.
+- macOS green **`e0391d82`** ([run 46550837226](https://github.com/zmian/xcore/actions/runs/46550837226)); budget **15**.
 
 ## Pending product gates (doc mesh closed **T-587–T-588**)
 

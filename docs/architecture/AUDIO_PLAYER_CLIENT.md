@@ -28,7 +28,7 @@ Do not store `AVAudioPlayer` in `LockIsolated<AVAudioPlayer?>` or use a plain `S
 | --- | --- | --- | --- |
 | T-254 | `Sendable` struct + `LockIsolated<AVAudioPlayer?>` | failed `f9df3b6d` | Rejected — `withValue` / player capture ([UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) **E-011**) |
 | T-260 | `@unchecked` class + `NSLock` | green **`57e7ae81`** | Superseded by **T-627** |
-| **T-627** | plain `Sendable` class + `@MainActor` session | pending | **Canonical** — no dependency `@unchecked` |
+| **T-627** | plain `Sendable` class + `@MainActor` session | green **`e0391d82`** ([run 46550837226](https://github.com/zmian/xcore/actions/runs/46550837226)) | **Canonical** — no dependency `@unchecked` |
 
 Product gates: [PRODUCT_GATES.md](./PRODUCT_GATES.md).
 
