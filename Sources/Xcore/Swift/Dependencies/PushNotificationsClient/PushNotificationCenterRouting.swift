@@ -18,11 +18,16 @@ public enum PushNotificationCenterRouting {
         PushNotificationResponseSnapshot(response: response)
     }
 
+    /// ``AppPhase`` event for foreground notification `userInfo` (host delegate SSOT).
+    public static func foregroundAppPhase(userInfo: [AnyHashable: Any]) -> AppPhase {
+        .remoteNotificationReceived(
+            userInfoJSON: AppPhaseRemoteNotificationPayload.jsonData(from: userInfo)
+        )
+    }
+
     /// ``AppPhase`` event for `userNotificationCenter(_:willPresent:withCompletionHandler:)`.
     public static func foregroundAppPhase(for notification: UNNotification) -> AppPhase {
-        .remoteNotificationReceived(
-            userInfoJSON: AppPhaseRemoteNotificationPayload.jsonData(from: notification.request.content.userInfo)
-        )
+        foregroundAppPhase(userInfo: notification.request.content.userInfo)
     }
 
     /// Default banner presentation when the app is foregrounded.

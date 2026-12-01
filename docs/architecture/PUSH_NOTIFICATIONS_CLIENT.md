@@ -47,7 +47,7 @@ Budgeted by `audit_dependency_unchecked_sendable_sites.sh` (**2** dependency `@u
 
 Host ownership of `UNUserNotificationCenter.delegate` is required before deleting `LivePushNotificationsCenterDelegate` (**8→7**). Proposed migration: [adr/0013-host-notification-center-delegate.md](./adr/0013-host-notification-center-delegate.md); ranked lever: [DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md](./DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md) rank **1**.
 
-Host integration SSOT (app target): `PushNotificationCenterRouting` in `PushNotificationCenterRouting.swift` — map `UNNotificationResponse` / `UNNotification` to ``PushNotificationResponseSnapshot`` and ``AppPhase`` the same way ``LivePushNotificationsCenterDelegate`` does (**T-673**).
+Host integration SSOT (app target): `PushNotificationCenterRouting` in `PushNotificationCenterRouting.swift` — map `UNNotificationResponse` / `UNNotification` (or `foregroundAppPhase(userInfo:)`) to ``PushNotificationResponseSnapshot`` and ``AppPhase`` the same way ``LivePushNotificationsCenterDelegate`` does (**T-673** / **T-682**).
 
 Closure requires product confirmation that:
 

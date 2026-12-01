@@ -14,5 +14,17 @@ struct PushNotificationCenterRoutingTests {
     func foregroundPresentationUsesBanner() {
         #expect(PushNotificationCenterRouting.foregroundPresentationOptions == [.banner])
     }
+
+    @Test
+    func foregroundAppPhaseRoundTripsUserInfo() {
+        let payload: [AnyHashable: Any] = ["aps": ["alert": "Hi"], "deeplink": "/home"]
+        let phase = PushNotificationCenterRouting.foregroundAppPhase(userInfo: payload)
+        guard case let .remoteNotificationReceived(userInfoJSON) = phase else {
+            Issue.record("Expected remoteNotificationReceived")
+            return
+        }
+        let userInfo = AppPhaseRemoteNotificationPayload.userInfo(fromJSON: userInfoJSON)
+        #expect(userInfo?["deeplink"] as? String == "/home")
+    }
 }
 #endif

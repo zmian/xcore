@@ -3220,3 +3220,8 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 
 - **Docs:** ADR **0008**, `UNCHECKED_SENDABLE_CI_EVIDENCE`, registry catalog — **P-004** / **P-005**.
 - **CI:** green **`2a2486ea`** ([run 46596497167](https://github.com/zmian/xcore/actions/runs/46596497167)).
+
+### Round 588 — Host routing userInfo SSOT (T-682)
+
+- **Code:** `PushNotificationCenterRouting.foregroundAppPhase(userInfo:)` for **P-004** host delegates.
+- **Test:** `PushNotificationCenterRoutingTests.foregroundAppPhaseRoundTripsUserInfo`.
