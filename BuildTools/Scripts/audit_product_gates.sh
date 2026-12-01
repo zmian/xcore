@@ -270,6 +270,11 @@ if ! rg -q 'T-717' "$DELEGATE_SPIKE"; then
   exit 1
 fi
 
+if ! rg -q 'T-737' "$DELEGATE_SPIKE" || ! rg -q 'T-733' "$DELEGATE_SPIKE"; then
+  echo "DEPENDENCY_PLATFORM_DELEGATE_SPIKE must cite P-005 code prep T-733/T-737 (T-743)"
+  exit 1
+fi
+
 HOST_INTEGRATION="$ARCH/PUSH_NOTIFICATION_CENTER_HOST_INTEGRATION.md"
 if [[ ! -f "$HOST_INTEGRATION" ]] || ! rg -q 'T-717' "$HOST_INTEGRATION" || ! rg -q 'ExampleNotificationCenterDelegate' "$HOST_INTEGRATION"; then
   echo "PUSH_NOTIFICATION_CENTER_HOST_INTEGRATION.md must document P-004 closure T-717"

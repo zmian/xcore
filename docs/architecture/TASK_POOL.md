@@ -748,6 +748,8 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-739 | **Done:** P-005 **T-737** mesh — ADR **0014**, dependency hubs, audits |
 | T-740 | **Done:** P-005 router mesh — `GOVERNANCE_SSOT_MESHES`, registry, summary, supplemental tests |
 | T-742 | **Done:** P-005 gate/roadmap/live-wiring cite **T-733**/**T-737** prep |
+| T-743 | **Done:** `DEPENDENCY_PLATFORM_DELEGATE_SPIKE` rank **1** prep mesh |
+| T-744 | **Done:** `UNCHECKED_SENDABLE_SSOT_MESH` dependency row **T-733**/**T-737** |
 | T-715 | **Done:** `audit_product_gates.sh` enforces Example **P-004** wiring; [run 46648994200](https://github.com/zmian/xcore/actions/runs/46648994200) |
 | T-714 | **Done:** `GOVERNANCE_SUMMARY` macOS line fix; tip `58537655` |
 | T-713 | **Done:** Example host notification delegate (**P-004**); [run 46640816073](https://github.com/zmian/xcore/actions/runs/46640816073) / `72cdbae7` |

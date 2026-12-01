@@ -6,7 +6,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Single map from **live annotat
 
 | SSOT | Sites (count) | Enforcement |
 | --- | --- | --- |
-| [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) | Address delegate (`+LiveDelegate`) (**1**); push host routing (**T-717**); **+LiveEngine** arc **closed T-619**; E-011 **closed T-627** | `audit_dependency_unchecked_sendable_sites.sh` (**T-422**); **T-578** per-key §; **T-597**–**T-603** / **T-611** layout; `ci_holds`; **P-003** **T-446** (**T-451**) |
+| [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) | Address delegate (`+LiveDelegate`) (**1**); push host routing (**T-717**); **P-005** prep **T-733**/**T-737** ([ADDRESS_SEARCH_OBSERVE_MIGRATION.md](./ADDRESS_SEARCH_OBSERVE_MIGRATION.md)); **+LiveEngine** arc **closed T-619**; E-011 **closed T-627** | `audit_dependency_unchecked_sendable_sites.sh` (**T-422**); **T-578** per-key §; **T-597**–**T-603** / **T-611** layout; `ci_holds`; **P-003** **T-446** (**T-451**) |
 | [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md) | `AssociatedObjectKey`, `ReferenceBox`, `MutableReferenceBox`, `Weak`, `ValuePublisher` (5) | `audit_sendable_primitives_sites.sh` (**T-425**); E-003, E-004 in `ci_holds` |
 | [CACHE_COMPONENT.md](./CACHE_COMPONENT.md) | `Cache` class (**1**); `Value: Sendable` **T-655**; class `@unchecked` **T-658** / E-009e; delegate removed **T-660** | E-009 / E-009e; `audit_cache_call_sites.sh` (**T-400**; **T-654**); **P-002** **T-446** (**T-459**); `ci_holds` |
 | [POND_STORAGE.md](./POND_STORAGE.md) | — (**0**; E-002 **T-641**; E-002b **T-643**) | `audit_pond_userdefaults_call_sites.sh` (**T-415**); `ci_holds` |

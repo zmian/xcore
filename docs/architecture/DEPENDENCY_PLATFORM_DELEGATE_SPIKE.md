@@ -9,7 +9,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Ranked levers for dropping one
 | Rank | Site | Lever | Budget | Risk |
 | --- | --- | --- | --- | --- |
 | *(done T-717)* | `LivePushNotificationsCenterDelegate` | Host-owned delegate — [adr/0013](./adr/0013-host-notification-center-delegate.md); **P-004** closed | **8→7** | — |
-| 1 | `LiveAddressSearchCompleterDelegate` | [adr/0014](./adr/0014-address-search-without-completer.md); [ADDRESS_SEARCH_OBSERVE_MIGRATION.md](./ADDRESS_SEARCH_OBSERVE_MIGRATION.md) (**T-686**); product gate **P-005** ([ADDRESS_SEARCH_CLIENT.md](./ADDRESS_SEARCH_CLIENT.md)) | **7→6** if delegate deleted | UX/latency; **E-014**; **T-676** |
+| 1 | `LiveAddressSearchCompleterDelegate` | [adr/0014](./adr/0014-address-search-without-completer.md); [ADDRESS_SEARCH_OBSERVE_MIGRATION.md](./ADDRESS_SEARCH_OBSERVE_MIGRATION.md) (**T-686**); code prep **T-733**/**T-737** (not wired); product gate **P-005** ([ADDRESS_SEARCH_CLIENT.md](./ADDRESS_SEARCH_CLIENT.md)) | **7→6** if delegate deleted | UX/latency; **E-014**; **T-676** |
 | 3 | Sendable primitives | Conditional `@unchecked` on `ReferenceBox` / `Weak` / `ValuePublisher` / `AssociatedObjectKey` | varies | **E-003** / **E-004** block plain `Sendable` |
 | 4 | `Cache` class | Remove stored `NSCache` (redesign storage) | component only | **E-009e**; colocated caches **T-652** / **T-654** |
 

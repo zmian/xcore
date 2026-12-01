@@ -212,6 +212,12 @@ if ! rg -q 'ADDRESS_SEARCH_OBSERVE_MIGRATION' "$ROOT/docs/architecture/DEPENDENC
   exit 1
 fi
 
+DELEGATE_SPIKE_DOC="$ROOT/docs/architecture/DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md"
+if ! rg -q 'T-737' "$DELEGATE_SPIKE_DOC" || ! rg -q 'T-733' "$DELEGATE_SPIKE_DOC"; then
+  echo "DEPENDENCY_PLATFORM_DELEGATE_SPIKE must cite P-005 code prep T-733/T-737 (T-743)"
+  exit 1
+fi
+
 if ! rg -q 'T-366–T-391' "$ADR_INDEX" || ! rg -q '0002 vs 0004' "$ADR_INDEX"; then
   echo "adr/README.md must document ADR 0002 vs 0004 routing (T-395)"
   exit 1
@@ -2205,6 +2211,11 @@ fi
 
 if ! rg -q 'T-619' "$SENDABLE_MESH" || ! rg -q 'T-627' "$SENDABLE_MESH"; then
   echo "UNCHECKED_SENDABLE_SSOT_MESH must cite closed +LiveEngine T-619 and E-011 T-627"
+  exit 1
+fi
+
+if ! rg -q 'T-737' "$SENDABLE_MESH" || ! rg -q 'T-733' "$SENDABLE_MESH"; then
+  echo "UNCHECKED_SENDABLE_SSOT_MESH must cite P-005 prep T-733/T-737 (T-744)"
   exit 1
 fi
 

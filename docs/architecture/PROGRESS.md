@@ -3456,3 +3456,8 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 
 - **Docs:** `PRODUCT_GATES`, `UNCHECKED_SENDABLE_ROADMAP`, `DEPENDENCY_LIVE_WIRING` cite **T-733**/**T-737** (prep not wired).
 - **Audit:** `audit_product_gates`, `audit_registry_catalog` (**T-742**).
+
+### Round 634 — delegate spike + Sendable mesh (T-743 / T-744)
+
+- **Docs:** `DEPENDENCY_PLATFORM_DELEGATE_SPIKE`, `UNCHECKED_SENDABLE_SSOT_MESH` cite **T-733**/**T-737**.
+- **Audit:** `audit_product_gates`, `audit_registry_catalog` (**T-743** / **T-744**).
