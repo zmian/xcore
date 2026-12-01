@@ -310,8 +310,8 @@ if ! rg -q 'LEGACY_DEPENDENCY_FOLDER_SUFFIX' "$CATALOG"; then
 fi
 
 LIVE_WIRING="$ROOT/docs/architecture/DEPENDENCY_LIVE_WIRING.md"
-if ! rg -q 'LivePushNotificationsCenterDelegate' "$LIVE_WIRING"; then
-  echo "DEPENDENCY_LIVE_WIRING.md must document push center delegate (T-285)"
+if ! rg -q 'T-717' "$LIVE_WIRING" || ! rg -q 'LivePushNotificationsCenterDelegate' "$LIVE_WIRING"; then
+  echo "DEPENDENCY_LIVE_WIRING.md must document push T-717 closure and removed delegate (T-718)"
   exit 1
 fi
 

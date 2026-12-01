@@ -2,7 +2,7 @@
 
 ## Status
 
-Proposed (**T-672**) — implementation blocked on product gate **P-004** ([PUSH_NOTIFICATIONS_CLIENT.md](../PUSH_NOTIFICATIONS_CLIENT.md)).
+Accepted (**T-717**) — proposed **T-672**, implemented product gate **P-004** ([PUSH_NOTIFICATIONS_CLIENT.md](../PUSH_NOTIFICATIONS_CLIENT.md)).
 
 ## Context
 
@@ -29,7 +29,7 @@ ADR **0010** accepts in-package `+LiveDelegate.swift` until a reduction lands; t
 
 - **Breaking** — apps depending on implicit delegate installation must add host forwarding (documented in Example).
 - **Non-goals** — does not change ADR **0012** snapshot payloads or ADR **0010** MapKit delegate (rank **2** / **E-014** remain separate).
-- **Until P-004 closes** — keep `LivePushNotificationsCenterDelegate`; do not add `@MainActor` on platform delegate classes (**E-014**).
+- **Closed T-717** — `LivePushNotificationsCenterDelegate` removed; do not add `@MainActor` on remaining platform delegate classes (**E-014**).
 
 ## Related
 

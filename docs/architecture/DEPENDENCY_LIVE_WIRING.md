@@ -40,18 +40,20 @@ return .init(
 )
 ```
 
-**Proven:** `PushNotificationsClient.live`, `AddressSearchClient.live` (live engine is `Sendable`; `UNUserNotificationCenter` / MapKit `Delegate` types stay `@unchecked NSObject`; capture is method/closure reference — contrast E-007 session counter). **T-555:** UIKit `didReceive` completion stays on `LivePushNotificationsCenterDelegate` (`pendingDidReceiveCompletion`); `finishOpenedAppFromNotificationResponse` forwards to the delegate — never `LockIsolated` on the engine for that closure (E-012). **T-700:** ``live(configuration: .hostDelegate)`` skips package `center.delegate` assignment (**P-004**); default ``.live`` unchanged until Example migrates ([PUSH_NOTIFICATION_CENTER_HOST_INTEGRATION.md](./PUSH_NOTIFICATION_CENTER_HOST_INTEGRATION.md)).
+**Proven:** `PushNotificationsClient.live`, `AddressSearchClient.live` — live engines are plain `Sendable`. **T-717:** push no longer installs a package `UNUserNotificationCenter` delegate; host forwards via `PushNotificationCenterRouting` ([adr/0013](./adr/0013-host-notification-center-delegate.md)). **E-012** address delegate uses `LockIsolated(MKLocalSearchCompleter)` — contrast E-007 session counter.
 
 ## Platform delegates (`+LiveDelegate.swift`)
 
-When UIKit/MapKit requires an `NSObject` delegate, use a **named** `Live…Delegate` in `*+LiveDelegate.swift` — not a nested `Delegate` inside the engine type (**T-597**, **T-598**). macOS proof **`4cab0561`** ([run 46528025887](https://github.com/zmian/xcore/actions/runs/46528025887)).
+When UIKit/MapKit requires an `NSObject` delegate, use a **named** `Live…Delegate` in `*+LiveDelegate.swift` — not a nested `Delegate` inside the engine type (**T-597**). macOS proof **`4cab0561`** ([run 46528025887](https://github.com/zmian/xcore/actions/runs/46528025887)).
 
 | Key | Delegate type | File |
 | --- | --- | --- |
-| `pushNotifications` | `LivePushNotificationsCenterDelegate` | `PushNotificationsClient+LiveDelegate.swift` |
+| `pushNotifications` | *(none — host-only live T-717)* | `PushNotificationCenterRouting.swift` |
 | `addressSearch` | `LiveAddressSearchCompleterDelegate` | `AddressSearchClient+LiveDelegate.swift` |
 
-**P-004 routing (T-673):** `PushNotificationCenterRouting.swift` — canonical snapshot + foreground `AppPhase` mapping for host-owned center delegates ([adr/0013](./adr/0013-host-notification-center-delegate.md)); live delegate must call it (`ci_holds`).
+**Resolved:** `LivePushNotificationsCenterDelegate` deleted **T-717**; historical context in [PUSH_NOTIFICATIONS_CLIENT.md](./PUSH_NOTIFICATIONS_CLIENT.md).
+
+**Host routing (T-673):** `PushNotificationCenterRouting.swift` — canonical snapshot + foreground `AppPhase` mapping for host-owned center delegates.
 
 Shape guards: `audit_unchecked_sendable_ci_holds.sh` (delegate file path; engine in `+Live`; T-276, T-284, T-597). ADR: [0010-platform-live-delegates.md](./adr/0010-platform-live-delegates.md). Per-key SSOT: [PUSH_NOTIFICATIONS_CLIENT.md](./PUSH_NOTIFICATIONS_CLIENT.md), [ADDRESS_SEARCH_CLIENT.md](./ADDRESS_SEARCH_CLIENT.md), [AUDIO_PLAYER_CLIENT.md](./AUDIO_PLAYER_CLIENT.md) — each § `@unchecked` site (**T-422**, doc mesh **T-578**–**T-581** via [DEPENDENCY_PER_KEY_LIVE_SSOT.md](./DEPENDENCY_PER_KEY_LIVE_SSOT.md)).
 
