@@ -3365,7 +3365,7 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 - **Docs:** ADR **0013** Accepted; `DEPENDENCY_LIVE_WIRING` / layout / delegate spike host-only push.
 - **Audit:** catalog cites T-717 on live wiring.
 
-### Round 616 — Pending macOS proof T-717 (queue)
+### Round 616 — macOS proof T-717 (T-722)
 
-- **Tip:** `5e463e85` (**T-717**–**T-720**); CI [run 46657644693](https://github.com/zmian/xcore/actions/runs/46657644693) queued (8:33 AM EST).
-- **Blocker:** update `GOVERNANCE_SUMMARY` latest-green after macOS **build-test-lint** succeeds.
+- **CI:** [run 46658350768](https://github.com/zmian/xcore/actions/runs/46658350768) on **`53e963db`** — **green** (**T-717**–**T-721** stack).
+- **Docs:** `GOVERNANCE_SUMMARY` latest-green updated.
