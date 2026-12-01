@@ -3113,3 +3113,8 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 - **Code:** `Cache.swift` — `Value: Sendable`, plain `Sendable`; `ci_holds` updated.
 - **Docs/mesh:** budget **9→8** (**2+5+1**); inventories, metrics, ADR **0007**, spike docs.
 - **Note:** **1** component `@unchecked` remains (`CacheNSCacheDelegate`); macOS CI required.
+
+### Round 567 — macOS ImageMemoryCache fix (T-656)
+
+- **Code:** `ImageMemoryCache` — remove erroneous `Sendable` on colocated `NSCache` holder (**E-009c**).
+- **Docs:** `UNCHECKED_SENDABLE_CI_EVIDENCE.md` E-009c; `ENTROPY_INVENTORY` P-002 row budget **8**.

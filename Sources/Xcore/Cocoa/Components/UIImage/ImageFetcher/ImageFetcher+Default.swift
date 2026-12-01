@@ -64,7 +64,7 @@ final class DefaultImageFetcher: ImageFetcher {
 // MARK: - ImageMemoryCache
 
 /// Colocated `NSCache` for bundle/file `UIImage` hits (not the shared `Cache` component — **T-654**).
-private final class ImageMemoryCache: Sendable {
+private final class ImageMemoryCache {
     private let storage = NSCache<ReferenceBox<String>, ReferenceBox<UIImage>>()
 
     subscript(key: String) -> UIImage? {

@@ -123,6 +123,17 @@ if ! rg -q 'class Cache<.*Value: Sendable>: Sendable' "$SOURCES/Swift/Components
   fail=1
 fi
 
+image_fetcher="$SOURCES/Cocoa/Components/UIImage/ImageFetcher/ImageFetcher+Default.swift"
+if rg -q 'class ImageMemoryCache: Sendable' "$image_fetcher"; then
+  echo "ImageMemoryCache must not conform to Sendable (CI E-009c T-656)"
+  fail=1
+fi
+
+if ! rg -q 'E-009c' "$EVIDENCE" || ! rg -q 'ImageMemoryCache' "$EVIDENCE"; then
+  echo "UNCHECKED_SENDABLE_CI_EVIDENCE.md must document E-009c ImageMemoryCache (T-656)"
+  exit 1
+fi
+
 CACHE="$SOURCES/Swift/Components/Cache/Cache.swift"
 if ! rg -q 'class CacheNSCacheDelegate<.*>: NSObject, NSCacheDelegate, @unchecked Sendable' "$CACHE"; then
   echo "CacheNSCacheDelegate must be @unchecked NSObject (T-294)"
