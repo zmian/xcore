@@ -3299,3 +3299,4 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 ### Round 603 — Push test stability (T-698)
 
 - **Test:** `@Suite(.serialized)`; injected `registerThenFinishInvokesCompletion` (avoids `.live` simulator flake).
+- **Policy:** `TEST_CI_POLICY` / `GOVERNANCE_METRICS` serialized count **7**.
