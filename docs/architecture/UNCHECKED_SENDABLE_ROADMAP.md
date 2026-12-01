@@ -1,7 +1,7 @@
 # `@unchecked Sendable` reduction roadmap
 
-Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Agent queue for lowering the budget in [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) (ADR 0007; site buckets **T-439**: **2+5+4**).  
-**Open annotations: 11** (must match `make audit-architecture`).  
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Agent queue for lowering the budget in [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) (ADR 0007; site buckets **T-439**: **2+5+3**).  
+**Open annotations: 10** (must match `make audit-architecture`).  
 **CI holds:** do not re-attempt patterns in [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) (`audit_unchecked_sendable_ci_holds.sh`, incl. E-009 `Cache`).  
 **Product gates:** [PRODUCT_GATES.md](./PRODUCT_GATES.md) (**T-446**; **P-002**, **P-003**).
 
@@ -24,12 +24,13 @@ Events/composites doc mesh **T-366–T-391** is closed ([TASK_POOL.md](./TASK_PO
 | Done | **E-010** `FormatterCodingFormatStyle` | **T-635** — [FORMATTER_CODING_FORMAT_STYLE.md](./FORMATTER_CODING_FORMAT_STYLE.md); budget **14→13** |
 | Done | **E-005** `RegexValidationPattern` | **T-637** — [VALIDATION_COMPONENT.md](./VALIDATION_COMPONENT.md); budget **13→12** |
 | Done | **E-001** `TransitionStorage` (removed) | E-001 **T-639** — [POPUP_COMPONENT.md](./POPUP_COMPONENT.md); budget **12→11** |
+| Done | **E-002** `UserDefaultsPond` | E-002 **T-641** — [POND_STORAGE.md](./POND_STORAGE.md); budget **11→10** |
 
 Budget changes require green macOS CI plus [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) and [GOVERNANCE_METRICS.md](./GOVERNANCE_METRICS.md).
 
 ## Component spike queue (T-632)
 
-Ordered work for parallel agents lowering the **4** remaining component `@unchecked` annotations (**T-439** bucket; **E-006** **closed T-633**; **E-010** **closed T-635**; **E-005** **closed T-637**; **E-001** **closed T-639**). Each item needs a **new** API design — not a repeat of [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) (`audit_unchecked_sendable_ci_holds.sh`). Budget drops require green **macOS** CI plus inventory/metrics updates.
+Ordered work for parallel agents lowering the **3** remaining component `@unchecked` annotations (**T-439** bucket; **E-006** **closed T-633**; **E-010** **closed T-635**; **E-005** **closed T-637**; **E-001** **closed T-639**; **E-002** **closed T-641**). Each item needs a **new** API design — not a repeat of [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) (`audit_unchecked_sendable_ci_holds.sh`). Budget drops require green **macOS** CI plus inventory/metrics updates.
 
 | Rank | Row | E-row | Call-site audit | SSOT |
 | --- | --- | --- | --- | --- |
@@ -37,9 +38,9 @@ Ordered work for parallel agents lowering the **4** remaining component `@unchec
 | Done | FormatterCodingFormatStyle (removed) | E-010 **T-635** | `audit_formatter_coding_call_sites.sh` (**T-404**) | [FORMATTER_CODING_FORMAT_STYLE.md](./FORMATTER_CODING_FORMAT_STYLE.md) |
 | Done | RegexValidationPattern (removed) | E-005 **T-637** | `audit_validation_regex_call_sites.sh` (**T-402**) | [VALIDATION_COMPONENT.md](./VALIDATION_COMPONENT.md) |
 | Done | `Popup` / `TransitionStorage` (removed) | E-001 **T-639** | `audit_popup_transition_call_sites.sh` (**T-412**) | [POPUP_COMPONENT.md](./POPUP_COMPONENT.md) |
-| 1 | `Pond+UserDefaults` / `UserDefaultsPond` | E-002 | `audit_pond_userdefaults_call_sites.sh` (**T-415**) | [POND_STORAGE.md](./POND_STORAGE.md) |
-| 2 | `PondKey` / `Storage` | — | inventory | [POND_STORAGE.md](./POND_STORAGE.md) |
-| 3 | `Cache` / `Cache`, `CacheNSCacheDelegate` | E-009 | `audit_cache_call_sites.sh` (**T-400**) | [CACHE_COMPONENT.md](./CACHE_COMPONENT.md); **P-002** |
+| Done | `Pond+UserDefaults` / `UserDefaultsPond` | E-002 **T-641** | `audit_pond_userdefaults_call_sites.sh` (**T-415**) | [POND_STORAGE.md](./POND_STORAGE.md) |
+| 1 | `PondKey` / `Storage` | — | inventory | [POND_STORAGE.md](./POND_STORAGE.md) |
+| 2 | `Cache` / `Cache`, `CacheNSCacheDelegate` | E-009 | `audit_cache_call_sites.sh` (**T-400**) | [CACHE_COMPONENT.md](./CACHE_COMPONENT.md); **P-002** |
 
 **Out of scope here:** dependency delegates (**2** sites — [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md)); sendable primitives (**5** — [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md)).
 
@@ -102,6 +103,12 @@ Ordered work for parallel agents lowering the **4** remaining component `@unchec
 - **Code:** `Popup.Transition` token; remove `TransitionStorage`; **breaking** `Popup.Style.init` takes `Popup.Transition` ([POPUP_COMPONENT.md](./POPUP_COMPONENT.md)).
 - **Enforce:** `audit_popup_transition_call_sites.sh`, `audit_unchecked_sendable_ci_holds.sh`.
 - macOS green **`ab22bd76`** ([run 46562412760](https://github.com/zmian/xcore/actions/runs/46562412760)); budget **12→11** (**T-640**). Prior **`375c00f0`** failed: `Alignment` / `Edge.Set` not `Hashable` in `Style.hash(into:)`.
+
+## E-002 `UserDefaultsPond` (closed **T-641**)
+
+- **Code:** `suiteName: String?` backend; plain `Sendable`; **breaking** `init(suiteName:)` / `.userDefaults(suiteName:)` ([POND_STORAGE.md](./POND_STORAGE.md)).
+- **Enforce:** `audit_pond_userdefaults_call_sites.sh`, `audit_unchecked_sendable_ci_holds.sh`.
+- macOS proof → **T-642** (pending).
 
 ## E-011 `LiveAudioClient` (closed **T-627**)
 
@@ -168,10 +175,9 @@ Spike order: [§ Component spike queue (T-632)](#component-spike-queue-t-632).
 | --- | --- | --- |
 | `Cache.swift` | `Cache`, `CacheNSCacheDelegate` | `NSCache` not `Sendable` (E-009); need `Value: Sendable` or redesign |
 | `PondKey.swift` | `Storage` | `AuthenticationPolicy` — [POND_STORAGE.md](./POND_STORAGE.md) |
-| `Pond+UserDefaults.swift` | `UserDefaultsPond` | E-002 — [POND_STORAGE.md](./POND_STORAGE.md) (T-302) |
-
 ## Resolved in this PR
 
+- `UserDefaultsPond` (T-641, E-002) — `suiteName` backend; budget **11→10** — [POND_STORAGE.md](./POND_STORAGE.md)
 - `Popup.TransitionStorage` (T-639, E-001) — `Popup.Transition` token; budget **12→11** — [POPUP_COMPONENT.md](./POPUP_COMPONENT.md)
 - `FormatterCodingFormatStyle` (T-635, E-010) — removed; tests use `.string` closures — [FORMATTER_CODING_FORMAT_STYLE.md](./FORMATTER_CODING_FORMAT_STYLE.md); budget **14→13**
 - `Publisher.done(_:)` (T-633, E-006) — `DoneSubscriptionLifetime`; budget **15→14**

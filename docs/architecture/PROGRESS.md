@@ -3005,7 +3005,7 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 ## Next scheduled work (task pool excerpt)
 
-See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–T-555**) and hygiene (**T-556–T-558**) are on this branch; next levers: **P-002** / **P-003** (defaults), `@unchecked Sendable` budget **11** — [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md).
+See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–T-555**) and hygiene (**T-556–T-558**) are on this branch; next levers: **P-002** / **P-003** (defaults), `@unchecked Sendable` budget **10** — [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md).
 
 ### Round 546 — E-010 formatter removal (T-635)
 
@@ -3030,9 +3030,15 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 
 - **Migrate:** `Popup.Transition` (`scaleOpacity`, `moveOpacity`); `View+Popup` uses `anyTransition`; remove `TransitionStorage`.
 - **Breaking:** `Popup.Style.init` takes `Popup.Transition` instead of `AnyTransition`.
-- **Budget:** **12→11** (**2+5+4**); macOS CI proof → **T-640**.
+- **Budget:** **12→11** (**2+5+3**); macOS CI proof → **T-640**.
 
 ### Round 551 — E-001 macOS proof (T-640)
 
 - **CI:** **`375c00f0`** failed (`Alignment` / `Edge.Set` not `Hashable` in `Style.hash(into:)`); fixed **`ab22bd76`**.
 - **Verify:** macOS green **`ab22bd76`** [46562412760](https://github.com/zmian/xcore/actions/runs/46562412760); canonical green in `GOVERNANCE_SUMMARY.md`.
+
+### Round 552 — E-002 UserDefaultsPond suite name (T-641)
+
+- **Migrate:** `UserDefaultsPond` stores `suiteName: String?`; resolve `UserDefaults` per access; plain `Sendable`.
+- **Breaking:** `init(suiteName:)` / `.userDefaults(suiteName:)`; composite passes `suiteName` directly.
+- **Budget:** **11→10** (**2+5+3**); macOS CI proof → **T-642**.

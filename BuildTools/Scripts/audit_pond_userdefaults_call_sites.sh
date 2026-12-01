@@ -14,7 +14,7 @@ if [[ ! -f "$DOC" || ! -f "$definition" ]]; then
   exit 1
 fi
 
-for token in 'Call-site inventory' T-415; do
+for token in 'Call-site inventory' T-415 T-641; do
   if ! rg -q "$token" "$DOC"; then
     echo "POND_STORAGE.md must document $token (T-415)"
     exit 1
@@ -26,8 +26,18 @@ if ! rg -q 'audit_pond_userdefaults_call_sites' "$DOC"; then
   exit 1
 fi
 
-if ! rg -q 'struct UserDefaultsPond: Pond, @unchecked Sendable' "$definition"; then
-  echo "UserDefaultsPond must remain @unchecked Sendable (E-002)"
+if rg -q '@unchecked Sendable' "$definition"; then
+  echo "UserDefaultsPond must not use @unchecked Sendable (E-002 closed T-641)"
+  exit 1
+fi
+
+if ! rg -q 'struct UserDefaultsPond: Pond, Sendable' "$definition"; then
+  echo "UserDefaultsPond must be plain Sendable (T-641)"
+  exit 1
+fi
+
+if ! rg -q 'suiteName' "$definition"; then
+  echo "UserDefaultsPond must use suiteName backend (T-641)"
   exit 1
 fi
 

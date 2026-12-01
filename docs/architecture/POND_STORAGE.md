@@ -1,6 +1,6 @@
 # Pond storage (`@Dependency(\.pond)`)
 
-Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for the **Pond** dependency and its deliberate placement outside `Swift/Dependencies/` (ADR 0003). Codable paths: [adr/0011-pond-codable-storage.md](./adr/0011-pond-codable-storage.md). Package `@unchecked` budget **11** (**T-439** **2+5+4**); **2** of **4** component sites (**T-415**).
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for the **Pond** dependency and its deliberate placement outside `Swift/Dependencies/` (ADR 0003). Codable paths: [adr/0011-pond-codable-storage.md](./adr/0011-pond-codable-storage.md). Package `@unchecked` budget **10** (**T-439** **2+5+3**); **1** of **3** component sites (`PondKey.Storage`; **T-415** / **T-641** E-002 closed).
 
 ## Placement
 
@@ -22,18 +22,17 @@ Do not add `extension Pond` on `*+Live.swift`. Use a folder-local storage helper
 
 ## `@unchecked Sendable` (concurrency)
 
-Pond backs several persistence variants; two public surfaces erase Sendable for Foundation/Security types.
+Pond backs several persistence variants; **`PondKey.Storage`** remains the only `@unchecked` component site here.
 
 | Site | File | Reason | CI |
 | --- | --- | --- | --- |
-| `UserDefaultsPond` | `Pond+UserDefaults.swift` | Owns `UserDefaults` (not `Sendable` on macOS CI) | **E-002** (`ci_holds`) |
-| `PondKey.Storage` | `PondKey.swift` | `keychain(policy:)` carries `AuthenticationPolicy` | Inventory; Shared migration may redesign |
+| `PondKey.Storage` | `PondKey.swift` | `keychain(policy:)` carries `AuthenticationPolicy` | Inventory; **T-305** `ci_holds`; Shared migration may redesign |
 
-**E-002:** Plain `Sendable` on `UserDefaultsPond` reverted (T-115). Do not retry without Pond→Shared or a sendable storage protocol.
+**E-002 (closed T-641):** `UserDefaultsPond` stores optional `suiteName: String?` and resolves `UserDefaults` per call — plain `Sendable`. **Breaking:** use `init(suiteName:)` / `.userDefaults(suiteName:)` instead of `init(_: UserDefaults)`. Do not store `UserDefaults` on `UserDefaultsPond` (`audit_unchecked_sendable_ci_holds.sh`).
 
 Reduction for `Storage` enum is tied to [product debt](#product-debt-not-a-product-gate) (Point-Free Shared), not a one-line annotation change.
 
-## Call-site inventory (T-415 / E-002 spike)
+## Call-site inventory (T-415 / **T-641** E-002 closed)
 
 `audit_pond_userdefaults_call_sites.sh` budgets **1** production `UserDefaultsPond(` outside `Pond+UserDefaults.swift` (`Pond+Composite.swift`). Tests may construct additional instances (`PondTests.swift`).
 
@@ -42,11 +41,10 @@ Reduction for `Storage` enum is tied to [product debt](#product-debt-not-a-produ
 | `Pond+Composite.swift` | Wired composite variant factory |
 | `PondKey.Storage` | Keychain policy path (inventory; **T-305** `ci_holds`) |
 
-### Reduction options
+### Reduction options (post **T-641**)
 
-1. **Pond → Shared migration** — product debt; not agent-initiated ([ENTROPY_INVENTORY.md](./ENTROPY_INVENTORY.md)).
-2. **Sendable storage protocol** — new variant behind `@unchecked` until callers migrate.
-3. **Keep E-002 hold** — no plain `Sendable` on `UserDefaultsPond` (T-115).
+1. **`PondKey.Storage`** — product debt / Shared migration ([ENTROPY_INVENTORY.md](./ENTROPY_INVENTORY.md)).
+2. **Pond → Shared migration** — product debt; not agent-initiated.
 
 ## Canonical Codable read/write
 

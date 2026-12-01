@@ -26,8 +26,8 @@ if ! rg -q 'T-589' "$EVIDENCE"; then
   exit 1
 fi
 
-if ! rg -q '2\+5\+4' "$EVIDENCE" || ! rg -q 'T-439' "$EVIDENCE"; then
-  echo "UNCHECKED_SENDABLE_CI_EVIDENCE.md must cite package buckets T-439 2+5+4 (T-639)"
+if ! rg -q '2\+5\+3' "$EVIDENCE" || ! rg -q 'T-439' "$EVIDENCE"; then
+  echo "UNCHECKED_SENDABLE_CI_EVIDENCE.md must cite package buckets T-439 2+5+3 (T-641)"
   exit 1
 fi
 
@@ -79,8 +79,13 @@ if ! rg -q 'struct AssociatedObjectKey: @unchecked Sendable' "$SOURCES/Cocoa/Pro
   fail=1
 fi
 
-if ! rg -q 'struct UserDefaultsPond: Pond, @unchecked Sendable' "$SOURCES/SwiftUI/Components/Pond/Variants/Pond+UserDefaults.swift"; then
-  echo "UserDefaultsPond must remain @unchecked Sendable (CI E-002)"
+if rg -q '@unchecked Sendable' "$SOURCES/SwiftUI/Components/Pond/Variants/Pond+UserDefaults.swift"; then
+  echo "Must not use @unchecked on UserDefaultsPond (E-002 closed T-641; suiteName backend)"
+  fail=1
+fi
+
+if ! rg -q 'struct UserDefaultsPond: Pond, Sendable' "$SOURCES/SwiftUI/Components/Pond/Variants/Pond+UserDefaults.swift"; then
+  echo "UserDefaultsPond must be plain Sendable (T-641)"
   fail=1
 fi
 

@@ -57,8 +57,8 @@ fi
   exit 1
 }
 
-if ! rg -q '2\+5\+4' "$DOC" || ! rg -q 'T-439' "$DOC"; then
-  echo "DEPENDENCY_UNCHECKED_SENDABLE.md must cite package buckets T-439 2+5+4 (T-639)"
+if ! rg -q '2\+5\+3' "$DOC" || ! rg -q 'T-439' "$DOC"; then
+  echo "DEPENDENCY_UNCHECKED_SENDABLE.md must cite package buckets T-439 2+5+3 (T-641)"
   exit 1
 fi
 

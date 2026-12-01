@@ -1,11 +1,11 @@
 # `@unchecked Sendable` — macOS CI evidence
 
-Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for reduction attempts that **failed** `build-test-lint` on GitHub Actions (strict concurrency). Package budget **11** (**T-439** **2+5+4**). Agents must not re-apply these patterns without a new lever (API redesign, not `LockIsolated` alone). E-011 closed T-627 (`LiveAudioClient` plain `Sendable`) — see [AUDIO_PLAYER_CLIENT.md](./AUDIO_PLAYER_CLIENT.md).
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for reduction attempts that **failed** `build-test-lint` on GitHub Actions (strict concurrency). Package budget **10** (**T-439** **2+5+3**). Agents must not re-apply these patterns without a new lever (API redesign, not `LockIsolated` alone). E-011 closed T-627 (`LiveAudioClient` plain `Sendable`) — see [AUDIO_PLAYER_CLIENT.md](./AUDIO_PLAYER_CLIENT.md).
 
 | ID | Site | Attempt | CI failure | Tasks |
 | --- | --- | --- | --- | --- |
 | E-001 | `Popup.TransitionStorage` | plain `Sendable` | `AnyTransition` not `Sendable` | T-088; hold T-300; **closed T-639** — `Popup.Transition` ([POPUP_COMPONENT.md](./POPUP_COMPONENT.md)) |
-| E-002 | `UserDefaultsPond` | plain `Sendable` | `UserDefaults` not `Sendable` | T-115; [POND_STORAGE.md](./POND_STORAGE.md) T-302 |
+| E-002 | `UserDefaultsPond` | plain `Sendable` (stored `UserDefaults`) | `UserDefaults` not `Sendable` | T-115; **closed T-641** — `suiteName` backend ([POND_STORAGE.md](./POND_STORAGE.md)) |
 | E-003 | `AssociatedObjectKey` | plain `Sendable` | `UnsafeRawPointer` stored property | T-118; [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md) |
 | E-004 | `ValuePublisher` | conditional `Sendable` | `CurrentValueSubject` stored property | T-119; [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md) |
 | E-005 | `ValidationRule.regex(Regex)` | delete `RegexValidationPattern` | `Regex<Output>` capture in `@Sendable` closure | T-116, T-121; **removed overload T-637** — [VALIDATION_COMPONENT.md](./VALIDATION_COMPONENT.md) |

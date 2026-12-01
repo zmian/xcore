@@ -6,12 +6,23 @@
 
 import Foundation
 
-public struct UserDefaultsPond: Pond, @unchecked Sendable {
-    private let userDefaults: UserDefaults
+public struct UserDefaultsPond: Pond, Sendable {
+    private let suiteName: String?
     public let id = "userDefaults"
 
-    public init(_ userDefaults: UserDefaults = .standard) {
-        self.userDefaults = userDefaults
+    /// Creates a pond backed by standard or suite ``UserDefaults``.
+    ///
+    /// - Parameter suiteName: When `nil`, uses `UserDefaults.standard`. Otherwise
+    ///   resolves `UserDefaults(suiteName:)` on each access.
+    public init(suiteName: String? = nil) {
+        self.suiteName = suiteName
+    }
+
+    private var userDefaults: UserDefaults {
+        guard let suiteName else {
+            return .standard
+        }
+        return UserDefaults(suiteName: suiteName) ?? .standard
     }
 
     public func get<T: Codable>(_ type: T.Type, _ key: Key) throws -> T? {
@@ -49,8 +60,8 @@ extension Pond where Self == UserDefaultsPond {
         .init()
     }
 
-    /// Returns `UserDefaults` variant of `Pond`.
-    public static func userDefaults(_ userDefaults: UserDefaults) -> Self {
-        .init(userDefaults)
+    /// Returns `UserDefaults` variant of `Pond` for the given suite name.
+    public static func userDefaults(suiteName: String) -> Self {
+        .init(suiteName: suiteName)
     }
 }
