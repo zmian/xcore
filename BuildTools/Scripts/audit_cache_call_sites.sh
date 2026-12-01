@@ -59,4 +59,22 @@ do
   fi
 done
 
+METRICS="$ROOT/docs/architecture/GOVERNANCE_METRICS.md"
+doc_unchecked="$(awk -F'|' 'index($2, "@unchecked Sendable in Sources/Xcore") > 0 {gsub(/^ +| +$/, "", $3); print $3; exit}' "$METRICS")"
+next_unchecked=$((doc_unchecked - 1))
+arrow="**${doc_unchecked}→${next_unchecked}**"
+if ! rg -qF "budget ${arrow}" "$DOC" && ! rg -qF "${arrow}" "$DOC"; then
+  echo "CACHE_COMPONENT.md must cite reduction budget ${doc_unchecked}→${next_unchecked} (T-648)"
+  exit 1
+fi
+if rg -q '18→17' "$DOC" || rg -q '18 → 17' "$DOC"; then
+  echo "CACHE_COMPONENT.md must not cite stale budget 18→17 (T-648)"
+  exit 1
+fi
+
+if ! rg -q 'P-002' "$DOC" || ! rg -q 'E-009' "$DOC"; then
+  echo "CACHE_COMPONENT.md must cite P-002 and E-009 spike blockers (T-648)"
+  exit 1
+fi
+
 echo "Cache call-site audit passed ($live_production production site(s), E-009 spike documented)."

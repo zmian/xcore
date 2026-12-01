@@ -3070,3 +3070,8 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 
 - **Docs:** `DATE_LEGACY_FORMAT`, `DEPENDENCY_UNCHECKED_SENDABLE`, `LAYOUT_INDEXES` — budget **9** (not stale **14**); P-002 still blocks **Cache** only.
 - **Enforce:** `audit_product_gates.sh`, `audit_registry_catalog.sh` stale **14** guards.
+
+### Round 559 — Cache spike SSOT at budget 9 (T-648)
+
+- **Docs:** `CACHE_COMPONENT.md` cites **9→8** + **P-002** / E-009 blockers (not stale **18→17**).
+- **Enforce:** `audit_cache_call_sites.sh`, `audit_governance_metrics.sh` stale budget guards.

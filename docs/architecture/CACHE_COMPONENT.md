@@ -26,7 +26,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for `Swift/Components/Cac
 | `Cache<…>` | `Value` not constrained to `Sendable` | Inventory count |
 | `CacheNSCacheDelegate` | `NSObject` + `NSCacheDelegate` | `audit_unchecked_sendable_ci_holds.sh` (T-295) |
 
-Reducing **18 → 17** requires constraining `Value: Sendable` (or a redesigned storage protocol) plus macOS CI proof — not a rename-only change.
+Package-wide reduction **9→8** requires dropping both component `@unchecked` sites here (class + delegate) via `Value: Sendable` and/or caller migration — **blocked by P-002** on `Date+LegacyFormatStyle.swift` until product sign-off. Do not retry E-009 `LockIsolated` alone.
 
 ## Call-site inventory (T-400 / E-009 spike)
 

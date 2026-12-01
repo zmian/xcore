@@ -231,7 +231,7 @@ for stale_doc in \
   FORMATTER_CODING_FORMAT_STYLE.md; do
   path="$ARCH/$stale_doc"
   [[ -f "$path" ]] || continue
-  if rg -q '18→17' "$path"; then
+  if rg -q '18→17' "$path" || rg -q '18 → 17' "$path"; then
     echo "$stale_doc must not cite stale Sendable budget 18→17 (T-563)"
     exit 1
   fi
