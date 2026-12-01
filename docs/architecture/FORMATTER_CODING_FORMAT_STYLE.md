@@ -18,8 +18,12 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). **T-635** removed `FormatterCo
 
 `audit_formatter_coding_call_sites.sh` — **0** `format: .formatter(…)` in `Sources/` and `Tests/`; `CodingFormatStyle+Formatter.swift` must stay absent; doc cites **T-635**, **E-010**, **String map**.
 
+## macOS CI (T-636)
+
+macOS green **`eeb86b22`** ([run 46557974088](https://github.com/zmian/xcore/actions/runs/46557974088)).
+
 ## Related
 
 - [EXTENSIONS_INDEX.md](./EXTENSIONS_INDEX.md) — Codable format-style domain
-- [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md) — E-010 **Done T-635**
+- [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md) — E-010 **Done T-635**/**T-636**
 - [CODING_DEFAULTS.md](./CODING_DEFAULTS.md)

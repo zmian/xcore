@@ -3012,3 +3012,7 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 - **Delete:** `CodingFormatStyle+Formatter.swift` / `FormatterCodingFormatStyle`.
 - **Test:** `CodingFormatStyleTests.formatter` → `.string` European date closures.
 - **Budget:** **14→13** (**2+5+6**); macOS CI proof → **T-636**.
+
+### Round 547 — E-010 macOS proof (T-636)
+
+- **Verify:** macOS green **`eeb86b22`** [46557974088](https://github.com/zmian/xcore/actions/runs/46557974088); canonical green in `GOVERNANCE_SUMMARY.md`.

@@ -60,4 +60,4 @@ Layout hubs: [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md) · [EXTENSION_INDEXE
 
 ## macOS verification
 
-`make build` · `make test` · `make lint` · `make audit-architecture` (Xcode required). Latest **green** macOS CI: **`bb5579c5`** ([run 46555042458](https://github.com/zmian/xcore/actions/runs/46555042458)) — **T-633**/**T-634** E-006. **T-635** E-010 awaits macOS proof (**14→13**, **2+5+6**). Prior **`e0391d82`** (**T-627** E-011). Next code spike: roadmap rank **1** **E-005**.
+`make build` · `make test` · `make lint` · `make audit-architecture` (Xcode required). Latest **green** macOS CI: **`eeb86b22`** ([run 46557974088](https://github.com/zmian/xcore/actions/runs/46557974088)) — **T-635**/**T-636** E-010 (**14→13**, **2+5+6**). Prior **`bb5579c5`** (**T-633**/**T-634** E-006). Prior **`e0391d82`** (**T-627** E-011). Next code spike: roadmap rank **1** **E-005**.

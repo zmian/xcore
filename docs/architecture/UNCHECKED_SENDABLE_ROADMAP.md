@@ -87,7 +87,7 @@ Ordered work for parallel agents lowering the **6** remaining component `@unchec
 
 - **Code:** removed `CodingFormatStyle+Formatter.swift`; tests use `.string` `@Sendable` closures (no stored `Formatter`).
 - **Enforce:** `audit_formatter_coding_call_sites.sh`, `audit_unchecked_sendable_ci_holds.sh`.
-- **macOS CI:** pending proof on this branch (no `@unchecked` regression expected).
+- macOS green **`eeb86b22`** ([run 46557974088](https://github.com/zmian/xcore/actions/runs/46557974088)); budget **14→13** (**T-636**).
 
 ## E-011 `LiveAudioClient` (closed **T-627**)
 
