@@ -107,6 +107,16 @@ if ! rg -q 'ADDRESS_SEARCH_OBSERVE_MIGRATION' "$DOC"; then
   exit 1
 fi
 
+ADDRESS_DOC="$ROOT/docs/architecture/ADDRESS_SEARCH_CLIENT.md"
+if ! rg -q 'T-702' "$DOC" || ! rg -qF 'from(completions:' "$DOC"; then
+  echo "DEPENDENCY_PER_KEY_LIVE_SSOT.md must cite address from(completions:) T-702 (T-704)"
+  exit 1
+fi
+if ! rg -q 'T-702' "$ADDRESS_DOC" || ! rg -qF 'from(completions:' "$ADDRESS_DOC"; then
+  echo "ADDRESS_SEARCH_CLIENT.md must document T-702 (T-704)"
+  exit 1
+fi
+
 if ! rg -qF '@Suite(.serialized)' "$POND_SESSION_DOC"; then
   echo "SESSION_COUNTER_POND_STORAGE.md must document @Suite(.serialized) (T-523)"
   exit 1

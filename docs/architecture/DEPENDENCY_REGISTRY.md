@@ -74,7 +74,7 @@ Implementation patterns (sync `LockIsolated` holder vs async direct capture): [D
 | `addressSearch` | `.live` | Nested `Client/` + `*+Live.swift` + `*+LiveDelegate.swift` (**T-597**) |
 | `audioPlayer`, `sessionCounter` | `.live` | `*+Live.swift` + `*+LiveEngine.swift` (E-007; **T-611**–**T-612**) |
 | `hapticFeedback`, `requestReview` | `.live` | Subfolder `*+Live.swift` (or `HapticFeedback+Live.swift`; E-013) |
-| `pushNotifications` | `.live` | Subfolder `*+Live.swift` + `*+LiveDelegate.swift` + optional `+Noop` / `+Unimplemented` (**T-185**, **T-598**) |
+| `pushNotifications` | `.live` · `live(configuration:)` | Subfolder `*+Live.swift` + `*+LiveDelegate.swift` + optional `+Noop` / `+Unimplemented` (**T-185**, **T-598**; host wiring **T-700**) |
 | `imageColor`, `openURL`, `pasteboard`, `qrCode` | `.live` | Root `*Client.swift` (inline `live`) |
 | `pond` | `.live` | `SwiftUI/Components/Pond/` (ADR 0003) |
 

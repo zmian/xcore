@@ -3315,3 +3315,8 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 
 - **Code:** `AddressSearchResult.from(completions:)`; delegate uses SSOT mapper.
 - **Docs/audits:** `ADDRESS_SEARCH_CLIENT`, observe migration, product gates, `ci_holds`, `GOVERNANCE_SSOT_MESHES` T-700 row.
+
+### Round 607 — Registry / per-key mesh (T-704)
+
+- **Docs:** `DEPENDENCY_REGISTRY`, `DEPENDENCY_PER_KEY_LIVE_SSOT`, `GOVERNANCE_SUMMARY` pending head (**T-699**).
+- **Audit:** `audit_dependency_per_key_live_ssot.sh` address T-702 row.
