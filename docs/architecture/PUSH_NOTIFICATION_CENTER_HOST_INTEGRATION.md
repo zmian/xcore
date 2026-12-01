@@ -63,11 +63,11 @@ final class AppNotificationCenterDelegate: NSObject, UNUserNotificationCenterDel
 // `.openedAppFromNotification` (invokes registered host completion when using this sketch).
 ```
 
-Install at launch: `UNUserNotificationCenter.current().delegate = appDelegate.notificationCenterDelegate`. Register live push with host wiring, e.g. `$0.pushNotifications = .live(configuration: .hostDelegate)` in app launch / dependency preparation. Combine with ``PhaseForwarderAppDelegate`` (see [APP_PHASE_CLIENT.md](./APP_PHASE_CLIENT.md)) when Example adds `@UIApplicationDelegateAdaptor` — today `Example/App.swift` is SwiftUI-only without a forwarder.
+Install at launch: `UNUserNotificationCenter.current().delegate = appDelegate.notificationCenterDelegate`. Register live push with host wiring, e.g. `$0.pushNotifications = .live(configuration: .hostDelegate)` in app launch / dependency preparation. **Example reference (**T-713**):** `Example/Helpers/ExampleAppDelegate.swift` + `prepareDependencies` in `Example/App.swift`; ``PhaseForwarderAppDelegate`` + scene-phase forward (see [APP_PHASE_CLIENT.md](./APP_PHASE_CLIENT.md)).
 
 ## Closure checklist (**P-004**)
 
-1. Example implements host delegate and stops relying on package `center.delegate` assignment.
+1. Example implements host delegate and stops relying on package `center.delegate` assignment. **Landmark T-713** — `hostDelegate` + `ExampleNotificationCenterDelegate`; package `+LiveDelegate` remains until step 3.
 2. `pushNotifications` open-event + `finishOpenedAppFromNotificationResponse` behavior unchanged (ADR **0012**).
 3. Delete `LivePushNotificationsCenterDelegate`; budget **8→7**.
 

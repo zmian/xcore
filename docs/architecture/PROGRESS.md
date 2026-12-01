@@ -3337,3 +3337,8 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 - **CI:** [run 46628645468](https://github.com/zmian/xcore/actions/runs/46628645468) on `ce1212ab` — build **green**, tests failed Swift 6 `hostCompletion` capture (**T-711**).
 - **Test:** `registerThenFinishInvokesCompletion` uses `LockIsolated` for host completion storage.
 - **CI:** [run 46630616790](https://github.com/zmian/xcore/actions/runs/46630616790) on `3ed56a61` — **green** (**T-699**); tip [run 46633039923](https://github.com/zmian/xcore/actions/runs/46633039923) on `3d1d9489` — **green** (doc proof).
+
+### Round 611 — Example P-004 host delegate (T-713)
+
+- **Example:** `ExampleAppDelegate`, `ExampleNotificationCenterDelegate`; `hostDelegate` in `prepareDependencies`.
+- **Docs:** `PUSH_NOTIFICATION_CENTER_HOST_INTEGRATION.md` checklist landmark.
