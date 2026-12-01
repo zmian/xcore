@@ -139,11 +139,11 @@ extension Popup.Style {
 
 extension Popup.Style {
     public func hash(into hasher: inout Hasher) {
-        hasher.combine(alignment)
-        hasher.combine(animation)
+        hasher.combine(String(reflecting: alignment))
+        hasher.combine(String(reflecting: animation))
         hasher.combine(transition)
         hasher.combine(windowStyle)
-        hasher.combine(ignoresSafeAreaEdges)
+        hasher.combine(String(reflecting: ignoresSafeAreaEdges))
         hasher.combine(allowDimming)
         hasher.combine(dismissAfter)
     }
