@@ -29,4 +29,14 @@ if ! rg -q 'LAYOUT_INDEXES' "$INVENTORY"; then
   exit 1
 fi
 
+if ! rg -q '\*\*9\*\* = \*\*2\+5\+2\*\*' "$INVENTORY" || ! rg -q 'T-439' "$INVENTORY"; then
+  echo "CONCURRENCY_INVENTORY.md must cite @unchecked Sendable budget 9 (T-439 2+5+2) (T-646)"
+  exit 1
+fi
+
+if rg -q '\*\*14\*\* = \*\*2\+5\+3\*\*' "$INVENTORY"; then
+  echo "CONCURRENCY_INVENTORY.md must not cite stale Sendable budget 14 (T-646)"
+  exit 1
+fi
+
 echo "Concurrency inventory audit passed ($live_count annotations)."

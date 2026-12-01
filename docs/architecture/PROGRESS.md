@@ -3060,3 +3060,8 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 ### Round 556 — Sendable router budget mesh (T-645)
 
 - **Docs:** layer SSOT routers cite package budget **9** (**2+5+2**) post **T-643**; `ENTROPY_INVENTORY` P-002 row aligned.
+
+### Round 557 — ADR 0007 + concurrency inventory sync (T-646)
+
+- **Docs:** ADR **0007** package total **9** (**2+5+2**); `CONCURRENCY_INVENTORY.md` Sendable headline aligned.
+- **Enforce:** `audit_concurrency_inventory.sh`, `audit_registry_catalog.sh` ADR **0007** guards (forbid stale **14** / **7** component).

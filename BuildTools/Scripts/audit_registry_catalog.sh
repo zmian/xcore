@@ -1403,6 +1403,21 @@ if ! rg -q '\*\*2\*\* `Swift/Dependencies/' "$ADR0007" || ! rg -q 'T-627' "$ADR0
   exit 1
 fi
 
+if ! rg -q 'Package total \*\*9\*\*' "$ADR0007" || ! rg -q '2\+5\+2' "$ADR0007"; then
+  echo "ADR 0007 must cite package total 9 and T-439 buckets 2+5+2 (T-646)"
+  exit 1
+fi
+
+if ! rg -q '\*\*2\*\* component annotations' "$ADR0007" || ! rg -q 'T-643' "$ADR0007"; then
+  echo "ADR 0007 must cite 2 component sites and T-643 E-002b closed (T-646)"
+  exit 1
+fi
+
+if rg -q '\*\*7\*\* component annotations' "$ADR0007" || rg -q 'Package total \*\*14\*\*' "$ADR0007"; then
+  echo "ADR 0007 must not cite stale package total 14 or 7 component bucket (T-646)"
+  exit 1
+fi
+
 ADR0009="$ROOT/docs/architecture/adr/0009-unchecked-sendable-ci-holds.md"
 if ! rg -q 'PRODUCT_GATES' "$ADR0009" || ! rg -q 'T-446' "$ADR0009"; then
   echo "ADR 0009 must cite product gates T-446 (T-488)"
