@@ -1904,8 +1904,8 @@ if ! rg -q 'budget \(7\)' "$SUMMARY"; then
   exit 1
 fi
 
-if ! rg -q '56e3a891' "$SUMMARY" || ! rg -q '46690107891' "$SUMMARY"; then
-  echo "GOVERNANCE_SUMMARY macOS section must cite latest green 56e3a891 (T-741)"
+if ! rg -q '9c90a8ef' "$SUMMARY" || ! rg -q '46717150183' "$SUMMARY"; then
+  echo "GOVERNANCE_SUMMARY macOS section must cite latest green 9c90a8ef (T-748)"
   exit 1
 fi
 

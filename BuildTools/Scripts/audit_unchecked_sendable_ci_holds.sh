@@ -56,6 +56,11 @@ if ! rg -q 'T-741' "$EVIDENCE" || ! rg -q '56e3a891' "$EVIDENCE" || ! rg -q '466
   exit 1
 fi
 
+if ! rg -q 'T-748' "$EVIDENCE" || ! rg -q '9c90a8ef' "$EVIDENCE" || ! rg -q '46717150183' "$EVIDENCE"; then
+  echo "UNCHECKED_SENDABLE_CI_EVIDENCE.md must document T-748 macOS proof (T-748)"
+  exit 1
+fi
+
 if ! rg -q 'Recording macOS proof' "$EVIDENCE" || ! rg -q 'conclusion: success' "$EVIDENCE"; then
   echo "UNCHECKED_SENDABLE_CI_EVIDENCE.md must document macOS proof verification (T-752)"
   exit 1

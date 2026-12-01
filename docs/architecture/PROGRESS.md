@@ -3472,7 +3472,7 @@ See [TASK_POOL.md](./TASK_POOL.md). **`@unchecked` budget **7**** (**T-439** **1
 - **Budget:** **7** (**1+5+1**); sole dependency `@unchecked` site until **P-005** closes.
 - **Blocked:** **P-005** — do not remove `AddressSearchClient+LiveDelegate.swift` or rewire completer `observe`.
 - **Ready post-gate:** [ADDRESS_SEARCH_OBSERVE_MIGRATION.md](./ADDRESS_SEARCH_OBSERVE_MIGRATION.md) (debounced `MKLocalSearch` `observe`).
-- **macOS proof:** latest green **`56e3a891`** ([46690107891](https://github.com/zmian/xcore/actions/runs/46690107891)) (**T-741**); code green **`d32758c1`** (**T-738** / **T-737**). **T-748** awaits check-run **success** on tip **`9c90a8ef`** ([46717150183](https://github.com/zmian/xcore/actions/runs/46717150183) in progress); do not trust branch CI subscriptions without `gh`.
+- **macOS proof:** latest green **`9c90a8ef`** ([46717150183](https://github.com/zmian/xcore/actions/runs/46717150183)) (**T-748**); prior **`56e3a891`** (**T-741**); code green **`d32758c1`** (**T-738** / **T-737**). Verify with `gh`, not branch CI subscriptions alone.
 
 ### Round 636 — macOS proof P-005 mesh (T-741)
 
@@ -3503,4 +3503,10 @@ See [TASK_POOL.md](./TASK_POOL.md). **`@unchecked` budget **7**** (**T-439** **1
 ### Round 641 — push T-753/T-754 (T-754)
 
 - **Git:** pushed **`9c90a8ef`** (**T-753** AGENTS router + **T-754** PROGRESS note).
-- **CI:** [46717150183](https://github.com/zmian/xcore/actions/runs/46717150183) on **`9c90a8ef`** — **T-748** when `gh` reports **success**.
+- **CI:** [46717150183](https://github.com/zmian/xcore/actions/runs/46717150183) on **`9c90a8ef`** — **green** (**T-748**).
+
+### Round 642 — latest-green T-748 (T-756)
+
+- **CI:** [46717150183](https://github.com/zmian/xcore/actions/runs/46717150183) on **`9c90a8ef`** — `gh` **success**.
+- **Docs:** `GOVERNANCE_SUMMARY`, `UNCHECKED_SENDABLE_CI_EVIDENCE` (**T-748**).
+- **Audit:** `audit_registry_catalog`, `audit_unchecked_sendable_ci_holds` (**T-756**).

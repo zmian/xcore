@@ -755,7 +755,8 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-741 | **Done:** macOS green **`56e3a891`** / [46690107891](https://github.com/zmian/xcore/actions/runs/46690107891) (**T-739**–**T-745** doc mesh) |
 | T-747 | **Done:** ADR **0008** + `LAYOUT_INDEXES` P-005 observe migration router |
 | T-749 | **Done:** `ARCHITECTURE_MAP` + adr/README **0014** prep mesh |
-| T-748 | **Pending macOS CI:** tip green on **`9c90a8ef`** ([46717150183](https://github.com/zmian/xcore/actions/runs/46717150183)) → latest-green bump (**T-747**–**T-753**) |
+| T-748 | **Done:** macOS green **`9c90a8ef`** / [46717150183](https://github.com/zmian/xcore/actions/runs/46717150183) (**T-747**–**T-753**) |
+| T-756 | **Done:** latest-green bump + audit anchors (**T-748**) |
 | T-750 | **Done:** retrigger push **`b01e8bdf`** after cancelled **46700706672** |
 | T-751 | **Done:** PROGRESS cites CI concurrency + cancelled runs; await **T-748** |
 | T-752 | **Done:** macOS proof verification SSOT (queue capacity vs compile); `ci_holds` |
