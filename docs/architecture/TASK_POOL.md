@@ -688,3 +688,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-666 | **Done:** macOS **`c46522b7`** green; `GOVERNANCE_SUMMARY` latest-green |
 | T-667 | **Reverted:** `@MainActor` + `@unchecked` delegate; drop `LockIsolated(completer)` (E-014) |
 | T-668 | **Done:** Revert **T-667**; extend E-014 |
+| T-669 | **Done:** `DEPENDENCY_PLATFORM_DELEGATE_SPIKE`; E-014 `@MainActor` forbid in `ci_holds` |

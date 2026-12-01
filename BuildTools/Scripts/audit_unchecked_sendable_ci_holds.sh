@@ -242,6 +242,11 @@ if ! rg -q 'class LiveAddressSearchClient: Sendable' "$ADDRESS_LIVE"; then
   fail=1
 fi
 
+if rg -q '@MainActor' "$ADDRESS_DELEGATE"; then
+  echo "LiveAddressSearchCompleterDelegate must not use @MainActor on class (E-014 T-664/T-667)"
+  fail=1
+fi
+
 if [[ ! -f "$ADDRESS_DELEGATE" ]] || ! rg -q 'class LiveAddressSearchCompleterDelegate: NSObject, MKLocalSearchCompleterDelegate, @unchecked Sendable' "$ADDRESS_DELEGATE"; then
   echo "LiveAddressSearchCompleterDelegate must be @unchecked NSObject in AddressSearchClient+LiveDelegate.swift (T-284; T-597)"
   fail=1

@@ -76,6 +76,16 @@ if ! rg -q 'Active track \(post T-415, T-419\)' "$ROOT/docs/architecture/DEPENDE
   exit 1
 fi
 
+if ! rg -q 'DEPENDENCY_PLATFORM_DELEGATE_SPIKE' "$ROOT/docs/architecture/DEPENDENCY_UNCHECKED_SENDABLE.md"; then
+  echo "DEPENDENCY_UNCHECKED_SENDABLE.md must link platform delegate spike (T-669)"
+  exit 1
+fi
+
+if ! rg -q 'DEPENDENCY_PLATFORM_DELEGATE_SPIKE' "$ROADMAP"; then
+  echo "UNCHECKED_SENDABLE_ROADMAP must link DEPENDENCY_PLATFORM_DELEGATE_SPIKE (T-669)"
+  exit 1
+fi
+
 if ! rg -q 'DEPENDENCY_UNCHECKED_SENDABLE' "$ROADMAP" || ! rg -q 'T-419' "$ROADMAP"; then
   echo "UNCHECKED_SENDABLE_ROADMAP active table must route dependency work (T-419)"
   exit 1

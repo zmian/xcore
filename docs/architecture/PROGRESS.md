@@ -3172,3 +3172,8 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 
 - **CI:** failed **`1d733842`** ([run 46585870155](https://github.com/zmian/xcore/actions/runs/46585870155)) — E-014 unchanged.
 - **Revert:** **`1d8a8be2`**; E-014 documents `@MainActor` on class forbidden.
+
+### Round 578 — Platform delegate spike (T-669)
+
+- **Docs:** `DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md` ranked **8→7** levers; roadmap + hub links.
+- **Enforce:** `ci_holds` forbids `@MainActor` on address delegate; inventory audits.

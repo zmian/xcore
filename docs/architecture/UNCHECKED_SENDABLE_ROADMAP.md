@@ -171,8 +171,8 @@ Index: [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md).
 
 | File | Site | Next lever |
 | --- | --- | --- |
-| `AddressSearchClient+LiveDelegate.swift` | `LiveAddressSearchCompleterDelegate` | `NSObject` + `MKLocalSearchCompleter` (T-284) |
-| `PushNotificationsClient+LiveDelegate.swift` | `LivePushNotificationsCenterDelegate` | `UNUserNotificationCenterDelegate` (engine `Sendable`, T-276) |
+| `AddressSearchClient+LiveDelegate.swift` | `LiveAddressSearchCompleterDelegate` | Rank **2** — [DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md](./DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md); **E-014** blocks `@MainActor` on class |
+| `PushNotificationsClient+LiveDelegate.swift` | `LivePushNotificationsCenterDelegate` | Rank **1** — spike doc; `UNUserNotificationCenterDelegate` (T-276) |
 
 ## Components
 

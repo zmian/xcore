@@ -58,6 +58,7 @@ Component `@unchecked` call-site audits are closed (**T-400–T-415**). `+LiveDe
 3. Budget **8** requires macOS CI + inventory updates (**T-660** package total); **P-002** / **P-003** may block some levers — [PRODUCT_GATES.md](./PRODUCT_GATES.md) (**T-446**; doc mesh **T-587–T-589**).
 4. Session/review Pond mesh **closed** (**T-517**–**T-534**); no Pond doc work without a new ADR.
 5. Product payload redesign queue: [adr/0012-sendable-event-payloads.md](./adr/0012-sendable-event-payloads.md) (**T-544**); prefer over re-trying E-rows.
+6. Platform delegate reduction queue: [DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md](./DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md) (**T-669**); do not re-apply **E-014**.
 
 ## Related
 
