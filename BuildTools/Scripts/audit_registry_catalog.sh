@@ -1066,12 +1066,17 @@ if ! rg -q 'T-446' "$ENTROPY"; then
   exit 1
 fi
 
-if ! rg -q 'blocks Cache Sendable' "$ENTROPY"; then
+date_row=$(rg '^\| Date formatting \|' "$ENTROPY" || true)
+if [[ -z "$date_row" ]] || ! echo "$date_row" | rg -q 'P-002 Sendable coupling'; then
   echo "ENTROPY_INVENTORY date row must cite P-002 Sendable coupling (T-467)"
   exit 1
 fi
 
-date_row=$(rg '^\| Date formatting \|' "$ENTROPY" || true)
+if [[ -z "$date_row" ]] || echo "$date_row" | rg -q 'blocks Cache Sendable'; then
+  echo "ENTROPY date row must not claim P-002 blocks Cache Sendable post T-655 (T-656)"
+  exit 1
+fi
+
 if [[ -z "$date_row" ]] || ! echo "$date_row" | rg -q 'T-585'; then
   echo "ENTROPY date row must cite P-002 budget SSOT T-585 (T-587)"
   exit 1
