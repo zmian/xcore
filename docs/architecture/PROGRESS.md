@@ -3117,7 +3117,7 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 ### Round 567 — macOS ImageMemoryCache fix (T-656)
 
 - **Code:** `ImageMemoryCache` — remove erroneous `Sendable` on colocated `NSCache` holder (**E-009c**).
-- **Docs:** `UNCHECKED_SENDABLE_CI_EVIDENCE.md` E-009c; `ENTROPY_INVENTORY` P-002 row budget **8**.
+- **Docs:** `UNCHECKED_SENDABLE_CI_EVIDENCE.md` E-009c; `ENTROPY_INVENTORY` P-002 row budget **9** (post **T-658**).
 
 ### Round 568 — macOS FormatterCache fix (T-657)
 
@@ -3129,3 +3129,8 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 - **Code:** `Cache.swift` — restore `@unchecked Sendable` class; keep `Value: Sendable` (**T-655**).
 - **Docs/mesh:** budget **8→9** (**2+5+2**); inventories, metrics, ADR **0007**, spike docs, **E-009e**.
 - **Enforce:** audit scripts + `make audit-architecture` **44/44**.
+
+### Round 570 — macOS green T-655–T-658 (T-659)
+
+- **CI:** green **`7065ed1b`** ([run 46573986922](https://github.com/zmian/xcore/actions/runs/46573986922)).
+- **Docs:** `GOVERNANCE_SUMMARY.md` latest-green row.

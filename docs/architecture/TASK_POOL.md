@@ -678,3 +678,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-656 | **Done:** `ImageMemoryCache` drop `Sendable` (E-009c); macOS proof → CI |
 | T-657 | **Done:** `FormatterCache` drop `Sendable` (E-009d); macOS proof → CI |
 | T-658 | **Done:** Revert **T-655** plain `Cache` `Sendable` (E-009e); `Value: Sendable` retained; budget **8→9** (**2+5+2**); colocated cache statics; audits + mesh |
+| T-659 | **Done:** macOS **`7065ed1b`** green; `GOVERNANCE_SUMMARY` latest-green |
