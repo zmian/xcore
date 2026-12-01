@@ -248,6 +248,17 @@ if ! rg -q 'finishOpenedAppFromNotificationResponse' "$PUSH_NOTIFICATIONS_DOC" |
   exit 1
 fi
 
+if ! rg -q 'deliverOpenedAppFromNotification' "$PUSH_NOTIFICATIONS_DOC"; then
+  echo "PUSH_NOTIFICATIONS_CLIENT.md must document deliverOpenedAppFromNotification (T-690)"
+  exit 1
+fi
+
+PUSH_CLIENT="$DEPS/PushNotificationsClient/PushNotificationsClient.swift"
+if ! rg -q 'deliverOpenedAppFromNotification' "$PUSH_CLIENT"; then
+  echo "PushNotificationsClient must expose deliverOpenedAppFromNotification (T-690)"
+  exit 1
+fi
+
 if ! rg -q 'pendingDidReceiveCompletion' "$PUSH_NOTIFICATIONS_DOC" || ! rg -q 'LivePushNotificationsCenterDelegate' "$PUSH_NOTIFICATIONS_DOC"; then
   echo "PUSH_NOTIFICATIONS_CLIENT.md must document T-555 completion on center delegate"
   exit 1

@@ -240,6 +240,17 @@ if ! rg -q 'pendingDidReceiveCompletion' "$PUSH_DELEGATE" || ! rg -q 'finishOpen
   fail=1
 fi
 
+PUSH_LIVE="$SOURCES/Swift/Dependencies/PushNotificationsClient/PushNotificationsClient+Live.swift"
+if ! rg -q 'func deliverOpenedAppFromNotification' "$PUSH_LIVE"; then
+  echo "LivePushNotificationsClient must expose deliverOpenedAppFromNotification (T-690)"
+  fail=1
+fi
+
+if ! rg -Uq 'openedFromNotification = \{[^}]*deliverOpenedAppFromNotification' "$PUSH_LIVE"; then
+  echo "Center delegate must forward opens via deliverOpenedAppFromNotification (T-690)"
+  fail=1
+fi
+
 if rg -q 'class LivePushNotificationsClient: NSObject' "$SOURCES/Swift/Dependencies/PushNotificationsClient/PushNotificationsClient+Live.swift"; then
   echo "LivePushNotificationsClient must not subclass NSObject (T-276)"
   fail=1

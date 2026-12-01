@@ -6,6 +6,7 @@
 
 #if canImport(UserNotifications)
 import Testing
+import UserNotifications
 @testable import Xcore
 
 struct PushNotificationsClientTests {
@@ -20,7 +21,8 @@ struct PushNotificationsClientTests {
                 register: { registered.setValue(true) },
                 unregister: {},
                 openAppSettings: {},
-                finishOpenedAppFromNotificationResponse: {}
+                finishOpenedAppFromNotificationResponse: {},
+                deliverOpenedAppFromNotification: { _ in }
             )
         } operation: {
             @Dependency(\.pushNotifications) var pushNotifications
@@ -28,6 +30,37 @@ struct PushNotificationsClientTests {
         }
 
         #expect(registered.value)
+    }
+
+    @Test
+    func deliverOpenedAppFromNotificationEmitsOnEvents() async {
+        let json = AppPhaseRemoteNotificationPayload.jsonData(from: ["deeplink": "/home"])
+        let snapshot = PushNotificationResponseSnapshot(
+            notificationIdentifier: "id",
+            actionIdentifier: UNNotificationDefaultActionIdentifier,
+            categoryIdentifier: nil,
+            userInfoJSON: json
+        )
+
+        await withDependencies {
+            $0.pushNotifications = .live
+        } operation: {
+            @Dependency(\.pushNotifications) var pushNotifications
+
+            let receive = Task {
+                for await event in pushNotifications.events() {
+                    if case let .openedAppFromNotification(received) = event {
+                        return received
+                    }
+                }
+                return nil
+            }
+
+            pushNotifications.deliverOpenedAppFromNotification(snapshot: snapshot)
+
+            let received = await receive.value
+            #expect(received == snapshot)
+        }
     }
 }
 #endif

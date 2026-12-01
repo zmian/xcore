@@ -19,7 +19,8 @@ extension PushNotificationsClient {
             register: client.register,
             unregister: client.unregister,
             openAppSettings: client.openAppSettings,
-            finishOpenedAppFromNotificationResponse: client.finishOpenedAppFromNotificationResponse
+            finishOpenedAppFromNotificationResponse: client.finishOpenedAppFromNotificationResponse,
+            deliverOpenedAppFromNotification: client.deliverOpenedAppFromNotification
         )
     }
 }
@@ -38,8 +39,8 @@ private final class LivePushNotificationsClient: Sendable {
 
     init() {
         centerDelegate = LivePushNotificationsCenterDelegate(stream: stream)
-        centerDelegate.openedFromNotification = { [stream] snapshot in
-            stream.send(.openedAppFromNotification(snapshot: snapshot))
+        centerDelegate.openedFromNotification = { [weak self] snapshot in
+            self?.deliverOpenedAppFromNotification(snapshot: snapshot)
         }
         UNUserNotificationCenter.current().delegate = centerDelegate
         addObserver()
@@ -132,6 +133,11 @@ private final class LivePushNotificationsClient: Sendable {
             @Dependency(\.openURL) var openURL
             await openURL(.notificationSettings)
         }
+    }
+
+    @Sendable
+    func deliverOpenedAppFromNotification(snapshot: PushNotificationResponseSnapshot) {
+        stream.send(.openedAppFromNotification(snapshot: snapshot))
     }
 
     @Sendable

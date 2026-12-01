@@ -3257,3 +3257,9 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 - **Docs:** package today vs **P-004** / **P-005** delta on host/observe migration docs.
 - **Enforce:** `audit_dependency_supplemental_tests.sh` — routing tests row links host integration SSOT.
 - **CI:** prior tip green **`69befd23`** ([run 46607136806](https://github.com/zmian/xcore/actions/runs/46607136806)) — **T-687** / **T-688**.
+
+### Round 595 — Push open-delivery API (T-690)
+
+- **Code:** ``PushNotificationsClient/deliverOpenedAppFromNotification(snapshot:)``; live delegate routes through canonical delivery.
+- **Test:** `PushNotificationsClientTests.deliverOpenedAppFromNotificationEmitsOnEvents`.
+- **Enforce:** `audit_dependency_client_shapes.sh`, `audit_product_gates.sh` (**P-004**).

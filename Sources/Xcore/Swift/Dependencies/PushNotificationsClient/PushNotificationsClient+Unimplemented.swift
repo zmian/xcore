@@ -29,6 +29,9 @@ extension PushNotificationsClient {
             },
             finishOpenedAppFromNotificationResponse: {
                 reportIssue(#"Unimplemented: @Dependency(\.pushNotifications).finishOpenedAppFromNotificationResponse"#)
+            },
+            deliverOpenedAppFromNotification: { _ in
+                reportIssue(#"Unimplemented: @Dependency(\.pushNotifications).deliverOpenedAppFromNotification"#)
             }
         )
     }

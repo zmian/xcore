@@ -52,6 +52,10 @@ public struct PushNotificationsClient: Sendable {
     /// ``Event/openedAppFromNotification(snapshot:)`` event (live client only).
     public var finishOpenedAppFromNotificationResponse: @Sendable () -> Void
 
+    /// Delivers ``Event/openedAppFromNotification(snapshot:)`` into ``events`` (live client;
+    /// host-owned ``UNUserNotificationCenterDelegate`` after **P-004**).
+    public var deliverOpenedAppFromNotification: @Sendable (PushNotificationResponseSnapshot) -> Void
+
     /// Creates a client for managing push notification-related activities.
     ///
     /// - Parameters:
@@ -67,13 +71,16 @@ public struct PushNotificationsClient: Sendable {
     ///     Settings app.
     ///   - finishOpenedAppFromNotificationResponse: The closure to finish handling the
     ///     user’s notification response after processing ``Event/openedAppFromNotification(snapshot:)``.
+    ///   - deliverOpenedAppFromNotification: The closure to emit an open-notification event
+    ///     (live client; used by host center delegates per ADR **0013**).
     public init(
         authorizationStatus: @escaping @Sendable () async -> AuthorizationStatus,
         events: @escaping @Sendable () -> some AsyncSequence<Event, Never>,
         register: @escaping @Sendable () async -> Void,
         unregister: @escaping @Sendable () -> Void,
         openAppSettings: @escaping @Sendable () -> Void,
-        finishOpenedAppFromNotificationResponse: @escaping @Sendable () -> Void
+        finishOpenedAppFromNotificationResponse: @escaping @Sendable () -> Void,
+        deliverOpenedAppFromNotification: @escaping @Sendable (PushNotificationResponseSnapshot) -> Void
     ) {
         self.authorizationStatus = authorizationStatus
         self.events = events
@@ -81,6 +88,7 @@ public struct PushNotificationsClient: Sendable {
         self.unregister = unregister
         self.openAppSettings = openAppSettings
         self.finishOpenedAppFromNotificationResponse = finishOpenedAppFromNotificationResponse
+        self.deliverOpenedAppFromNotification = deliverOpenedAppFromNotification
     }
 }
 

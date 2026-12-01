@@ -25,7 +25,7 @@ Live client today still assigns `center.delegate` in `LivePushNotificationsClien
 ## Required package delta (**P-004**, before delegate deletion)
 
 1. **Opt-in wiring** — `.live` must not assign `center.delegate` when the host owns the center (default may stay package-owned until Example migrates; see ADR **0013**).
-2. **Open delivery** — public surface to deliver ``PushNotificationResponseSnapshot`` into `events` (same payload as today's `stream.send(.openedAppFromNotification…)`).
+2. **Open delivery** — **landed T-690:** ``PushNotificationsClient/deliverOpenedAppFromNotification(snapshot:)`` (live client) emits the same ``Event/openedAppFromNotification(snapshot:)`` event as the package delegate.
 3. **Finish** — ``finishOpenedAppFromNotificationResponse()`` must invoke the host delegate's pending `didReceive` completion (or host calls system completion directly per app policy).
 
 ## Host delegate sketch (app target)
@@ -46,8 +46,7 @@ final class AppNotificationCenterDelegate: NSObject, UNUserNotificationCenterDel
     ) {
         pendingDidReceiveCompletion = completionHandler
         let snapshot = PushNotificationCenterRouting.openedAppSnapshot(from: response)
-        // P-004: call package open-delivery API (mirrors live `stream.send(.openedAppFromNotification…)`).
-        _ = snapshot
+        pushNotifications.deliverOpenedAppFromNotification(snapshot: snapshot)
     }
 
     func userNotificationCenter(
