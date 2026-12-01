@@ -2005,6 +2005,11 @@ if ! rg -q 'ADDRESS_SEARCH_CLIENT' "$AGENTS"; then
   exit 1
 fi
 
+if ! rg -q 'ADDRESS_SEARCH_OBSERVE_MIGRATION' "$AGENTS" || ! rg -q 'T-737' "$AGENTS"; then
+  echo "AGENTS.md must reference ADDRESS_SEARCH_OBSERVE_MIGRATION P-005 prep (T-753)"
+  exit 1
+fi
+
 if ! rg -q 'PUSH_NOTIFICATIONS_CLIENT' "$AGENTS"; then
   echo "AGENTS.md must reference PUSH_NOTIFICATIONS_CLIENT.md (T-279)"
   exit 1

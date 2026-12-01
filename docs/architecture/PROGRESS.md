@@ -3494,3 +3494,8 @@ See [TASK_POOL.md](./TASK_POOL.md). **`@unchecked` budget **7**** (**T-439** **1
 
 - **Docs:** `UNCHECKED_SENDABLE_CI_EVIDENCE`, `GOVERNANCE_SUMMARY` — verify `gh` success; runner queue vs compile.
 - **Audit:** `ci_holds`, `audit_registry_catalog` (**T-752**). **T-748** still open until tip green.
+
+### Round 640 — AGENTS P-005 router (T-753)
+
+- **Docs:** `AGENTS.md` links observe migration + **T-733**/**T-737** prep.
+- **Audit:** `audit_registry_catalog` (**T-753**); commit staged with **T-748** push batch.
