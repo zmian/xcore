@@ -660,5 +660,5 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-638 | **Done:** macOS proof **`69a6bf72`** [46559423941](https://github.com/zmian/xcore/actions/runs/46559423941) — **T-637** budget **12** |
 | T-639 | **Done:** `Popup.Transition` token; remove `TransitionStorage`; budget **12→11** (**2+5+3**); hash fix **`ab22bd76`** |
 | T-640 | **Done:** macOS proof **`ab22bd76`** [46562412760](https://github.com/zmian/xcore/actions/runs/46562412760) — **T-639** budget **10** |
-| T-641 | **Done (pending macOS CI):** `UserDefaultsPond` `suiteName` backend; budget **11→10** (**2+5+3**) |
-| T-642 | **Open:** macOS proof for **T-641** |
+| T-641 | **Done:** `UserDefaultsPond` `suiteName` backend; budget **11→10** (**2+5+3**) |
+| T-642 | **Done:** macOS proof **`fd6a24b3`** [46564451156](https://github.com/zmian/xcore/actions/runs/46564451156) — **T-641** budget **10** |

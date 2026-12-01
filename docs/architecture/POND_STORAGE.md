@@ -28,7 +28,7 @@ Pond backs several persistence variants; **`PondKey.Storage`** remains the only 
 | --- | --- | --- | --- |
 | `PondKey.Storage` | `PondKey.swift` | `keychain(policy:)` carries `AuthenticationPolicy` | Inventory; **T-305** `ci_holds`; Shared migration may redesign |
 
-**E-002 (closed T-641):** `UserDefaultsPond` stores optional `suiteName: String?` and resolves `UserDefaults` per call — plain `Sendable`. **Breaking:** use `init(suiteName:)` / `.userDefaults(suiteName:)` instead of `init(_: UserDefaults)`. Do not store `UserDefaults` on `UserDefaultsPond` (`audit_unchecked_sendable_ci_holds.sh`).
+**E-002 (closed T-641):** `UserDefaultsPond` stores optional `suiteName: String?` and resolves `UserDefaults` per call — plain `Sendable`. **Breaking:** use `init(suiteName:)` / `.userDefaults(suiteName:)` instead of `init(_: UserDefaults)`. Do not store `UserDefaults` on `UserDefaultsPond` (`audit_unchecked_sendable_ci_holds.sh`). macOS green **`fd6a24b3`** ([run 46564451156](https://github.com/zmian/xcore/actions/runs/46564451156)) — **T-642**.
 
 Reduction for `Storage` enum is tied to [product debt](#product-debt-not-a-product-gate) (Point-Free Shared), not a one-line annotation change.
 

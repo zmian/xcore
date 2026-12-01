@@ -108,7 +108,7 @@ Ordered work for parallel agents lowering the **3** remaining component `@unchec
 
 - **Code:** `suiteName: String?` backend; plain `Sendable`; **breaking** `init(suiteName:)` / `.userDefaults(suiteName:)` ([POND_STORAGE.md](./POND_STORAGE.md)).
 - **Enforce:** `audit_pond_userdefaults_call_sites.sh`, `audit_unchecked_sendable_ci_holds.sh`.
-- macOS proof → **T-642** (pending).
+- macOS green **`fd6a24b3`** ([run 46564451156](https://github.com/zmian/xcore/actions/runs/46564451156)); budget **11→10** (**T-642**).
 
 ## E-011 `LiveAudioClient` (closed **T-627**)
 

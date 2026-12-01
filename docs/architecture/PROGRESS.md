@@ -3042,3 +3042,7 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 - **Migrate:** `UserDefaultsPond` stores `suiteName: String?`; resolve `UserDefaults` per access; plain `Sendable`.
 - **Breaking:** `init(suiteName:)` / `.userDefaults(suiteName:)`; composite passes `suiteName` directly.
 - **Budget:** **11→10** (**2+5+3**); macOS CI proof → **T-642**.
+
+### Round 553 — E-002 macOS proof (T-642)
+
+- **Verify:** macOS green **`fd6a24b3`** [46564451156](https://github.com/zmian/xcore/actions/runs/46564451156); canonical green in `GOVERNANCE_SUMMARY.md`.
