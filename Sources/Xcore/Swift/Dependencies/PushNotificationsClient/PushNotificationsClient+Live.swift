@@ -9,7 +9,10 @@ import SwiftUI
 import UserNotifications
 
 extension PushNotificationsClient {
-    /// Returns the live variant of `PushNotificationsClient`.
+    /// Returns the live variant of ``PushNotificationsClient``.
+    ///
+    /// The host must install a ``UNUserNotificationCenterDelegate`` that forwards
+    /// through ``PushNotificationCenterRouting`` (see package host integration doc, **P-004**).
     public static var live: Self {
         let client = LivePushNotificationsClient()
 
@@ -18,44 +21,40 @@ extension PushNotificationsClient {
             events: client.stream.eraseToAsyncSequence,
             register: client.register,
             unregister: client.unregister,
-            openAppSettings: client.openAppSettings
+            openAppSettings: client.openAppSettings,
+            finishOpenedAppFromNotificationResponse: client.finishOpenedAppFromNotificationResponse,
+            deliverOpenedAppFromNotification: client.deliverOpenedAppFromNotification,
+            registerOpenedNotificationResponseCompletion: client.registerOpenedNotificationResponseCompletion
         )
     }
 }
 
 // MARK: - Implementation
 
-private final class LivePushNotificationsClient: NSObject, @unchecked Sendable {
+private final class LivePushNotificationsClient: Sendable {
     typealias Event = PushNotificationsClient.Event
     typealias AuthorizationStatus = PushNotificationsClient.AuthorizationStatus
-    @Dependency(\.appPhase) private var appPhase
+
     private var center: UNUserNotificationCenter { .current() }
     fileprivate let stream = AsyncPassthroughStream<Event>()
-    private var notificationTask: Task<Void, Never>?
-    private var currentAuthorizationStatus: AuthorizationStatus = .notDetermined
+    private let hostOpenedResponseCompletion = LockIsolated<(@Sendable () -> Void)?>(nil)
+    private let notificationTask = LockIsolated<Task<Void, Never>?>(nil)
+    private let currentAuthorizationStatus = LockIsolated(AuthorizationStatus.notDetermined)
 
-    override init() {
-        super.init()
-        UNUserNotificationCenter.current().delegate = self
+    init() {
         addObserver()
     }
 
     deinit {
-        notificationTask?.cancel()
-        notificationTask = nil
+        notificationTask.withValue { $0?.cancel() }
     }
 
     private func addObserver() {
-        notificationTask = Task {
-            // On foreground, get authorization status in case user goes into the System
-            // Settings and toggled the notifications settings.
+        notificationTask.setValue(Task {
             for await _ in NotificationCenter.async(UIApplication.willEnterForegroundNotification) {
-                // Get the latest authorization status so that `events` stream can receives
-                // the latest authorization status after the app enters foreground (If user
-                // toggles the notification settings in the system Settings.app).
                 _ = await authorizationStatus()
             }
-        }
+        })
     }
 
     @Sendable
@@ -75,10 +74,13 @@ private final class LivePushNotificationsClient: NSObject, @unchecked Sendable {
                 status = .notDetermined
         }
 
-        // Send the status updates to the events stream if it's different then the last
-        // one.
-        if status != currentAuthorizationStatus {
-            currentAuthorizationStatus = status
+        let changed = currentAuthorizationStatus.withValue { last in
+            guard status != last else { return false }
+            last = status
+            return true
+        }
+
+        if changed {
             stream.send(.changedAuthorization(status: status))
         }
 
@@ -101,8 +103,6 @@ private final class LivePushNotificationsClient: NSObject, @unchecked Sendable {
                     stream.send(.requestedAuthorization(.failure(error as NSError)))
                 }
 
-                // Get the latest authorization status so that `events` stream can receives
-                // the latest authorization status after the register call.
                 _ = await authorizationStatus()
             case .authorized:
                 registerForRemoteNotifications(true)
@@ -119,21 +119,31 @@ private final class LivePushNotificationsClient: NSObject, @unchecked Sendable {
 
     @Sendable
     func openAppSettings() {
-        #warning("FIXME: Fix the open settings up. Uncommenting causes segmentation fault 11")
-//        typealias L = Localized.PushNotifications.OpenSystemSettings
-//
-//        Popup.show(title: L.title, message: L.message) { $isPresented in
-//            Button(L.buttonOpenSettings) {
-//                Dependency(\.openURL).wrappedValue(.settingsApp)
-//                isPresented = false
-//            }
-//            .buttonStyle(.primary)
-//
-//            Button.cancel {
-//                isPresented = false
-//            }
-//            .buttonStyle(.secondary)
-//        }
+        Task { @MainActor in
+            @Dependency(\.openURL) var openURL
+            await openURL(.notificationSettings)
+        }
+    }
+
+    @Sendable
+    func deliverOpenedAppFromNotification(snapshot: PushNotificationResponseSnapshot) {
+        stream.send(.openedAppFromNotification(snapshot: snapshot))
+    }
+
+    @Sendable
+    func registerOpenedNotificationResponseCompletion(_ completion: @escaping @Sendable () -> Void) {
+        hostOpenedResponseCompletion.setValue(completion)
+    }
+
+    @Sendable
+    func finishOpenedAppFromNotificationResponse() {
+        if let completion = hostOpenedResponseCompletion.withValue({
+            let stored = $0
+            $0 = nil
+            return stored
+        }) {
+            completion()
+        }
     }
 
     private func registerForRemoteNotifications(_ register: Bool) {
@@ -144,34 +154,6 @@ private final class LivePushNotificationsClient: NSObject, @unchecked Sendable {
                 UIApplication.sharedOrNil?.unregisterForRemoteNotifications()
             }
         }
-    }
-}
-
-// MARK: - Delegate
-
-extension LivePushNotificationsClient: UNUserNotificationCenterDelegate {
-    func userNotificationCenter(
-        _ center: UNUserNotificationCenter,
-        didReceive response: UNNotificationResponse,
-        withCompletionHandler completionHandler: @escaping () -> Void
-    ) {
-        let handler = PushNotificationsClient.NotificationReceivedHandler(
-            center: center,
-            response: response,
-            completion: completionHandler
-        )
-
-        stream.send(.openedAppFromNotification(handler: handler))
-    }
-
-    func userNotificationCenter(
-        _ center: UNUserNotificationCenter,
-        willPresent notification: UNNotification,
-        withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void
-    ) {
-        let userInfo = notification.request.content.userInfo
-        appPhase.send(.remoteNotificationReceived(userInfo: userInfo))
-        completionHandler([.banner])
     }
 }
 #endif

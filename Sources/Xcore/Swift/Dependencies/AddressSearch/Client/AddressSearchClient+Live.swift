@@ -8,35 +8,43 @@ import Foundation
 internal import Contacts
 internal import MapKit
 
-// MARK: - Dot Syntax Support
+// MARK: - Live
 
-extension AddressSearchClient where Self == LiveAddressSearchClient {
+extension AddressSearchClient {
     /// Returns the live variant of `AddressSearchClient`.
     public static var live: Self {
-        .init()
+        let client = LiveAddressSearchClient()
+
+        return .init(
+            query: { try await client.query($0) },
+            updateQuery: { client.updateQuery($0, id: $1) },
+            resolve: { try await client.resolve($0) },
+            validate: { try await client.validate($0) },
+            observe: { client.observe(id: $0) }
+        )
     }
 }
 
 extension LiveAddressSearchClient {
+    private static let supportedRegionsStorage = LockIsolated([Locale.Region.unitedStates])
+
     /// A list of ISO country codes for supported regions (e.g., “US” or “GB”).
     ///
     /// If empty then all regions are supported.
-    nonisolated(unsafe) public static var supportedRegions = [Locale.Region.unitedStates]
+    public static var supportedRegions: [Locale.Region] {
+        get { supportedRegionsStorage.value }
+        set { supportedRegionsStorage.setValue(newValue) }
+    }
 }
 
 // MARK: - Implementation
 
-public final class LiveAddressSearchClient: AddressSearchClient {
+public final class LiveAddressSearchClient: Sendable {
     private typealias L = Localized.PostalAddress
-    private let delegates = LockIsolated([UUID: Delegate]())
+    private let delegates = LockIsolated([UUID: LiveAddressSearchCompleterDelegate]())
 
     public func query(_ query: String) async throws -> PostalAddress {
-        let request = MKLocalSearch.Request().apply {
-            $0.naturalLanguageQuery = query
-            $0.resultTypes = .address
-        }
-
-        let mapItem = try await perform(request: request)
+        let mapItem = try await perform(request: addressSearchRequest(naturalLanguageQuery: query))
         return PostalAddress(mapItem)
     }
 
@@ -73,12 +81,7 @@ public final class LiveAddressSearchClient: AddressSearchClient {
             return
         }
 
-        let request = MKLocalSearch.Request().apply {
-            $0.naturalLanguageQuery = address.description
-            $0.resultTypes = .address
-        }
-
-        let mapItem = try await perform(request: request)
+        let mapItem = try await perform(request: addressSearchRequest(naturalLanguageQuery: address.description))
 
         // Check the result address corresponds to US. We check this here to avoid users
         // from selecting US as country but entering details of an address from a
@@ -89,7 +92,7 @@ public final class LiveAddressSearchClient: AddressSearchClient {
     public func observe(id: UUID) -> AsyncStream<[AddressSearchResult]> {
         AsyncStream { [weak self] continuation in
             self?.delegates.withValue {
-                $0[id] = Delegate { results in
+                $0[id] = LiveAddressSearchCompleterDelegate { results in
                     continuation.yield(results)
                 }
             }
@@ -102,17 +105,17 @@ public final class LiveAddressSearchClient: AddressSearchClient {
         }
     }
 
-    /// Performs a request to the maps API to obtain a map item.
-    private func perform(request: MKLocalSearch.Request) async throws -> MKMapItem {
-        do {
-            let search = MKLocalSearch(request: request)
-            let response = try await search.start()
+    private func addressSearchRequest(naturalLanguageQuery: String) -> MKLocalSearch.Request {
+        MKLocalSearch.Request().apply {
+            $0.naturalLanguageQuery = naturalLanguageQuery
+            $0.resultTypes = .address
+        }
+    }
 
-            if let mapItem = response.mapItems.first {
-                return mapItem
-            } else {
-                throw AppError.decodingFailedInvalidData()
-            }
+    /// Starts a `MKLocalSearch` (shared by `query`, `resolve`, and **P-005** suggestion path).
+    private func searchResponse(for request: MKLocalSearch.Request) async throws -> MKLocalSearch.Response {
+        do {
+            return try await MKLocalSearch(request: request).start()
         } catch {
             let decodingErrorCodes = [
                 MKError.decodingFailed,
@@ -126,6 +129,29 @@ public final class LiveAddressSearchClient: AddressSearchClient {
 
             throw error.asAppError(or: .decodingFailedInvalidData())
         }
+    }
+
+    /// Performs a request to the maps API to obtain a map item.
+    private func perform(request: MKLocalSearch.Request) async throws -> MKMapItem {
+        let response = try await searchResponse(for: request)
+
+        if let mapItem = response.mapItems.first {
+            return mapItem
+        }
+
+        throw AppError.decodingFailedInvalidData()
+    }
+
+    /// **P-005** migration target — `MKLocalSearch` suggestion rows (completer-backed `observe` remains until gate closes).
+    func suggestionResults(matching query: String) async -> [AddressSearchResult] {
+        let trimmed = query.trimmed()
+        guard !trimmed.isEmpty else { return [] }
+
+        guard let response = try? await searchResponse(for: addressSearchRequest(naturalLanguageQuery: trimmed)) else {
+            return []
+        }
+
+        return AddressSearchResult.fromMapItems(response.mapItems)
     }
 
     private func supportedRegionValidation(_ countryCode: String?) throws {
@@ -154,8 +180,6 @@ public final class LiveAddressSearchClient: AddressSearchClient {
             logLevel: .error
         )
 
-        #warning("Use stringDict to properly localize")
-
         if supportedRegions.count == 1, let code = supportedRegions.first {
             let isUSA = code == "US"
             let regionName = isUSA ? "U.S." : PostalAddress.countryName(isoCode: code) ?? code
@@ -167,39 +191,6 @@ public final class LiveAddressSearchClient: AddressSearchClient {
         }
 
         throw invalidRegionError
-    }
-}
-
-// MARK: - Delegate
-
-extension LiveAddressSearchClient {
-    private final class Delegate: NSObject, MKLocalSearchCompleterDelegate, Sendable {
-        nonisolated(unsafe) private let searchCompleter = MKLocalSearchCompleter()
-        private let onResults: @Sendable ([AddressSearchResult]) -> Void
-
-        init(onResults: @escaping @Sendable ([AddressSearchResult]) -> Void) {
-            self.onResults = onResults
-            super.init()
-            searchCompleter.delegate = self
-            searchCompleter.resultTypes = .address
-        }
-
-        func completerDidUpdateResults(_ completer: MKLocalSearchCompleter) {
-            onResults(completer.results.map(AddressSearchResult.init))
-        }
-
-        func completer(_ completer: MKLocalSearchCompleter, didFailWithError error: Error) {
-            onResults([])
-        }
-
-        var query: String {
-            get { searchCompleter.queryFragment }
-            set { searchCompleter.queryFragment = newValue }
-        }
-
-        deinit {
-            searchCompleter.cancel()
-        }
     }
 }
 

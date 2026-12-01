@@ -7,7 +7,7 @@
 import SwiftUI
 
 /// An indication of a app’s operational state.
-public enum AppPhase: @unchecked Sendable, Hashable, CustomStringConvertible {
+public enum AppPhase: Sendable, Hashable, CustomStringConvertible {
     /// Event invoked when the launch process is almost done and the app is almost
     /// ready to run.
     ///
@@ -21,7 +21,8 @@ public enum AppPhase: @unchecked Sendable, Hashable, CustomStringConvertible {
     ///
     /// [more info]: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/1622921-application
     /// [UIApplication.LaunchOptionsKey]: https://developer.apple.com/documentation/uikit/uiapplication/launchoptionskey
-    case launched(launchOptions: [UIApplication.LaunchOptionsKey: Any]?)
+    /// `Sendable` JSON snapshot (``AppPhaseLaunchOptionsPayload``); decode with ``AppPhase/launchOptions``.
+    case launched(launchOptionsJSON: Data?)
 
     // MARK: - Responding to App Life-Cycle Events
 
@@ -131,7 +132,7 @@ public enum AppPhase: @unchecked Sendable, Hashable, CustomStringConvertible {
     ///
     /// [here]: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/1622958-application
     /// [and here]: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/1622962-application
-    case remoteNotificationsRegistered(Result<Data, NSError>)
+    case remoteNotificationsRegistered(Result<Data, AppPhaseRemoteNotificationRegistrationFailure>)
 
     /// Event invoked when a remote notification arrived that indicates there is
     /// data to be fetched.
@@ -142,7 +143,10 @@ public enum AppPhase: @unchecked Sendable, Hashable, CustomStringConvertible {
     /// See documentation for [more info].
     ///
     /// [more info]: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/1623013-application
-    case remoteNotificationReceived(userInfo: [AnyHashable: Any])
+    ///
+    /// Payload is a `Sendable` JSON snapshot (``AppPhaseRemoteNotificationPayload``); decode with
+    /// ``AppPhase/remoteNotificationUserInfo`` on receive.
+    case remoteNotificationReceived(userInfoJSON: Data)
 
     // MARK: - Opening a URL-Specified Resource
 
@@ -158,7 +162,8 @@ public enum AppPhase: @unchecked Sendable, Hashable, CustomStringConvertible {
     ///   - options: A dictionary of URL handling options.
     ///
     /// [more info]: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/1623112-application
-    case openURL(URL, options: [UIApplication.OpenURLOptionsKey: Any] = [:])
+    /// `Sendable` JSON snapshot for options (``AppPhaseOpenURLOptionsPayload``); decode with ``AppPhase/openURLOptions``.
+    case openURL(URL, optionsJSON: Data)
 
     // MARK: - Continuing User Activity and Handling Quick Actions
 
@@ -182,228 +187,18 @@ public enum AppPhase: @unchecked Sendable, Hashable, CustomStringConvertible {
     ///       give it a chance to perform the operation.
     ///
     /// [more info]:https://developer.apple.com/documentation/uikit/uiapplicationdelegate/1623072-application
-    case continueUserActivity(NSUserActivity, handler: ([UIUserActivityRestoring]?) -> Void)
-}
-
-// MARK: - Convenience
-
-extension AppPhase {
-    public init?(_ phase: ScenePhase) {
-        switch phase {
-            case .active:
-                self = .active
-            case .inactive:
-                self = .inactive
-            case .background:
-                self = .background
-            @unknown default:
-                return nil
-        }
-    }
-}
-
-// MARK: - CustomStringConvertible
-
-extension AppPhase {
-    public var description: String {
-        switch self {
-            case .launched:
-                "launched"
-            case .active:
-                "active"
-            case .inactive:
-                "inactive"
-            case .background:
-                "background"
-            case .willEnterForeground:
-                "willEnterForeground"
-            case .willTerminate:
-                "willTerminate"
-            case .memoryWarning:
-                "memoryWarning"
-            case .significantTimeChange:
-                "significantTimeChange"
-            case .protectedDataDidBecomeAvailable:
-                "protectedDataDidBecomeAvailable"
-            case let .remoteNotificationsRegistered(.success(token)):
-                "remoteNotificationsRegistered(.success(\(token.hexEncodedString())))"
-            case let .remoteNotificationsRegistered(.failure(error)):
-                "remoteNotificationsRegistered(.failure(\(error)))"
-            case .remoteNotificationReceived:
-                "remoteNotificationReceived"
-            case let .openURL(url, options):
-                "openURL(\(url), options: \(options))"
-            case let .continueUserActivity(userActivity, _):
-                "continueUserActivity(\(userActivity), handler: ())"
-        }
-    }
-}
-
-// MARK: - CustomAnalyticsValueConvertible
-
-extension AppPhase: CustomAnalyticsValueConvertible {
-    public var analyticsValue: String {
-        switch self {
-            case .launched:
-                "launched"
-            case .active:
-                "active"
-            case .inactive:
-                "inactive"
-            case .background:
-                "background"
-            case .willEnterForeground:
-                "will_enter_foreground"
-            case .willTerminate:
-                "will_terminate"
-            case .memoryWarning:
-                "memory_warning"
-            case .significantTimeChange:
-                "significant_time_change"
-            case .protectedDataDidBecomeAvailable:
-                "protected_data_did_become_available"
-            case .remoteNotificationsRegistered(.success):
-                "remote_notifications_registered_success"
-            case let .remoteNotificationsRegistered(.failure(error)):
-                "remote_notifications_registered_error_\(error.code)"
-            case .remoteNotificationReceived:
-                "remote_notification_received"
-            case .openURL:
-                "open_url"
-            case .continueUserActivity:
-                "continue_user_activity"
-        }
-    }
-}
-
-// MARK: - Equatable
-
-extension AppPhase {
-    public static func ==(lhs: Self, rhs: Self) -> Bool {
-        switch (lhs, rhs) {
-            case
-            (.launched, .launched),
-            (.active, .active),
-            (.inactive, .inactive),
-            (.background, .background),
-            (.willEnterForeground, .willEnterForeground),
-            (.willTerminate, .willTerminate),
-            (.memoryWarning, .memoryWarning),
-            (.significantTimeChange, .significantTimeChange),
-            (.protectedDataDidBecomeAvailable, .protectedDataDidBecomeAvailable):
-                return true
-            case let (.remoteNotificationsRegistered(lhs), .remoteNotificationsRegistered(rhs)):
-                return lhs == rhs
-            case let (.remoteNotificationReceived(lhs), .remoteNotificationReceived(rhs)):
-                return lhs == rhs
-            case let (.openURL(lhs, lhsOptions), .openURL(rhs, rhsOptions)):
-                return lhs == rhs && lhsOptions == rhsOptions
-            case let (.continueUserActivity(lhsActivity, lhsBlock), .continueUserActivity(rhsActivity, rhsBlock)):
-                return lhsActivity == rhsActivity && String(reflecting: lhsBlock) == String(reflecting: rhsBlock)
-            default:
-                return false
-        }
-    }
-}
-
-// MARK: - Hashable
-
-extension AppPhase {
-    public func hash(into hasher: inout Hasher) {
-        switch self {
-            case .launched,
-                 .active,
-                 .inactive,
-                 .background,
-                 .willEnterForeground,
-                 .willTerminate,
-                 .memoryWarning,
-                 .significantTimeChange,
-                 .protectedDataDidBecomeAvailable:
-                hasher.combine(description)
-            case let .remoteNotificationsRegistered(value):
-                hasher.combine(value)
-            case let .remoteNotificationReceived(value):
-                hasher.combine(String(reflecting: value))
-            case let .openURL(url, options):
-                hasher.combine(url)
-                hasher.combine(String(reflecting: options))
-            case let .continueUserActivity(activity, block):
-                hasher.combine(activity)
-                hasher.combine(String(reflecting: block))
-        }
-    }
+    ///
+    /// `UIApplicationDelegate` restoration handlers are **not** on the event bus — override
+    /// ``PhaseForwarderAppDelegate/handleContinueUserActivityRestoration(userActivity:restorationHandler:)``.
+    case continueUserActivity(AppPhaseUserActivitySnapshot)
 }
 
 // MARK: - Dependency
 
-/// Provides functionality for sending and receiving events for app’s
-/// operational state.
+/// Provides functionality for sending and receiving events for app’s operational state.
 ///
-/// **Usage**
-///
-/// ```swift
-/// // 1. Create AppDelegate to send events to `AppPhaseClient`
-///
-/// final class AppDelegate: PhaseForwarderAppDelegate {
-///     @Dependency(\.appPhase) var appPhase
-///
-///     override init() {
-///         super.init()
-///         send = { [weak self] in
-///             self?.appPhase.send($0)
-///         }
-///     }
-/// }
-///
-/// // 2. Create App to send events to `AppPhaseClient`
-///
-/// @main
-/// struct ExampleApp: App {
-///     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
-///     @Environment(\.scenePhase) private var scenePhase
-///
-///     var body: some Scene {
-///         WindowGroup {
-///             ContentView()
-///                 .onChange(of: scenePhase) { _, phase in
-///                     // Forward all of the events to `AppPhaseClient`.
-///                     AppPhase(phase).map(appDelegate.appPhase.send)
-///                 }
-///         }
-///     }
-/// }
-///
-/// // 3. Receive events from `AppPhaseClient`
-///
-/// struct SegmentAnalyticsProvider: AnalyticsProvider {
-///     @Dependency(\.appPhase) var appPhase
-///     private var cancellable: AnyCancellable?
-///
-///     ...
-///
-///     private mutating func addListener() {
-///         cancellable = appPhase.receive.sink { phase in
-///             let segment = Segment.Analytics.shared()
-///
-///             switch phase {
-///                 case let .remoteNotificationsRegistered(.success(token)):
-///                     segment.registeredForRemoteNotifications(withDeviceToken: token)
-///                 case let .remoteNotificationsRegistered(.failure(error)):
-///                     segment.failedToRegisterForRemoteNotificationsWithError(error)
-///                 case let .remoteNotificationReceived(userInfo):
-///                     segment.receivedRemoteNotification(userInfo)
-///                 case let .continueUserActivity(activity, _):
-///                     segment.continue(activity)
-///                 case let .openURL(url, options):
-///                     segment.open(url, options: options)
-///                 default:
-///                     break
-///             }
-///         }
-///     }
-/// }
-/// ```
+/// Wire UIKit lifecycle into the hub with ``PhaseForwarderAppDelegate`` (canonical integration guide).
+/// Sendable payload levers: `docs/architecture/adr/0012-sendable-event-payloads.md`.
 public typealias AppPhaseClient = EventsClient<AppPhase>
 
 extension DependencyValues {

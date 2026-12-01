@@ -6,54 +6,41 @@
 
 import Foundation
 
-public struct UserDefaultsPond: Pond, @unchecked Sendable {
-    private let userDefaults: UserDefaults
+public struct UserDefaultsPond: Pond, Sendable {
+    private let suiteName: String?
     public let id = "userDefaults"
 
-    public init(_ userDefaults: UserDefaults = .standard) {
-        self.userDefaults = userDefaults
+    /// Creates a pond backed by standard or suite ``UserDefaults``.
+    ///
+    /// - Parameter suiteName: When `nil`, uses `UserDefaults.standard`. Otherwise
+    ///   resolves `UserDefaults(suiteName:)` on each access.
+    public init(suiteName: String? = nil) {
+        self.suiteName = suiteName
+    }
+
+    private var userDefaults: UserDefaults {
+        guard let suiteName else {
+            return .standard
+        }
+        return UserDefaults(suiteName: suiteName) ?? .standard
     }
 
     public func get<T: Codable>(_ type: T.Type, _ key: Key) throws -> T? {
-        switch T.self {
-            case is Data.Type, is Optional<Data>.Type:
-                return userDefaults.object(forKey: key.id) as? T
-            default:
-                if let stringValue = userDefaults.string(forKey: key.id) {
-                    return StringConverter(stringValue)?.get(type)
-                }
-
-                if let data = userDefaults.data(forKey: key.id) {
-                    return try JSONDecoder().decode(T.self, from: data)
-                }
-
-                return nil
-        }
+        try PondCodableStorage.readValue(
+            type,
+            storedData: userDefaults.data(forKey: key.id),
+            storedString: userDefaults.string(forKey: key.id)
+        )
     }
 
     public func set<T: Codable>(_ key: Key, value: T?) throws {
-        do {
-            if value == nil {
-                remove(key)
-            } else if let value = value as? Data {
-                userDefaults.set(value, forKey: key.id)
-            } else if let value = StringConverter(value)?.get(String.self) {
-                userDefaults.set(value, forKey: key.id)
-            } else if let value {
-                let data = try JSONEncoder().encode(value)
-                userDefaults.set(data, forKey: key.id)
-            } else {
-                throw PondError.saveFailure(id: key.id, value: value)
-            }
-        } catch {
-            #if DEBUG
-            if AppInfo.isDebuggerAttached {
-                fatalError(String(describing: error))
-            }
-            #endif
-
-            throw error
-        }
+        try Self.applyWriteTrappingSaveErrors(
+            key: key,
+            value: value,
+            remove: { remove(key) },
+            storeData: { userDefaults.set($0, forKey: key.id) },
+            storeString: { userDefaults.set($0, forKey: key.id) }
+        )
     }
 
     public func remove(_ key: Key) {
@@ -73,8 +60,8 @@ extension Pond where Self == UserDefaultsPond {
         .init()
     }
 
-    /// Returns `UserDefaults` variant of `Pond`.
-    public static func userDefaults(_ userDefaults: UserDefaults) -> Self {
-        .init(userDefaults)
+    /// Returns `UserDefaults` variant of `Pond` for the given suite name.
+    public static func userDefaults(suiteName: String) -> Self {
+        .init(suiteName: suiteName)
     }
 }

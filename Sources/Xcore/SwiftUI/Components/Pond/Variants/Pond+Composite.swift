@@ -76,15 +76,14 @@ extension Pond where Self == CompositePond {
     ///     for the specified database name. The default value is `.standard`
     /// - Returns: Returns the composite variant of `Pond`.
     public static func composite(keychain: Keychain, suiteName: String? = nil) -> Self {
-        let defaults = suiteName.map { UserDefaults(suiteName: $0)! } ?? .standard
-        let userDefaults = UserDefaultsPond(defaults)
+        let userDefaults = UserDefaultsPond(suiteName: suiteName)
 
         return composite(id: "keychain:userDefaults") { _, key in
             switch key.storage {
                 case .userDefaults:
                     return userDefaults
                 case let .keychain(policy):
-                    return KeychainPond(keychain.policy(policy))
+                    return KeychainPond(keychain.policy(policy.authenticationPolicy))
             }
         }
     }

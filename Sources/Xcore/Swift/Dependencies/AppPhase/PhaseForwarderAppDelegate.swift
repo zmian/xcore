@@ -62,11 +62,13 @@ import Combine
 ///                         segment.registeredForRemoteNotifications(withDeviceToken: token)
 ///                     case let .remoteNotificationsRegistered(.failure(error)):
 ///                         segment.failedToRegisterForRemoteNotificationsWithError(error)
-///                     case let .remoteNotificationReceived(userInfo):
+///                     case let .remoteNotificationReceived(userInfoJSON):
+///                         let userInfo = AppPhaseRemoteNotificationPayload.userInfo(fromJSON: userInfoJSON) ?? [:]
 ///                         segment.receivedRemoteNotification(userInfo)
-///                     case let .continueUserActivity(activity, _):
-///                         segment.continue(activity)
-///                     case let .openURL(url, options):
+///                     case let .continueUserActivity(snapshot):
+///                         segment.continue(snapshot)
+///                     case let .openURL(url, optionsJSON):
+///                         let options = AppPhaseOpenURLOptionsPayload.openURLOptions(fromJSON: optionsJSON)
 ///                         segment.open(url.maskingSensitiveQueryItems(), options: options)
 ///                     default:
 ///                         break
@@ -84,7 +86,7 @@ open class PhaseForwarderAppDelegate: UIResponder, UIApplicationDelegate {
         _ application: UIApplication,
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
     ) -> Bool {
-        send(.launched(launchOptions: launchOptions))
+        send(.launched(launchOptionsJSON: AppPhaseLaunchOptionsPayload.jsonData(from: launchOptions)))
         addObservers()
         return true
     }
@@ -108,7 +110,7 @@ open class PhaseForwarderAppDelegate: UIResponder, UIApplicationDelegate {
         _ application: UIApplication,
         didFailToRegisterForRemoteNotificationsWithError error: Error
     ) {
-        send(.remoteNotificationsRegistered(.failure(error as NSError)))
+        send(.remoteNotificationsRegistered(.failure(AppPhaseRemoteNotificationRegistrationFailure(error))))
     }
 
     open func application(
@@ -116,7 +118,9 @@ open class PhaseForwarderAppDelegate: UIResponder, UIApplicationDelegate {
         didReceiveRemoteNotification userInfo: [AnyHashable: Any],
         fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void
     ) {
-        send(.remoteNotificationReceived(userInfo: userInfo))
+        send(.remoteNotificationReceived(
+            userInfoJSON: AppPhaseRemoteNotificationPayload.jsonData(from: userInfo)
+        ))
         completionHandler(.noData)
     }
 
@@ -127,7 +131,7 @@ open class PhaseForwarderAppDelegate: UIResponder, UIApplicationDelegate {
         open url: URL,
         options: [UIApplication.OpenURLOptionsKey: Any] = [:]
     ) -> Bool {
-        send(.openURL(url, options: options))
+        send(.openURL(url, optionsJSON: AppPhaseOpenURLOptionsPayload.jsonData(from: options)))
         return true
     }
 
@@ -138,9 +142,16 @@ open class PhaseForwarderAppDelegate: UIResponder, UIApplicationDelegate {
         continue userActivity: NSUserActivity,
         restorationHandler: @escaping ([UIUserActivityRestoring]?) -> Void
     ) -> Bool {
-        send(.continueUserActivity(userActivity, handler: restorationHandler))
+        send(.continueUserActivity(AppPhaseUserActivitySnapshot(userActivity)))
+        handleContinueUserActivityRestoration(userActivity: userActivity, restorationHandler: restorationHandler)
         return true
     }
+
+    /// Override to call `restorationHandler` with `UIUserActivityRestoring` objects (not delivered on ``AppPhaseClient``).
+    open func handleContinueUserActivityRestoration(
+        userActivity: NSUserActivity,
+        restorationHandler: @escaping ([UIUserActivityRestoring]?) -> Void
+    ) {}
 
     open func applicationProtectedDataDidBecomeAvailable(_ application: UIApplication) {
         send(.protectedDataDidBecomeAvailable)

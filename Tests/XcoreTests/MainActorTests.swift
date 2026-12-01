@@ -8,6 +8,7 @@ import Testing
 import UIKit
 @_spi(Internal) import Xcore
 
+@Suite(.serialized)
 struct MainActorTests {
     @Test
     func runImmediately() {

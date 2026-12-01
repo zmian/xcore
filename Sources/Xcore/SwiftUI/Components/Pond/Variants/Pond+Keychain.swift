@@ -16,45 +16,21 @@ public struct KeychainPond: Pond {
     }
 
     public func get<T: Codable>(_ type: T.Type, _ key: Key) throws -> T? {
-        switch T.self {
-            case is Data.Type, is Optional<Data>.Type:
-                return try keychain.getData(key.id) as? T
-            default:
-                if let stringValue = keychain[key.id] {
-                    return StringConverter(stringValue)?.get(type)
-                }
-
-                if let data = try keychain.getData(key.id) {
-                    return try JSONDecoder().decode(T.self, from: data)
-                }
-
-                return nil
-        }
+        try PondCodableStorage.readValue(
+            type,
+            storedData: try keychain.getData(key.id),
+            storedString: keychain[key.id]
+        )
     }
 
     public func set<T: Codable>(_ key: Key, value: T?) throws {
-        do {
-            if value == nil {
-                remove(key)
-            } else if let value = value as? Data {
-                try keychain.set(value, key: key.id)
-            } else if let value = StringConverter(value)?.get(String.self) {
-                try keychain.set(value, key: key.id)
-            } else if let value {
-                let data = try JSONEncoder().encode(value)
-                try keychain.set(data, key: key.id)
-            } else {
-                throw PondError.saveFailure(id: key.id, value: value)
-            }
-        } catch {
-            #if DEBUG
-            if AppInfo.isDebuggerAttached {
-                fatalError(String(describing: error))
-            }
-            #endif
-
-            throw error
-        }
+        try Self.applyWriteTrappingSaveErrors(
+            key: key,
+            value: value,
+            remove: { remove(key) },
+            storeData: { try keychain.set($0, key: key.id) },
+            storeString: { try keychain.set($0, key: key.id) }
+        )
     }
 
     public func contains(_ key: Key) -> Bool {

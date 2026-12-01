@@ -15,7 +15,10 @@ extension PushNotificationsClient {
             events: { AsyncStream<Event>.never },
             register: {},
             unregister: {},
-            openAppSettings: {}
+            openAppSettings: {},
+            finishOpenedAppFromNotificationResponse: {},
+            deliverOpenedAppFromNotification: { _ in },
+            registerOpenedNotificationResponseCompletion: { _ in }
         )
     }
 }

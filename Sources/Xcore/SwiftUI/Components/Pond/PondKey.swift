@@ -63,17 +63,44 @@ public struct PondKey: Sendable, Hashable, Identifiable, UserInfoContainer {
 // MARK: - Storage
 
 extension PondKey {
+    /// Sendable token for ``KeychainAccess/AuthenticationPolicy`` on ``Storage``.
+    ///
+    /// Wraps the policy `rawValue` so ``Storage`` avoids storing a non-`Sendable`
+    /// ``AuthenticationPolicy`` (T-643).
+    public struct KeychainAuthenticationPolicy: Sendable, Hashable {
+        public let rawValue: UInt
+
+        public init(rawValue: UInt) {
+            self.rawValue = rawValue
+        }
+
+        public init(_ policy: AuthenticationPolicy) {
+            rawValue = policy.rawValue
+        }
+
+        public var authenticationPolicy: AuthenticationPolicy {
+            AuthenticationPolicy(rawValue: rawValue)
+        }
+
+        public static let none = KeychainAuthenticationPolicy(rawValue: 0)
+    }
+
     /// An enumeration representing the store for the value of the key.
-    public enum Storage: Hashable, @unchecked Sendable {
+    public enum Storage: Hashable, Sendable {
         /// A storage backed by `UserDefaults`.
         case userDefaults
 
         /// A storage backed by `Keychain`.
-        case keychain(policy: KeychainAccess.AuthenticationPolicy)
+        case keychain(policy: KeychainAuthenticationPolicy)
 
         /// A storage backed by `Keychain`.
         public static var keychain: Self {
             keychain(policy: .none)
+        }
+
+        /// Keychain storage with a KeychainAccess authentication policy.
+        public static func keychain(authenticationPolicy policy: AuthenticationPolicy) -> Self {
+            .keychain(policy: KeychainAuthenticationPolicy(policy))
         }
     }
 }

@@ -112,6 +112,14 @@ struct AnalyticsTests {
         #expect(analytics.didCallIdentify == false)
     }
 
+    @Test
+    func initDeduplicatesProvidersWithSameId() {
+        let deduped = Analytics<AppAnalyticsEvent>(providers: [MockAnalyticsProvider(), MockAnalyticsProvider()])
+        let single = Analytics<AppAnalyticsEvent>(providers: [MockAnalyticsProvider()])
+        #expect(deduped.providers.count == single.providers.count)
+        #expect(deduped.providers.map(\.id) == single.providers.map(\.id))
+    }
+
     /// nil or empty user id should be the treated the same
     @Test
     func blankAndNilUserId() {

@@ -11,6 +11,11 @@ import SwiftUI
 
 @main
 struct XcoreApp: App {
+    #if os(iOS)
+    @UIApplicationDelegateAdaptor(ExampleAppDelegate.self) private var appDelegate
+    @Environment(\.scenePhase) private var scenePhase
+    #endif
+
     init() {
         SwizzleManager.start()
         Theme.start()
@@ -20,6 +25,11 @@ struct XcoreApp: App {
     var body: some Scene {
         WindowGroup {
             RootView()
+                #if os(iOS)
+                .onChange(of: scenePhase) { _, phase in
+                    appDelegate.forwardScenePhase(phase)
+                }
+                #endif
         }
     }
 }

@@ -8,6 +8,10 @@
 import Combine
 import Foundation
 
+private final class DoneSubscriptionLifetime {
+    var cancellable: AnyCancellable?
+}
+
 extension Publisher where Failure == Never {
     /// Attaches a subscriber with closure-based behavior to a publisher that never
     /// fails.
@@ -17,23 +21,10 @@ extension Publisher where Failure == Never {
     ///
     /// - Parameter receiveValue: The closure to execute on receipt of a value.
     public func done(_ receiveValue: @escaping ((Output) -> Void)) {
-        cancellablesLock.lock()
-        defer { cancellablesLock.unlock() }
-
-        var cancellable: AnyCancellable?
-
-        cancellable = sink { output in
+        let lifetime = DoneSubscriptionLifetime()
+        lifetime.cancellable = sink { output in
             receiveValue(output)
-            if let token = cancellable {
-                cancellablesLock.synchronized {
-                    cancellables.remove(token)
-                }
-                cancellable = nil
-            }
-        }
-
-        if let cancellable {
-            cancellables.insert(cancellable)
+            lifetime.cancellable = nil
         }
     }
 }
@@ -71,6 +62,4 @@ extension Publisher {
     }
 }
 
-nonisolated(unsafe) private var cancellables = Set<AnyCancellable>()
-private let cancellablesLock = NSRecursiveLock()
 #endif

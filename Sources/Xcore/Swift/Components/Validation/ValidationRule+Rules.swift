@@ -120,18 +120,6 @@ extension ValidationRule<String> {
         .init { $0.isMatch(pattern) }
     }
 
-    /// A validation rule using a regular expression to validate input.
-    ///
-    /// - Parameters:
-    ///   - pattern: The regular expression pattern used to validate the input.
-    /// - Returns: A `ValidationRule` instance.
-    public static func regex<Output>(_ pattern: Regex<Output>) -> Self {
-        nonisolated(unsafe) let pattern = pattern
-        return .init { input in
-            input.wholeMatch(of: pattern) != nil
-        }
-    }
-
     /// A validation rule that checks whether the input contains the given string.
     ///
     /// - Parameters:

@@ -5,34 +5,14 @@
 //
 
 import Foundation
-import AVKit
 
 extension AudioPlayerClient {
     /// Returns the live variant of `AudioPlayerClient`.
     public static var live: Self {
-        let client = LiveAudioClient()
+        let state = LockIsolated(LiveAudioClient())
 
         return .init { file in
-            client.play(file)
+            state.withValue { $0.play(file) }
         }
-    }
-}
-
-// MARK: - Implementation
-
-private final class LiveAudioClient: Sendable {
-    nonisolated(unsafe) private var audioPlayer: AVAudioPlayer?
-
-    public func play(_ file: AudioFile) {
-        guard
-            let url = file.url,
-            let audioPlayer = try? AVAudioPlayer(contentsOf: url)
-        else {
-            return
-        }
-
-        try? AVAudioSession.sharedInstance().setCategory(file.category)
-        self.audioPlayer = audioPlayer
-        audioPlayer.play()
     }
 }

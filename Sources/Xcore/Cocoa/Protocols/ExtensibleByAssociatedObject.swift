@@ -15,73 +15,63 @@ import Foundation
 /// ```swift
 /// extension Timer {
 ///     private enum AssociatedKey {
-///         nonisolated(unsafe) static var pauseDate = "pauseDate"
+///         static let pauseDate = AssociatedObjectKey()
 ///     }
 ///
 ///     /// A property indicating the date when the timer was paused.
 ///     var pauseDate: Date? {
-///         get { associatedObject(&AssociatedKey.pauseDate) }
-///         set { setAssociatedObject(&AssociatedKey.pauseDate, value: newValue) }
+///         get { associatedObject(AssociatedKey.pauseDate) }
+///         set { setAssociatedObject(AssociatedKey.pauseDate, value: newValue) }
 ///     }
 /// }
 /// ```
 public protocol ExtensibleByAssociatedObject {}
 
+/// Stable associated-object token (`static let` only; no mutable `UInt8` globals).
+public struct AssociatedObjectKey: @unchecked Sendable {
+    fileprivate let pointer: UnsafeRawPointer
+
+    public init() {
+        let storage = UnsafeMutableRawPointer.allocate(
+            byteCount: 1,
+            alignment: MemoryLayout<UInt8>.alignment
+        )
+        pointer = UnsafeRawPointer(storage)
+    }
+}
+
 extension ExtensibleByAssociatedObject {
     /// Returns the value associated with a given object for a given key.
-    ///
-    /// - Parameter key: The key for the association.
-    /// - Returns: The value associated with the key for object.
-    public func associatedObject<T, Result>(_ key: inout T) -> Result? {
-        withUnsafePointer(to: &key) {
-            objc_getAssociatedObject(self, $0) as? Result
-        }
+    public func associatedObject<Result>(_ key: AssociatedObjectKey) -> Result? {
+        objc_getAssociatedObject(self, key.pointer) as? Result
     }
 
     /// Returns the value associated with a given object for a given key.
-    ///
-    /// - Parameters:
-    ///   - key: The key for the association.
-    ///   - defaultValue: The default value to return if there is no associated
-    ///     value.
-    ///   - defaultValueAssociationPolicy: An optional value to save the
-    ///     `defaultValue` so the next call will have the associated object.
-    /// - Returns: The value associated with the key for object.
-    public func associatedObject<T, Result>(
-        _ key: inout T,
+    public func associatedObject<Result>(
+        _ key: AssociatedObjectKey,
         default defaultValue: @autoclosure () -> Result,
         policy defaultValueAssociationPolicy: AssociationPolicy? = nil
     ) -> Result {
-        if let value: Result = associatedObject(&key) {
+        if let value: Result = associatedObject(key) {
             return value
         }
 
         let defaultValue = defaultValue()
 
         if let associationPolicy = defaultValueAssociationPolicy {
-            setAssociatedObject(&key, value: defaultValue, policy: associationPolicy)
+            setAssociatedObject(key, value: defaultValue, policy: associationPolicy)
         }
 
         return defaultValue
     }
 
-    /// Sets an associated value for a given object using a given key and
-    /// association policy.
-    ///
-    /// - Parameters:
-    ///   - key: The key for the association.
-    ///   - value: The value to associate with the key for object. Pass `nil` to
-    ///     remove an existing association.
-    ///   - associationPolicy: The policy for the association. The default value is
-    ///     `.strong`.
-    public func setAssociatedObject<T, Result>(
-        _ key: inout T,
+    /// Sets an associated value for a given object using a given key and association policy.
+    public func setAssociatedObject<Result>(
+        _ key: AssociatedObjectKey,
         value: Result?,
         policy associationPolicy: AssociationPolicy = .strong
     ) {
-        withUnsafePointer(to: &key) {
-            objc_setAssociatedObject(self, $0, value, associationPolicy.rawValue)
-        }
+        objc_setAssociatedObject(self, key.pointer, value, associationPolicy.rawValue)
     }
 }
 

@@ -13,37 +13,22 @@ public struct InMemoryPond: Pond, Sendable {
     public init() {}
 
     public func get<T: Codable>(_ type: T.Type, _ key: Key) throws -> T? {
-        switch T.self {
-            case is Data.Type, is Optional<Data>.Type:
-                return storage[key.id] as? T
-            default:
-                if let stringValue = storage[key.id] as? String {
-                    return StringConverter(stringValue)?.get(type)
-                }
-
-                if let data = storage[key.id] as? Data {
-                    return try JSONDecoder().decode(T.self, from: data)
-                }
-
-                return nil
-        }
+        let entry = storage[key.id]
+        return try PondCodableStorage.readValue(
+            type,
+            storedData: entry as? Data,
+            storedString: entry as? String
+        )
     }
 
     public func set<T: Codable>(_ key: Key, value: T?) throws {
-        if value == nil {
-            remove(key)
-        } else if let value = value as? Data {
-            storage[key.id] = value
-        } else if let value = StringConverter(value)?.get(String.self) {
-            storage[key.id] = value
-        } else if let value {
-            let data = try JSONEncoder().encode(value)
-            storage[key.id] = data
-        } else {
-            #if DEBUG
-            fatalError("Unable to save value for \(key.id): \(String(describing: value))")
-            #endif
-        }
+        try PondCodableStorage.applyWrite(
+            key: key,
+            value: value,
+            remove: { remove(key) },
+            storeData: { storage[key.id] = $0 },
+            storeString: { storage[key.id] = $0 }
+        )
     }
 
     public func remove(_ key: Key) {

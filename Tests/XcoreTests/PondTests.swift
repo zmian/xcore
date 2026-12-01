@@ -18,15 +18,13 @@ struct PondTests {
 
     @Test
     func pond_Basics_UserDefaults() throws {
-        let suite = try #require(UserDefaults(suiteName: "pond_test"))
-        try assertBasicCases(with: .userDefaults(suite))
+        try assertBasicCases(with: .userDefaults(suiteName: "pond_test"))
     }
 
     @Test
     func pond_Basics_Composite() throws {
-        let suite = try #require(UserDefaults(suiteName: "pond_test"))
         let mock = InMemoryPond()
-        let userDefaults = UserDefaultsPond(suite)
+        let userDefaults = UserDefaultsPond(suiteName: "pond_test")
 
         try assertBasicCases(with: .composite(id: "test") { method, key in
             if key == .testValue2 {
