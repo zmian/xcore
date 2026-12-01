@@ -36,7 +36,7 @@ final class ExampleAppDelegate: PhaseForwarderAppDelegate {
 }
 
 /// Host `UNUserNotificationCenterDelegate` (**P-004**); see package push integration SSOT.
-final class ExampleNotificationCenterDelegate: NSObject, UNUserNotificationCenterDelegate {
+final class ExampleNotificationCenterDelegate: NSObject, UNUserNotificationCenterDelegate, @unchecked Sendable {
     @Dependency(\.pushNotifications) private var pushNotifications
     @Dependency(\.appPhase) private var appPhase
     private var pendingDidReceiveCompletion: (() -> Void)?
