@@ -187,8 +187,20 @@ if ! rg -q 'T-587–T-594' "$ROADMAP" || ! rg -q 'T-595' "$ROADMAP"; then
   exit 1
 fi
 
-if rg -q 'handlers \(6 sites\)' "$ROADMAP"; then
-  echo "UNCHECKED_SENDABLE_ROADMAP must not cite 6 dependency sites (budget is 2; T-627)"
+if rg -q 'handlers \(6 sites\)' "$ROADMAP" || rg -q 'delegates \(\*\*2\*\* site' "$ROADMAP"; then
+  echo "UNCHECKED_SENDABLE_ROADMAP must cite 1 dependency delegate site post T-717 (T-726)"
+  exit 1
+fi
+
+SENDABLE_MESH="$ROOT/docs/architecture/UNCHECKED_SENDABLE_SSOT_MESH.md"
+if rg -q 'delegates \(\*\*2\*\* site' "$SENDABLE_MESH"; then
+  echo "UNCHECKED_SENDABLE_SSOT_MESH must cite 1 dependency delegate site (T-726)"
+  exit 1
+fi
+
+ENTROPY="$ROOT/docs/architecture/ENTROPY_INVENTORY.md"
+if rg -q 'delegates \(\*\*2\*\* site' "$ENTROPY"; then
+  echo "ENTROPY_INVENTORY must cite 1 dependency delegate site post T-717 (T-726)"
   exit 1
 fi
 

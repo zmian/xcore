@@ -45,7 +45,7 @@ Ordered work for parallel agents lowering component `@unchecked` annotations (**
 | Done | `PondKey` / `Storage` | **T-643** | inventory | [POND_STORAGE.md](./POND_STORAGE.md) |
 | Done | `Cache` / `CacheNSCacheDelegate` (removed) | **T-660**; E-009e **T-658** | `audit_cache_call_sites.sh` (**T-400**; **T-654**) | [CACHE_COMPONENT.md](./CACHE_COMPONENT.md); **`Value: Sendable`** **T-655**; class `@unchecked` **T-658** |
 
-**Out of scope here:** dependency delegates (**2** sites — [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md)); sendable primitives (**5** — [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md)).
+**Out of scope here:** dependency delegates (**1** site — [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md); push removed **T-717**); sendable primitives (**5** — [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md)).
 
 ## ADR 0012 dependency payloads (closed **T-546–T-563**)
 

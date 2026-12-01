@@ -155,6 +155,10 @@ if ! rg -q 'T-717' "$ADR_0013" || ! rg -q 'implemented' "$ADR_0013"; then
   echo "ADR 0013 must document T-717 implemented closure (T-723)"
   exit 1
 fi
+if ! rg -q 'Until \*\*T-717\*\*' "$ADR_0013"; then
+  echo "ADR 0013 Context must frame package push delegate as pre-T-717 (T-727)"
+  exit 1
+fi
 
 if ! rg -q '0013-host-notification-center-delegate' "$ROOT/docs/architecture/DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md"; then
   echo "DEPENDENCY_PLATFORM_DELEGATE_SPIKE must link ADR 0013 (T-672)"
@@ -174,6 +178,14 @@ fi
 
 if ! rg -q 'P-005' "$ADR_0014" || ! rg -q 'T-676' "$ADR_0014"; then
   echo "ADR 0014 must document P-005 product gate (T-676)"
+  exit 1
+fi
+if rg -q 'second dependency' "$ADR_0014"; then
+  echo "ADR 0014 must not cite second dependency site post T-717 (T-727)"
+  exit 1
+fi
+if ! rg -q 'sole remaining' "$ADR_0014"; then
+  echo "ADR 0014 must cite sole remaining dependency @unchecked site (T-727)"
   exit 1
 fi
 

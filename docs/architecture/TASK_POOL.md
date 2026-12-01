@@ -732,6 +732,8 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-723 | **Done:** P-005 rank **1** mesh; ADR **0013** implemented decision text |
 | T-724 | **Done:** P-005 rank **1** parity — roadmap/component SSOT + audits (**7→6** mesh) |
 | T-725 | **Done:** governance summary latest-green **`7f9e2ac2`**; **T-724** pushed **`c836ce00`** |
+| T-726 | **Done:** post-T-717 **1** dependency site mesh + audits (**2** → **1**) |
+| T-727 | **Done:** ADR **0013** / **0014** narrative parity post push removal |
 | T-715 | **Done:** `audit_product_gates.sh` enforces Example **P-004** wiring; [run 46648994200](https://github.com/zmian/xcore/actions/runs/46648994200) |
 | T-714 | **Done:** `GOVERNANCE_SUMMARY` macOS line fix; tip `58537655` |
 | T-713 | **Done:** Example host notification delegate (**P-004**); [run 46640816073](https://github.com/zmian/xcore/actions/runs/46640816073) / `72cdbae7` |

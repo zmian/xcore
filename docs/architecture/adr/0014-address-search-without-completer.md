@@ -6,7 +6,7 @@ Proposed (**T-676**) — implementation blocked on product gate **P-005** ([ADDR
 
 ## Context
 
-`AddressSearchClient.observe` drives `MKLocalSearchCompleter` through `LiveAddressSearchCompleterDelegate` ([`AddressSearchClient+LiveDelegate.swift`](../../../Sources/Xcore/Swift/Dependencies/AddressSearch/Client/AddressSearchClient+LiveDelegate.swift)) — the second dependency `@unchecked` site (**T-422**).
+`AddressSearchClient.observe` drives `MKLocalSearchCompleter` through `LiveAddressSearchCompleterDelegate` ([`AddressSearchClient+LiveDelegate.swift`](../../../Sources/Xcore/Swift/Dependencies/AddressSearch/Client/AddressSearchClient+LiveDelegate.swift)) — the sole remaining dependency `@unchecked` site (**T-422**; push delegate removed **T-717**).
 
 Until migration, completer rows map through ``AddressSearchResult/from(completions:)`` (**T-702**) in `LiveAddressSearchCompleterDelegate`.
 

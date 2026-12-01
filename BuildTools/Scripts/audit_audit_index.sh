@@ -50,6 +50,16 @@ if ! rg -q '1\+5\+1' "$INDEX" || ! rg -q 'T-439' "$INDEX"; then
   exit 1
 fi
 
+if rg -q 'audit_dependency_unchecked_sendable_sites\.sh` \(\*\*2\*\*' "$INDEX" || \
+   rg -q 'audit_dependency_unchecked_sendable_sites\.sh` \(\*\*2\*\*,' "$INDEX"; then
+  echo "AUDIT_INDEX must cite 1 dependency @unchecked site post T-717 (T-726)"
+  exit 1
+fi
+if ! rg -q 'audit_dependency_unchecked_sendable_sites\.sh` \(\*\*1\*\*' "$INDEX"; then
+  echo "AUDIT_INDEX must document dependency site audit budget 1 (T-726)"
+  exit 1
+fi
+
 if ! rg -q 'T-578' "$INDEX" || ! rg -q 'T-578–T-584' "$INDEX"; then
   echo "AUDIT_INDEX.md must document delegate doc mesh T-578–T-584 (T-583)"
   exit 1
