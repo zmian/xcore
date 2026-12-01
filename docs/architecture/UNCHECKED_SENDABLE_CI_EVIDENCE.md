@@ -11,6 +11,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for reduction attempts th
 | E-005 | `ValidationRule.regex(Regex)` | delete `RegexValidationPattern` | `Regex<Output>` capture in `@Sendable` closure | T-116, T-121 |
 | E-006 | `Publisher.done` | `LockIsolated<Set<AnyCancellable>>` | `AnyCancellable` not `Sendable` in `@Sendable` closure | T-117, T-122 |
 | E-006b | `Publisher.done` global holder | `DoneSubscriberCancellables` `@unchecked` | superseded — per-call `DoneSubscriptionLifetime` (**T-633**) |
+| E-006c | `Publisher.done` nested holder | `final class` inside generic `done` | `cannot be nested in generic function`; use file-private class (**T-634**) |
 | E-007 | `SessionCounterClient.live` | capture `var` live struct in `@Sendable` closures | reference to captured var in concurrently-executing code | T-248, T-249 |
 | E-008 | `SessionAwareCache.init` | `Task` captures `self` storage in `init` | mutable capture of `inout` parameter `self` | T-251, T-252 |
 | E-009 | `Cache` | `LockIsolated<NSCache<…>>` + plain `Sendable` | `NSCache` not `Sendable`; `Value?` in `@Sendable` `withValue` | T-257 |

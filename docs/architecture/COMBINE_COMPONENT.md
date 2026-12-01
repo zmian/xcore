@@ -10,7 +10,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for `Swift/Components/Com
 
 ## `Publisher.done(_:)` (E-006 **closed T-633**)
 
-One-shot subscription: per-call `DoneSubscriptionLifetime` holds the sink’s `AnyCancellable` until the first value (no process-wide set, no `@unchecked Sendable`).
+One-shot subscription: file-private `DoneSubscriptionLifetime` per `done(_:)` call retains the sink’s `AnyCancellable` until the first value (no process-wide set, no `@unchecked Sendable`). Holder must live at file scope — nested types inside generic `done` fail macOS CI (**T-634**, [run 46554210139](https://github.com/zmian/xcore/actions/runs/46554210139)).
 
 - **Do not** restore `DoneSubscriberCancellables` or `LockIsolated<Set<AnyCancellable>>` — [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) (E-006).
 - macOS CI proof pending post-reduction; Linux `make audit-architecture` enforces **T-633** holders. Achieved budget **15→14** (**T-633**). Further API removal could reach budget **14→13** only if `done` is deleted with macOS proof.

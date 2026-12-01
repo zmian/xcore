@@ -653,4 +653,5 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-631 | **Done:** dependency site-count mesh **3→2** post **T-627** (ADR **0007**, registry, CLIENT docs, audits) |
 | T-632 | **Done:** component spike queue on roadmap (rank **1** **E-006**); mesh + audits |
 | T-633 | **Done:** E-006 — per-call `DoneSubscriptionLifetime`; budget **15→14** (**2+5+7**); macOS proof **T-634** |
-| T-634 | **Open:** macOS proof for **T-633**; next spike rank **1** **E-010** |
+| T-634 | **In progress:** file-scope holder fix; macOS proof for **T-633** budget **14** |
+| T-635 | **Open:** next spike rank **1** **E-010** after **T-634** macOS green |

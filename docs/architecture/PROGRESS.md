@@ -1236,6 +1236,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Enforce:** `audit_unchecked_sendable_ci_holds.sh` (**T-633**).
 - **Verify:** `make audit-architecture` (**44/44**); macOS proof pending.
 
+### Round 546 — E-006 file-scope holder (T-634)
+
+- **Fix:** `DoneSubscriptionLifetime` at file scope (nested-in-generic failed [46554210139](https://github.com/zmian/xcore/actions/runs/46554210139)).
+- **Docs:** `COMBINE_COMPONENT`, CI evidence **E-006c**.
+- **Verify:** `make audit-architecture`; await macOS green on HEAD.
+
 ### Round 540 — macOS proof E-011 (T-628)
 
 - **Docs:** `GOVERNANCE_SUMMARY`, `AUDIO_PLAYER_CLIENT`, roadmap — **`e0391d82`** green.
