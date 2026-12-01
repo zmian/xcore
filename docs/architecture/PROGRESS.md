@@ -3187,3 +3187,8 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 
 - **ADR:** host-owned notification center delegate (rank **1** **8→7**).
 - **Gate:** `PRODUCT_GATES` **P-004**; `audit_product_gates.sh` + registry catalog enforcement.
+
+### Round 581 — Push center routing SSOT (T-673)
+
+- **Code:** `PushNotificationCenterRouting` — canonical snapshot + foreground `AppPhase` mapping.
+- **Enforce:** `ci_holds` requires live delegate routing through SSOT.

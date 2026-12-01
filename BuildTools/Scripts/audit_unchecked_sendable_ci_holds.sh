@@ -218,6 +218,17 @@ if [[ ! -f "$PUSH_DELEGATE" ]] || ! rg -q 'class LivePushNotificationsCenterDele
   fail=1
 fi
 
+PUSH_ROUTING="$SOURCES/Swift/Dependencies/PushNotificationsClient/PushNotificationCenterRouting.swift"
+if [[ ! -f "$PUSH_ROUTING" ]] || ! rg -q 'enum PushNotificationCenterRouting' "$PUSH_ROUTING"; then
+  echo "Missing PushNotificationCenterRouting.swift SSOT (T-673; ADR 0013)"
+  fail=1
+fi
+
+if ! rg -q 'PushNotificationCenterRouting' "$PUSH_DELEGATE"; then
+  echo "LivePushNotificationsCenterDelegate must route via PushNotificationCenterRouting (T-673)"
+  fail=1
+fi
+
 if ! rg -q 'pendingDidReceiveCompletion' "$PUSH_DELEGATE" || ! rg -q 'finishOpenedNotificationResponse' "$PUSH_DELEGATE"; then
   echo "Push didReceive completion must live on LivePushNotificationsCenterDelegate (T-555; E-012; T-598)"
   fail=1

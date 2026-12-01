@@ -161,6 +161,10 @@ for entry in "${required_pending[@]}"; do
       echo "PUSH_NOTIFICATIONS_CLIENT.md P-004 must document delegate removal lever (T-672)"
       exit 1
     fi
+    if ! rg -q 'PushNotificationCenterRouting' "$ARCH/$doc"; then
+      echo "PUSH_NOTIFICATIONS_CLIENT.md must document PushNotificationCenterRouting SSOT (T-673)"
+      exit 1
+    fi
   fi
 done
 

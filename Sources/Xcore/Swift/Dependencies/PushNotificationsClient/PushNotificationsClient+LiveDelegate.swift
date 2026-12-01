@@ -33,7 +33,7 @@ final class LivePushNotificationsCenterDelegate: NSObject, UNUserNotificationCen
         didReceive response: UNNotificationResponse,
         withCompletionHandler completionHandler: @escaping () -> Void
     ) {
-        let snapshot = PushNotificationResponseSnapshot(response: response)
+        let snapshot = PushNotificationCenterRouting.openedAppSnapshot(from: response)
         pendingDidReceiveCompletion = completionHandler
         openedFromNotification(snapshot)
     }
@@ -43,11 +43,8 @@ final class LivePushNotificationsCenterDelegate: NSObject, UNUserNotificationCen
         willPresent notification: UNNotification,
         withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void
     ) {
-        let userInfo = notification.request.content.userInfo
-        appPhase.send(.remoteNotificationReceived(
-            userInfoJSON: AppPhaseRemoteNotificationPayload.jsonData(from: userInfo)
-        ))
-        completionHandler([.banner])
+        appPhase.send(PushNotificationCenterRouting.foregroundAppPhase(for: notification))
+        completionHandler(PushNotificationCenterRouting.foregroundPresentationOptions)
     }
 }
 #endif

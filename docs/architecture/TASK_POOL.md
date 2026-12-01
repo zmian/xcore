@@ -693,3 +693,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-670 | **Done:** latest-green **`ab4bdf3a`** post T-669 |
 | T-671 | **Done:** concurrency mesh **2** colocated statics (**T-662**) |
 | T-672 | **Done:** ADR **0013** + **P-004** host notification delegate gate |
+| T-673 | **Done:** `PushNotificationCenterRouting` SSOT; live delegate uses it |
