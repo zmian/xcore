@@ -96,6 +96,7 @@ Resolved (Round 428 / **T-498**): `HapticFeedback+Live` `makeImpactFeedbackGener
 | `@unchecked Sendable` count | `audit_unchecked_sendable_inventory.sh` (ADR 0007) |
 | Product gates ↔ Sendable budget | `audit_product_gates.sh` (**T-446**; mesh **T-587–T-589**) |
 | `@unchecked` CI-proven holds | `audit_unchecked_sendable_ci_holds.sh` (ADR 0009, `UNCHECKED_SENDABLE_CI_EVIDENCE.md`) |
+| macOS CI proof recording | [GOVERNANCE_SUMMARY.md](./GOVERNANCE_SUMMARY.md) · [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) — `gh` **success** only (**T-752**); latest green **`9c90a8ef`** (**T-748**) | `audit_registry_catalog.sh`, `audit_unchecked_sendable_ci_holds.sh` |
 | Associated-object keys | `audit_associated_object_keys.sh` (ADR 0006) |
 | `#warning` count | `audit_compiler_warnings.sh` |
 | Layout / spacing | `audit_layout_ssot.sh`, `audit_spacing_scale.sh` |

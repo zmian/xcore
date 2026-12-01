@@ -91,6 +91,10 @@ if ! rg -q 'fromCompletionDisplayStringsPreservesOrderAndFields' "$address_resul
   echo "AddressSearchResultTests must cover fromCompletionDisplayStrings mapper (T-728)"
   exit 1
 fi
+if ! rg -q 'requestUsesCommaJoinedTitleAndSubtitle' "$address_result_tests"; then
+  echo "AddressSearchResultTests must cover request() naturalLanguageQuery (T-763)"
+  exit 1
+fi
 
 live_address_tests="$ROOT/Tests/XcoreTests/Clients/LiveAddressSearchClientTests.swift"
 if [[ ! -f "$live_address_tests" ]] || ! rg -q 'suggestionResultsEmptyForBlankQuery' "$live_address_tests"; then

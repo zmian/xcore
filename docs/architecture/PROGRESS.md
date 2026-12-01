@@ -3530,3 +3530,9 @@ See [TASK_POOL.md](./TASK_POOL.md). **`@unchecked` budget **7**** (**T-439** **1
 
 - **Docs:** `AGENTS.md` — verify `gh` **success** (**T-752**); mesh **`9c90a8ef`** (**T-748**).
 - **Audit:** `audit_registry_catalog` (**T-760**).
+
+### Round 647 — entropy macOS row + request test (T-762 / T-763)
+
+- **Docs:** `ENTROPY_INVENTORY` macOS proof enforcement (**T-762**).
+- **Tests:** `AddressSearchResultTests.requestUsesCommaJoinedTitleAndSubtitle` (**T-763**).
+- **Audit:** `audit_registry_catalog`, `audit_dependency_supplemental_tests` (**T-762** / **T-763**).

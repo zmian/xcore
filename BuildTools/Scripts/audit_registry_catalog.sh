@@ -1245,6 +1245,11 @@ if ! rg 'P-005' "$ENTROPY" | rg -q 'T-737' || ! rg 'P-005' "$ENTROPY" | rg -q 'T
   exit 1
 fi
 
+if ! rg -q 'T-748' "$ENTROPY" || ! rg -q 'T-752' "$ENTROPY"; then
+  echo "ENTROPY_INVENTORY must cite macOS proof T-748/T-752 (T-762)"
+  exit 1
+fi
+
 date_row=$(rg '^\| Date formatting \|' "$ENTROPY" || true)
 if [[ -z "$date_row" ]] || ! echo "$date_row" | rg -q 'P-002 Sendable coupling'; then
   echo "ENTROPY_INVENTORY date row must cite P-002 Sendable coupling (T-467)"

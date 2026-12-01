@@ -5,6 +5,7 @@
 //
 
 import Testing
+import MapKit
 @testable import Xcore
 
 struct AddressSearchResultTests {
@@ -30,5 +31,12 @@ struct AddressSearchResultTests {
     @Test
     func fromCompletionDisplayStringsEmptyIsEmpty() {
         #expect(AddressSearchResult.fromCompletionDisplayStrings([]).isEmpty)
+    }
+
+    @Test
+    func requestUsesCommaJoinedTitleAndSubtitle() {
+        let result = AddressSearchResult(title: "1 Apple Park Way", subtitle: "Cupertino, CA")
+        #expect(result.request().naturalLanguageQuery == "1 Apple Park Way, Cupertino, CA")
+        #expect(result.request().resultTypes == .address)
     }
 }
