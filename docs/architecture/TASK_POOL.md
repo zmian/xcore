@@ -755,12 +755,12 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-741 | **Done:** macOS green **`56e3a891`** / [46690107891](https://github.com/zmian/xcore/actions/runs/46690107891) (**T-739**–**T-745** doc mesh) |
 | T-747 | **Done:** ADR **0008** + `LAYOUT_INDEXES` P-005 observe migration router |
 | T-749 | **Done:** `ARCHITECTURE_MAP` + adr/README **0014** prep mesh |
-| T-748 | **Pending macOS CI:** tip green on **`f1bba81d`** → latest-green bump (**T-747**–**T-749**) |
+| T-748 | **Pending macOS CI:** tip green on **`9c90a8ef`** ([46717150183](https://github.com/zmian/xcore/actions/runs/46717150183)) → latest-green bump (**T-747**–**T-753**) |
 | T-750 | **Done:** retrigger push **`b01e8bdf`** after cancelled **46700706672** |
 | T-751 | **Done:** PROGRESS cites CI concurrency + cancelled runs; await **T-748** |
 | T-752 | **Done:** macOS proof verification SSOT (queue capacity vs compile); `ci_holds` |
-| T-753 | **Done (local):** `AGENTS.md` P-005 observe migration router — push with **T-748** |
-| T-754 | **Done (local):** PROGRESS — run **46711352020** cancelled; hold push |
+| T-753 | **Done:** `AGENTS.md` P-005 observe migration router (pushed with **T-754**) |
+| T-754 | **Done:** PROGRESS — CI queue note; pushed **`9c90a8ef`** |
 | T-715 | **Done:** `audit_product_gates.sh` enforces Example **P-004** wiring; [run 46648994200](https://github.com/zmian/xcore/actions/runs/46648994200) |
 | T-714 | **Done:** `GOVERNANCE_SUMMARY` macOS line fix; tip `58537655` |
 | T-713 | **Done:** Example host notification delegate (**P-004**); [run 46640816073](https://github.com/zmian/xcore/actions/runs/46640816073) / `72cdbae7` |

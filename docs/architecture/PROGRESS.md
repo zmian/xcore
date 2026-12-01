@@ -3472,7 +3472,7 @@ See [TASK_POOL.md](./TASK_POOL.md). **`@unchecked` budget **7**** (**T-439** **1
 - **Budget:** **7** (**1+5+1**); sole dependency `@unchecked` site until **P-005** closes.
 - **Blocked:** **P-005** — do not remove `AddressSearchClient+LiveDelegate.swift` or rewire completer `observe`.
 - **Ready post-gate:** [ADDRESS_SEARCH_OBSERVE_MIGRATION.md](./ADDRESS_SEARCH_OBSERVE_MIGRATION.md) (debounced `MKLocalSearch` `observe`).
-- **macOS proof:** latest green **`56e3a891`** ([46690107891](https://github.com/zmian/xcore/actions/runs/46690107891)) (**T-741**); code green **`d32758c1`** (**T-738** / **T-737**). **T-748** blocked — remote tip **`071c5428`** run **46711352020** **cancelled** (queue); local **`d0e75f9a`** (**T-753**) unpushed.
+- **macOS proof:** latest green **`56e3a891`** ([46690107891](https://github.com/zmian/xcore/actions/runs/46690107891)) (**T-741**); code green **`d32758c1`** (**T-738** / **T-737**). **T-748** awaits check-run **success** on tip **`9c90a8ef`** ([46717150183](https://github.com/zmian/xcore/actions/runs/46717150183) in progress); do not trust branch CI subscriptions without `gh`.
 
 ### Round 636 — macOS proof P-005 mesh (T-741)
 
@@ -3498,4 +3498,9 @@ See [TASK_POOL.md](./TASK_POOL.md). **`@unchecked` budget **7**** (**T-439** **1
 ### Round 640 — AGENTS P-005 router (T-753)
 
 - **Docs:** `AGENTS.md` links observe migration + **T-733**/**T-737** prep.
-- **Audit:** `audit_registry_catalog` (**T-753**); commit staged with **T-748** push batch.
+- **Audit:** `audit_registry_catalog` (**T-753**).
+
+### Round 641 — push T-753/T-754 (T-754)
+
+- **Git:** pushed **`9c90a8ef`** (**T-753** AGENTS router + **T-754** PROGRESS note).
+- **CI:** [46717150183](https://github.com/zmian/xcore/actions/runs/46717150183) on **`9c90a8ef`** — **T-748** when `gh` reports **success**.
