@@ -3005,7 +3005,7 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 ## Next scheduled work (task pool excerpt)
 
-See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–T-555**) and hygiene (**T-556–T-558**) are on this branch; next levers: **P-002** / **P-003** (defaults), `@unchecked Sendable` budget **9** — [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md).
+See [TASK_POOL.md](./TASK_POOL.md). **`@unchecked` budget **7**** (**T-439** **1+5+1**). **P-005** rank **1** blocks **7→6** (code prep **T-733**/**T-737**; doc mesh **T-739**–**T-745**); **P-002** / **P-003** still product-pending — [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md).
 
 ### Round 546 — E-010 formatter removal (T-635)
 
@@ -3466,3 +3466,10 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 
 - **Docs:** `REGISTRY_CATALOG`, `ENTROPY_INVENTORY` — **P-005** prep **T-733**/**T-737**.
 - **Audit:** `audit_registry_catalog` (**T-745**).
+
+## Current agent focus (branch tip)
+
+- **Budget:** **7** (**1+5+1**); sole dependency `@unchecked` site until **P-005** closes.
+- **Blocked:** **P-005** — do not remove `AddressSearchClient+LiveDelegate.swift` or rewire completer `observe`.
+- **Ready post-gate:** [ADDRESS_SEARCH_OBSERVE_MIGRATION.md](./ADDRESS_SEARCH_OBSERVE_MIGRATION.md) (debounced `MKLocalSearch` `observe`).
+- **macOS proof:** **T-741** pending green CI on branch tip (**T-739**–**T-745** doc-only); last code green **`d32758c1`** (**T-738** / **T-737**).

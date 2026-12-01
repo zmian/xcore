@@ -751,6 +751,8 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-743 | **Done:** `DEPENDENCY_PLATFORM_DELEGATE_SPIKE` rank **1** prep mesh |
 | T-744 | **Done:** `UNCHECKED_SENDABLE_SSOT_MESH` dependency row **T-733**/**T-737** |
 | T-745 | **Done:** `REGISTRY_CATALOG` + `ENTROPY_INVENTORY` P-005 prep mesh |
+| T-746 | **Done:** `PROGRESS` current-focus router; fix stale budget **9** excerpt |
+| T-741 | **Pending macOS CI:** tip green on **`56e3a891`** → latest-green docs |
 | T-715 | **Done:** `audit_product_gates.sh` enforces Example **P-004** wiring; [run 46648994200](https://github.com/zmian/xcore/actions/runs/46648994200) |
 | T-714 | **Done:** `GOVERNANCE_SUMMARY` macOS line fix; tip `58537655` |
 | T-713 | **Done:** Example host notification delegate (**P-004**); [run 46640816073](https://github.com/zmian/xcore/actions/runs/46640816073) / `72cdbae7` |
