@@ -58,4 +58,17 @@ if ! rg -q -F 'Pond+Composite.swift' "$DOC"; then
   exit 1
 fi
 
+METRICS="$ROOT/docs/architecture/GOVERNANCE_METRICS.md"
+doc_unchecked="$(awk -F'|' 'index($2, "@unchecked Sendable in Sources/Xcore") > 0 {gsub(/^ +| +$/, "", $3); print $3; exit}' "$METRICS")"
+next_unchecked=$((doc_unchecked - 1))
+if ! rg -qF "**${doc_unchecked}→${next_unchecked}**" "$DOC"; then
+  echo "POND_STORAGE.md must cite reduction budget ${doc_unchecked}→${next_unchecked} (T-649)"
+  exit 1
+fi
+
+if ! rg -q 'E-002b' "$DOC" || ! rg -q 'T-643' "$DOC"; then
+  echo "POND_STORAGE.md must document E-002b closed T-643 (T-649)"
+  exit 1
+fi
+
 echo "Pond UserDefaults call-site audit passed ($live_production production site(s); E-002 spike)."

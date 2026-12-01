@@ -50,4 +50,12 @@ done < <(rg -l '\.anyTransition' "$SOURCES/SwiftUI/Components/Popup" --glob '*.s
   exit 1
 }
 
+METRICS="$ROOT/docs/architecture/GOVERNANCE_METRICS.md"
+doc_unchecked="$(awk -F'|' 'index($2, "@unchecked Sendable in Sources/Xcore") > 0 {gsub(/^ +| +$/, "", $3); print $3; exit}' "$METRICS")"
+next_unchecked=$((doc_unchecked - 1))
+if ! rg -qF "**${doc_unchecked}→${next_unchecked}**" "$DOC"; then
+  echo "POPUP_COMPONENT.md must cite reduction budget ${doc_unchecked}→${next_unchecked} (T-649)"
+  exit 1
+fi
+
 echo "Popup transition call-site audit passed ($live_sites anyTransition site(s); E-001 T-639)."

@@ -22,6 +22,8 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). **T-635** removed `FormatterCo
 
 macOS green **`eeb86b22`** ([run 46557974088](https://github.com/zmian/xcore/actions/runs/46557974088)).
 
+Package-wide further reductions cite budget **9→8** — rank **1** [CACHE_COMPONENT.md](./CACHE_COMPONENT.md) (**P-002**).
+
 ## Related
 
 - [EXTENSIONS_INDEX.md](./EXTENSIONS_INDEX.md) — Codable format-style domain

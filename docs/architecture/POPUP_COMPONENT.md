@@ -25,6 +25,8 @@ macOS green **`ab22bd76`** ([run 46562412760](https://github.com/zmian/xcore/act
 | --- | --- | --- |
 | `View+Popup.swift` | **1** | `.transition(style.transition.anyTransition)` |
 
+Package-wide further reductions cite budget **9→8** — rank **1** [CACHE_COMPONENT.md](./CACHE_COMPONENT.md) (**P-002**).
+
 ## Related
 
 - [SWIFTUI_COMPONENT_INDEX.md](./SWIFTUI_COMPONENT_INDEX.md) — `Popup` domain row

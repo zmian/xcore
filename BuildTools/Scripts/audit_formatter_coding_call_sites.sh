@@ -65,4 +65,12 @@ if ! rg -q -F 'CodingFormatStyleTests.swift' "$DOC"; then
   exit 1
 fi
 
+METRICS="$ROOT/docs/architecture/GOVERNANCE_METRICS.md"
+doc_unchecked="$(awk -F'|' 'index($2, "@unchecked Sendable in Sources/Xcore") > 0 {gsub(/^ +| +$/, "", $3); print $3; exit}' "$METRICS")"
+next_unchecked=$((doc_unchecked - 1))
+if ! rg -qF "**${doc_unchecked}→${next_unchecked}**" "$DOC"; then
+  echo "FORMATTER_CODING_FORMAT_STYLE.md must cite reduction budget ${doc_unchecked}→${next_unchecked} (T-649)"
+  exit 1
+fi
+
 echo "Formatter coding call-site audit passed ($live_production production, $live_tests test; E-010 removed T-635)."
