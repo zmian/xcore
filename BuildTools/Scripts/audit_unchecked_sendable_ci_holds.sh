@@ -26,8 +26,8 @@ if ! rg -q 'T-589' "$EVIDENCE"; then
   exit 1
 fi
 
-if ! rg -q '2\+5\+3' "$EVIDENCE" || ! rg -q 'T-439' "$EVIDENCE"; then
-  echo "UNCHECKED_SENDABLE_CI_EVIDENCE.md must cite package buckets T-439 2+5+3 (T-641)"
+if ! rg -q '2\+5\+2' "$EVIDENCE" || ! rg -q 'T-439' "$EVIDENCE"; then
+  echo "UNCHECKED_SENDABLE_CI_EVIDENCE.md must cite package buckets T-439 2+5+2 (T-643)"
   exit 1
 fi
 
@@ -90,8 +90,16 @@ if ! rg -q 'struct UserDefaultsPond: Pond, Sendable' "$SOURCES/SwiftUI/Component
 fi
 
 POND_KEY="$SOURCES/SwiftUI/Components/Pond/PondKey.swift"
-if [[ ! -f "$POND_KEY" ]] || ! rg -q 'enum Storage: Hashable, @unchecked Sendable' "$POND_KEY"; then
-  echo "PondKey.Storage must remain @unchecked Sendable (T-305; POND_STORAGE.md)"
+if [[ ! -f "$POND_KEY" ]] || ! rg -q 'enum Storage: Hashable, Sendable' "$POND_KEY"; then
+  echo "PondKey.Storage must be plain Sendable (T-643; KeychainAuthenticationPolicy token)"
+  fail=1
+fi
+if rg -q 'enum Storage: Hashable, @unchecked Sendable' "$POND_KEY"; then
+  echo "PondKey.Storage must not use @unchecked Sendable (E-002b; use KeychainAuthenticationPolicy)"
+  fail=1
+fi
+if ! rg -q 'struct KeychainAuthenticationPolicy: Sendable' "$POND_KEY"; then
+  echo "PondKey.KeychainAuthenticationPolicy Sendable token required (T-643)"
   fail=1
 fi
 

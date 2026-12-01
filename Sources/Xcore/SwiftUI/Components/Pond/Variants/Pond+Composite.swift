@@ -83,7 +83,7 @@ extension Pond where Self == CompositePond {
                 case .userDefaults:
                     return userDefaults
                 case let .keychain(policy):
-                    return KeychainPond(keychain.policy(policy))
+                    return KeychainPond(keychain.policy(policy.authenticationPolicy))
             }
         }
     }

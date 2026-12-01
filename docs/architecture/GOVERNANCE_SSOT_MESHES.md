@@ -5,7 +5,7 @@ Router: [GOVERNANCE_SUMMARY.md](./GOVERNANCE_SUMMARY.md). Entry point for **mult
 | Mesh | Scope | When to read |
 | --- | --- | --- |
 | [COMPONENT_DOMAIN_SSOT_MESH.md](./COMPONENT_DOMAIN_SSOT_MESH.md) | 14+21+3 component folders → deep docs | New domain folder or `*_COMPONENT.md` |
-| [UNCHECKED_SENDABLE_SSOT_MESH.md](./UNCHECKED_SENDABLE_SSOT_MESH.md) | 10 `@unchecked` → layer SSOT (**T-439** **2+5+3**); spikes **T-400–T-415**; site budgets **T-422** / **T-425**; per-key delegate mesh **T-578**; **E-011** **T-627**; **E-001** **T-639**; **E-002** **T-641**; gates **T-446**; ADR **0012** **closed T-546–T-563** | Sendable / concurrency edit |
+| [UNCHECKED_SENDABLE_SSOT_MESH.md](./UNCHECKED_SENDABLE_SSOT_MESH.md) | 9 `@unchecked` → layer SSOT (**T-439** **2+5+2**); spikes **T-400–T-415**; site budgets **T-422** / **T-425**; per-key delegate mesh **T-578**; **E-011** **T-627**; **E-001** **T-639**; **E-002** **T-641**; gates **T-446**; ADR **0012** **closed T-546–T-563** | Sendable / concurrency edit |
 | [PRODUCT_GATES.md](./PRODUCT_GATES.md) | **P-002** / **P-003** sign-off; **T-585** budget; **T-588** AppPhase defaults; mesh **T-587–T-588** (**T-589**); **T-439** (**T-446**) | Removal or default changes blocked by product |
 | [COMPOSITE_SSOT_MESH.md](./COMPOSITE_SSOT_MESH.md) · [COMPOSITE_REGISTRATION.md](./COMPOSITE_REGISTRATION.md) | ADR 0004 provider/fetcher dedupe (**T-349–T-354**) | Registration list / composite `init` edit |
 | [EVENTS_CLIENT.md](./EVENTS_CLIENT.md) · [APP_PHASE_CLIENT.md](./APP_PHASE_CLIENT.md) | ADR 0002 event hub (`appPhase`); not ADR 0004 lists (**T-381**) | `EventsClient` / lifecycle dependency edit |

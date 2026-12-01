@@ -1,6 +1,6 @@
 # Pond storage (`@Dependency(\.pond)`)
 
-Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for the **Pond** dependency and its deliberate placement outside `Swift/Dependencies/` (ADR 0003). Codable paths: [adr/0011-pond-codable-storage.md](./adr/0011-pond-codable-storage.md). Package `@unchecked` budget **10** (**T-439** **2+5+3**); **1** of **3** component sites (`PondKey.Storage`; **T-415** / **T-641** E-002 closed).
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for the **Pond** dependency and its deliberate placement outside `Swift/Dependencies/` (ADR 0003). Codable paths: [adr/0011-pond-codable-storage.md](./adr/0011-pond-codable-storage.md). Package `@unchecked` budget **9** (**T-439** **2+5+2**); **0** of **3** component `@unchecked` sites in this folder (**E-002** / **E-002b** closed).
 
 ## Placement
 
@@ -20,17 +20,13 @@ Do not add `extension Pond` on `*+Live.swift`. Use a folder-local storage helper
 
 **Pond → Point-Free [Shared](https://github.com/pointfreeco/swift-sharing)** is tracked as large, deliberate migration debt ([ENTROPY_INVENTORY.md](./ENTROPY_INVENTORY.md)). Pond remains canonical until product approves replacement. Agents must not start a Shared migration in passing; expand audits/docs only unless explicitly tasked.
 
-## `@unchecked Sendable` (concurrency)
+## Sendable (concurrency)
 
-Pond backs several persistence variants; **`PondKey.Storage`** remains the only `@unchecked` component site here.
+**E-002 (closed T-641):** `UserDefaultsPond` stores optional `suiteName: String?` and resolves `UserDefaults` per call — plain `Sendable`. **Breaking:** use `init(suiteName:)` / `.userDefaults(suiteName:)` instead of `init(_: UserDefaults)`. macOS green **`fd6a24b3`** ([run 46564451156](https://github.com/zmian/xcore/actions/runs/46564451156)) — **T-642**.
 
-| Site | File | Reason | CI |
-| --- | --- | --- | --- |
-| `PondKey.Storage` | `PondKey.swift` | `keychain(policy:)` carries `AuthenticationPolicy` | Inventory; **T-305** `ci_holds`; Shared migration may redesign |
+**E-002b (closed T-643):** `PondKey.Storage` is plain `Sendable`. `KeychainAuthenticationPolicy` stores KeychainAccess policy `rawValue` — **breaking** `keychain(policy: KeychainAuthenticationPolicy)`; use `Storage.keychain(authenticationPolicy:)` for `AuthenticationPolicy` values. macOS proof → **T-644**.
 
-**E-002 (closed T-641):** `UserDefaultsPond` stores optional `suiteName: String?` and resolves `UserDefaults` per call — plain `Sendable`. **Breaking:** use `init(suiteName:)` / `.userDefaults(suiteName:)` instead of `init(_: UserDefaults)`. Do not store `UserDefaults` on `UserDefaultsPond` (`audit_unchecked_sendable_ci_holds.sh`). macOS green **`fd6a24b3`** ([run 46564451156](https://github.com/zmian/xcore/actions/runs/46564451156)) — **T-642**.
-
-Reduction for `Storage` enum is tied to [product debt](#product-debt-not-a-product-gate) (Point-Free Shared), not a one-line annotation change.
+Do not store `UserDefaults` on `UserDefaultsPond` or `AuthenticationPolicy` on `Storage` (`audit_unchecked_sendable_ci_holds.sh`).
 
 ## Call-site inventory (T-415 / **T-641** E-002 closed)
 
@@ -39,12 +35,10 @@ Reduction for `Storage` enum is tied to [product debt](#product-debt-not-a-produ
 | Site | Role |
 | --- | --- |
 | `Pond+Composite.swift` | Wired composite variant factory |
-| `PondKey.Storage` | Keychain policy path (inventory; **T-305** `ci_holds`) |
 
-### Reduction options (post **T-641**)
+### Further reductions
 
-1. **`PondKey.Storage`** — product debt / Shared migration ([ENTROPY_INVENTORY.md](./ENTROPY_INVENTORY.md)).
-2. **Pond → Shared migration** — product debt; not agent-initiated.
+**Pond → Shared migration** — product debt; not agent-initiated ([ENTROPY_INVENTORY.md](./ENTROPY_INVENTORY.md)).
 
 ## Canonical Codable read/write
 
@@ -78,4 +72,4 @@ Persisting variants (`Pond+InMemory`, `Pond+UserDefaults`, `Pond+Keychain`) are 
 - `audit_module_placement.sh` — single Pond `DependencyKey` allowlist.
 - `DEPENDENCY_CLIENT_TESTS.md` — `pond` test path.
 - `audit_pond_userdefaults_call_sites.sh` — **E-002** production `UserDefaultsPond(` budget (**T-415**).
-- `audit_unchecked_sendable_ci_holds.sh` — **E-002** `UserDefaultsPond`; **T-305** `PondKey.Storage`.
+- `audit_unchecked_sendable_ci_holds.sh` — **E-002** / **E-002b** Pond Sendable tokens.

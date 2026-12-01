@@ -1,6 +1,6 @@
 # `@unchecked Sendable` inventory
 
-Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Living snapshot of deliberate Sendable erasure in `Sources/Xcore`. **Total: 10 annotations** (regenerate with `make audit-architecture`). **Site buckets (T-439):** **2+5+3** — dependency / primitives / components (§ below). SSOT mesh: [UNCHECKED_SENDABLE_SSOT_MESH.md](./UNCHECKED_SENDABLE_SSOT_MESH.md) (T-307).
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Living snapshot of deliberate Sendable erasure in `Sources/Xcore`. **Total: 9 annotations** (regenerate with `make audit-architecture`). **Site buckets (T-439):** **2+5+2** — dependency / primitives / components (§ below). SSOT mesh: [UNCHECKED_SENDABLE_SSOT_MESH.md](./UNCHECKED_SENDABLE_SSOT_MESH.md) (T-307).
 
 Agents: prefer `LockIsolated`, frozen `static let`, or `ReferenceBox` before adding new `@unchecked Sendable`. Never combine with `nonisolated(unsafe)` (ADR 0006). Reduction queue: [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md). macOS CI failures: [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md). Product gates **P-002** / **P-003** may block lowering the count — [PRODUCT_GATES.md](./PRODUCT_GATES.md) (**T-446**; doc mesh **T-587–T-589**).
 
@@ -11,7 +11,7 @@ Agents: prefer `LockIsolated`, frozen `static let`, or `ReferenceBox` before add
 | `Swift/Dependencies/` | 2 | [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) § Site inventory (**T-422**) | `audit_dependency_unchecked_sendable_sites.sh` |
 | Sendable primitives (4 files) | 5 | [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md) § Site inventory (**T-425**) | `audit_sendable_primitives_sites.sh` |
 
-Component call-site spikes (**T-400–T-415**) cover the remaining **3** component annotations. Do not add dependency or primitive `@unchecked` sites without updating the table, hub doc, and audit.
+Component call-site spikes (**T-400–T-415**) cover the remaining **2** component annotations. Do not add dependency or primitive `@unchecked` sites without updating the table, hub doc, and audit.
 
 ## Canonical primitives (conditional conformance)
 
@@ -40,7 +40,6 @@ Hub: [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) (T-3
 | Location | Role |
 | --- | --- |
 | `Cache.swift` | `Cache` + `CacheNSCacheDelegate` — [CACHE_COMPONENT.md](./CACHE_COMPONENT.md) (`LockIsolated` reverted T-257 / E-009; T-294–T-297) |
-| `PondKey.swift` | `Storage` — [POND_STORAGE.md](./POND_STORAGE.md) (T-305) |
 
 **Resolved (Round 86):** `AddressSearchClient` is a struct client; live engine marked `@unchecked Sendable` for closure wiring (T-107). Deletes public protocol + conformer types.
 
@@ -49,6 +48,8 @@ Hub: [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) (T-3
 **Attempted (Round 93):** `UserDefaultsPond` plain `Sendable` (stored `UserDefaults`) reverted — `UserDefaults` not `Sendable` on macOS CI (T-115).
 
 **Resolved (Round 552 / T-641):** `UserDefaultsPond` uses `suiteName` backend (no stored `UserDefaults`); budget **11→10** (**2+5+3**). Breaking: `init(suiteName:)` / `.userDefaults(suiteName:)` replace `init(_: UserDefaults)`.
+
+**Resolved (Round 554 / T-643):** `PondKey.Storage` uses `KeychainAuthenticationPolicy` token (no stored `AuthenticationPolicy`); budget **10→9** (**2+5+2**). Breaking: `keychain(policy:)` takes `KeychainAuthenticationPolicy`; use `Storage.keychain(authenticationPolicy:)` for `AuthenticationPolicy` values.
 
 **Attempted (Round 94):** Delete `RegexValidationPattern`; reverted — `Regex<Output>` not `Sendable` in `@Sendable` closure on CI (T-116/T-121).
 

@@ -30,7 +30,7 @@ if ! rg -q 'T-439' "$GATES" || ! rg -q 'UNCHECKED_SENDABLE_ROADMAP' "$GATES"; th
 fi
 
 if ! rg -q 'T-585' "$GATES" || ! rg -q 'budget \*\*10\*\*' "$GATES"; then
-  echo "PRODUCT_GATES.md P-002 must cite budget 10 SSOT T-585/T-627/T-633/T-635/T-637/T-639/T-641 (T-641)"
+  echo "PRODUCT_GATES.md P-002 must cite budget 10 SSOT T-585/T-627/T-633/T-635/T-637/T-639/T-641 (T-643)"
   exit 1
 fi
 

@@ -86,13 +86,13 @@ if ! rg -q 'T-422' "$ROADMAP" || ! rg -q 'T-425' "$ROADMAP"; then
   exit 1
 fi
 
-if ! rg -q 'T-439' "$ROADMAP" || ! rg -q '2\+5\+3' "$ROADMAP"; then
-  echo "UNCHECKED_SENDABLE_ROADMAP must cite site budget buckets T-439 2+5+3 (T-641)"
+if ! rg -q 'T-439' "$ROADMAP" || ! rg -q '2\+5\+2' "$ROADMAP"; then
+  echo "UNCHECKED_SENDABLE_ROADMAP must cite site budget buckets T-439 2+5+2 (T-643)"
   exit 1
 fi
 
-if ! rg -q '2\+5\+3' "$INVENTORY" || ! rg -q 'T-439' "$INVENTORY"; then
-  echo "UNCHECKED_SENDABLE_INVENTORY must cite T-439 site buckets 2+5+3 (T-641)"
+if ! rg -q '2\+5\+2' "$INVENTORY" || ! rg -q 'T-439' "$INVENTORY"; then
+  echo "UNCHECKED_SENDABLE_INVENTORY must cite T-439 site buckets 2+5+2 (T-643)"
   exit 1
 fi
 
@@ -181,6 +181,11 @@ if ! rg -q 'E-002 \*\*T-641\*\*' "$ROADMAP" || ! rg -q 'UserDefaultsPond.*suiteN
   exit 1
 fi
 
+if ! rg -q 'E-002b' "$ROADMAP" || ! rg -q 'KeychainAuthenticationPolicy' "$ROADMAP"; then
+  echo "UNCHECKED_SENDABLE_ROADMAP must document E-002b closed T-643 (PondKey.Storage)"
+  exit 1
+fi
+
 bucket_lines="$(rg 'Site buckets \(T-439\)' "$INVENTORY" "$ROADMAP" 2>/dev/null || true)"
 if echo "$bucket_lines" | rg -q '2\+5\+7'; then
   echo "Sendable Site buckets (T-439) must not cite stale sum 2+5+7 (T-635)"
@@ -199,6 +204,11 @@ fi
 
 if echo "$bucket_lines" | rg -q '2\+5\+4'; then
   echo "Sendable Site buckets (T-439) must not cite stale sum 2+5+4 (T-641)"
+  exit 1
+fi
+
+if echo "$bucket_lines" | rg -q '2\+5\+3'; then
+  echo "Sendable Site buckets (T-439) must not cite stale sum 2+5+3 (T-643)"
   exit 1
 fi
 

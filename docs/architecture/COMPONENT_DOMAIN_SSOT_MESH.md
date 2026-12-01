@@ -66,7 +66,7 @@ Root primitives: [COCOA_COMPONENT_ROOT_PRIMITIVES.md](./COCOA_COMPONENT_ROOT_PRI
 
 | Concern | Mesh |
 | --- | --- |
-| `@unchecked Sendable` (10) | [UNCHECKED_SENDABLE_SSOT_MESH.md](./UNCHECKED_SENDABLE_SSOT_MESH.md) |
+| `@unchecked Sendable` (9) | [UNCHECKED_SENDABLE_SSOT_MESH.md](./UNCHECKED_SENDABLE_SSOT_MESH.md) |
 | Id dedupe composites | [COMPOSITE_SSOT_MESH.md](./COMPOSITE_SSOT_MESH.md) |
 | `@Dependency` live / Sendable | [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) |
 

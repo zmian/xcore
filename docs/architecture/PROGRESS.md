@@ -3005,7 +3005,7 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 ## Next scheduled work (task pool excerpt)
 
-See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–T-555**) and hygiene (**T-556–T-558**) are on this branch; next levers: **P-002** / **P-003** (defaults), `@unchecked Sendable` budget **10** — [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md).
+See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–T-555**) and hygiene (**T-556–T-558**) are on this branch; next levers: **P-002** / **P-003** (defaults), `@unchecked Sendable` budget **9** — [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md).
 
 ### Round 546 — E-010 formatter removal (T-635)
 
@@ -3046,3 +3046,9 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 ### Round 553 — E-002 macOS proof (T-642)
 
 - **Verify:** macOS green **`fd6a24b3`** [46564451156](https://github.com/zmian/xcore/actions/runs/46564451156); canonical green in `GOVERNANCE_SUMMARY.md`.
+
+### Round 554 — E-002b PondKey.Storage token (T-643)
+
+- **Migrate:** `KeychainAuthenticationPolicy` wraps policy `rawValue`; `Storage` plain `Sendable`.
+- **Breaking:** `keychain(policy: KeychainAuthenticationPolicy)`; `Storage.keychain(authenticationPolicy:)`.
+- **Budget:** **10→9** (**2+5+2**); macOS CI proof → **T-644**.
