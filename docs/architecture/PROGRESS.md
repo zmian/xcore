@@ -3488,4 +3488,4 @@ See [TASK_POOL.md](./TASK_POOL.md). **`@unchecked` budget **7**** (**T-439** **1
 
 - **Docs:** `ARCHITECTURE_MAP`, `adr/README` cite **P-005** prep **T-733**/**T-737**.
 - **Audit:** `audit_registry_catalog` (**T-749**).
-- **CI:** **T-748** pending green on **`46a640a6`** (after **T-747**).
+- **CI:** **T-748** pending green on **`f1bba81d`** (**T-749**); run **46700706672** **cancelled** — retrigger **T-750**.
