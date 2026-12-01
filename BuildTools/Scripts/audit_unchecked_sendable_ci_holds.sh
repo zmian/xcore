@@ -145,6 +145,11 @@ if ! rg -q 'E-009d' "$EVIDENCE" || ! rg -q 'FormatterCache' "$EVIDENCE"; then
   exit 1
 fi
 
+if ! rg -q 'E-014' "$EVIDENCE" || ! rg -q 'LiveAddressSearchCompleterDelegate' "$EVIDENCE"; then
+  echo "UNCHECKED_SENDABLE_CI_EVIDENCE.md must document E-014 AddressSearch MainActor attempt (T-664)"
+  exit 1
+fi
+
 CACHE="$SOURCES/Swift/Components/Cache/Cache.swift"
 if rg -q 'CacheNSCacheDelegate' "$CACHE"; then
   echo "CacheNSCacheDelegate removed — budget 9→8 (T-660)"
@@ -301,4 +306,4 @@ if [[ "$fail" -ne 0 ]]; then
   exit 1
 fi
 
-echo "Unchecked Sendable CI holds audit passed (13 evidence rows enforced)."
+echo "Unchecked Sendable CI holds audit passed (14 evidence rows enforced)."
