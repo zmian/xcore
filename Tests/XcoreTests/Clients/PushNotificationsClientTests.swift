@@ -51,7 +51,8 @@ struct PushNotificationsClientTests {
             unregister: {},
             openAppSettings: {},
             finishOpenedAppFromNotificationResponse: {},
-            deliverOpenedAppFromNotification: { captured.setValue($0) }
+            deliverOpenedAppFromNotification: { captured.setValue($0) },
+            registerOpenedNotificationResponseCompletion: { _ in }
         )
 
         client.deliverOpenedAppFromNotification(snapshot)

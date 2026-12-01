@@ -718,3 +718,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-694 | **Done:** deliver test without Swift 6 `Task` races (**015558d9**) |
 | T-695 | **Done:** `registerOpenedNotificationResponseCompletion` (**P-004** prep) |
 | T-696 | **Done:** `@Sendable` host completion storage (**0dfb06bf** CI) |
+| T-697 | **Done:** test client init includes register completion field |

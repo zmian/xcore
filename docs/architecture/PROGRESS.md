@@ -3291,3 +3291,7 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 ### Round 601 — Sendable host completion (T-696)
 
 - **Code:** `LockIsolated<(@Sendable () -> Void)?>` for host finish path (macOS **0dfb06bf**).
+
+### Round 602 — Push client test init (T-697)
+
+- **Test:** injectable `PushNotificationsClient` includes `registerOpenedNotificationResponseCompletion` (macOS **5f713f0a**).
