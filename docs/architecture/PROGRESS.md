@@ -3461,3 +3461,8 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 
 - **Docs:** `DEPENDENCY_PLATFORM_DELEGATE_SPIKE`, `UNCHECKED_SENDABLE_SSOT_MESH` cite **T-733**/**T-737**.
 - **Audit:** `audit_product_gates`, `audit_registry_catalog` (**T-743** / **T-744**).
+
+### Round 635 — catalog + entropy router (T-745)
+
+- **Docs:** `REGISTRY_CATALOG`, `ENTROPY_INVENTORY` — **P-005** prep **T-733**/**T-737**.
+- **Audit:** `audit_registry_catalog` (**T-745**).

@@ -66,6 +66,11 @@ if ! rg -q 'UNCHECKED_SENDABLE_CI_EVIDENCE\.md' "$CATALOG"; then
   exit 1
 fi
 
+if ! rg -q 'ADDRESS_SEARCH_OBSERVE_MIGRATION' "$CATALOG" || ! rg -q 'T-737' "$CATALOG" || ! rg -q 'T-733' "$CATALOG"; then
+  echo "REGISTRY_CATALOG must cite P-005 observe migration prep T-733/T-737 (T-745)"
+  exit 1
+fi
+
 ADR_INDEX="$ROOT/docs/architecture/adr/README.md"
 ADR_0010="$ROOT/docs/architecture/adr/0010-platform-live-delegates.md"
 if [[ ! -f "$ADR_0010" ]]; then
@@ -1197,6 +1202,11 @@ fi
 
 if ! rg -q 'T-446' "$ENTROPY"; then
   echo "ENTROPY_INVENTORY.md must cite product gates ↔ Sendable T-446 (T-448)"
+  exit 1
+fi
+
+if ! rg 'P-005' "$ENTROPY" | rg -q 'T-737' || ! rg 'P-005' "$ENTROPY" | rg -q 'T-733'; then
+  echo "ENTROPY_INVENTORY must cite P-005 code prep T-733/T-737 (T-745)"
   exit 1
 fi
 
