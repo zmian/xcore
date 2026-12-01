@@ -3342,3 +3342,4 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 
 - **Example:** `ExampleAppDelegate`, `ExampleNotificationCenterDelegate`; `hostDelegate` in `prepareDependencies`.
 - **Docs:** `PUSH_NOTIFICATION_CENTER_HOST_INTEGRATION.md` checklist landmark.
+- **CI:** green on `72cdbae7` (Swift 6 completion bridge + `@unchecked Sendable` host delegate).
