@@ -30,9 +30,16 @@ public struct AddressSearchResult: Sendable, Hashable {
         self.init(title: completion.title, subtitle: completion.subtitle)
     }
 
+    /// Maps completer title/subtitle pairs to sendable results (shared by `from(completions:)` and tests).
+    static func fromCompletionDisplayStrings(
+        _ rows: [(title: String, subtitle: String)]
+    ) -> [Self] {
+        rows.map { Self(title: $0.title, subtitle: $0.subtitle) }
+    }
+
     /// Maps completer rows to sendable results (SSOT for `observe` / **P-005** migration).
     static func from(completions: [MKLocalSearchCompletion]) -> [Self] {
-        completions.map(Self.init)
+        fromCompletionDisplayStrings(completions.map { ($0.title, $0.subtitle) })
     }
 
     /// Returns search request to search for map locations based on a natural

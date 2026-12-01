@@ -87,6 +87,10 @@ if [[ ! -f "$address_result_tests" ]] || ! rg -q 'equalityUsesTitleAndSubtitle' 
   echo "AddressSearchResultTests must include equalityUsesTitleAndSubtitle (T-706)"
   exit 1
 fi
+if ! rg -q 'fromCompletionDisplayStringsPreservesOrderAndFields' "$address_result_tests"; then
+  echo "AddressSearchResultTests must cover fromCompletionDisplayStrings mapper (T-728)"
+  exit 1
+fi
 
 if ! rg -q 'AddressSearchResultTests' "$DOC" || ! rg 'AddressSearchResultTests' "$DOC" | rg -q 'T-705'; then
   echo "DEPENDENCY_SUPPLEMENTAL_TESTS.md must index AddressSearchResultTests (T-706)"

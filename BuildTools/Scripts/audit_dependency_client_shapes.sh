@@ -228,6 +228,10 @@ if ! rg -qF 'static func from(completions:' "$ADDRESS_RESULT" || ! rg -qF 'from(
   echo "AddressSearchResult.from(completions:) SSOT required (T-702)"
   exit 1
 fi
+if ! rg -qF 'fromCompletionDisplayStrings' "$ADDRESS_RESULT"; then
+  echo "AddressSearchResult.fromCompletionDisplayStrings required for mapper tests (T-728)"
+  exit 1
+fi
 
 if rg -q '(class|struct) \w+: AddressSearchClient' "$ADDRESS_SEARCH_DIR" --glob '*.swift' 2>/dev/null; then
   echo "AddressSearchClient protocol conformers are forbidden (use struct client variants)"

@@ -3386,3 +3386,8 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 - **Docs:** roadmap / SSOT mesh / entropy / `AUDIT_INDEX` — **1** dependency `@unchecked` site post **T-717** (not stale **2**).
 - **ADR:** **0013** Context framed pre-**T-717**; **0014** sole remaining delegate site.
 - **Audit:** inventory / catalog / `audit_audit_index` anti-regression (**T-726**, **T-727**).
+
+### Round 620 — Address observe mapper tests (T-728)
+
+- **Code:** `AddressSearchResult.fromCompletionDisplayStrings` shared with `from(completions:)`; supplemental tests.
+- **Audit:** `audit_dependency_client_shapes` / supplemental tests (**T-728**); **P-005** prep only (delegate unchanged).

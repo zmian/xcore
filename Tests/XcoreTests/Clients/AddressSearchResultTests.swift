@@ -14,4 +14,21 @@ struct AddressSearchResultTests {
         #expect(result == AddressSearchResult(title: "1 Apple Park Way", subtitle: "Cupertino, CA"))
         #expect(result != AddressSearchResult(title: "Other", subtitle: "Cupertino, CA"))
     }
+
+    @Test
+    func fromCompletionDisplayStringsPreservesOrderAndFields() {
+        let mapped = AddressSearchResult.fromCompletionDisplayStrings([
+            (title: "1 Apple Park Way", subtitle: "Cupertino, CA"),
+            (title: "Infinite Loop", subtitle: ""),
+        ])
+        #expect(mapped == [
+            AddressSearchResult(title: "1 Apple Park Way", subtitle: "Cupertino, CA"),
+            AddressSearchResult(title: "Infinite Loop", subtitle: ""),
+        ])
+    }
+
+    @Test
+    func fromCompletionDisplayStringsEmptyIsEmpty() {
+        #expect(AddressSearchResult.fromCompletionDisplayStrings([]).isEmpty)
+    }
 }
