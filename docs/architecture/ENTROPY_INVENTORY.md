@@ -32,7 +32,7 @@ Resolved (Round 428 / **T-498**): `HapticFeedback+Live` `makeImpactFeedbackGener
 | Unique-by-id registration | `CompositeFeatureFlagProvider`, `CompositeImageFetcher`, `Analytics` | [COMPOSITE_REGISTRATION.md](./COMPOSITE_REGISTRATION.md) · [COMPOSITE_SSOT_MESH.md](./COMPOSITE_SSOT_MESH.md) (**T-349–T-354**) | `audit_composite_registration.sh` — init `uniqued(\.id)` on all three |
 | Event client | `EventsClient<Event>`, `AppPhaseClient` typealias | `EventsClient` | [EVENTS_CLIENT.md](./EVENTS_CLIENT.md) (ADR 0002); not ADR 0004 composite (**T-349–T-354**) |
 | Address search client | Struct + live engine; nested `Client/` folder | Struct `AddressSearchClient` | **T-107** / **P-001** resolved (`ADDRESS_SEARCH_CLIENT.md`; layout T-187) |
-| Date formatting | Modern `FormatStyle` vs `Date.LegacyFormatStyle` | Modern APIs | P-002 (`DATE_LEGACY_FORMAT.md`); legacy removal only — **E-009** class **T-655**; budget **8** (**T-446**) |
+| Date formatting | Modern `FormatStyle` vs `Date.LegacyFormatStyle` | Modern APIs | P-002 Sendable coupling (`DATE_LEGACY_FORMAT.md`); legacy removal only — **E-009** class **T-655**; budget **8** (**T-446**) |
 | App phase dependency defaults | `testValue` / `previewValue` `.live` vs `.unimplemented` | Documented exception | P-003 (`APP_PHASE_CLIENT.md`); `AppPhase` plain `Sendable` (**T-550**); doc mesh **T-588** |
 | ADR 0012 snapshot JSON encode | Was parallel `JSONSerialization` in `AppPhaseRemoteNotificationPayload` | `AppPhasePayloadSnapshotEncoding.swift` | **T-574**–**T-575** closed; `audit_dependency_client_shapes.sh` (**T-576**) |
 | Storage | `Pond` vs future Shared | [POND_STORAGE.md](./POND_STORAGE.md) | See tracked debt below |
