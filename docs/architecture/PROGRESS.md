@@ -1199,6 +1199,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 533 — Registry live wiring table (T-621)
+
+- **Docs:** `DEPENDENCY_REGISTRY` per-key layout categories (`+LiveEngine`, `+LiveDelegate`).
+- **Enforce:** `audit_dependency_registry.sh`.
+- **Verify:** `make audit-architecture`.
+
 ### Round 532 — ADR 0002 `+LiveEngine` template (T-620)
 
 - **Docs:** `adr/0002` E-007 engine section; E-012 vs delegate split; `LAYOUT_INDEXES` T-619 closure.

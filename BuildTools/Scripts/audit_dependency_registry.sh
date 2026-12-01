@@ -79,6 +79,11 @@ if ! rg -q 'LEGACY_DEPENDENCY_FOLDER_SUFFIX' "$REGISTRY"; then
   exit 1
 fi
 
+if ! rg -q 'LiveEngine' "$REGISTRY" || ! rg -q 'T-611' "$REGISTRY"; then
+  echo "DEPENDENCY_REGISTRY live wiring table must document +LiveEngine T-611 (T-621)"
+  exit 1
+fi
+
 if ! rg -q 'SESSION_COUNTER_POND_STORAGE' "$REGISTRY"; then
   echo "DEPENDENCY_REGISTRY.md must link SESSION_COUNTER_POND_STORAGE.md (T-220)"
   exit 1

@@ -71,8 +71,10 @@ Implementation patterns (sync `LockIsolated` holder vs async direct capture): [D
 | `appMonitoring` | `.unimplemented` | Host-wired (app registers analytics) |
 | `appStatus` | `.unimplemented` | Host-wired (app registers session/status) |
 | `appPhase` | `.live` | `EventsClient<AppPhase>` (see P-003 below) |
-| `addressSearch`, `audioPlayer`, `hapticFeedback`, `requestReview`, `sessionCounter` | `.live` | Subfolder `*+Live.swift` (or `HapticFeedback+Live.swift`) |
-| `pushNotifications` | `.live` | Subfolder `*+Live.swift` + optional `+Noop` / `+Unimplemented` split ([DEPENDENCY_LAYOUT](./DEPENDENCY_LAYOUT.md), T-185) |
+| `addressSearch` | `.live` | Nested `Client/` + `*+Live.swift` + `*+LiveDelegate.swift` (**T-597**) |
+| `audioPlayer`, `sessionCounter` | `.live` | `*+Live.swift` + `*+LiveEngine.swift` (E-007; **T-611**–**T-612**) |
+| `hapticFeedback`, `requestReview` | `.live` | Subfolder `*+Live.swift` (or `HapticFeedback+Live.swift`; E-013) |
+| `pushNotifications` | `.live` | Subfolder `*+Live.swift` + `*+LiveDelegate.swift` + optional `+Noop` / `+Unimplemented` (**T-185**, **T-598**) |
 | `imageColor`, `openURL`, `pasteboard`, `qrCode` | `.live` | Root `*Client.swift` (inline `live`) |
 | `pond` | `.live` | `SwiftUI/Components/Pond/` (ADR 0003) |
 
