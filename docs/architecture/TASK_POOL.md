@@ -638,3 +638,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-616 | **Done:** ADR **0010** + `AGENTS.md` cross-reference E-007 `+LiveEngine` (**T-611**); audits |
 | T-617 | **Done:** `DEPENDENCY_REGISTRY` + `adr/README` cite `+LiveEngine` |
 | T-618 | **Done:** macOS proof **`c3bcb5da`** [run 46544694936](https://github.com/zmian/xcore/actions/runs/46544694936) for **T-615**–**T-616** |
+| T-619 | **Done:** Roadmap closed arc § **T-611**–**T-618**; active track → **E-011** only |

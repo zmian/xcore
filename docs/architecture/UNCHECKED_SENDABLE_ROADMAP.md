@@ -11,13 +11,14 @@ Events/composites doc mesh **T-366–T-391** is closed ([TASK_POOL.md](./TASK_PO
 
 | Priority | Site | Requirement |
 | --- | --- | --- |
-| Dependency | Live clients + delegates (**3** sites) | **+LiveDelegate** **closed T-597–T-606**; **+LiveEngine** **T-611**–**T-612**; next code: **`LiveAudioClient`** / **E-011** — [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) (**T-419**, **T-422**) |
+| Dependency | Live clients + delegates (**3** sites) | **`LiveAudioClient`** / **E-011** only — [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) (**T-419**, **T-422**) |
 | Product | **P-002** / **P-003** | Doc mesh **closed T-587–T-594** (**T-595**); removals still blocked — [PRODUCT_GATES.md](./PRODUCT_GATES.md) |
 | Keep | Primitives E-003–E-004 | Conditional `@unchecked` — [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md) |
 | Done | Component call-site spikes | **T-400–T-415** — [§ below](#component-call-site-spikes-closed-t-400t-415) |
 | Done | ADR 0012 dependency payloads | **T-546–T-563** — [§ below](#adr-0012-dependency-payloads-closed-t-546t-563) |
 | Done | Dependency delegate doc mesh | **T-578–T-584** — [§ below](#dependency-delegate-doc-mesh-closed-t-578t-584) |
 | Done | Product gate doc mesh | **T-587–T-594** — [§ below](#pending-product-gates-doc-mesh-closed-t-587t-588) |
+| Done | E-007 `+LiveEngine` file split | **T-611**–**T-618** — [§ below](#e-007-liveengine-file-split-closed-t-611t-618) |
 
 Budget changes require green macOS CI plus [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) and [GOVERNANCE_METRICS.md](./GOVERNANCE_METRICS.md).
 
@@ -48,7 +49,14 @@ Budget changes require green macOS CI plus [UNCHECKED_SENDABLE_INVENTORY.md](./U
 - **T-597–T-599:** `AddressSearchClient+LiveDelegate.swift`, `PushNotificationsClient+LiveDelegate.swift`; cross-file access fix.
 - **T-600–T-602:** SSOT mesh (ADR **0010**, **0002**, routers, per-key index, `GOVERNANCE_SUMMARY`).
 - **T-603:** `audit_dependency_layout.sh` requires delegate files and forbids `Live…Delegate` types in `+Live.swift`; `AGENTS.md`, `LAYOUT_INDEXES`, `ARCHITECTURE_MAP`, `ENTROPY_INVENTORY`.
-- macOS green **`4cab0561`** ([run 46528025887](https://github.com/zmian/xcore/actions/runs/46528025887)) for splits; macOS green **`f1afe414`** (**T-601**–**T-604**); macOS green **`e5bea2dd`** ([run 46536579008](https://github.com/zmian/xcore/actions/runs/46536579008)) for **T-607**–**T-610** pivot; macOS green **`57e7ae81`** ([run 46541650184](https://github.com/zmian/xcore/actions/runs/46541650184)) for **T-611**–**T-613** `+LiveEngine` code; macOS green **`c3bcb5da`** ([run 46544694936](https://github.com/zmian/xcore/actions/runs/46544694936)) for **T-615**–**T-616** mesh; budget **16**.
+- macOS green **`4cab0561`** ([run 46528025887](https://github.com/zmian/xcore/actions/runs/46528025887)) for splits; macOS green **`f1afe414`** (**T-601**–**T-604**); macOS green **`e5bea2dd`** ([run 46536579008](https://github.com/zmian/xcore/actions/runs/46536579008)) for **T-607**–**T-610** pivot; budget **16**.
+
+## E-007 `+LiveEngine` file split (closed **T-611–T-618**)
+
+- **T-611**–**T-612:** `AudioPlayerClient+LiveEngine.swift`, `SessionCounterClient+LiveEngine.swift`; `audit_dependency_layout.sh` generalized.
+- **T-613**–**T-617:** SSOT mesh (`DEPENDENCY_LIVE_WIRING`, catalog, registry, ADR **0010** cross-ref, `AGENTS.md`).
+- **T-618:** macOS green **`c3bcb5da`** ([run 46544694936](https://github.com/zmian/xcore/actions/runs/46544694936)) mesh; macOS green **`57e7ae81`** ([run 46541650184](https://github.com/zmian/xcore/actions/runs/46541650184)) code splits; budget **16**.
+- **Enforce:** `audit_dependency_layout.sh`, `audit_dependency_client_shapes.sh`, `audit_registry_catalog.sh`, `DEPENDENCY_LAYOUT.md`. Next dependency **code** lever: **E-011** only.
 
 ## Pending product gates (doc mesh closed **T-587–T-588**)
 

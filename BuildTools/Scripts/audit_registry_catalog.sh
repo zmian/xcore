@@ -1291,6 +1291,11 @@ if ! rg -q 'T-611' "$SENDABLE_ROADMAP" || ! rg -q 'LiveEngine' "$SENDABLE_ROADMA
   exit 1
 fi
 
+if ! rg -q 'E-007 .+LiveEngine' "$SENDABLE_ROADMAP" || ! rg -q 'T-611–T-618' "$SENDABLE_ROADMAP"; then
+  echo "UNCHECKED_SENDABLE_ROADMAP must document closed +LiveEngine arc T-618 (T-619)"
+  exit 1
+fi
+
 if ! rg -q 'E-011' "$ENTROPY" || ! rg -q 'T-607' "$ENTROPY"; then
   echo "ENTROPY_INVENTORY must document E-011 code queue T-607 (T-608)"
   exit 1
