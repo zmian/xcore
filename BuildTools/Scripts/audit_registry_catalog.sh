@@ -1322,6 +1322,16 @@ if ! rg -q 'T-611' "$AUDIO_PLAYER_DOC" || ! rg -q 'LiveEngine' "$AUDIO_PLAYER_DO
   exit 1
 fi
 
+if ! rg -q 'T-622' "$AUDIO_PLAYER_DOC" || ! rg -q 'agent exploration' "$AUDIO_PLAYER_DOC"; then
+  echo "AUDIO_PLAYER_CLIENT must document E-011 agent exploration gate T-622"
+  exit 1
+fi
+
+if ! rg -q 'T-619' "$SENDABLE_MESH" || ! rg -q 'LiveEngine' "$SENDABLE_MESH"; then
+  echo "UNCHECKED_SENDABLE_SSOT_MESH must cite closed +LiveEngine T-619 (T-622)"
+  exit 1
+fi
+
 DEP_LAYOUT="$ROOT/docs/architecture/DEPENDENCY_LAYOUT.md"
 if ! rg -q 'T-611' "$DEP_LAYOUT" || ! rg -q 'LiveEngine' "$DEP_LAYOUT"; then
   echo "DEPENDENCY_LAYOUT must document sync +LiveEngine T-611"

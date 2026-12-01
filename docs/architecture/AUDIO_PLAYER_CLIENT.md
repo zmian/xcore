@@ -31,6 +31,15 @@ Do not mark `LiveAudioClient` plain `Sendable` or bridge `AVAudioPlayer` with `L
 
 Next budget drop requires a **new** concurrency story for `AVAudioPlayer` (not a reopen of T-254). Product gates: [PRODUCT_GATES.md](./PRODUCT_GATES.md).
 
+### E-011 agent exploration gate (**T-622**)
+
+Before landing code, confirm:
+
+1. Design is **not** listed in [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) **E-011** (no `LockIsolated<AVAudioPlayer?>`, no plain `Sendable` struct engine).
+2. **E-007** holder stays on `AudioPlayerClient+Live.swift`; engine stays in `AudioPlayerClient+LiveEngine.swift` (**T-611**).
+3. Plan includes macOS CI + `UNCHECKED_SENDABLE_INVENTORY.md` / `GOVERNANCE_METRICS.md` budget **16 → 15**.
+4. `audit_unchecked_sendable_ci_holds.sh` updated before claiming success.
+
 Wiring: [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md).
 
 ## `@unchecked` site (**T-422**)
