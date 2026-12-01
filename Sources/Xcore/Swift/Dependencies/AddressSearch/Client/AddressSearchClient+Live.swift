@@ -54,8 +54,10 @@ public final class LiveAddressSearchClient: Sendable {
     }
 
     public func updateQuery(_ query: String, id: UUID) {
-        delegates.withValue {
-            $0[id]?.query = query
+        Task { @MainActor [delegates] in
+            delegates.withValue {
+                $0[id]?.query = query
+            }
         }
     }
 
@@ -101,15 +103,19 @@ public final class LiveAddressSearchClient: Sendable {
 
     public func observe(id: UUID) -> AsyncStream<[AddressSearchResult]> {
         AsyncStream { [weak self] continuation in
-            self?.delegates.withValue {
-                $0[id] = LiveAddressSearchCompleterDelegate { results in
-                    continuation.yield(results)
+            Task { @MainActor in
+                self?.delegates.withValue {
+                    $0[id] = LiveAddressSearchCompleterDelegate { results in
+                        continuation.yield(results)
+                    }
                 }
             }
 
             continuation.onTermination = { [weak self] _ in
-                self?.delegates.withValue {
-                    $0[id] = nil
+                Task { @MainActor in
+                    self?.delegates.withValue {
+                        $0[id] = nil
+                    }
                 }
             }
         }
