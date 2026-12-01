@@ -725,6 +725,7 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-716 | **Done:** `audit_product_gates.sh` enforces AddressForm observe baseline (**P-005**) |
 | T-717 | **Done:** remove push `+LiveDelegate`; host-only live; **P-004** resolved; budget **8→7**; `make audit-architecture` |
 | T-718 | **Done:** post-T-717 doc mesh — ADR **0013** Accepted, `DEPENDENCY_LIVE_WIRING` / layout / delegate spike |
+| T-719 | **Done:** P-005 / ADR **0014** budget mesh **7→6**; inventory push resolution note |
 | T-715 | **Done:** `audit_product_gates.sh` enforces Example **P-004** wiring; [run 46648994200](https://github.com/zmian/xcore/actions/runs/46648994200) |
 | T-714 | **Done:** `GOVERNANCE_SUMMARY` macOS line fix; tip `58537655` |
 | T-713 | **Done:** Example host notification delegate (**P-004**); [run 46640816073](https://github.com/zmian/xcore/actions/runs/46640816073) / `72cdbae7` |

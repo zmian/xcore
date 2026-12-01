@@ -26,7 +26,7 @@ Replace completer sessions with debounced async `MKLocalSearch` (same engine as 
 
 1. `updateQuery` stores the latest query string per `UUID` and schedules a debounced search task.
 2. `observe` yields `[AddressSearchResult]` from that task (MapKit suggestion quality may differ from completer).
-3. Remove `delegates` dictionary and `+LiveDelegate.swift`; **8→7** when combined with rank **1** or alone drops one dependency `@unchecked` site.
+3. Remove `delegates` dictionary and `+LiveDelegate.swift`; package budget **7→6** (last dependency `@unchecked` site).
 
 ```swift
 // Sketch — inside LiveAddressSearchClient after P-005

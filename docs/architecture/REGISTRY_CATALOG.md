@@ -15,7 +15,7 @@ Single entry point for architecture artifacts on [PR #153](https://github.com/zm
 | [DEPENDENCY_LAYOUT.md](./DEPENDENCY_LAYOUT.md) | Folder layout; `+Live` / `+LiveEngine` / `+LiveDelegate` / root inline / host-wired (`audit_dependency_layout.sh`, **T-603**, **T-611**–**T-612**) |
 | [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md) | Sync holders + `+LiveEngine` (**T-611**–**T-612**); async capture; platform `+LiveDelegate` (**T-597**–**T-603**; E-007 / E-012) |
 | [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) | `@unchecked` map for registry keys; **1** site inventory (**T-627**; `audit_dependency_unchecked_sendable_sites.sh`, **T-422**); per-key mesh **T-578**–**T-581** |
-| [DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md](./DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md) | Ranked **8→7** levers; **E-014** guardrails (**T-669**) |
+| [DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md](./DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md) | Ranked **7→6** levers; **E-014** guardrails (**T-669**); **P-004** closed **T-717** |
 | [PUSH_NOTIFICATION_CENTER_HOST_INTEGRATION.md](./PUSH_NOTIFICATION_CENTER_HOST_INTEGRATION.md) | **P-004** host delegate migration sketch (**T-685**) |
 | [ADDRESS_SEARCH_OBSERVE_MIGRATION.md](./ADDRESS_SEARCH_OBSERVE_MIGRATION.md) | **P-005** completer removal sketch (**T-686**) |
 | [ROOT_DEPENDENCY_CLIENTS.md](./ROOT_DEPENDENCY_CLIENTS.md) | Four root inline `live` clients; `OpenURLClient.live` naming (T-176) |

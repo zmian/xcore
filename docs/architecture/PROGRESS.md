@@ -3359,3 +3359,8 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 - **Example/tests:** default `.live`; host routing via Example delegate.
 - **Docs/audits:** inventory **7** (**1+5+1**); **P-004** → resolved in [PRODUCT_GATES.md](./PRODUCT_GATES.md); `make audit-architecture` **44/44** (Linux).
 - **CI:** pending macOS on push.
+
+### Round 615 — Post-T-717 doc mesh (T-718)
+
+- **Docs:** ADR **0013** Accepted; `DEPENDENCY_LIVE_WIRING` / layout / delegate spike host-only push.
+- **Audit:** catalog cites T-717 on live wiring.

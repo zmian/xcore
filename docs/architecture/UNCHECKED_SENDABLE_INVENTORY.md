@@ -92,7 +92,7 @@ Hub: [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) (T-3
 
 **Resolved (Round 229 / T-256):** `LiveAddressSearchClient` is plain `Sendable` (`LiveAddressSearchCompleterDelegate` stays `@unchecked`) (budget **19→18**).
 
-**Resolved (Round 247 / T-276):** `LivePushNotificationsClient` is plain `Sendable` (`LivePushNotificationsCenterDelegate` stays `@unchecked`; budget unchanged).
+**Resolved (Round 247 / T-276):** `LivePushNotificationsClient` is plain `Sendable` (engine only). **T-717:** delegate removed; budget **8→7**.
 
 **Resolved (Round 247 / T-284):** `LiveAddressSearchCompleterDelegate` extracted (naming; budget unchanged).
 

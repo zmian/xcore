@@ -13,14 +13,14 @@ Until migration, completer rows map through ``AddressSearchResult/from(completio
 Constraints:
 
 1. **E-014** — `@MainActor` on the delegate class fails macOS CI; keep **nonisolated** delegate + `LockIsolated(MKLocalSearchCompleter)` (**T-284**).
-2. **Sendable budget** — rank **2** in [DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md](../DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md) targets deleting this delegate (**8→7** when combined with or after rank **1**).
+2. **Sendable budget** — rank **1** in [DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md](../DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md) targets deleting this delegate (**7→6** post **T-717**).
 3. **UX** — completer delivers incremental suggestions; replacement must define acceptable latency/quality for `observe` sessions.
 
 ## Decision (on **P-005** closure)
 
 1. **Remove completer-backed `observe`** — replace with async `MKLocalSearch` / `MKLocalSearchRequest` polling (or a single-shot query model) documented in [ADDRESS_SEARCH_OBSERVE_MIGRATION.md](../ADDRESS_SEARCH_OBSERVE_MIGRATION.md) and `ADDRESS_SEARCH_CLIENT.md`; delete `LiveAddressSearchCompleterDelegate` and `AddressSearchClient+LiveDelegate.swift`.
 2. **Preserve** `query`, `updateQuery`, `resolve`, `validate` contracts where possible; breaking changes require host migration notes in Example (`AddressFormReducer`).
-3. **Budget** — dependency `@unchecked` **2→1**; package total **8→7** if rank **1** already landed, else drops one dependency site toward **7**.
+3. **Budget** — dependency `@unchecked` **1→0**; package total **7→6** when delegate deleted.
 4. **Enforcement** — update `audit_dependency_unchecked_sendable_sites.sh`, `audit_dependency_layout.sh`, `audit_unchecked_sendable_ci_holds.sh` after macOS proof; **E-014** guardrails remain.
 
 ## Consequences
