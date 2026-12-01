@@ -3336,4 +3336,4 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 - **Code:** assign `self.centerDelegate` before `openedFromNotification` closure (Swift definite initialization on `0b9b65ba`).
 - **CI:** [run 46628645468](https://github.com/zmian/xcore/actions/runs/46628645468) on `ce1212ab` — build **green**, tests failed Swift 6 `hostCompletion` capture (**T-711**).
 - **Test:** `registerThenFinishInvokesCompletion` uses `LockIsolated` for host completion storage.
-- **CI:** [run 46630616790](https://github.com/zmian/xcore/actions/runs/46630616790) on `3ed56a61` — **green** (**T-699**).
+- **CI:** [run 46630616790](https://github.com/zmian/xcore/actions/runs/46630616790) on `3ed56a61` — **green** (**T-699**); tip [run 46633039923](https://github.com/zmian/xcore/actions/runs/46633039923) on `3d1d9489` — **green** (doc proof).
