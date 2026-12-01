@@ -278,8 +278,13 @@ if ! rg -q 'LockIsolated\(LiveAudioClient' "$AUDIO_LIVE"; then
   exit 1
 fi
 
-if [[ ! -f "$AUDIO_LIVE_ENGINE" ]] || ! rg -q 'class LiveAudioClient: @unchecked Sendable' "$AUDIO_LIVE_ENGINE"; then
-  echo "LiveAudioClient must remain @unchecked Sendable in AudioPlayerClient+LiveEngine.swift (E-011; T-611)"
+if [[ ! -f "$AUDIO_LIVE_ENGINE" ]] || ! rg -q 'final class LiveAudioClient: Sendable' "$AUDIO_LIVE_ENGINE"; then
+  echo "LiveAudioClient must be plain Sendable in AudioPlayerClient+LiveEngine.swift (T-627)"
+  exit 1
+fi
+
+if rg -q '@unchecked Sendable' "$AUDIO_LIVE_ENGINE" 2>/dev/null; then
+  echo "AudioPlayerClient+LiveEngine.swift must not use @unchecked Sendable (T-627)"
   exit 1
 fi
 

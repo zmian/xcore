@@ -9,11 +9,19 @@ import AVKit
 
 // MARK: - Implementation
 
-final class LiveAudioClient: @unchecked Sendable {
-    private let lock = NSLock()
-    private var audioPlayer: AVAudioPlayer?
-
+final class LiveAudioClient: Sendable {
     func play(_ file: AudioFile) {
+        Task { @MainActor in
+            LiveAudioPlayerSession.play(file)
+        }
+    }
+}
+
+@MainActor
+private enum LiveAudioPlayerSession {
+    private static var audioPlayer: AVAudioPlayer?
+
+    static func play(_ file: AudioFile) {
         guard
             let url = file.url,
             let player = try? AVAudioPlayer(contentsOf: url)
@@ -22,9 +30,7 @@ final class LiveAudioClient: @unchecked Sendable {
         }
 
         try? AVAudioSession.sharedInstance().setCategory(file.category)
-        lock.withLock {
-            audioPlayer = player
-            player.play()
-        }
+        audioPlayer = player
+        player.play()
     }
 }

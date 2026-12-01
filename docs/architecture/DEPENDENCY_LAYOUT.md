@@ -12,7 +12,7 @@ For **E-007** `LockIsolated` holders, keep wiring in `*+Live.swift` and live eng
 
 | Client | Engine | Notes |
 | --- | --- | --- |
-| `audioPlayer` | `LiveAudioClient` | `@unchecked` (**E-011**) — [AUDIO_PLAYER_CLIENT.md](./AUDIO_PLAYER_CLIENT.md) |
+| `audioPlayer` | `LiveAudioClient` | plain `Sendable` (**T-627** / E-011) — [AUDIO_PLAYER_CLIENT.md](./AUDIO_PLAYER_CLIENT.md) |
 | `sessionCounter` | `LiveSessionCounterClient` | `Sendable` struct — [SESSION_COUNTER_CLIENT.md](./SESSION_COUNTER_CLIENT.md) |
 
 `audit_dependency_layout.sh` requires both `+LiveEngine` paths and forbids engine types in `+Live.swift`.

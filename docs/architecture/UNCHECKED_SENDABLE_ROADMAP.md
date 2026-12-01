@@ -1,7 +1,7 @@
 # `@unchecked Sendable` reduction roadmap
 
-Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Agent queue for lowering the budget in [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) (ADR 0007; site buckets **T-439**: **3+5+8**).  
-**Open annotations: 16** (must match `make audit-architecture`).  
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Agent queue for lowering the budget in [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) (ADR 0007; site buckets **T-439**: **2+5+8**).  
+**Open annotations: 15** (must match `make audit-architecture`).  
 **CI holds:** do not re-attempt patterns in [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) (`audit_unchecked_sendable_ci_holds.sh`, incl. E-009 `Cache`).  
 **Product gates:** [PRODUCT_GATES.md](./PRODUCT_GATES.md) (**T-446**; **P-002**, **P-003**).
 
@@ -11,7 +11,8 @@ Events/composites doc mesh **T-366–T-391** is closed ([TASK_POOL.md](./TASK_PO
 
 | Priority | Site | Requirement |
 | --- | --- | --- |
-| Dependency | Live clients + delegates (**3** sites) | **+LiveDelegate** **closed T-597–T-606**; next code **`LiveAudioClient`** / **E-011** — [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) (**T-419**, **T-422**) |
+| Done | **E-011** `LiveAudioClient` | **T-627** — [AUDIO_PLAYER_CLIENT.md](./AUDIO_PLAYER_CLIENT.md); budget **16→15** |
+| Dependency | Platform delegates (**2** sites) | **+LiveDelegate** **closed T-597–T-606** — [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) (**T-419**, **T-422**) |
 | Product | **P-002** / **P-003** | Doc mesh **closed T-587–T-594** (**T-595**); removals still blocked — [PRODUCT_GATES.md](./PRODUCT_GATES.md) |
 | Keep | Primitives E-003–E-004 | Conditional `@unchecked` — [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md) |
 | Done | Component call-site spikes | **T-400–T-415** — [§ below](#component-call-site-spikes-closed-t-400t-415) |
@@ -24,7 +25,7 @@ Budget changes require green macOS CI plus [UNCHECKED_SENDABLE_INVENTORY.md](./U
 
 ## ADR 0012 dependency payloads (closed **T-546–T-563**)
 
-- **Code:** plain `Sendable` `AppPhase` + `PushNotificationResponseSnapshot` (**T-546–T-555**); budget **16** (`3+5+8`).
+- **Code:** plain `Sendable` `AppPhase` + `PushNotificationResponseSnapshot` (**T-546–T-555**); budget **16** (pre **T-627**).
 - **Hygiene:** per-key docs, layout guards, product-gate SSOT, bucket mesh (**T-556–T-573**); macOS green **`8e131a82`** ([run 46424164811](https://github.com/zmian/xcore/actions/runs/46424164811)).
 - **ADR:** [adr/0012-sendable-event-payloads.md](./adr/0012-sendable-event-payloads.md). Do not reopen without a new ADR.
 
@@ -56,7 +57,13 @@ Budget changes require green macOS CI plus [UNCHECKED_SENDABLE_INVENTORY.md](./U
 - **T-611**–**T-612:** `AudioPlayerClient+LiveEngine.swift`, `SessionCounterClient+LiveEngine.swift`; `audit_dependency_layout.sh` generalized.
 - **T-613**–**T-617:** SSOT mesh (`DEPENDENCY_LIVE_WIRING`, catalog, registry, ADR **0010** cross-ref, `AGENTS.md`).
 - **T-618:** macOS green **`c3bcb5da`** ([run 46544694936](https://github.com/zmian/xcore/actions/runs/46544694936)) mesh; macOS green **`57e7ae81`** ([run 46541650184](https://github.com/zmian/xcore/actions/runs/46541650184)) code splits; budget **16**.
-- **Enforce:** `audit_dependency_layout.sh`, `audit_dependency_client_shapes.sh`, `audit_registry_catalog.sh`, `DEPENDENCY_LAYOUT.md`. Next dependency **code** lever: **E-011** only.
+- **Enforce:** `audit_dependency_layout.sh`, `audit_dependency_client_shapes.sh`, `audit_registry_catalog.sh`, `DEPENDENCY_LAYOUT.md`. **E-011** closed **T-627**.
+
+## E-011 `LiveAudioClient` (closed **T-627**)
+
+- **Code:** plain `Sendable` `LiveAudioClient` + `@MainActor` `LiveAudioPlayerSession` (not T-254).
+- **Enforce:** `audit_unchecked_sendable_ci_holds.sh`, `audit_dependency_unchecked_sendable_sites.sh` (**2** dependency `@unchecked` sites).
+- macOS proof: pending this push.
 
 ## Pending product gates (doc mesh closed **T-587–T-588**)
 
@@ -68,7 +75,7 @@ Budget changes require green macOS CI plus [UNCHECKED_SENDABLE_INVENTORY.md](./U
 
 ## P-002 budget SSOT (closed **T-585–T-586**)
 
-- **T-585:** [DATE_LEGACY_FORMAT.md](./DATE_LEGACY_FORMAT.md) cites package budget **16** (**T-439** **3+5+8**), not stale **18**; [ENTROPY_INVENTORY.md](./ENTROPY_INVENTORY.md) + [AUDIT_INDEX.md](./AUDIT_INDEX.md) mesh **T-578–T-584**; `audit_product_gates.sh` guards.
+- **T-585:** [DATE_LEGACY_FORMAT.md](./DATE_LEGACY_FORMAT.md) cites package budget SSOT (**T-439** buckets), not stale **18**; [ENTROPY_INVENTORY.md](./ENTROPY_INVENTORY.md) + [AUDIT_INDEX.md](./AUDIT_INDEX.md) mesh **T-578–T-584**; `audit_product_gates.sh` guards.
 - **T-586:** `audit_registry_catalog.sh` — `GOVERNANCE_SUMMARY` must cite mesh **T-578–T-584** + **T-585**.
 - macOS green **`aa26c614`** ([run 46505152135](https://github.com/zmian/xcore/actions/runs/46505152135); T-587 product-gate mesh).
 - **Enforce:** `audit_product_gates.sh`, `audit_registry_catalog.sh`, `audit_date_legacy_format.sh`. **P-002** removal still product-blocked.
@@ -82,7 +89,7 @@ Budget changes require green macOS CI plus [UNCHECKED_SENDABLE_INVENTORY.md](./U
 
 ## T-439 bucket doc mesh (closed **T-566–T-572**)
 
-- **Scope:** **3+5+8** parity on routers, metrics, arch map, mesh hub, `AGENTS.md`, layer SSOT, component spikes, `AUDIT_INDEX`, `DEPENDENCY_LIVE_WIRING`, and CI evidence.
+- **Scope:** **T-439** bucket parity on routers, metrics, arch map, mesh hub, `AGENTS.md`, layer SSOT, component spikes, `AUDIT_INDEX`, `DEPENDENCY_LIVE_WIRING`, and CI evidence (updated **T-627**).
 - **Enforce:** `audit_registry_catalog.sh` spike loop; site inventory and `ci_holds` scripts. Do not scatter bucket copy without updating those audits.
 
 ## Component call-site spikes (closed **T-400–T-415**)
@@ -107,7 +114,6 @@ Index: [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md).
 | File | Site | Next lever |
 | --- | --- | --- |
 | `AddressSearchClient+LiveDelegate.swift` | `LiveAddressSearchCompleterDelegate` | `NSObject` + `MKLocalSearchCompleter` (T-284) |
-| `AudioPlayerClient+LiveEngine.swift` | `LiveAudioClient` | `AVAudioPlayer` (E-011); `+Live` E-007 holder (**T-611**) |
 | `PushNotificationsClient+LiveDelegate.swift` | `LivePushNotificationsCenterDelegate` | `UNUserNotificationCenterDelegate` (engine `Sendable`, T-276) |
 
 ## Components

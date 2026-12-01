@@ -268,8 +268,8 @@ if ! rg -q 'LiveAddressSearchCompleterDelegate' "$LIVE_WIRING"; then
   exit 1
 fi
 
-if ! rg -q '3\+5\+8' "$LIVE_WIRING" || ! rg -q 'T-439' "$LIVE_WIRING"; then
-  echo "DEPENDENCY_LIVE_WIRING must cite package buckets T-439 3+5+8 (T-573)"
+if ! rg -q '2\+5\+8' "$LIVE_WIRING" || ! rg -q 'T-439' "$LIVE_WIRING"; then
+  echo "DEPENDENCY_LIVE_WIRING must cite package buckets T-439 2+5+8 (T-573)"
   exit 1
 fi
 
@@ -299,8 +299,8 @@ if ! rg -q 'audit_dependency_unchecked_sendable_sites' "$DEP_UNCHECKED" || ! rg 
   exit 1
 fi
 
-if ! rg -q 'Budget \*\*16\*\*' "$DEP_UNCHECKED" || ! rg -q 'T-534' "$DEP_UNCHECKED"; then
-  echo "DEPENDENCY_UNCHECKED_SENDABLE must cite budget 16 and closed Pond track (T-540)"
+if ! rg -q 'Budget \*\*15\*\*' "$DEP_UNCHECKED" || ! rg -q 'T-534' "$DEP_UNCHECKED"; then
+  echo "DEPENDENCY_UNCHECKED_SENDABLE must cite budget 15 and closed Pond track (T-540/T-627)"
   exit 1
 fi
 
@@ -397,8 +397,8 @@ for spike_doc in \
     echo "Missing $spike_doc (T-572)"
     exit 1
   fi
-  if ! rg -q '3\+5\+8' "$spike_path" || ! rg -q 'T-439' "$spike_path"; then
-    echo "$spike_doc must cite package buckets T-439 3+5+8 (T-572)"
+  if ! rg -q '2\+5\+8' "$spike_path" || ! rg -q 'T-439' "$spike_path"; then
+    echo "$spike_doc must cite package buckets T-439 2+5+8 (T-572)"
     exit 1
   fi
 done
@@ -500,7 +500,7 @@ if ! rg -q 'T-422' "$MESH_HUB" || ! rg -q 'T-425' "$MESH_HUB"; then
 fi
 
 if rg -q '\*\*5\*\* dependency `@unchecked`' "$MESH_HUB"; then
-  echo "GOVERNANCE_SSOT_MESHES must cite 3 dependency @unchecked sites (T-566)"
+  echo "GOVERNANCE_SSOT_MESHES must cite 2 dependency @unchecked sites (T-627)"
   exit 1
 fi
 
@@ -1133,8 +1133,8 @@ if ! rg -q 'LAYOUT_INDEXES' "$INDEX"; then
   exit 1
 fi
 
-if ! rg -q '3\+5\+8' "$INDEX" || ! rg -q 'T-439' "$INDEX"; then
-  echo "AUDIT_INDEX.md must cite Sendable site buckets T-439 3+5+8 (T-571)"
+if ! rg -q '2\+5\+8' "$INDEX" || ! rg -q 'T-439' "$INDEX"; then
+  echo "AUDIT_INDEX.md must cite Sendable site buckets T-439 2+5+8 (T-571)"
   exit 1
 fi
 
@@ -1154,8 +1154,8 @@ if ! rg -q 'T-619' "$DEP_UNCHECKED" || ! rg -q 'LiveEngine' "$DEP_UNCHECKED"; th
   exit 1
 fi
 
-if ! rg -q 'T-622' "$DEP_UNCHECKED" || ! rg -q 'exploration gate' "$DEP_UNCHECKED"; then
-  echo "DEPENDENCY_UNCHECKED_SENDABLE must cite E-011 exploration gate T-622 (T-623)"
+if ! rg -q 'T-627' "$DEP_UNCHECKED" || ! rg -q 'closed T-627' "$DEP_UNCHECKED"; then
+  echo "DEPENDENCY_UNCHECKED_SENDABLE must cite E-011 closed T-627 (T-628)"
   exit 1
 fi
 
@@ -1355,8 +1355,8 @@ if ! rg -q 'site budget' "$ENTROPY" || ! rg -q 'T-439' "$ENTROPY"; then
 fi
 
 sendable_budget_row=$(rg '^\| `@unchecked Sendable` site budget \|' "$ENTROPY" || true)
-if [[ -z "$sendable_budget_row" ]] || ! echo "$sendable_budget_row" | rg -q '3\+5\+8'; then
-  echo "ENTROPY Sendable site budget row must cite T-439 buckets 3+5+8 (T-567)"
+if [[ -z "$sendable_budget_row" ]] || ! echo "$sendable_budget_row" | rg -q '2\+5\+8'; then
+  echo "ENTROPY Sendable site budget row must cite T-439 buckets 2+5+8 (T-567)"
   exit 1
 fi
 if [[ -z "$sendable_budget_row" ]] || ! echo "$sendable_budget_row" | rg -q 'T-566–T-572'; then
@@ -1405,8 +1405,8 @@ if ! rg -q 'T-622' "$ADR0009" || ! rg -q 'AUDIO_PLAYER_CLIENT' "$ADR0009"; then
   exit 1
 fi
 
-if ! rg -q 'T-622' "$CATALOG" || ! echo "$(rg 'AUDIO_PLAYER_CLIENT' "$CATALOG" | head -1)" | rg -q 'T-622'; then
-  echo "REGISTRY_CATALOG AUDIO_PLAYER row must cite exploration gate T-622 (T-624)"
+if ! rg -q 'T-627' "$CATALOG" || ! echo "$(rg 'AUDIO_PLAYER_CLIENT' "$CATALOG" | head -1)" | rg -q 'T-627'; then
+  echo "REGISTRY_CATALOG AUDIO_PLAYER row must cite E-011 closed T-627 (T-628)"
   exit 1
 fi
 
@@ -1599,14 +1599,14 @@ if rg -q '18 sites' "$LAYOUT_ROUTER"; then
   exit 1
 fi
 
-if ! rg -q '3\+5\+8' "$LAYOUT_ROUTER" || ! rg -q 'T-439' "$LAYOUT_ROUTER"; then
-  echo "LAYOUT_INDEXES.md must cite Sendable buckets T-439 3+5+8 (T-569)"
+if ! rg -q '2\+5\+8' "$LAYOUT_ROUTER" || ! rg -q 'T-439' "$LAYOUT_ROUTER"; then
+  echo "LAYOUT_INDEXES.md must cite Sendable buckets T-439 2+5+8 (T-569)"
   exit 1
 fi
 
 unchecked_catalog_row=$(rg 'UNCHECKED_SENDABLE_INVENTORY' "$CATALOG" || true)
-if [[ -z "$unchecked_catalog_row" ]] || ! echo "$unchecked_catalog_row" | rg -q '3\+5\+8'; then
-  echo "REGISTRY_CATALOG unchecked inventory row must cite T-439 buckets 3+5+8 (T-569)"
+if [[ -z "$unchecked_catalog_row" ]] || ! echo "$unchecked_catalog_row" | rg -q '2\+5\+8'; then
+  echo "REGISTRY_CATALOG unchecked inventory row must cite T-439 buckets 2+5+8 (T-569)"
   exit 1
 fi
 
@@ -1645,7 +1645,7 @@ if ! rg -q 'T-594' "$SUMMARY" || ! rg -q 'T-595' "$SUMMARY"; then
   exit 1
 fi
 
-if ! rg -q 'T-439' "$SUMMARY" || ! rg -q '3\+5\+8' "$SUMMARY"; then
+if ! rg -q 'T-439' "$SUMMARY" || ! rg -q '2\+5\+8' "$SUMMARY"; then
   echo "GOVERNANCE_SUMMARY.md must cite Sendable site budget T-439 (T-442)"
   exit 1
 fi
@@ -1778,8 +1778,8 @@ if ! rg -q 'audit_dependency_unchecked_sendable_sites' "$AGENTS" || ! rg -q 'aud
   exit 1
 fi
 
-if ! rg -q '3\+5\+8' "$AGENTS" || ! rg -q 'T-439' "$AGENTS"; then
-  echo "AGENTS.md must cite Sendable site buckets T-439 3+5+8 (T-570)"
+if ! rg -q '2\+5\+8' "$AGENTS" || ! rg -q 'T-439' "$AGENTS"; then
+  echo "AGENTS.md must cite Sendable site buckets T-439 2+5+8 (T-570)"
   exit 1
 fi
 
@@ -1793,14 +1793,14 @@ if ! rg -q 'LiveEngine' "$AGENTS" || ! rg -q 'T-611' "$AGENTS"; then
   exit 1
 fi
 
-if ! rg -q 'T-622' "$AGENTS" || ! rg -q 'exploration gate' "$AGENTS"; then
-  echo "AGENTS.md must cite E-011 exploration gate T-622 (T-625)"
+if ! rg -q 'T-627' "$AGENTS" || ! rg -q 'closed T-627' "$AGENTS"; then
+  echo "AGENTS.md must cite E-011 closed T-627 (T-628)"
   exit 1
 fi
 
 CI_EVIDENCE="$ROOT/docs/architecture/UNCHECKED_SENDABLE_CI_EVIDENCE.md"
-if ! rg -q 'T-622' "$CI_EVIDENCE" || ! rg -q 'exploration gate' "$CI_EVIDENCE"; then
-  echo "UNCHECKED_SENDABLE_CI_EVIDENCE must cite E-011 exploration gate T-622 (T-625)"
+if ! rg -q 'T-627' "$CI_EVIDENCE" || ! rg -q 'closed T-627' "$CI_EVIDENCE"; then
+  echo "UNCHECKED_SENDABLE_CI_EVIDENCE must cite E-011 closed T-627 (T-628)"
   exit 1
 fi
 
@@ -1880,8 +1880,8 @@ if ! rg -q 'T-422' "$ARCH_MAP"; then
   exit 1
 fi
 
-if ! rg -q '3\+5\+8' "$ARCH_MAP" || ! rg -q 'T-439' "$ARCH_MAP"; then
-  echo "ARCHITECTURE_MAP.md must cite Sendable site buckets T-439 3+5+8 (T-568)"
+if ! rg -q '2\+5\+8' "$ARCH_MAP" || ! rg -q 'T-439' "$ARCH_MAP"; then
+  echo "ARCHITECTURE_MAP.md must cite Sendable site buckets T-439 2+5+8 (T-568)"
   exit 1
 fi
 
@@ -1911,14 +1911,14 @@ if ! rg -qF "${doc_unchecked} \`@unchecked\`" "$MESH_HUB"; then
   exit 1
 fi
 
-if ! rg -q '3\+5\+8' "$MESH_HUB" || ! rg -q 'T-439' "$MESH_HUB"; then
-  echo "GOVERNANCE_SSOT_MESHES must cite Sendable buckets T-439 3+5+8 (T-570)"
+if ! rg -q '2\+5\+8' "$MESH_HUB" || ! rg -q 'T-439' "$MESH_HUB"; then
+  echo "GOVERNANCE_SSOT_MESHES must cite Sendable buckets T-439 2+5+8 (T-570)"
   exit 1
 fi
 
 SENDABLE_MESH="$ROOT/docs/architecture/UNCHECKED_SENDABLE_SSOT_MESH.md"
-if ! rg -q '3\+5\+8' "$SENDABLE_MESH" || ! rg -q 'T-439' "$SENDABLE_MESH"; then
-  echo "UNCHECKED_SENDABLE_SSOT_MESH must cite T-439 buckets 3+5+8 (T-570)"
+if ! rg -q '2\+5\+8' "$SENDABLE_MESH" || ! rg -q 'T-439' "$SENDABLE_MESH"; then
+  echo "UNCHECKED_SENDABLE_SSOT_MESH must cite T-439 buckets 2+5+8 (T-570)"
   exit 1
 fi
 
@@ -1932,8 +1932,8 @@ if ! rg -q 'LiveDelegate' "$SENDABLE_MESH" || ! rg -q 'T-597' "$SENDABLE_MESH"; 
   exit 1
 fi
 
-if ! rg -q 'T-619' "$SENDABLE_MESH" || ! rg -q 'T-622' "$SENDABLE_MESH"; then
-  echo "UNCHECKED_SENDABLE_SSOT_MESH must cite closed +LiveEngine T-619 and E-011 gate T-622"
+if ! rg -q 'T-619' "$SENDABLE_MESH" || ! rg -q 'T-627' "$SENDABLE_MESH"; then
+  echo "UNCHECKED_SENDABLE_SSOT_MESH must cite closed +LiveEngine T-619 and E-011 T-627"
   exit 1
 fi
 

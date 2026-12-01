@@ -6,7 +6,7 @@ ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 DOC="$ROOT/docs/architecture/DEPENDENCY_UNCHECKED_SENDABLE.md"
 DEPS="$ROOT/Sources/Xcore/Swift/Dependencies"
 
-expected_sites=3
+expected_sites=2
 
 if [[ ! -f "$DOC" || ! -d "$DEPS" ]]; then
   echo "DEPENDENCY_UNCHECKED_SENDABLE.md or Swift/Dependencies missing"
@@ -21,10 +21,19 @@ for token in 'Site inventory' T-422 audit_dependency_unchecked_sendable_sites; d
 done
 
 required=(
-  LiveAudioClient
   LivePushNotificationsCenterDelegate
   LiveAddressSearchCompleterDelegate
 )
+
+if ! rg -q 'final class LiveAudioClient: Sendable' "$DEPS" --glob '*AudioPlayerClient+LiveEngine.swift'; then
+  echo "LiveAudioClient must be plain Sendable in AudioPlayerClient+LiveEngine.swift (T-627)"
+  exit 1
+fi
+
+if rg -q 'LiveAudioClient: @unchecked Sendable' "$DEPS" --glob '*.swift' 2>/dev/null; then
+  echo "LiveAudioClient must not use @unchecked Sendable (T-627)"
+  exit 1
+fi
 
 for symbol in "${required[@]}"; do
   if ! rg -q "$symbol" "$DOC"; then
@@ -48,8 +57,8 @@ fi
   exit 1
 }
 
-if ! rg -q '3\+5\+8' "$DOC" || ! rg -q 'T-439' "$DOC"; then
-  echo "DEPENDENCY_UNCHECKED_SENDABLE.md must cite package buckets T-439 3+5+8 (T-571)"
+if ! rg -q '2\+5\+8' "$DOC" || ! rg -q 'T-439' "$DOC"; then
+  echo "DEPENDENCY_UNCHECKED_SENDABLE.md must cite package buckets T-439 2+5+8 (T-571)"
   exit 1
 fi
 

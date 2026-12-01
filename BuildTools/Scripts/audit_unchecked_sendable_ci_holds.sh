@@ -26,8 +26,8 @@ if ! rg -q 'T-589' "$EVIDENCE"; then
   exit 1
 fi
 
-if ! rg -q '3\+5\+8' "$EVIDENCE" || ! rg -q 'T-439' "$EVIDENCE"; then
-  echo "UNCHECKED_SENDABLE_CI_EVIDENCE.md must cite package buckets T-439 3+5+8 (T-572)"
+if ! rg -q '2\+5\+8' "$EVIDENCE" || ! rg -q 'T-439' "$EVIDENCE"; then
+  echo "UNCHECKED_SENDABLE_CI_EVIDENCE.md must cite package buckets T-439 2+5+8 (T-572)"
   exit 1
 fi
 
@@ -114,8 +114,18 @@ if rg -q 'struct LiveAudioClient: Sendable' "$AUDIO_LIVE" "$AUDIO_LIVE_ENGINE" 2
   fail=1
 fi
 
-if [[ ! -f "$AUDIO_LIVE_ENGINE" ]] || ! rg -q 'class LiveAudioClient: @unchecked Sendable' "$AUDIO_LIVE_ENGINE"; then
-  echo "LiveAudioClient must remain @unchecked Sendable in AudioPlayerClient+LiveEngine.swift (CI E-011; T-611)"
+if rg -q 'class LiveAudioClient: @unchecked Sendable' "$AUDIO_LIVE_ENGINE" 2>/dev/null; then
+  echo "LiveAudioClient must not use @unchecked Sendable (T-627 E-011)"
+  fail=1
+fi
+
+if [[ ! -f "$AUDIO_LIVE_ENGINE" ]] || ! rg -q 'final class LiveAudioClient: Sendable' "$AUDIO_LIVE_ENGINE"; then
+  echo "LiveAudioClient must be plain Sendable in AudioPlayerClient+LiveEngine.swift (T-627)"
+  fail=1
+fi
+
+if ! rg -q 'LiveAudioPlayerSession' "$AUDIO_LIVE_ENGINE" || ! rg -q '@MainActor' "$AUDIO_LIVE_ENGINE"; then
+  echo "LiveAudioClient must retain AVAudioPlayer in @MainActor LiveAudioPlayerSession (T-627)"
   fail=1
 fi
 

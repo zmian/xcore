@@ -5,7 +5,7 @@ Agent start: [GOVERNANCE_SUMMARY.md](./GOVERNANCE_SUMMARY.md) · [REGISTRY_CATAL
 
 **macOS CI:** requires Homebrew `ripgrep`; scripts target **Bash 3.2** (no `mapfile`, no associative arrays). Linux agents may use newer Bash — keep scripts portable.
 
-**Sendable site buckets (**T-439**):** **3+5+8** — `audit_dependency_unchecked_sendable_sites.sh` (**3**, per-key § **T-578** via `audit_dependency_per_key_live_ssot.sh`), `audit_sendable_primitives_sites.sh` (**5**), component call-site audits **T-400–T-415** (**8**); delegate doc mesh **closed T-578–T-584**; total parity via `audit_unchecked_sendable_inventory.sh`.
+**Sendable site buckets (**T-439**):** **2+5+8** — `audit_dependency_unchecked_sendable_sites.sh` (**2**, per-key § **T-578** via `audit_dependency_per_key_live_ssot.sh`), `audit_sendable_primitives_sites.sh` (**5**), component call-site audits **T-400–T-415** (**8**); delegate doc mesh **closed T-578–T-584**; total parity via `audit_unchecked_sendable_inventory.sh`.
 
 | Script | Enforces |
 | --- | --- |

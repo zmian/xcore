@@ -1199,6 +1199,13 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 539 — E-011 LiveAudioClient Sendable (T-627)
+
+- **Code:** `LiveAudioClient: Sendable` + `@MainActor` `LiveAudioPlayerSession` (not T-254).
+- **Docs/mesh:** budget **15** (**2+5+8**); dependency hub, inventories, audits.
+- **Verify:** `make audit-architecture` (**44/44**).
+- **Next:** macOS CI proof **T-628**.
+
 ### Round 538 — macOS proof + agent routing (T-625, T-626)
 
 - **Docs:** `GOVERNANCE_SUMMARY` latest green **`064c0070`** (**T-622**–**T-624**); **T-625** `AGENTS` + CI evidence → **T-622**.

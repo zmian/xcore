@@ -86,13 +86,18 @@ if ! rg -q 'T-422' "$ROADMAP" || ! rg -q 'T-425' "$ROADMAP"; then
   exit 1
 fi
 
-if ! rg -q 'T-439' "$ROADMAP" || ! rg -q '3\+5\+8' "$ROADMAP"; then
-  echo "UNCHECKED_SENDABLE_ROADMAP must cite site budget buckets T-439 (T-444)"
+if ! rg -q 'T-439' "$ROADMAP" || ! rg -q '2\+5\+8' "$ROADMAP"; then
+  echo "UNCHECKED_SENDABLE_ROADMAP must cite site budget buckets T-439 2+5+8 (T-627)"
   exit 1
 fi
 
-if ! rg -q '3\+5\+8' "$INVENTORY" || ! rg -q 'T-439' "$INVENTORY"; then
-  echo "UNCHECKED_SENDABLE_INVENTORY must cite T-439 site buckets 3+5+8 (T-567)"
+if ! rg -q '2\+5\+8' "$INVENTORY" || ! rg -q 'T-439' "$INVENTORY"; then
+  echo "UNCHECKED_SENDABLE_INVENTORY must cite T-439 site buckets 2+5+8 (T-627)"
+  exit 1
+fi
+
+if rg -q '3\+5\+8' "$INVENTORY" || rg -q '3\+5\+8' "$ROADMAP"; then
+  echo "Sendable inventory docs must not cite stale bucket sum 3+5+8 (T-627)"
   exit 1
 fi
 
@@ -147,7 +152,7 @@ if ! rg -q 'T-587–T-594' "$ROADMAP" || ! rg -q 'T-595' "$ROADMAP"; then
 fi
 
 if rg -q 'handlers \(6 sites\)' "$ROADMAP"; then
-  echo "UNCHECKED_SENDABLE_ROADMAP must not cite 6 dependency sites (budget is 3; T-566)"
+  echo "UNCHECKED_SENDABLE_ROADMAP must not cite 6 dependency sites (budget is 2; T-627)"
   exit 1
 fi
 
@@ -162,8 +167,8 @@ if echo "$roadmap_dependency_section" | rg -q 'AppPhaseClient\.swift'; then
 fi
 dep_site_rows="$(echo "$roadmap_dependency_section" | rg 'Client\+Live(Delegate|Engine)?\.swift' || true)"
 dep_site_count="$(echo "$dep_site_rows" | rg -c . || true)"
-if [[ "${dep_site_count:-0}" -ne 3 ]]; then
-  echo "Dependency roadmap table must list exactly 3 +Live @unchecked sites (got ${dep_site_count:-0}; T-577)"
+if [[ "${dep_site_count:-0}" -ne 2 ]]; then
+  echo "Dependency roadmap table must list exactly 2 +Live @unchecked sites (got ${dep_site_count:-0}; T-627)"
   exit 1
 fi
 

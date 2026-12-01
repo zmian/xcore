@@ -17,47 +17,42 @@ Closure field: `play` (`AudioFile`).
 
 | Type | Role |
 | --- | --- |
-| `LiveAudioClient` | `@unchecked Sendable` engine — `AVAudioPlayer` behind `NSLock` (**E-011**) — `AudioPlayerClient+LiveEngine.swift` (**T-611**) |
+| `LiveAudioClient` | plain `Sendable` — hops to `@MainActor` `LiveAudioPlayerSession` for `AVAudioPlayer` (**E-011**, **T-627**) — `AudioPlayerClient+LiveEngine.swift` |
 | `AudioPlayerClient.live` | Sync **E-007** — `LockIsolated(LiveAudioClient())` + `withValue { $0.play($1) }` — `AudioPlayerClient+Live.swift` |
 
-Do not mark `LiveAudioClient` plain `Sendable` or bridge `AVAudioPlayer` with `LockIsolated` alone (E-011).
+Do not store `AVAudioPlayer` in `LockIsolated<AVAudioPlayer?>` or use a plain `Sendable` **struct** engine (E-011 / T-254).
 
 ### E-011 design queue (**T-608**)
 
 | Attempt | Pattern | macOS CI | Verdict |
 | --- | --- | --- | --- |
 | T-254 | `Sendable` struct + `LockIsolated<AVAudioPlayer?>` | failed `f9df3b6d` | Rejected — `withValue` / player capture ([UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) **E-011**) |
-| Current | `LiveAudioClient` + `NSLock` + `LockIsolated` on `.live` only (**E-007**); engine file **`+LiveEngine`** (**T-611**) | green **`57e7ae81`** ([run 46541650184](https://github.com/zmian/xcore/actions/runs/46541650184)) | **Canonical** until a new design passes CI |
+| T-260 | `@unchecked` class + `NSLock` | green **`57e7ae81`** | Superseded by **T-627** |
+| **T-627** | plain `Sendable` class + `@MainActor` session | pending | **Canonical** — no dependency `@unchecked` |
 
-Next budget drop requires a **new** concurrency story for `AVAudioPlayer` (not a reopen of T-254). Product gates: [PRODUCT_GATES.md](./PRODUCT_GATES.md).
+Product gates: [PRODUCT_GATES.md](./PRODUCT_GATES.md).
 
-### E-011 agent exploration gate (**T-622**)
+### E-011 agent exploration gate (**T-622**) — closed **T-627**
 
-Before landing code, confirm:
+Completed for **T-627**: new design (not T-254); E-007 holder on `+Live` / engine on `+LiveEngine`; inventories and `ci_holds` updated; await macOS CI proof.
 
-1. Design is **not** listed in [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) **E-011** (no `LockIsolated<AVAudioPlayer?>`, no plain `Sendable` struct engine).
-2. **E-007** holder stays on `AudioPlayerClient+Live.swift`; engine stays in `AudioPlayerClient+LiveEngine.swift` (**T-611**).
-3. Plan includes macOS CI + `UNCHECKED_SENDABLE_INVENTORY.md` / `GOVERNANCE_METRICS.md` budget **16 → 15**.
-4. `audit_unchecked_sendable_ci_holds.sh` updated before claiming success.
+## Sendable engine (**T-627**)
 
-Wiring: [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md).
-
-## `@unchecked` site (**T-422**)
-
-| Symbol | File | Inventory |
+| Symbol | File | Notes |
 | --- | --- | --- |
-| `LiveAudioClient` | `AudioPlayerClient+LiveEngine.swift` | [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) § Site inventory |
+| `LiveAudioClient` | `AudioPlayerClient+LiveEngine.swift` | No `@unchecked`; session retention on main actor |
 
-Budgeted by `audit_dependency_unchecked_sendable_sites.sh` (**3** dependency sites).
+No longer in dependency `@unchecked` site inventory (**T-422**).
 
 ## Enforcement
 
-- `audit_dependency_unchecked_sendable_sites.sh` — `LiveAudioClient` listed (**T-422**).
-- `audit_unchecked_sendable_ci_holds.sh` — E-007 holder on `.live`; E-011 engine shape.
-- `audit_dependency_client_shapes.sh` — this doc + struct client (live engine shape: `ci_holds` for E-007/E-011).
-- `audit_dependency_layout.sh` — `+Live` wiring vs `+LiveEngine` (**T-611**); required `AudioPlayerClient+LiveEngine.swift`.
+- `audit_dependency_unchecked_sendable_sites.sh` — expects plain `LiveAudioClient` (no `@unchecked`).
+- `audit_unchecked_sendable_ci_holds.sh` — E-007 holder on `.live`; **T-627** engine shape.
+- `audit_dependency_client_shapes.sh` — this doc + struct client.
+- `audit_dependency_layout.sh` — `+Live` wiring vs `+LiveEngine` (**T-611**).
 
 ## Related
 
 - `AGENTS.md` · [DEPENDENCY_REGISTRY.md](./DEPENDENCY_REGISTRY.md) (`audioPlayer`)
-- [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) (E-011)
+- [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) (E-011 failed patterns)
+- [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md)

@@ -52,7 +52,7 @@ done
   exit 1
 }
 
-if ! rg -q '3\+5\+8' "$DOC" || ! rg -q 'T-439' "$DOC"; then
+if ! rg -q '2\+5\+8' "$DOC" || ! rg -q 'T-439' "$DOC"; then
   echo "SENDABLE_PRIMITIVES.md must cite package buckets T-439 3+5+8 (T-571)"
   exit 1
 fi

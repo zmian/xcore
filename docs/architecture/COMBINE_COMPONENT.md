@@ -1,6 +1,6 @@
 # Combine component
 
-Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for `Swift/Components/Combine/` — publisher utilities behind `#if canImport(Combine)` (T-299). Package `@unchecked` budget **16** (**T-439** **3+5+8**); **1** of **8** component sites (**T-408**).
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for `Swift/Components/Combine/` — publisher utilities behind `#if canImport(Combine)` (T-299). Package `@unchecked` budget **15** (**T-439** **2+5+8**); **1** of **8** component sites (**T-408**).
 
 | Artifact | Role |
 | --- | --- |
@@ -28,7 +28,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for `Swift/Components/Com
 
 ### Reduction options (do not retry E-006 `LockIsolated`)
 
-1. **Require explicit `AnyCancellable` storage** — deprecate `done`; budget **16→15** if holder deleted and proven on macOS CI.
+1. **Require explicit `AnyCancellable` storage** — deprecate `done`; budget **15→14** if holder deleted and proven on macOS CI.
 2. **`@MainActor` one-shot helper** — new API without global cancellable set; migration path for external adopters.
 3. **Keep holder** — budget unchanged; this audit prevents silent spread until a redesign ships.
 
