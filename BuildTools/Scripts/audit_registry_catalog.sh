@@ -71,6 +71,11 @@ if ! rg -q 'ADDRESS_SEARCH_OBSERVE_MIGRATION' "$CATALOG" || ! rg -q 'T-737' "$CA
   exit 1
 fi
 
+if ! rg -q 'T-748' "$CATALOG" || ! rg -q '9c90a8ef' "$CATALOG" || ! rg -q 'T-752' "$CATALOG"; then
+  echo "REGISTRY_CATALOG must cite macOS proof T-748 and gh verification T-752 (T-757)"
+  exit 1
+fi
+
 ADR_INDEX="$ROOT/docs/architecture/adr/README.md"
 ADR_0010="$ROOT/docs/architecture/adr/0010-platform-live-delegates.md"
 if [[ ! -f "$ADR_0010" ]]; then

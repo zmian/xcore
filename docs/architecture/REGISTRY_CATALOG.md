@@ -115,7 +115,7 @@ Single entry point for architecture artifacts on [PR #153](https://github.com/zm
 | [CONCURRENCY_INVENTORY.md](./CONCURRENCY_INVENTORY.md) | 2 `nonisolated(unsafe)` (colocated cache statics **T-658** / **T-662**) |
 | [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) | 7 `@unchecked Sendable`; **T-439** **1+5+1** (**T-422** / **T-425**; **T-658** E-009e; **T-660**; **T-643** E-002b) |
 | [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md) | Reduction queue (ADR 0007) |
-| [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) | macOS CI failed patterns (ADR 0009) |
+| [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) | macOS CI failed patterns + proven reductions (ADR 0009); **T-748** on **`9c90a8ef`** |
 | [UNCHECKED_SENDABLE_SSOT_MESH.md](./UNCHECKED_SENDABLE_SSOT_MESH.md) | 16 sites → SSOT docs (T-307) |
 
 ## Product gates
@@ -132,7 +132,7 @@ Single entry point for architecture artifacts on [PR #153](https://github.com/zm
 
 | Doc | Use |
 | --- | --- |
-| [GOVERNANCE_SUMMARY.md](./GOVERNANCE_SUMMARY.md) | Quick start |
+| [GOVERNANCE_SUMMARY.md](./GOVERNANCE_SUMMARY.md) | Quick start; macOS latest green **`9c90a8ef`** ([46717150183](https://github.com/zmian/xcore/actions/runs/46717150183), **T-748**); verify `gh` **success** — not subscriptions alone (**T-752**) |
 | [GOVERNANCE_SSOT_MESHES.md](./GOVERNANCE_SSOT_MESHES.md) | Mesh index (T-315) |
 | [GOVERNANCE_METRICS.md](./GOVERNANCE_METRICS.md) | Headline budgets (inventories + CI test counts) |
 | [TASK_POOL.md](./TASK_POOL.md) | Ready / pending / done tasks |

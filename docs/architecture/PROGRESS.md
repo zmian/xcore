@@ -3488,12 +3488,12 @@ See [TASK_POOL.md](./TASK_POOL.md). **`@unchecked` budget **7**** (**T-439** **1
 
 - **Docs:** `ARCHITECTURE_MAP`, `adr/README` cite **P-005** prep **T-733**/**T-737**.
 - **Audit:** `audit_registry_catalog` (**T-749**).
-- **CI:** **T-748** pending green on **`f1bba81d`** (**T-749**); run **46700706672** **cancelled** — retrigger **T-750**.
+- **CI:** superseded by **T-748** on **`9c90a8ef`**.
 
 ### Round 639 — macOS proof verification SSOT (T-752)
 
 - **Docs:** `UNCHECKED_SENDABLE_CI_EVIDENCE`, `GOVERNANCE_SUMMARY` — verify `gh` success; runner queue vs compile.
-- **Audit:** `ci_holds`, `audit_registry_catalog` (**T-752**). **T-748** still open until tip green.
+- **Audit:** `ci_holds`, `audit_registry_catalog` (**T-752**).
 
 ### Round 640 — AGENTS P-005 router (T-753)
 
@@ -3510,3 +3510,8 @@ See [TASK_POOL.md](./TASK_POOL.md). **`@unchecked` budget **7**** (**T-439** **1
 - **CI:** [46717150183](https://github.com/zmian/xcore/actions/runs/46717150183) on **`9c90a8ef`** — `gh` **success**.
 - **Docs:** `GOVERNANCE_SUMMARY`, `UNCHECKED_SENDABLE_CI_EVIDENCE` (**T-748**).
 - **Audit:** `audit_registry_catalog`, `audit_unchecked_sendable_ci_holds` (**T-756**).
+
+### Round 643 — macOS proof catalog router (T-757)
+
+- **Docs:** `REGISTRY_CATALOG` cites **T-748**/**T-752** on summary + CI evidence rows.
+- **Audit:** `audit_registry_catalog` (**T-757**). **PROGRESS** stale **T-748** bullets cleared.
