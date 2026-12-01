@@ -3280,3 +3280,4 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 ### Round 599 — Deliver test concurrency (T-694)
 
 - **Test:** injected-client `deliverOpenedAppFromNotificationForwardsSnapshot` (Swift 6 sending); live path enforced in `ci_holds`.
+- **CI:** green **`6ff91853`** ([run 46616026172](https://github.com/zmian/xcore/actions/runs/46616026172)) — **T-690** deliver API + test fixes.
