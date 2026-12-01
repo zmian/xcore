@@ -47,13 +47,13 @@ private final class LivePushNotificationsClient: Sendable {
     init(configuration: PushNotificationsClient.LiveConfiguration = .packageDelegate) {
         if configuration.assignsNotificationCenterDelegate {
             let centerDelegate = LivePushNotificationsCenterDelegate(stream: stream)
+            self.centerDelegate = centerDelegate
             centerDelegate.openedFromNotification = { [weak self] snapshot in
                 self?.deliverOpenedAppFromNotification(snapshot: snapshot)
             }
-            self.centerDelegate = centerDelegate
             UNUserNotificationCenter.current().delegate = centerDelegate
         } else {
-            centerDelegate = nil
+            self.centerDelegate = nil
         }
         addObserver()
     }

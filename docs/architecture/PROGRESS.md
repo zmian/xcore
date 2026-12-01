@@ -3325,3 +3325,13 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 
 - **Test:** `AddressSearchResultTests` (public value contract).
 - **Docs/audits:** `audit_registry_catalog.sh` T-700/T-702; ADR **0014**, `PRODUCT_GATES` **P-005**.
+
+### Round 609 — Supplemental test hold (T-706)
+
+- **Audit:** `AddressSearchResultTests.equalityUsesTitleAndSubtitle` in `audit_dependency_supplemental_tests.sh`.
+- **CI:** [run 46627295179](https://github.com/zmian/xcore/actions/runs/46627295179) on `0b9b65ba` — **build failed** (**T-710** fix follows).
+
+### Round 610 — Push live init order (T-710)
+
+- **Code:** assign `self.centerDelegate` before `openedFromNotification` closure (Swift definite initialization on `0b9b65ba`).
+- **CI:** single push for **T-699** green confirmation.
