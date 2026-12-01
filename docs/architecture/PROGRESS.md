@@ -3520,3 +3520,8 @@ See [TASK_POOL.md](./TASK_POOL.md). **`@unchecked` budget **7**** (**T-439** **1
 
 - **Docs:** `AUDIT_INDEX`, `GOVERNANCE_SSOT_MESHES` — **T-748**/**T-752**/**T-757** router.
 - **Audit:** `audit_audit_index`, `audit_registry_catalog` (**T-758**).
+
+### Round 645 — placement map macOS proof (T-759)
+
+- **Docs:** `ARCHITECTURE_MAP`, `LAYOUT_INDEXES` verification rows (**T-748**/**T-752**).
+- **Audit:** `audit_registry_catalog` (**T-759**).

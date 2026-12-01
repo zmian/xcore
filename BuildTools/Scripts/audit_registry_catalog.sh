@@ -859,6 +859,11 @@ if ! rg -q 'ADDRESS_SEARCH_OBSERVE_MIGRATION' "$ARCH_MAP" || ! rg -q 'T-737' "$A
   exit 1
 fi
 
+if ! rg -q 'T-748' "$ARCH_MAP" || ! rg -q 'T-752' "$ARCH_MAP"; then
+  echo "ARCHITECTURE_MAP must cite macOS proof T-748/T-752 (T-759)"
+  exit 1
+fi
+
 if ! rg -q 'FOUNDATION_INDEXES' "$CATALOG"; then
   echo "REGISTRY_CATALOG.md must document FOUNDATION_INDEXES.md (T-231)"
   exit 1
@@ -1127,6 +1132,11 @@ fi
 
 if ! rg -q 'ADDRESS_SEARCH_OBSERVE_MIGRATION' "$LAYOUT_ROUTER"; then
   echo "LAYOUT_INDEXES must link ADDRESS_SEARCH_OBSERVE_MIGRATION (P-005 T-747)"
+  exit 1
+fi
+
+if ! rg -q 'T-748' "$LAYOUT_ROUTER" || ! rg -q 'T-752' "$LAYOUT_ROUTER"; then
+  echo "LAYOUT_INDEXES must cite macOS proof T-748/T-752 (T-759)"
   exit 1
 fi
 
