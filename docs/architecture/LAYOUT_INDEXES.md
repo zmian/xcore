@@ -40,7 +40,7 @@ Before adding `nonisolated(unsafe)`, `#warning`, or `@unchecked Sendable`, updat
 | Headline snapshot | [GOVERNANCE_METRICS.md](./GOVERNANCE_METRICS.md) | `audit_governance_metrics.sh` |
 | Parallel implementations / `#warning` | [ENTROPY_INVENTORY.md](./ENTROPY_INVENTORY.md) | `audit_compiler_warnings.sh` |
 | `nonisolated(unsafe)` (budget **0**) | [CONCURRENCY_INVENTORY.md](./CONCURRENCY_INVENTORY.md) | `audit_concurrency_inventory.sh` |
-| `@unchecked Sendable` (budget **10**; **T-439** **2+5+2**) | [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) | `audit_unchecked_sendable_inventory.sh` |
+| `@unchecked Sendable` (budget **9**; **T-439** **2+5+2**) | [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) | `audit_unchecked_sendable_inventory.sh` |
 | Sendable reduction queue | [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md) | (paired with inventory audit) |
 | macOS CI failed reductions | [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) | `audit_unchecked_sendable_ci_holds.sh` |
 | Dependency Sendable map (14 keys) | [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) → per-key § `@unchecked` site via [DEPENDENCY_PER_KEY_LIVE_SSOT.md](./DEPENDENCY_PER_KEY_LIVE_SSOT.md) (**T-578**) | `audit_dependency_unchecked_sendable_sites.sh` (**T-422**) + `ci_holds` |

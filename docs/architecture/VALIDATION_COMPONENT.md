@@ -1,6 +1,6 @@
 # Validation component
 
-Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for `Swift/Components/Validation/` — `ValidationRule` builders and operators (T-298). Package `@unchecked` budget **10** (**T-439** **2+5+2**); **E-005 closed T-637** (no component `@unchecked` in this folder).
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for `Swift/Components/Validation/` — `ValidationRule` builders and operators (T-298). Package `@unchecked` budget **9** (**T-439** **2+5+2**); **E-005 closed T-637** (no component `@unchecked` in this folder).
 
 | Artifact | Role |
 | --- | --- |
