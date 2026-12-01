@@ -726,3 +726,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-702 | **Done:** `AddressSearchResult.from(completions:)` observe mapping SSOT (**P-005** prep) |
 | T-703 | **Done:** `GOVERNANCE_SSOT_MESHES` cites T-700 on host integration row |
 | T-704 | **Done:** per-key SSOT + registry mesh for T-702 / T-700; T-699 head note in summary |
+| T-705 | **Done:** registry catalog audits; ADR 0014 / PRODUCT_GATES T-702; result unit test |

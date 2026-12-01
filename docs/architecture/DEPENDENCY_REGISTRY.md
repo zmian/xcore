@@ -71,7 +71,7 @@ Implementation patterns (sync `LockIsolated` holder vs async direct capture): [D
 | `appMonitoring` | `.unimplemented` | Host-wired (app registers analytics) |
 | `appStatus` | `.unimplemented` | Host-wired (app registers session/status) |
 | `appPhase` | `.live` | `EventsClient<AppPhase>` (see P-003 below) |
-| `addressSearch` | `.live` | Nested `Client/` + `*+Live.swift` + `*+LiveDelegate.swift` (**T-597**) |
+| `addressSearch` | `.live` | Nested `Client/` + `*+Live.swift` + `*+LiveDelegate.swift` (**T-597**; observe mapping **T-702**) |
 | `audioPlayer`, `sessionCounter` | `.live` | `*+Live.swift` + `*+LiveEngine.swift` (E-007; **T-611**–**T-612**) |
 | `hapticFeedback`, `requestReview` | `.live` | Subfolder `*+Live.swift` (or `HapticFeedback+Live.swift`; E-013) |
 | `pushNotifications` | `.live` · `live(configuration:)` | Subfolder `*+Live.swift` + `*+LiveDelegate.swift` + optional `+Noop` / `+Unimplemented` (**T-185**, **T-598**; host wiring **T-700**) |

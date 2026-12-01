@@ -8,6 +8,8 @@ Proposed (**T-676**) — implementation blocked on product gate **P-005** ([ADDR
 
 `AddressSearchClient.observe` drives `MKLocalSearchCompleter` through `LiveAddressSearchCompleterDelegate` ([`AddressSearchClient+LiveDelegate.swift`](../../../Sources/Xcore/Swift/Dependencies/AddressSearch/Client/AddressSearchClient+LiveDelegate.swift)) — the second dependency `@unchecked` site (**T-422**).
 
+Until migration, completer rows map through ``AddressSearchResult/from(completions:)`` (**T-702**) in `LiveAddressSearchCompleterDelegate`.
+
 Constraints:
 
 1. **E-014** — `@MainActor` on the delegate class fails macOS CI; keep **nonisolated** delegate + `LockIsolated(MKLocalSearchCompleter)` (**T-284**).

@@ -393,6 +393,16 @@ if ! rg -q 'LiveEngine' "$DEP_REG" || ! rg -q 'T-611' "$DEP_REG"; then
   exit 1
 fi
 
+if ! rg -qF 'live(configuration:' "$DEP_REG" || ! rg -q 'T-700' "$DEP_REG"; then
+  echo "DEPENDENCY_REGISTRY.md must document push live(configuration:) T-700 (T-705)"
+  exit 1
+fi
+
+if ! rg -q 'T-702' "$DEP_REG" || ! rg -qF 'from(completions:' "$ROOT/docs/architecture/ADDRESS_SEARCH_CLIENT.md"; then
+  echo "DEPENDENCY_REGISTRY must cite address observe mapping T-702 (T-705)"
+  exit 1
+fi
+
 if ! rg -q 'T-578' "$CATALOG" || ! rg -q 'DEPENDENCY_PER_KEY_LIVE_SSOT' "$CATALOG"; then
   echo "REGISTRY_CATALOG.md must cite delegate mesh T-578 (T-583)"
   exit 1

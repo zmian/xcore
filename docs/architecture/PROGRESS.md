@@ -3320,3 +3320,8 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 
 - **Docs:** `DEPENDENCY_REGISTRY`, `DEPENDENCY_PER_KEY_LIVE_SSOT`, `GOVERNANCE_SUMMARY` pending head (**T-699**).
 - **Audit:** `audit_dependency_per_key_live_ssot.sh` address T-702 row.
+
+### Round 608 — Registry catalog + result test (T-705)
+
+- **Test:** `AddressSearchResultTests` (public value contract).
+- **Docs/audits:** `audit_registry_catalog.sh` T-700/T-702; ADR **0014**, `PRODUCT_GATES` **P-005**.
