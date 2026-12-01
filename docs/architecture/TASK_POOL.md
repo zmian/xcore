@@ -671,3 +671,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-649 | **Done:** closed spike docs + popup/formatter/pond audits cite **9→8** → **Cache** / **P-002** |
 | T-650 | **Done:** `ARCHITECTURE_MAP` + component domain mesh cite **T-643**; audit echo/fixes |
 | T-651 | **Done:** `GOVERNANCE_SUMMARY` + `LAYOUT_INDEXES` Sendable budget/mesh **9** (not stale **12** / **14**) |
+| T-652 | **Done:** `FormatterCache` colocated `NSCache` — decouple **P-002** path from `Cache<…>`; audit **1** site |

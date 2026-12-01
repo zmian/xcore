@@ -202,11 +202,19 @@ extension Date {
 
     final class FormatterCache: Sendable {
         private let lock = DispatchQueue(label: #function, attributes: .concurrent)
-        private let cache = Cache<String, DateFormatter>()
+        private let storage = NSCache<ReferenceBox<String>, ReferenceBox<DateFormatter>>()
+
+        private func cachedFormatter(forKey key: String) -> DateFormatter? {
+            storage.object(forKey: ReferenceBox(key))?.value
+        }
+
+        private func storeFormatter(_ formatter: DateFormatter, forKey key: String) {
+            storage.setObject(ReferenceBox(formatter), forKey: ReferenceBox(key))
+        }
 
         private func formatter(forKey key: String, _ makeFormatter: () -> DateFormatter) -> DateFormatter {
             let formatter = lock.sync {
-                cache[key]
+                cachedFormatter(forKey: key)
             }
 
             if let formatter {
@@ -216,7 +224,7 @@ extension Date {
             let newFormatter = makeFormatter()
 
             lock.async(flags: .barrier) { [unowned self] in
-                self.cache[key] = newFormatter
+                self.storeFormatter(newFormatter, forKey: key)
             }
 
             return newFormatter

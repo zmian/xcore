@@ -6,7 +6,7 @@ ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 DOC="$ROOT/docs/architecture/CACHE_COMPONENT.md"
 SOURCES="$ROOT/Sources/Xcore"
 
-expected_production=2
+expected_production=1
 
 if [[ ! -f "$DOC" ]]; then
   echo "CACHE_COMPONENT.md missing"
@@ -50,14 +50,20 @@ done < <(rg -l '= Cache<' "$SOURCES" --glob '*.swift' 2>/dev/null || true)
 }
 
 for required in \
-  'Date+LegacyFormatStyle.swift' \
-  'ImageFetcher+Default.swift'
+  'ImageFetcher+Default.swift' \
+  'T-652' \
+  'FormatterCache'
 do
   if ! rg -q -F "$required" "$DOC"; then
-    echo "CACHE_COMPONENT.md must list $required"
+    echo "CACHE_COMPONENT.md must list $required (T-652 decouple)"
     exit 1
   fi
 done
+
+if rg -q '\| `Date+LegacyFormatStyle\.swift` \|' "$DOC"; then
+  echo "CACHE_COMPONENT.md must not list Date+LegacyFormatStyle in Cache< inventory table (T-652)"
+  exit 1
+fi
 
 METRICS="$ROOT/docs/architecture/GOVERNANCE_METRICS.md"
 doc_unchecked="$(awk -F'|' 'index($2, "@unchecked Sendable in Sources/Xcore") > 0 {gsub(/^ +| +$/, "", $3); print $3; exit}' "$METRICS")"

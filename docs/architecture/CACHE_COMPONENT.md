@@ -30,17 +30,18 @@ Package-wide reduction **9→8** requires dropping both component `@unchecked` s
 
 ## Call-site inventory (T-400 / E-009 spike)
 
-`audit_cache_call_sites.sh` budgets **2** production `Cache<…>` instantiations under `Sources/Xcore`. New uses must update this table and the audit expected count before merge.
+`audit_cache_call_sites.sh` budgets **1** production `Cache<…>` instantiation under `Sources/Xcore`. New uses must update this table and the audit expected count before merge.
 
 | File | `Value` | `Sendable`? | Notes |
 | --- | --- | --- | --- |
-| `Date+LegacyFormatStyle.swift` | `DateFormatter` | No | Tied to **P-002** — [DATE_LEGACY_FORMAT.md](./DATE_LEGACY_FORMAT.md) |
 | `ImageFetcher+Default.swift` | `UIImage` | No | Cocoa/UIKit reference cache |
 | `CacheTests.swift` | `Int` | Yes | Tests only (not counted by audit) |
 
+**P-002 / legacy formatters:** `Date+LegacyFormatStyle.swift` uses file-private `NSCache` inside `FormatterCache` (not `Cache<…>`) — **T-652** decouple; removal still **P-002** — [DATE_LEGACY_FORMAT.md](./DATE_LEGACY_FORMAT.md).
+
 ### Reduction options (do not retry E-009 `LockIsolated`)
 
-1. **`Value: Sendable` on `Cache`** — could drop the class-level `@unchecked` after migrating the two production sites (e.g. formatter storage outside `Cache` after **P-002**; image bytes/`Sendable` wrapper at fetcher).
+1. **`Value: Sendable` on `Cache`** — could drop the class-level `@unchecked` after migrating the remaining production site (e.g. image bytes/`Sendable` wrapper at fetcher; formatters already colocated **T-652**).
 2. **Split API** — add `SendableCache<Key, Value: Sendable>` as plain `Sendable`; keep `Cache` for non-Sendable values until callers migrate (budget unchanged until callers move).
 3. **Alternate storage** — only with a new design and green macOS CI; [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) E-009 blocks `LockIsolated<NSCache>`.
 

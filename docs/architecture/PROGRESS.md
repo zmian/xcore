@@ -3090,3 +3090,9 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 
 - **Docs:** `GOVERNANCE_SUMMARY.md` Inventories **9** (was **12**); `LAYOUT_INDEXES.md` doc mesh **9** sites (was **14**).
 - **Enforce:** `audit_registry_catalog.sh` forbids stale summary **12** and layout **14-site** mesh.
+
+### Round 563 — Legacy formatter cache decouple (T-652)
+
+- **Code:** `Date+LegacyFormatStyle.swift` — `FormatterCache` uses colocated `NSCache` (not `Cache<DateFormatter, …>`).
+- **Docs:** `CACHE_COMPONENT.md`, `DATE_LEGACY_FORMAT.md`; `audit_cache_call_sites.sh` budgets **1** production `Cache<…>` site (`ImageFetcher+Default.swift`).
+- **Note:** `@unchecked` budget **9** unchanged until `Cache` `Value: Sendable` and/or **P-002** removal; prepares **E-009** / rank **1** spike.
