@@ -1,0 +1,39 @@
+# ADR 0013: Host-owned `UNUserNotificationCenter` delegate
+
+## Status
+
+Proposed (**T-672**) — implementation blocked on product gate **P-004** ([PUSH_NOTIFICATIONS_CLIENT.md](../PUSH_NOTIFICATIONS_CLIENT.md)).
+
+## Context
+
+`PushNotificationsClient.live` installs `LivePushNotificationsCenterDelegate` as `UNUserNotificationCenter.current().delegate` inside `LivePushNotificationsClient` ([`PushNotificationsClient+Live.swift`](../../../Sources/Xcore/Swift/Dependencies/PushNotificationsClient/PushNotificationsClient+Live.swift)). That delegate is the only reason for a dependency `@unchecked Sendable` site in push notifications (**T-422**).
+
+Problems:
+
+1. **Ownership** — only one center delegate; package assignment prevents the host from composing with its own `UNUserNotificationCenterDelegate` chain.
+2. **Sendable budget** — `LivePushNotificationsCenterDelegate` is an `NSObject` bridge; rank **1** lever in [DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md](../DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md) targets deleting this type (**8→7**).
+3. **Precedent** — lifecycle integration already documents host wiring in-package via `PhaseForwarderAppDelegate` ([APP_PHASE_CLIENT.md](../APP_PHASE_CLIENT.md)); push can mirror that pattern without making push fully host-wired like `AppMonitoring`.
+
+ADR **0010** accepts in-package `+LiveDelegate.swift` until a reduction lands; this ADR describes that reduction.
+
+## Decision (on **P-004** closure)
+
+1. **Stop implicit delegate capture** — `.live` must not set `UNUserNotificationCenter.current().delegate` unless the host opts into package-owned wiring (default during migration: keep current behavior until Example migrates).
+2. **Host SSOT** — Example (or app target) owns a single `UNUserNotificationCenterDelegate` that forwards:
+   - `userNotificationCenter(_:didReceive:withCompletionHandler:)` → `PushNotificationsClient` open-event surface (snapshot + `finishOpenedAppFromNotificationResponse()` contract unchanged).
+   - `userNotificationCenter(_:willPresent:withCompletionHandler:)` → `AppPhase` remote-notification payload path (existing `appPhase` integration).
+3. **Delete package delegate** — remove `PushNotificationsClient+LiveDelegate.swift` and `LivePushNotificationsCenterDelegate`; update [DEPENDENCY_UNCHECKED_SENDABLE.md](../DEPENDENCY_UNCHECKED_SENDABLE.md) site inventory (**2→1** dependency sites; package budget **8→7**).
+4. **Enforcement** — extend `audit_dependency_unchecked_sendable_sites.sh`, `audit_dependency_layout.sh` (delegate file removal), and `audit_unchecked_sendable_ci_holds.sh` after macOS CI proof; forbids reintroducing in-package `UNUserNotificationCenterDelegate` without ADR amendment.
+
+## Consequences
+
+- **Breaking** — apps depending on implicit delegate installation must add host forwarding (documented in Example).
+- **Non-goals** — does not change ADR **0012** snapshot payloads or ADR **0010** MapKit delegate (rank **2** / **E-014** remain separate).
+- **Until P-004 closes** — keep `LivePushNotificationsCenterDelegate`; do not add `@MainActor` on platform delegate classes (**E-014**).
+
+## Related
+
+- [DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md](../DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md) rank **1**
+- [PUSH_NOTIFICATIONS_CLIENT.md](../PUSH_NOTIFICATIONS_CLIENT.md) § Product gate (**P-004**)
+- [PRODUCT_GATES.md](../PRODUCT_GATES.md)
+- [adr/0010-platform-live-delegates.md](./0010-platform-live-delegates.md)

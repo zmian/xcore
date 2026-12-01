@@ -8,7 +8,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Ranked levers for dropping one
 
 | Rank | Site | Lever | Budget | Risk |
 | --- | --- | --- | --- | --- |
-| 1 | `LivePushNotificationsCenterDelegate` | Replace `UNUserNotificationCenter` delegate with app-owned wiring + async event surface only (host receives `UNNotificationResponse` via SwiftUI / delegate owned outside package) | **8→7** if delegate deleted | Breaking host integration; needs ADR |
+| 1 | `LivePushNotificationsCenterDelegate` | Host-owned `UNUserNotificationCenter` delegate — [adr/0013](./adr/0013-host-notification-center-delegate.md); product gate **P-004** ([PUSH_NOTIFICATIONS_CLIENT.md](./PUSH_NOTIFICATIONS_CLIENT.md)) | **8→7** if delegate deleted | Breaking host integration; **T-672** proposed |
 | 2 | `LiveAddressSearchCompleterDelegate` | Drop `observe` / MapKit completer; async `MKLocalSearch` polling only (no `MKLocalSearchCompleter`) | **8→7** if delegate deleted | UX/latency; API change |
 | 3 | Sendable primitives | Conditional `@unchecked` on `ReferenceBox` / `Weak` / `ValuePublisher` / `AssociatedObjectKey` | varies | **E-003** / **E-004** block plain `Sendable` |
 | 4 | `Cache` class | Remove stored `NSCache` (redesign storage) | component only | **E-009e**; colocated caches **T-652** / **T-654** |

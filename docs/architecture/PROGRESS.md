@@ -3182,3 +3182,8 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 ### Round 579 — latest-green + concurrency mesh (T-670 / T-671)
 
 - **Docs:** `GOVERNANCE_SUMMARY` / `CONCURRENCY_INVENTORY` — **2** `nonisolated(unsafe)` colocated statics; SSOT mesh row for spike.
+
+### Round 580 — ADR 0013 + P-004 (T-672)
+
+- **ADR:** host-owned notification center delegate (rank **1** **8→7**).
+- **Gate:** `PRODUCT_GATES` **P-004**; `audit_product_gates.sh` + registry catalog enforcement.

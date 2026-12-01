@@ -23,6 +23,7 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | P-001 | Converge `AddressSearchClient` to struct client | **Done** (T-107). |
 | P-002 | Remove `Date.LegacyFormatStyle` per in-file note | Any apps still depend on legacy phrasing? See [DATE_LEGACY_FORMAT.md](./DATE_LEGACY_FORMAT.md). |
 | P-003 | `AppPhaseClient` testValue uses `.live` | Keep for integration tests or switch to `.unimplemented`? See [APP_PHASE_CLIENT.md](./APP_PHASE_CLIENT.md). |
+| P-004 | Host-owned `UNUserNotificationCenter` delegate | OK to drop package `+LiveDelegate` after Example forwards tap/present? See [adr/0013](./adr/0013-host-notification-center-delegate.md) (**T-672**). |
 
 ## Done
 
@@ -691,3 +692,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-669 | **Done:** `DEPENDENCY_PLATFORM_DELEGATE_SPIKE`; E-014 `@MainActor` forbid in `ci_holds` |
 | T-670 | **Done:** latest-green **`ab4bdf3a`** post T-669 |
 | T-671 | **Done:** concurrency mesh **2** colocated statics (**T-662**) |
+| T-672 | **Done:** ADR **0013** + **P-004** host notification delegate gate |

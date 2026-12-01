@@ -120,7 +120,7 @@ Single entry point for architecture artifacts on [PR #153](https://github.com/zm
 
 | Doc | Use |
 | --- | --- |
-| [PRODUCT_GATES.md](./PRODUCT_GATES.md) | Pending P-002 / P-003; **P-002** **T-585**; **P-003** **T-588**; mesh **T-587–T-588** (**T-589**); Sendable **T-439** (**T-446**) |
+| [PRODUCT_GATES.md](./PRODUCT_GATES.md) | Pending P-002 / P-003 / **P-004**; **P-002** **T-585**; **P-003** **T-588**; **P-004** **T-672**; mesh **T-589**; Sendable **T-439** (**T-446**) |
 | [adr/0008-product-gates-index.md](./adr/0008-product-gates-index.md) | ADR for gate index; Sendable **T-446** (**T-480**) |
 | [ADDRESS_SEARCH_CLIENT.md](./ADDRESS_SEARCH_CLIENT.md) | Resolved P-001 |
 | [APP_PHASE_CLIENT.md](./APP_PHASE_CLIENT.md) | P-003 |

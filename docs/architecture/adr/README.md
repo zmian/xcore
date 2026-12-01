@@ -14,6 +14,7 @@
 | [0010](./0010-platform-live-delegates.md) | Platform `*+LiveDelegate.swift`; E-007 `*+LiveEngine.swift` (**T-611**–**T-616**); E-011 **T-627**; **T-597**–**T-601** |
 | [0011](./0011-pond-codable-storage.md) | Pond Codable SSOT (`applyWrite` / `readValue` / trap wrapper / variant contract) (T-334–T-346) |
 | [0012](./0012-sendable-event-payloads.md) | Sendable event payloads — dependency track closed **T-550** / **T-555** (T-544) |
+| [0013](./0013-host-notification-center-delegate.md) | Host-owned notification center delegate — **P-004** proposed (**T-672**); **8→7** rank **1** |
 
 Add a new ADR when introducing cross-cutting rules agents must not rediscover.
 

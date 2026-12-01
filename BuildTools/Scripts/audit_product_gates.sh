@@ -9,6 +9,7 @@ ARCH="$ROOT/docs/architecture"
 required_pending=(
   "P-002:DATE_LEGACY_FORMAT.md"
   "P-003:APP_PHASE_CLIENT.md"
+  "P-004:PUSH_NOTIFICATIONS_CLIENT.md"
 )
 required_resolved=(
   "P-001:ADDRESS_SEARCH_CLIENT.md"
@@ -64,7 +65,7 @@ if ! rg -q 'T-550' "$GATES" || ! rg -q 'defaults only' "$GATES"; then
   exit 1
 fi
 
-for gate_doc in DATE_LEGACY_FORMAT.md APP_PHASE_CLIENT.md; do
+for gate_doc in DATE_LEGACY_FORMAT.md APP_PHASE_CLIENT.md PUSH_NOTIFICATIONS_CLIENT.md; do
   path="$ARCH/$gate_doc"
   if ! rg -q 'LAYOUT_INDEXES' "$path"; then
     echo "$gate_doc must link LAYOUT_INDEXES.md (T-239)"
@@ -140,6 +141,24 @@ for entry in "${required_pending[@]}"; do
     fi
     if ! rg -q 'T-652' "$ARCH/$doc"; then
       echo "DATE_LEGACY_FORMAT.md must document T-652 FormatterCache decouple (T-653)"
+      exit 1
+    fi
+  fi
+  if [[ "$id" == "P-004" ]]; then
+    if ! rg -q '0013-host-notification-center-delegate' "$ARCH/$doc"; then
+      echo "PUSH_NOTIFICATIONS_CLIENT.md must link ADR 0013 (T-672)"
+      exit 1
+    fi
+    if ! rg -q 'DEPENDENCY_PLATFORM_DELEGATE_SPIKE' "$ARCH/$doc"; then
+      echo "PUSH_NOTIFICATIONS_CLIENT.md must link platform delegate spike (T-672)"
+      exit 1
+    fi
+    if ! rg -q 'audit_product_gates' "$ARCH/$doc"; then
+      echo "PUSH_NOTIFICATIONS_CLIENT.md must reference audit_product_gates.sh (P-004)"
+      exit 1
+    fi
+    if ! rg -q '8→7' "$ARCH/$doc" || ! rg -q 'LivePushNotificationsCenterDelegate' "$ARCH/$doc"; then
+      echo "PUSH_NOTIFICATIONS_CLIENT.md P-004 must document delegate removal lever (T-672)"
       exit 1
     fi
   fi

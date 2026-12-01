@@ -42,9 +42,28 @@ Budgeted by `audit_dependency_unchecked_sendable_sites.sh` (**2** dependency `@u
 - `audit_dependency_client_shapes.sh` — this doc + struct client (engine/delegate: `ci_holds`).
 - `audit_dependency_layout.sh` — `+Live` in `PushNotificationsClient+Live.swift`; delegate in `PushNotificationsClient+LiveDelegate.swift` (**T-598**).
 
+## Product gate (P-004)
+
+Host ownership of `UNUserNotificationCenter.delegate` is required before deleting `LivePushNotificationsCenterDelegate` (**8→7**). Proposed migration: [adr/0013-host-notification-center-delegate.md](./adr/0013-host-notification-center-delegate.md); ranked lever: [DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md](./DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md) rank **1**.
+
+Closure requires product confirmation that:
+
+1. Example (and downstream apps) can own a single center delegate that forwards into `PushNotificationsClient` + `AppPhase` without the package assigning `center.delegate` in `LivePushNotificationsClient.init()`.
+2. `finishOpenedAppFromNotificationResponse()` semantics and ADR **0012** snapshots stay stable.
+3. `PushNotificationsClient+LiveDelegate.swift` is deleted and dependency `@unchecked` inventory drops to **1** site.
+
+## Sendable coupling (P-004)
+
+While **P-004** is open, `LivePushNotificationsCenterDelegate` remains in the **2** dependency `@unchecked` budget (**T-422**). Index: [PRODUCT_GATES.md](./PRODUCT_GATES.md) (**T-672**); [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md); [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md).
+
+## Enforcement (P-004)
+
+`audit_product_gates.sh` — **P-004** row links this doc. Until closure: `audit_dependency_unchecked_sendable_sites.sh`, `audit_unchecked_sendable_ci_holds.sh`, `audit_dependency_layout.sh` (delegate file required).
+
 ## Related
 
 - `AGENTS.md` (agent entry point)
 - [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md)
 - [DEPENDENCY_REGISTRY.md](./DEPENDENCY_REGISTRY.md) (`pushNotifications`)
 - [adr/0012-sendable-event-payloads.md](./adr/0012-sendable-event-payloads.md)
+- [adr/0013-host-notification-center-delegate.md](./adr/0013-host-notification-center-delegate.md) (**P-004**)

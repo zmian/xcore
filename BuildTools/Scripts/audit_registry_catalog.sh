@@ -130,6 +130,27 @@ if ! rg -q 'dependency track complete' "$ADR_0012"; then
   exit 1
 fi
 
+ADR_0013="$ROOT/docs/architecture/adr/0013-host-notification-center-delegate.md"
+if [[ ! -f "$ADR_0013" ]]; then
+  echo "Missing adr/0013-host-notification-center-delegate.md (T-672)"
+  exit 1
+fi
+
+if ! rg -q '0013-host-notification-center-delegate' "$ADR_INDEX"; then
+  echo "adr/README.md must list ADR 0013 (T-672)"
+  exit 1
+fi
+
+if ! rg -q 'P-004' "$ADR_0013" || ! rg -q 'T-672' "$ADR_0013"; then
+  echo "ADR 0013 must document P-004 product gate (T-672)"
+  exit 1
+fi
+
+if ! rg -q '0013-host-notification-center-delegate' "$ROOT/docs/architecture/DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md"; then
+  echo "DEPENDENCY_PLATFORM_DELEGATE_SPIKE must link ADR 0013 (T-672)"
+  exit 1
+fi
+
 if ! rg -q 'T-366–T-391' "$ADR_INDEX" || ! rg -q '0002 vs 0004' "$ADR_INDEX"; then
   echo "adr/README.md must document ADR 0002 vs 0004 routing (T-395)"
   exit 1
