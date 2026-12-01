@@ -26,8 +26,8 @@ if ! rg -q 'T-589' "$EVIDENCE"; then
   exit 1
 fi
 
-if ! rg -q '2\+5\+2' "$EVIDENCE" || ! rg -q 'T-439' "$EVIDENCE"; then
-  echo "UNCHECKED_SENDABLE_CI_EVIDENCE.md must cite package buckets T-439 2+5+2 (T-643)"
+if ! rg -q '2\+5\+1' "$EVIDENCE" || ! rg -q 'T-439' "$EVIDENCE"; then
+  echo "UNCHECKED_SENDABLE_CI_EVIDENCE.md must cite package buckets T-439 2\+5\+1 (T-643)"
   exit 1
 fi
 
@@ -113,8 +113,13 @@ if rg -q 'LockIsolated<NSCache' "$SOURCES/Swift/Components/Cache/Cache.swift"; t
   fail=1
 fi
 
-if ! rg -q 'class Cache<.*: @unchecked Sendable' "$SOURCES/Swift/Components/Cache/Cache.swift"; then
-  echo "Cache must remain @unchecked Sendable (CI E-009)"
+if rg -q 'class Cache<.*: @unchecked Sendable' "$SOURCES/Swift/Components/Cache/Cache.swift"; then
+  echo "Cache must not use @unchecked Sendable (T-655; Value: Sendable)"
+  fail=1
+fi
+
+if ! rg -q 'class Cache<.*Value: Sendable>: Sendable' "$SOURCES/Swift/Components/Cache/Cache.swift"; then
+  echo "Cache must be plain Sendable with Value: Sendable (T-655)"
   fail=1
 fi
 

@@ -3107,3 +3107,9 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 - **Code:** `ImageFetcher+Default.swift` — `ImageMemoryCache` colocated `NSCache` (not `Cache<UIImage, …>`).
 - **Docs:** `CACHE_COMPONENT.md`, gates/roadmap/entropy — **0** production `Cache<…>`; rank **1** → **`Value: Sendable`** (**T-655**).
 - **Enforce:** `audit_cache_call_sites.sh`, `audit_registry_catalog.sh`, `audit_product_gates.sh`.
+
+### Round 566 — Cache Value Sendable (T-655)
+
+- **Code:** `Cache.swift` — `Value: Sendable`, plain `Sendable`; `ci_holds` updated.
+- **Docs/mesh:** budget **9→8** (**2+5+1**); inventories, metrics, ADR **0007**, spike docs.
+- **Note:** **1** component `@unchecked` remains (`CacheNSCacheDelegate`); macOS CI required.

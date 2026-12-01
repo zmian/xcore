@@ -29,8 +29,8 @@ if ! rg -q 'T-439' "$GATES" || ! rg -q 'UNCHECKED_SENDABLE_ROADMAP' "$GATES"; th
   exit 1
 fi
 
-if ! rg -q 'T-585' "$GATES" || ! rg -q 'budget \*\*9\*\*' "$GATES"; then
-  echo "PRODUCT_GATES.md P-002 must cite budget 9 SSOT T-585/T-627/T-633/T-635/T-637/T-639/T-641/T-643 (T-643)"
+if ! rg -q 'T-585' "$GATES" || ! rg -q 'budget \*\*8\*\*' "$GATES"; then
+  echo "PRODUCT_GATES.md P-002 must cite budget 8 SSOT through T-655 (T-655)"
   exit 1
 fi
 
@@ -126,8 +126,8 @@ for entry in "${required_pending[@]}"; do
       echo "DATE_LEGACY_FORMAT.md must link Sendable gate routing (T-450)"
       exit 1
     fi
-    if ! rg -q 'budget stays \*\*9\*\*' "$ARCH/$doc" || ! rg -q 'T-439' "$ARCH/$doc"; then
-      echo "DATE_LEGACY_FORMAT.md must cite Sendable budget 9 T-439 (T-647)"
+    if ! rg -q 'budget stays \*\*8\*\*' "$ARCH/$doc" || ! rg -q 'T-439' "$ARCH/$doc"; then
+      echo "DATE_LEGACY_FORMAT.md must cite Sendable budget 8 T-439 (T-655)"
       exit 1
     fi
     if rg -q 'budget stays \*\*18\*\*' "$ARCH/$doc" || rg -q 'budget \*\*18\*\*' "$ARCH/$doc"; then

@@ -29,8 +29,8 @@ if ! rg -q 'LAYOUT_INDEXES' "$INVENTORY"; then
   exit 1
 fi
 
-if ! rg -q '\*\*9\*\* = \*\*2\+5\+2\*\*' "$INVENTORY" || ! rg -q 'T-439' "$INVENTORY"; then
-  echo "CONCURRENCY_INVENTORY.md must cite @unchecked Sendable budget 9 (T-439 2+5+2) (T-646)"
+if ! rg -q '\*\*8\*\* = \*\*2\+5\+1\*\*' "$INVENTORY" || ! rg -q 'T-439' "$INVENTORY"; then
+  echo "CONCURRENCY_INVENTORY.md must cite @unchecked Sendable budget 8 (T-439 2+5+1) (T-655)"
   exit 1
 fi
 

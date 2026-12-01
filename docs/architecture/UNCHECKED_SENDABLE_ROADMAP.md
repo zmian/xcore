@@ -1,7 +1,7 @@
 # `@unchecked Sendable` reduction roadmap
 
-Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Agent queue for lowering the budget in [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) (ADR 0007; site buckets **T-439**: **2+5+2**).  
-**Open annotations: 9** (must match `make audit-architecture`).  
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Agent queue for lowering the budget in [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) (ADR 0007; site buckets **T-439**: **2+5+1**).  
+**Open annotations: 8** (must match `make audit-architecture`).  
 **CI holds:** do not re-attempt patterns in [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) (`audit_unchecked_sendable_ci_holds.sh`, incl. E-009 `Cache`).  
 **Product gates:** [PRODUCT_GATES.md](./PRODUCT_GATES.md) (**T-446**; **P-002**, **P-003**).
 
@@ -41,7 +41,7 @@ Ordered work for parallel agents lowering the **2** remaining component `@unchec
 | Done | `Popup` / `TransitionStorage` (removed) | E-001 **T-639** | `audit_popup_transition_call_sites.sh` (**T-412**) | [POPUP_COMPONENT.md](./POPUP_COMPONENT.md) |
 | Done | `Pond+UserDefaults` / `UserDefaultsPond` | E-002 **T-641** | `audit_pond_userdefaults_call_sites.sh` (**T-415**) | [POND_STORAGE.md](./POND_STORAGE.md) |
 | Done | `PondKey` / `Storage` | **T-643** | inventory | [POND_STORAGE.md](./POND_STORAGE.md) |
-| 1 | `Cache` / `Cache`, `CacheNSCacheDelegate` | E-009 | `audit_cache_call_sites.sh` (**T-400**; **0** sites **T-654**) | [CACHE_COMPONENT.md](./CACHE_COMPONENT.md); **`Value: Sendable`** (**T-655**) |
+| Done | `Cache` / `CacheNSCacheDelegate` | E-009 **T-655** | `audit_cache_call_sites.sh` (**T-400**; **T-654**) | [CACHE_COMPONENT.md](./CACHE_COMPONENT.md); `CacheNSCacheDelegate` remains |
 
 **Out of scope here:** dependency delegates (**2** sites — [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md)); sendable primitives (**5** — [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md)).
 

@@ -2,7 +2,7 @@
 
 Central index for architecture work that needs product input before code removal or behavior change. Agents may expand audits/docs independently; **do not** close a gate without updating this file and the linked SSOT.  
 Placement router (non-gate doc work): [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md).  
-`@unchecked Sendable` budget **9** (**T-439** **2+5+2**): [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md); some gates block reductions without product sign-off.
+`@unchecked Sendable` budget **8** (**T-439** **2+5+1**): [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md); some gates block reductions without product sign-off.
 
 Pending gate **documentation** meshes **closed T-587–T-588** (**T-589** umbrella; index/layer/topic routers **T-590–T-594**; **T-446** routing **T-492**). macOS proof **`22860fdc`** ([run 46519577933](https://github.com/zmian/xcore/actions/runs/46519577933)). Code removal / default changes still need product sign-off below.
 

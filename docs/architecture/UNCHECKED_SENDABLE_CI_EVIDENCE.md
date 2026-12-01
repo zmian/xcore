@@ -1,6 +1,6 @@
 # `@unchecked Sendable` — macOS CI evidence
 
-Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for reduction attempts that **failed** `build-test-lint` on GitHub Actions (strict concurrency). Package budget **9** (**T-439** **2+5+2**). Agents must not re-apply these patterns without a new lever (API redesign, not `LockIsolated` alone). E-011 closed T-627 (`LiveAudioClient` plain `Sendable`) — see [AUDIO_PLAYER_CLIENT.md](./AUDIO_PLAYER_CLIENT.md).
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for reduction attempts that **failed** `build-test-lint` on GitHub Actions (strict concurrency). Package budget **8** (**T-439** **2+5+1**). Agents must not re-apply these patterns without a new lever (API redesign, not `LockIsolated` alone). E-011 closed T-627 (`LiveAudioClient` plain `Sendable`) — see [AUDIO_PLAYER_CLIENT.md](./AUDIO_PLAYER_CLIENT.md).
 
 | ID | Site | Attempt | CI failure | Tasks |
 | --- | --- | --- | --- | --- |

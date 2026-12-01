@@ -22,7 +22,10 @@ import Foundation
 /// }
 /// cache["imageData"] = nil // removes cached entry
 /// ```
-public final class Cache<Key: Sendable & Hashable, Value>: @unchecked Sendable {
+///
+/// `Value` must be `Sendable`. For non-`Sendable` reference types (e.g. `UIImage`), use a colocated
+/// `NSCache` holder in the owning module (**T-652** / **T-654**).
+public final class Cache<Key: Sendable & Hashable, Value: Sendable>: Sendable {
     /// The underlying NSCache instance (`NSCache` is [thread safe]).
     ///
     /// [thread safe]: https://developer.apple.com/documentation/foundation/nscache
@@ -121,7 +124,7 @@ public final class Cache<Key: Sendable & Hashable, Value>: @unchecked Sendable {
 
 // MARK: - NSCache delegate
 
-private final class CacheNSCacheDelegate<Value>: NSObject, NSCacheDelegate, @unchecked Sendable {
+private final class CacheNSCacheDelegate<Value: Sendable>: NSObject, NSCacheDelegate, @unchecked Sendable {
     let willEvictValue: (@Sendable (Value) -> Void)?
 
     init(willEvictValue: (@Sendable (Value) -> Void)?) {

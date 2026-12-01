@@ -86,13 +86,13 @@ if ! rg -q 'T-422' "$ROADMAP" || ! rg -q 'T-425' "$ROADMAP"; then
   exit 1
 fi
 
-if ! rg -q 'T-439' "$ROADMAP" || ! rg -q '2\+5\+2' "$ROADMAP"; then
+if ! rg -q 'T-439' "$ROADMAP" || ! rg -q '2\+5\+1' "$ROADMAP"; then
   echo "UNCHECKED_SENDABLE_ROADMAP must cite site budget buckets T-439 2+5+2 (T-643)"
   exit 1
 fi
 
-if ! rg -q '2\+5\+2' "$INVENTORY" || ! rg -q 'T-439' "$INVENTORY"; then
-  echo "UNCHECKED_SENDABLE_INVENTORY must cite T-439 site buckets 2+5+2 (T-643)"
+if ! rg -q '2\+5\+1' "$INVENTORY" || ! rg -q 'T-439' "$INVENTORY"; then
+  echo "UNCHECKED_SENDABLE_INVENTORY must cite T-439 site buckets 2\+5\+1 (T-655)"
   exit 1
 fi
 
