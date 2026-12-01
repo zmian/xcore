@@ -3236,3 +3236,8 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 
 - **Docs:** [PUSH_NOTIFICATION_CENTER_HOST_INTEGRATION.md](./PUSH_NOTIFICATION_CENTER_HOST_INTEGRATION.md); ADR **0013** + `PUSH_NOTIFICATIONS_CLIENT` mesh; registry catalog row.
 - **Enforce:** `audit_product_gates` — **P-004** links host integration doc.
+
+### Round 591 — Observe migration SSOT (T-686)
+
+- **Docs:** [ADDRESS_SEARCH_OBSERVE_MIGRATION.md](./ADDRESS_SEARCH_OBSERVE_MIGRATION.md); ADR **0014** + `ADDRESS_SEARCH_CLIENT` mesh; SSOT meshes.
+- **Enforce:** `audit_product_gates` — **P-005** links observe migration doc.

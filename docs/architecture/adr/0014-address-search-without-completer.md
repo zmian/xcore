@@ -16,7 +16,7 @@ Constraints:
 
 ## Decision (on **P-005** closure)
 
-1. **Remove completer-backed `observe`** — replace with async `MKLocalSearch` / `MKLocalSearchRequest` polling (or a single-shot query model) documented in `ADDRESS_SEARCH_CLIENT.md`; delete `LiveAddressSearchCompleterDelegate` and `AddressSearchClient+LiveDelegate.swift`.
+1. **Remove completer-backed `observe`** — replace with async `MKLocalSearch` / `MKLocalSearchRequest` polling (or a single-shot query model) documented in [ADDRESS_SEARCH_OBSERVE_MIGRATION.md](../ADDRESS_SEARCH_OBSERVE_MIGRATION.md) and `ADDRESS_SEARCH_CLIENT.md`; delete `LiveAddressSearchCompleterDelegate` and `AddressSearchClient+LiveDelegate.swift`.
 2. **Preserve** `query`, `updateQuery`, `resolve`, `validate` contracts where possible; breaking changes require host migration notes in Example (`AddressFormReducer`).
 3. **Budget** — dependency `@unchecked` **2→1**; package total **8→7** if rank **1** already landed, else drops one dependency site toward **7**.
 4. **Enforcement** — update `audit_dependency_unchecked_sendable_sites.sh`, `audit_dependency_layout.sh`, `audit_unchecked_sendable_ci_holds.sh` after macOS proof; **E-014** guardrails remain.

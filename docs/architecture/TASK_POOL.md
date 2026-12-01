@@ -707,3 +707,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-683 | **Done:** `ci_holds` / P-004 audit for routing APIs |
 | T-684 | **Done:** latest-green **`1c0d682b`** |
 | T-685 | **Done:** host integration SSOT doc (**P-004**) |
+| T-686 | **Done:** observe migration SSOT doc (**P-005**) |

@@ -47,7 +47,7 @@ Budgeted by `audit_dependency_unchecked_sendable_sites.sh` (**2** dependency `@u
 
 ## Product gate (P-005)
 
-Dropping `LiveAddressSearchCompleterDelegate` requires removing or replacing completer-backed `observe` sessions. Proposed migration: [adr/0014-address-search-without-completer.md](./adr/0014-address-search-without-completer.md); ranked lever: [DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md](./DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md) rank **2**. **Do not** apply **E-014** `@MainActor` on the delegate class.
+Dropping `LiveAddressSearchCompleterDelegate` requires removing or replacing completer-backed `observe` sessions. Proposed migration: [adr/0014-address-search-without-completer.md](./adr/0014-address-search-without-completer.md) and [ADDRESS_SEARCH_OBSERVE_MIGRATION.md](./ADDRESS_SEARCH_OBSERVE_MIGRATION.md); ranked lever: [DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md](./DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md) rank **2**. **Do not** apply **E-014** `@MainActor` on the delegate class.
 
 Closure requires product confirmation that async `MKLocalSearch` (or revised `observe` contract) is acceptable for autocomplete UX in Example / downstream apps.
 

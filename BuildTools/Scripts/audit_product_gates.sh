@@ -192,6 +192,10 @@ for entry in "${required_pending[@]}"; do
       echo "ADDRESS_SEARCH_CLIENT.md P-005 must document delegate removal + E-014 (T-676)"
       exit 1
     fi
+    if ! rg -q 'ADDRESS_SEARCH_OBSERVE_MIGRATION' "$ARCH/$doc"; then
+      echo "ADDRESS_SEARCH_CLIENT.md must link observe migration SSOT (T-686)"
+      exit 1
+    fi
   fi
 done
 
