@@ -3031,3 +3031,8 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 - **Migrate:** `Popup.Transition` (`scaleOpacity`, `moveOpacity`); `View+Popup` uses `anyTransition`; remove `TransitionStorage`.
 - **Breaking:** `Popup.Style.init` takes `Popup.Transition` instead of `AnyTransition`.
 - **Budget:** **12→11** (**2+5+4**); macOS CI proof → **T-640**.
+
+### Round 551 — E-001 macOS proof (T-640)
+
+- **CI:** **`375c00f0`** failed (`Alignment` / `Edge.Set` not `Hashable` in `Style.hash(into:)`); fixed **`ab22bd76`**.
+- **Verify:** macOS green **`ab22bd76`** [46562412760](https://github.com/zmian/xcore/actions/runs/46562412760); canonical green in `GOVERNANCE_SUMMARY.md`.

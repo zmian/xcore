@@ -97,6 +97,12 @@ Ordered work for parallel agents lowering the **4** remaining component `@unchec
 - **Enforce:** `audit_validation_regex_call_sites.sh`, `audit_unchecked_sendable_ci_holds.sh`.
 - macOS green **`69a6bf72`** ([run 46559423941](https://github.com/zmian/xcore/actions/runs/46559423941)); budget **13→12** (**T-638**).
 
+## E-001 `Popup.TransitionStorage` (closed **T-639**)
+
+- **Code:** `Popup.Transition` token; remove `TransitionStorage`; **breaking** `Popup.Style.init` takes `Popup.Transition` ([POPUP_COMPONENT.md](./POPUP_COMPONENT.md)).
+- **Enforce:** `audit_popup_transition_call_sites.sh`, `audit_unchecked_sendable_ci_holds.sh`.
+- macOS green **`ab22bd76`** ([run 46562412760](https://github.com/zmian/xcore/actions/runs/46562412760)); budget **12→11** (**T-640**). Prior **`375c00f0`** failed: `Alignment` / `Edge.Set` not `Hashable` in `Style.hash(into:)`.
+
 ## E-011 `LiveAudioClient` (closed **T-627**)
 
 - **Code:** plain `Sendable` `LiveAudioClient` + `@MainActor` `LiveAudioPlayerSession` (not T-254).

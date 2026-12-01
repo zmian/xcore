@@ -13,6 +13,8 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for `SwiftUI/Components/P
 
 **Breaking:** `Popup.Style.init` takes `Popup.Transition` instead of `AnyTransition`. Built-in `.alert` and `.toast` are unchanged at call sites.
 
+macOS green **`ab22bd76`** ([run 46562412760](https://github.com/zmian/xcore/actions/runs/46562412760)) — **T-640**; canonical green in `GOVERNANCE_SUMMARY.md`. `Popup.Style` hashes `alignment` / `ignoresSafeAreaEdges` via `String(reflecting:)` (Xcode 26).
+
 **Do not** reintroduce `TransitionStorage` or store `AnyTransition` in `Popup.Style` (`audit_unchecked_sendable_ci_holds.sh`).
 
 ## Call-site inventory (T-412 / **T-639**)
