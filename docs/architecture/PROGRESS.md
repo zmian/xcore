@@ -1199,6 +1199,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 525 — `+LiveEngine` catalog mesh (T-613)
+
+- **Docs:** `ENTROPY_INVENTORY`, `REGISTRY_CATALOG`, `UNCHECKED_SENDABLE_ROADMAP` cite **T-611**–**T-612**.
+- **Enforce:** `audit_registry_catalog.sh` (+Live wiring row, catalog, summary, roadmap guards).
+- **Verify:** `make audit-architecture`.
+
 ### Round 524 — SessionCounter `+LiveEngine` split (T-612)
 
 - **Code:** `LiveSessionCounterClient` → `SessionCounterClient+LiveEngine.swift`; generalized E-007 layout audit for `audioPlayer` + `sessionCounter`.

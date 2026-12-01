@@ -1244,6 +1244,25 @@ if [[ -z "$live_wiring_row" ]] || ! echo "$live_wiring_row" | rg -q 'T-597'; the
   echo "ENTROPY +Live wiring row must cite +LiveDelegate file split T-597 (T-603)"
   exit 1
 fi
+if [[ -z "$live_wiring_row" ]] || ! echo "$live_wiring_row" | rg -q 'T-611'; then
+  echo "ENTROPY +Live wiring row must cite +LiveEngine split T-611 (T-613)"
+  exit 1
+fi
+
+if ! rg -q 'T-611' "$CATALOG" || ! rg -q 'LiveEngine' "$CATALOG"; then
+  echo "REGISTRY_CATALOG must document +LiveEngine T-611 (T-613)"
+  exit 1
+fi
+
+if ! rg -q 'T-611' "$SUMMARY" || ! rg -q 'T-612' "$SUMMARY" || ! rg -q 'LiveEngine' "$SUMMARY"; then
+  echo "GOVERNANCE_SUMMARY must document +LiveEngine rules T-611–T-612 (T-613)"
+  exit 1
+fi
+
+if ! rg -q 'T-611' "$SENDABLE_ROADMAP" || ! rg -q 'LiveEngine' "$SENDABLE_ROADMAP"; then
+  echo "UNCHECKED_SENDABLE_ROADMAP must cite +LiveEngine closure T-611 (T-613)"
+  exit 1
+fi
 
 if ! rg -q 'E-011' "$ENTROPY" || ! rg -q 'T-607' "$ENTROPY"; then
   echo "ENTROPY_INVENTORY must document E-011 code queue T-607 (T-608)"
