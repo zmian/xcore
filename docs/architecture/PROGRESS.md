@@ -3150,3 +3150,9 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 
 - **Code:** `LegacyFormatStyle` uses shared `Date._cache` (one `FormatterCache` / `NSCache`).
 - **Docs:** `ENTROPY_INVENTORY` date row budget **8**; `audit_registry_catalog.sh` anti-regression.
+- **Concurrency mesh:** colocated `nonisolated(unsafe)` **3→2**.
+
+### Round 574 — macOS green T-662 (T-663)
+
+- **CI:** green **`ed49fe31`** ([run 46579688221](https://github.com/zmian/xcore/actions/runs/46579688221)).
+- **Docs:** `GOVERNANCE_SUMMARY.md` latest-green row.
