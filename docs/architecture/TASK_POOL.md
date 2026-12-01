@@ -723,3 +723,5 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-699 | **Ready:** macOS CI proof for **T-698** head (`c49ba9f7`+); update `GOVERNANCE_SUMMARY` latest-green |
 | T-700 | **Done:** `LiveConfiguration` + `live(configuration:)` host delegate opt-in (**P-004** prep) |
 | T-701 | **Done:** mesh T-700 through gates, live wiring, per-key SSOT, product gate audits |
+| T-702 | **Done:** `AddressSearchResult.from(completions:)` observe mapping SSOT (**P-005** prep) |
+| T-703 | **Done:** `GOVERNANCE_SSOT_MESHES` cites T-700 on host integration row |

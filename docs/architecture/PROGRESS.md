@@ -3310,3 +3310,8 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 
 - **Docs:** `DEPENDENCY_LIVE_WIRING`, per-key SSOT, Sendable inventory/roadmap, `PRODUCT_GATES`.
 - **Audits:** `audit_product_gates.sh`, `audit_dependency_per_key_live_ssot.sh`.
+
+### Round 606 — Address observe mapping SSOT (T-702 / T-703)
+
+- **Code:** `AddressSearchResult.from(completions:)`; delegate uses SSOT mapper.
+- **Docs/audits:** `ADDRESS_SEARCH_CLIENT`, observe migration, product gates, `ci_holds`, `GOVERNANCE_SSOT_MESHES` T-700 row.

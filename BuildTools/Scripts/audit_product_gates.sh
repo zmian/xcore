@@ -218,8 +218,18 @@ for entry in "${required_pending[@]}"; do
       echo "ADDRESS_SEARCH_CLIENT.md must link observe migration SSOT (T-686)"
       exit 1
     fi
+    if ! rg -q 'from(completions:' "$ARCH/$doc" || ! rg -q 'T-702' "$ARCH/$doc"; then
+      echo "ADDRESS_SEARCH_CLIENT.md must document AddressSearchResult.from(completions:) (T-702)"
+      exit 1
+    fi
   fi
 done
+
+OBSERVE_MIGRATION="$ARCH/ADDRESS_SEARCH_OBSERVE_MIGRATION.md"
+if [[ ! -f "$OBSERVE_MIGRATION" ]] || ! rg -q 'from(completions:' "$OBSERVE_MIGRATION" || ! rg -q 'T-702' "$OBSERVE_MIGRATION"; then
+  echo "ADDRESS_SEARCH_OBSERVE_MIGRATION.md must cite AddressSearchResult.from(completions:) (T-702)"
+  exit 1
+fi
 
 HOST_INTEGRATION="$ARCH/PUSH_NOTIFICATION_CENTER_HOST_INTEGRATION.md"
 if [[ ! -f "$HOST_INTEGRATION" ]] || ! rg -q 'LiveConfiguration' "$HOST_INTEGRATION" || ! rg -q 'T-700' "$HOST_INTEGRATION"; then

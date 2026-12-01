@@ -223,6 +223,12 @@ if ! rg -q 'public struct AddressSearchClient: Sendable' "$DEPS/AddressSearch/Cl
   exit 1
 fi
 
+ADDRESS_RESULT="$DEPS/AddressSearch/Client/AddressSearchResult.swift"
+if ! rg -q 'static func from(completions:' "$ADDRESS_RESULT" || ! rg -q 'from(completions:' "$ADDRESS_SEARCH_DOC"; then
+  echo "AddressSearchResult.from(completions:) SSOT required (T-702)"
+  exit 1
+fi
+
 if rg -q '(class|struct) \w+: AddressSearchClient' "$ADDRESS_SEARCH_DIR" --glob '*.swift' 2>/dev/null; then
   echo "AddressSearchClient protocol conformers are forbidden (use struct client variants)"
   exit 1

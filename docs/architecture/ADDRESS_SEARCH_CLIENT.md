@@ -13,6 +13,8 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Single source of truth for `Ad
 
 Closure fields: `query`, `updateQuery`, `resolve`, `validate`, `observe`.
 
+Result mapping: ``AddressSearchResult/from(completions:)`` — completer → `[AddressSearchResult]` SSOT (**T-702**; **P-005** observe migration).
+
 Call sites use unlabeled closure invocation (e.g. `observe(sessionID)`, `updateQuery(text, sessionID)`), not the former protocol argument labels `observe(id:)` / `updateQuery(_:id:)`.
 
 ## Live implementation

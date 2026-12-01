@@ -290,6 +290,11 @@ if [[ ! -f "$ADDRESS_DELEGATE" ]] || ! rg -q 'class LiveAddressSearchCompleterDe
   fail=1
 fi
 
+if ! rg -q 'AddressSearchResult.from(completions:' "$ADDRESS_DELEGATE"; then
+  echo "LiveAddressSearchCompleterDelegate must map via AddressSearchResult.from(completions:) (T-702)"
+  fail=1
+fi
+
 if rg -q 'class Delegate: NSObject' "$ADDRESS_CLIENT_DIR" --glob '*.swift'; then
   echo "Address search must not use nested Delegate type (T-285)"
   fail=1

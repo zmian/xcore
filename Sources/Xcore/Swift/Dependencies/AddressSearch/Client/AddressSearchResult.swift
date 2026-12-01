@@ -30,6 +30,11 @@ public struct AddressSearchResult: Sendable, Hashable {
         self.init(title: completion.title, subtitle: completion.subtitle)
     }
 
+    /// Maps completer rows to sendable results (SSOT for `observe` / **P-005** migration).
+    static func from(completions: [MKLocalSearchCompletion]) -> [Self] {
+        completions.map(Self.init)
+    }
+
     /// Returns search request to search for map locations based on a natural
     /// language string.
     func request() -> MKLocalSearch.Request {

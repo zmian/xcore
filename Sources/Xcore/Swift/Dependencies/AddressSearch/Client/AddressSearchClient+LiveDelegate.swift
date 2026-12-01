@@ -23,7 +23,7 @@ final class LiveAddressSearchCompleterDelegate: NSObject, MKLocalSearchCompleter
     }
 
     func completerDidUpdateResults(_ completer: MKLocalSearchCompleter) {
-        onResults(completer.results.map(AddressSearchResult.init))
+        onResults(AddressSearchResult.from(completions: completer.results))
     }
 
     func completer(_ completer: MKLocalSearchCompleter, didFailWithError error: Error) {

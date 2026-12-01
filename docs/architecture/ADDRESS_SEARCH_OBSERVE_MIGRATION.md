@@ -16,7 +16,7 @@ Example (`AddressFormReducer`) calls `observe(state.id)` on appear, `updateQuery
 
 | API | Behavior |
 | --- | --- |
-| `observe(id:)` | Registers `LiveAddressSearchCompleterDelegate` in per-id `delegates` map; yields completer results |
+| `observe(id:)` | Registers `LiveAddressSearchCompleterDelegate` in per-id `delegates` map; yields `AddressSearchResult.from(completions:)` (**T-702**) |
 | `updateQuery(_:id:)` | Updates completer query for that session id |
 | Termination | Clears delegate entry for id |
 
