@@ -3405,3 +3405,8 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 ### Round 623 — CI proof anti-regression (T-731)
 
 - **Audit:** `ci_holds` enforces T-730 evidence + `fromCompletionDisplayStrings`; catalog guards latest-green **`92640c54`**.
+
+### Round 624 — dependency hub mapper mesh (T-732)
+
+- **Docs:** `DEPENDENCY_UNCHECKED_SENDABLE` + `AUDIT_INDEX` cite **T-728** / **T-731** `ci_holds` mesh.
+- **Audit:** `audit_audit_index` / inventory hub guards (**T-732**).

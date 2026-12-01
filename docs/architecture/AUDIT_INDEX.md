@@ -32,7 +32,7 @@ Agent start: [GOVERNANCE_SUMMARY.md](./GOVERNANCE_SUMMARY.md) · [REGISTRY_CATAL
 | `BuildTools/Scripts/audit_sendable_primitives_sites.sh` | `SENDABLE_PRIMITIVES.md` — **5** conditional `@unchecked` sites in **4** primitive files (**T-425**). |
 | `BuildTools/Scripts/audit_concurrency_inventory.sh` | `nonisolated(unsafe)` count matches `CONCURRENCY_INVENTORY.md`. |
 | `BuildTools/Scripts/audit_unchecked_sendable_inventory.sh` | `@unchecked Sendable` count matches `UNCHECKED_SENDABLE_INVENTORY.md` (ADR 0007). |
-| `BuildTools/Scripts/audit_unchecked_sendable_ci_holds.sh` | CI holds E-001–E-013 (incl. `TransitionStorage` T-300, `PondKey.Storage` T-305); live wiring + platform delegates (ADR 0010); ADR **0012** payload SSOT (**T-550**, **T-555**). Hub: [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md). |
+| `BuildTools/Scripts/audit_unchecked_sendable_ci_holds.sh` | CI holds E-001–E-014; macOS proof rows (**T-722**, **T-730**); `fromCompletionDisplayStrings` hold (**T-731**); platform delegates (ADR 0010); ADR **0012** payload SSOT (**T-550**, **T-555**). Hub: [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md). |
 | `BuildTools/Scripts/audit_associated_object_keys.sh` | No `nonisolated(unsafe)`; `AssociatedKey` uses `UInt8` tokens (ADR 0006). |
 | `BuildTools/Scripts/audit_module_placement.sh` | `DependencyKey` under `Swift/Dependencies/` (Pond excepted); no `IssueReporting`; canonical `Unimplemented:` strings (ADR 0003). |
 | `BuildTools/Scripts/audit_layer_imports.sh` | Cross-layer imports match `LAYER_IMPORTS.md` (Cocoa→SwiftUI, Swift/Components→UIKit; ADR 0003). |

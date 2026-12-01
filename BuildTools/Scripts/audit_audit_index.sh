@@ -55,6 +55,11 @@ if rg -q 'audit_dependency_unchecked_sendable_sites\.sh` \(\*\*2\*\*' "$INDEX" |
   echo "AUDIT_INDEX must cite 1 dependency @unchecked site post T-717 (T-726)"
   exit 1
 fi
+
+if ! rg -q 'T-730' "$INDEX" || ! rg -q 'fromCompletionDisplayStrings' "$INDEX"; then
+  echo "AUDIT_INDEX must document T-730/T-731 ci_holds mesh (T-732)"
+  exit 1
+fi
 if ! rg -q 'audit_dependency_unchecked_sendable_sites\.sh` \(\*\*1\*\*' "$INDEX"; then
   echo "AUDIT_INDEX must document dependency site audit budget 1 (T-726)"
   exit 1

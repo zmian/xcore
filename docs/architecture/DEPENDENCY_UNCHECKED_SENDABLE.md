@@ -6,7 +6,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). **Budget **7**** (**T-439** **
 
 | Key | Annotation | Role | Live wiring | Per-key SSOT |
 | --- | --- | --- | --- | --- |
-| `addressSearch` | `LiveAddressSearchCompleterDelegate` | `MKLocalSearchCompleterDelegate` | E-012 async capture; engine `Sendable` | [ADDRESS_SEARCH_CLIENT.md](./ADDRESS_SEARCH_CLIENT.md) (T-284); **P-005** → [ADDRESS_SEARCH_OBSERVE_MIGRATION.md](./ADDRESS_SEARCH_OBSERVE_MIGRATION.md) |
+| `addressSearch` | `LiveAddressSearchCompleterDelegate` | `MKLocalSearchCompleterDelegate` | E-012 async capture; engine `Sendable` | [ADDRESS_SEARCH_CLIENT.md](./ADDRESS_SEARCH_CLIENT.md) (T-284); observe mapper `from(completions:)` / `fromCompletionDisplayStrings` (**T-702**, **T-728**); **P-005** → [ADDRESS_SEARCH_OBSERVE_MIGRATION.md](./ADDRESS_SEARCH_OBSERVE_MIGRATION.md) |
 
 **Resolved T-717 / P-004:** `pushNotifications` no longer has a package `@unchecked` site — host-owned notification center delegate.
 

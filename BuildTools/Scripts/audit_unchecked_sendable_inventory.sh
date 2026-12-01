@@ -97,6 +97,11 @@ if ! rg -q 'ADDRESS_SEARCH_OBSERVE_MIGRATION' "$ROOT/docs/architecture/DEPENDENC
   exit 1
 fi
 
+if ! rg -q 'fromCompletionDisplayStrings' "$ROOT/docs/architecture/DEPENDENCY_UNCHECKED_SENDABLE.md" || ! rg -q 'T-728' "$ROOT/docs/architecture/DEPENDENCY_UNCHECKED_SENDABLE.md"; then
+  echo "DEPENDENCY_UNCHECKED_SENDABLE.md must cite address mapper T-728 (T-732)"
+  exit 1
+fi
+
 if ! rg -q '0013-host-notification-center-delegate' "$ROOT/docs/architecture/DEPENDENCY_UNCHECKED_SENDABLE.md"; then
   echo "DEPENDENCY_UNCHECKED_SENDABLE.md must link ADR 0013 (T-679)"
   exit 1
