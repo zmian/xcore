@@ -56,6 +56,17 @@ if ! rg -q 'PUSH_NOTIFICATION_CENTER_HOST_INTEGRATION' "$DOC"; then
   exit 1
 fi
 
+if ! rg -q 'PushNotificationsClientTests' "$DOC" || ! rg 'PushNotificationsClientTests' "$DOC" | rg -q 'T-690'; then
+  echo "DEPENDENCY_SUPPLEMENTAL_TESTS.md must index PushNotificationsClientTests deliver API (T-691)"
+  exit 1
+fi
+
+push_client_tests="$ROOT/Tests/XcoreTests/Clients/PushNotificationsClientTests.swift"
+if [[ ! -f "$push_client_tests" ]] || ! rg -q 'deliverOpenedAppFromNotificationEmitsOnEvents' "$push_client_tests"; then
+  echo "PushNotificationsClientTests must include deliverOpenedAppFromNotificationEmitsOnEvents (T-691)"
+  exit 1
+fi
+
 errors=0
 while IFS='|' read -r _ path _; do
   path="$(echo "$path" | tr -d '`' | sed 's/^ *//;s/ *$//')"

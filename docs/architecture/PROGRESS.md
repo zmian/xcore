@@ -3263,3 +3263,12 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 - **Code:** ``PushNotificationsClient/deliverOpenedAppFromNotification(snapshot:)``; live delegate routes through canonical delivery.
 - **Test:** `PushNotificationsClientTests.deliverOpenedAppFromNotificationEmitsOnEvents`.
 - **Enforce:** `audit_dependency_client_shapes.sh`, `audit_product_gates.sh` (**P-004**).
+
+### Round 596 — T-690 test mesh (T-691)
+
+- **Docs:** `DEPENDENCY_SUPPLEMENTAL_TESTS`, ADR **0013** cite deliver API.
+- **Enforce:** `audit_dependency_supplemental_tests.sh`.
+
+### Round 597 — Deliver test compile fix (T-692)
+
+- **Test:** explicit `Task<PushNotificationResponseSnapshot?, Never>` (macOS **4d2d094f** test failure).

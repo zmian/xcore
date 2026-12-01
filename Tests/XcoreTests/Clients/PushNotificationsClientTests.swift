@@ -47,7 +47,7 @@ struct PushNotificationsClientTests {
         } operation: {
             @Dependency(\.pushNotifications) var pushNotifications
 
-            let receive = Task {
+            let receive = Task<PushNotificationResponseSnapshot?, Never> {
                 for await event in pushNotifications.events() {
                     if case let .openedAppFromNotification(received) = event {
                         return received
