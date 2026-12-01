@@ -31,6 +31,16 @@ if ! rg -q '1\+5\+1' "$EVIDENCE" || ! rg -q 'T-439' "$EVIDENCE"; then
   exit 1
 fi
 
+if ! rg -q 'T-730' "$EVIDENCE" || ! rg -q '92640c54' "$EVIDENCE" || ! rg -q '46663694328' "$EVIDENCE"; then
+  echo "UNCHECKED_SENDABLE_CI_EVIDENCE.md must document T-730 macOS proof (T-731)"
+  exit 1
+fi
+
+if ! rg -q 'T-722' "$EVIDENCE" || ! rg -q '53e963db' "$EVIDENCE"; then
+  echo "UNCHECKED_SENDABLE_CI_EVIDENCE.md must retain T-722 P-004 proof (T-731)"
+  exit 1
+fi
+
 fail=0
 
 if rg -q 'RegexValidationPattern' "$SOURCES" --glob '*.swift' 2>/dev/null; then
@@ -274,6 +284,12 @@ fi
 
 if ! rg -qF 'AddressSearchResult.from(completions:' "$ADDRESS_DELEGATE"; then
   echo "LiveAddressSearchCompleterDelegate must map via AddressSearchResult.from(completions:) (T-702)"
+  fail=1
+fi
+
+ADDRESS_RESULT="$ADDRESS_CLIENT_DIR/AddressSearchResult.swift"
+if [[ ! -f "$ADDRESS_RESULT" ]] || ! rg -qF 'fromCompletionDisplayStrings' "$ADDRESS_RESULT"; then
+  echo "AddressSearchResult.fromCompletionDisplayStrings required (T-728; T-731)"
   fail=1
 fi
 

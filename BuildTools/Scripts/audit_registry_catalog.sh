@@ -1847,6 +1847,11 @@ if ! rg -q 'budget \(7\)' "$SUMMARY"; then
   exit 1
 fi
 
+if ! rg -q '92640c54' "$SUMMARY" || ! rg -q '46663694328' "$SUMMARY"; then
+  echo "GOVERNANCE_SUMMARY macOS section must cite latest green 92640c54 (T-731)"
+  exit 1
+fi
+
 if rg -q 'budget \(8\)' "$SUMMARY"; then
   echo "GOVERNANCE_SUMMARY.md must not cite stale @unchecked Sendable budget (8) (T-717)"
   exit 1

@@ -3401,3 +3401,7 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 
 - **CI:** [run 46663694328](https://github.com/zmian/xcore/actions/runs/46663694328) on **`92640c54`** — **green** (**T-728** mapper tests).
 - **Docs:** `GOVERNANCE_SUMMARY` / `UNCHECKED_SENDABLE_CI_EVIDENCE` latest-green updated.
+
+### Round 623 — CI proof anti-regression (T-731)
+
+- **Audit:** `ci_holds` enforces T-730 evidence + `fromCompletionDisplayStrings`; catalog guards latest-green **`92640c54`**.
