@@ -666,3 +666,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-644 | **Done:** macOS proof **`a23354bd`** [46566820618](https://github.com/zmian/xcore/actions/runs/46566820618) — **T-643** budget **9** |
 | T-645 | **Done:** layer router docs budget **9** mesh (post **T-643**) |
 | T-646 | **Done:** ADR **0007** + `CONCURRENCY_INVENTORY` budget **9**; anti-regression **T-646** audits |
+| T-647 | **Done:** P-002 / dependency hub budget **9** SSOT; forbid stale **14** in audits |

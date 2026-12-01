@@ -299,8 +299,18 @@ if ! rg -q 'audit_dependency_unchecked_sendable_sites' "$DEP_UNCHECKED" || ! rg 
   exit 1
 fi
 
-if ! rg -q 'Budget \*\*14\*\*' "$DEP_UNCHECKED" || ! rg -q 'T-534' "$DEP_UNCHECKED"; then
-  echo "DEPENDENCY_UNCHECKED_SENDABLE must cite budget 14 and closed Pond track (T-633)"
+if ! rg -q 'Budget \*\*9\*\*' "$DEP_UNCHECKED" || ! rg -q 'T-534' "$DEP_UNCHECKED"; then
+  echo "DEPENDENCY_UNCHECKED_SENDABLE must cite budget 9 and closed Pond track (T-647)"
+  exit 1
+fi
+
+if ! rg -q 'Remaining \*\*9\*\*' "$DEP_UNCHECKED" || ! rg -q 'T-643' "$DEP_UNCHECKED"; then
+  echo "DEPENDENCY_UNCHECKED_SENDABLE must cite Remaining 9 package annotations (T-647)"
+  exit 1
+fi
+
+if rg -q 'Remaining \*\*14\*\*' "$DEP_UNCHECKED" || rg -q 'Budget \*\*14\*\*' "$DEP_UNCHECKED"; then
+  echo "DEPENDENCY_UNCHECKED_SENDABLE must not cite stale Sendable budget 14 (T-647)"
   exit 1
 fi
 

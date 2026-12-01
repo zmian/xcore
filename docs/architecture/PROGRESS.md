@@ -3065,3 +3065,8 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 
 - **Docs:** ADR **0007** package total **9** (**2+5+2**); `CONCURRENCY_INVENTORY.md` Sendable headline aligned.
 - **Enforce:** `audit_concurrency_inventory.sh`, `audit_registry_catalog.sh` ADR **0007** guards (forbid stale **14** / **7** component).
+
+### Round 558 — P-002 budget SSOT at 9 (T-647)
+
+- **Docs:** `DATE_LEGACY_FORMAT`, `DEPENDENCY_UNCHECKED_SENDABLE`, `LAYOUT_INDEXES` — budget **9** (not stale **14**); P-002 still blocks **Cache** only.
+- **Enforce:** `audit_product_gates.sh`, `audit_registry_catalog.sh` stale **14** guards.
