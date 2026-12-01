@@ -3118,3 +3118,8 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 
 - **Code:** `ImageMemoryCache` — remove erroneous `Sendable` on colocated `NSCache` holder (**E-009c**).
 - **Docs:** `UNCHECKED_SENDABLE_CI_EVIDENCE.md` E-009c; `ENTROPY_INVENTORY` P-002 row budget **8**.
+
+### Round 568 — macOS FormatterCache fix (T-657)
+
+- **Code:** `FormatterCache` — remove erroneous `Sendable` on colocated `NSCache` holder (**E-009d**).
+- **Docs:** `UNCHECKED_SENDABLE_CI_EVIDENCE.md` E-009d; `audit_unchecked_sendable_ci_holds.sh`.

@@ -676,3 +676,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-654 | **Done:** `ImageMemoryCache` in `ImageFetcher+Default`; **0** production `Cache<…>`; P-002 scope narrowed |
 | T-655 | **Done:** `Cache<Value: Sendable>` plain `Sendable`; budget **9→8** (**2+5+1**); macOS proof → CI |
 | T-656 | **Done:** `ImageMemoryCache` drop `Sendable` (E-009c); macOS proof → CI |
+| T-657 | **Done:** `FormatterCache` drop `Sendable` (E-009d); macOS proof → CI |

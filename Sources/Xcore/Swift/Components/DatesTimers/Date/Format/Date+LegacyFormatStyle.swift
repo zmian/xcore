@@ -200,7 +200,7 @@ extension Date {
 extension Date {
     static let _cache = FormatterCache()
 
-    final class FormatterCache: Sendable {
+    final class FormatterCache {
         private let lock = DispatchQueue(label: #function, attributes: .concurrent)
         private let storage = NSCache<ReferenceBox<String>, ReferenceBox<DateFormatter>>()
 

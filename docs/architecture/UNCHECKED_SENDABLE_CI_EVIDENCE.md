@@ -17,6 +17,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for reduction attempts th
 | E-008 | `SessionAwareCache.init` | `Task` captures `self` storage in `init` | mutable capture of `inout` parameter `self` | T-251, T-252 |
 | E-009 | `Cache` | `LockIsolated<NSCache<…>>` + plain `Sendable` | `NSCache` not `Sendable`; `Value?` in `@Sendable` `withValue` | T-257; class plain `Sendable` + `Value: Sendable` **T-655** (delegate `@unchecked` remains) |
 | E-009c | `ImageMemoryCache` | `Sendable` + stored `NSCache` | `NSCache` not `Sendable` in `Sendable`-conforming class | **T-656** — file-private class without `Sendable` (colocated **T-654**) |
+| E-009d | `FormatterCache` | `Sendable` + stored `NSCache` | `NSCache` not `Sendable` in `Sendable`-conforming class | **T-657** — nested class without `Sendable` (colocated **T-652**) |
 | E-010 | `FormatterCodingFormatStyle` | `LockIsolated<Formatter>` | `Formatter` not `Sendable`; `Output` in `@Sendable` `withValue` | T-255; **removed** type **T-635** (use `.string` / `.date` — [FORMATTER_CODING_FORMAT_STYLE.md](./FORMATTER_CODING_FORMAT_STYLE.md)) |
 | E-011 | `LiveAudioClient` | `Sendable` struct + `LockIsolated<AVAudioPlayer?>` | `AVAudioPlayer` capture in `@Sendable` `withValue` | T-254 |
 | E-012 | `PushNotificationsClient.live` | `LockIsolated` holder on async live client | async body in sync `withValue`; `events` type erasure | T-262 |

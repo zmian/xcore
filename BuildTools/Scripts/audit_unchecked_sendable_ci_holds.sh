@@ -134,6 +134,17 @@ if ! rg -q 'E-009c' "$EVIDENCE" || ! rg -q 'ImageMemoryCache' "$EVIDENCE"; then
   exit 1
 fi
 
+legacy_format="$SOURCES/Swift/Components/DatesTimers/Date/Format/Date+LegacyFormatStyle.swift"
+if rg -q 'class FormatterCache: Sendable' "$legacy_format"; then
+  echo "FormatterCache must not conform to Sendable (CI E-009d T-657)"
+  fail=1
+fi
+
+if ! rg -q 'E-009d' "$EVIDENCE" || ! rg -q 'FormatterCache' "$EVIDENCE"; then
+  echo "UNCHECKED_SENDABLE_CI_EVIDENCE.md must document E-009d FormatterCache (T-657)"
+  exit 1
+fi
+
 CACHE="$SOURCES/Swift/Components/Cache/Cache.swift"
 if ! rg -q 'class CacheNSCacheDelegate<.*>: NSObject, NSCacheDelegate, @unchecked Sendable' "$CACHE"; then
   echo "CacheNSCacheDelegate must be @unchecked NSObject (T-294)"
