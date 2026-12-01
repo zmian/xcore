@@ -60,4 +60,6 @@ Layout hubs: [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md) · [EXTENSION_INDEXE
 
 ## macOS verification
 
+PR branch CI (`.github/workflows/ci.yml`) uses **concurrency: cancel-in-progress** — batch commits before push so macOS jobs are not superseded.
+
 `make build` · `make test` · `make lint` · `make audit-architecture` (Xcode required). Latest **green** macOS CI: **`56e3a891`** ([run 46690107891](https://github.com/zmian/xcore/actions/runs/46690107891)) — **P-005** prep **T-733**/**T-737** mesh **T-739**–**T-745** (doc-only; branch tip). Prior **`d32758c1`** ([46685295434](https://github.com/zmian/xcore/actions/runs/46685295434)) — **T-737** `addressSearchRequest` code; **`2b1fb560`** ([46676706630](https://github.com/zmian/xcore/actions/runs/46676706630)). **P-004** budget **7** at **`53e963db`**. Next **7→6**: [PRODUCT_GATES.md](./PRODUCT_GATES.md) **P-005** rank **1**.

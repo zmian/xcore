@@ -3472,7 +3472,7 @@ See [TASK_POOL.md](./TASK_POOL.md). **`@unchecked` budget **7**** (**T-439** **1
 - **Budget:** **7** (**1+5+1**); sole dependency `@unchecked` site until **P-005** closes.
 - **Blocked:** **P-005** — do not remove `AddressSearchClient+LiveDelegate.swift` or rewire completer `observe`.
 - **Ready post-gate:** [ADDRESS_SEARCH_OBSERVE_MIGRATION.md](./ADDRESS_SEARCH_OBSERVE_MIGRATION.md) (debounced `MKLocalSearch` `observe`).
-- **macOS proof:** latest green **`56e3a891`** ([46690107891](https://github.com/zmian/xcore/actions/runs/46690107891)) (**T-741**); code green **`d32758c1`** (**T-738** / **T-737**).
+- **macOS proof:** latest green **`56e3a891`** ([46690107891](https://github.com/zmian/xcore/actions/runs/46690107891)) (**T-741**); code green **`d32758c1`** (**T-738** / **T-737**). **T-748** blocked until tip green — PR CI uses `concurrency: cancel-in-progress` (batch pushes; runs **46700706672** / **46704295673** **cancelled**).
 
 ### Round 636 — macOS proof P-005 mesh (T-741)
 
