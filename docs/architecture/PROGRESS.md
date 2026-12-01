@@ -3421,3 +3421,8 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 
 - **Code:** `AddressSearchResult.fromMapItems` / `init(mapItem:)`; `suggestionResults` delegates to SSOT.
 - **Audit:** `audit_dependency_client_shapes` (**T-734**).
+
+### Round 627 — macOS proof T-733/T-734 (T-735)
+
+- **CI:** [run 46676706630](https://github.com/zmian/xcore/actions/runs/46676706630) on **`2b1fb560`** — **green**.
+- **Docs:** `GOVERNANCE_SUMMARY` / `UNCHECKED_SENDABLE_CI_EVIDENCE`; catalog + `ci_holds` (**T-735**).

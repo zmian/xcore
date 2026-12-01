@@ -29,4 +29,6 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for reduction attempts th
 
 **Proven (T-730):** **T-728** mapper refactor + supplemental tests; macOS green **`92640c54`** ([run 46663694328](https://github.com/zmian/xcore/actions/runs/46663694328)); budget **7** unchanged (**P-005** gate).
 
+**Proven (T-735):** **T-733**/**T-734** `searchResponse` / `suggestionResults` / `fromMapItems` (**P-005** prep; delegate unchanged); macOS green **`2b1fb560`** ([run 46676706630](https://github.com/zmian/xcore/actions/runs/46676706630)); budget **7**.
+
 **Enforced:** `audit_unchecked_sendable_ci_holds.sh` (ADR 0009; E-003–E-014). E-007: require `LockIsolated` holders on sync `SessionCounter` / `AudioPlayer` `.live`. E-008 / E-013: doc-only (`LockIsolated` in `init` `Task`s; stateless lives). **Budget holds (ADR 0012):** `PushNotificationResponseSnapshot` required (**T-555**); `NotificationReceivedHandler` removed. **`AppPhase`** plain `Sendable` (**T-550**). (**P-003** for `AppPhase` defaults only). See [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md). **Product gates:** **P-002** legacy removal; **P-004** closed **T-717** (**8→7**); **P-005** delegate **7→6** — [PRODUCT_GATES.md](./PRODUCT_GATES.md) (**T-446**; mesh **T-589**; ADR **0013** / **0014**).
