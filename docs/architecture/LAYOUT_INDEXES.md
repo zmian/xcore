@@ -44,7 +44,7 @@ Before adding `nonisolated(unsafe)`, `#warning`, or `@unchecked Sendable`, updat
 | Sendable reduction queue | [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md) | (paired with inventory audit) |
 | macOS CI failed reductions | [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) | `audit_unchecked_sendable_ci_holds.sh` |
 | Dependency Sendable map (14 keys) | [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) → per-key § `@unchecked` site via [DEPENDENCY_PER_KEY_LIVE_SSOT.md](./DEPENDENCY_PER_KEY_LIVE_SSOT.md) (**T-578**) | `audit_dependency_unchecked_sendable_sites.sh` (**T-422**) + `ci_holds` |
-| `@unchecked` doc mesh (14 sites) | [UNCHECKED_SENDABLE_SSOT_MESH.md](./UNCHECKED_SENDABLE_SSOT_MESH.md) (**T-579**) | `audit_unchecked_sendable_inventory.sh` (T-307) |
+| `@unchecked` doc mesh (**9** sites) | [UNCHECKED_SENDABLE_SSOT_MESH.md](./UNCHECKED_SENDABLE_SSOT_MESH.md) (**T-579**) | `audit_unchecked_sendable_inventory.sh` (T-307) |
 
 ## Agent work queue (post mesh)
 

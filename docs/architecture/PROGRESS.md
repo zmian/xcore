@@ -3085,3 +3085,8 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 
 - **Docs:** `ARCHITECTURE_MAP.md`, `COMPONENT_DOMAIN_SSOT_MESH.md` — **E-002b** / **T-643**; **Cache** rank **1**.
 - **Enforce:** `audit_registry_catalog.sh` Pond + arch map + domain mesh guards; fix stale **2+5+6** audit echo text.
+
+### Round 562 — Placement router Sendable budget SSOT (T-651)
+
+- **Docs:** `GOVERNANCE_SUMMARY.md` Inventories **9** (was **12**); `LAYOUT_INDEXES.md` doc mesh **9** sites (was **14**).
+- **Enforce:** `audit_registry_catalog.sh` forbids stale summary **12** and layout **14-site** mesh.

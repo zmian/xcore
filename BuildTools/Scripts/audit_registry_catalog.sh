@@ -1699,6 +1699,26 @@ if ! rg -q 'T-439' "$SUMMARY" || ! rg -q '2\+5\+2' "$SUMMARY"; then
   exit 1
 fi
 
+if ! rg -q 'budget \(9\)' "$SUMMARY"; then
+  echo "GOVERNANCE_SUMMARY.md Inventories must cite @unchecked Sendable budget (9) (T-651)"
+  exit 1
+fi
+
+if rg -q 'budget \(12\)' "$SUMMARY"; then
+  echo "GOVERNANCE_SUMMARY.md must not cite stale @unchecked Sendable budget (12) (T-651)"
+  exit 1
+fi
+
+if rg -q 'doc mesh \(14 sites\)' "$LAYOUT_ROUTER"; then
+  echo "LAYOUT_INDEXES.md must not cite stale 14-site Sendable doc mesh (T-651)"
+  exit 1
+fi
+
+if ! rg -q 'doc mesh \(\*\*9\*\* sites\)' "$LAYOUT_ROUTER"; then
+  echo "LAYOUT_INDEXES.md must cite 9-site Sendable doc mesh (T-651)"
+  exit 1
+fi
+
 for needle in 'SPACING_SCALE.md' 'TEST_CI_POLICY' '0005-metadata-and-theme-globals' 'GOVERNANCE_METRICS.md'; do
   if ! rg -q "$needle" "$AGENTS"; then
     echo "AGENTS.md must reference $needle (layout spacing SSOT; T-145)"
