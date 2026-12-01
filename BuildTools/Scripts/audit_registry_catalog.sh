@@ -445,6 +445,11 @@ if [[ ! -f "$POND_DOC" ]] || ! rg -q 'UserDefaultsPond' "$POND_DOC" || ! rg -q '
   exit 1
 fi
 
+if ! rg -q 'E-002b' "$POND_DOC" || ! rg -q 'T-643' "$POND_DOC"; then
+  echo "POND_STORAGE.md must document E-002b closed T-643 (T-650)"
+  exit 1
+fi
+
 if ! rg -q 'SENDABLE_PRIMITIVES' "$CATALOG"; then
   echo "REGISTRY_CATALOG.md must document SENDABLE_PRIMITIVES.md (T-303)"
   exit 1
@@ -1639,7 +1644,7 @@ if rg -q '18 sites' "$LAYOUT_ROUTER"; then
 fi
 
 if ! rg -q '2\+5\+2' "$LAYOUT_ROUTER" || ! rg -q 'T-439' "$LAYOUT_ROUTER"; then
-  echo "LAYOUT_INDEXES.md must cite Sendable buckets T-439 2+5+6 (T-643)"
+  echo "LAYOUT_INDEXES.md must cite Sendable buckets T-439 2+5+2 (T-643)"
   exit 1
 fi
 
@@ -1823,7 +1828,7 @@ if ! rg -q 'audit_dependency_unchecked_sendable_sites' "$AGENTS" || ! rg -q 'aud
 fi
 
 if ! rg -q '2\+5\+2' "$AGENTS" || ! rg -q 'T-439' "$AGENTS"; then
-  echo "AGENTS.md must cite Sendable site buckets T-439 2+5+6 (T-643)"
+  echo "AGENTS.md must cite Sendable site buckets T-439 2+5+2 (T-643)"
   exit 1
 fi
 
@@ -1929,6 +1934,11 @@ if ! rg -q '2\+5\+2' "$ARCH_MAP" || ! rg -q 'T-439' "$ARCH_MAP"; then
   exit 1
 fi
 
+if ! rg -q 'T-643' "$ARCH_MAP" || ! rg -q 'E-002b' "$ARCH_MAP"; then
+  echo "ARCHITECTURE_MAP.md must cite E-002b closed T-643 (T-650)"
+  exit 1
+fi
+
 if ! rg -q 'T-578' "$ARCH_MAP"; then
   echo "ARCHITECTURE_MAP.md must cite per-key delegate Sendable mesh T-578 (T-580)"
   exit 1
@@ -1956,7 +1966,7 @@ if ! rg -qF "${doc_unchecked} \`@unchecked\`" "$MESH_HUB"; then
 fi
 
 if ! rg -q '2\+5\+2' "$MESH_HUB" || ! rg -q 'T-439' "$MESH_HUB"; then
-  echo "GOVERNANCE_SSOT_MESHES must cite Sendable buckets T-439 2+5+6 (T-643)"
+  echo "GOVERNANCE_SSOT_MESHES must cite Sendable buckets T-439 2+5+2 (T-643)"
   exit 1
 fi
 
@@ -1999,6 +2009,11 @@ fi
 comp_domain_mesh="$ROOT/docs/architecture/COMPONENT_DOMAIN_SSOT_MESH.md"
 if ! rg -qF "$unchecked_row" "$comp_domain_mesh"; then
   echo "COMPONENT_DOMAIN_SSOT_MESH.md must cite @unchecked budget $doc_unchecked (T-559)"
+  exit 1
+fi
+
+if ! rg -q 'T-643' "$comp_domain_mesh" || ! rg -q 'E-002b' "$comp_domain_mesh"; then
+  echo "COMPONENT_DOMAIN_SSOT_MESH.md must cite Pond E-002b closed T-643 (T-650)"
   exit 1
 fi
 

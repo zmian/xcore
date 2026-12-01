@@ -3080,3 +3080,8 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 
 - **Docs:** `POPUP_COMPONENT`, `FORMATTER_CODING_FORMAT_STYLE`, `POND_STORAGE` → **9→8** / **Cache** / **P-002**.
 - **Enforce:** `audit_popup_transition_call_sites.sh`, `audit_formatter_coding_call_sites.sh`, `audit_pond_userdefaults_call_sites.sh`.
+
+### Round 561 — Architecture map E-002b mesh (T-650)
+
+- **Docs:** `ARCHITECTURE_MAP.md`, `COMPONENT_DOMAIN_SSOT_MESH.md` — **E-002b** / **T-643**; **Cache** rank **1**.
+- **Enforce:** `audit_registry_catalog.sh` Pond + arch map + domain mesh guards; fix stale **2+5+6** audit echo text.

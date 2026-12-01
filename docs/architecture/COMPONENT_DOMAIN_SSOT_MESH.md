@@ -27,7 +27,7 @@ Root primitives: [SWIFT_COMPONENT_ROOT_PRIMITIVES.md](./SWIFT_COMPONENT_ROOT_PRI
 
 | Folder | SSOT | Notes |
 | --- | --- | --- |
-| `Pond` | [POND_STORAGE.md](./POND_STORAGE.md) | Dependency placement + E-002 |
+| `Pond` | [POND_STORAGE.md](./POND_STORAGE.md) | Dependency placement; **E-002** / **E-002b** **closed T-641** / **T-643** |
 | `Popup` | [POPUP_COMPONENT.md](./POPUP_COMPONENT.md) | E-001 **closed T-639** |
 | `Theme` | [THEME_COMPONENT.md](./THEME_COMPONENT.md) | [SPACING_SCALE.md](./SPACING_SCALE.md) |
 | `DataStatusView` | [DATA_STATUS_COMPONENT.md](./DATA_STATUS_COMPONENT.md) | Presentation half of T-314 |
