@@ -1206,6 +1206,11 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Verify:** `make audit-architecture` (**44/44**).
 - **macOS:** [46550837226](https://github.com/zmian/xcore/actions/runs/46550837226) (**T-628**).
 
+### Round 541 — Placement router post E-011 (T-629)
+
+- **Docs:** `LAYOUT_INDEXES`, `adr/0009` — budget **15**; E-011 closed **T-627**/**T-628**.
+- **Verify:** `make audit-architecture`.
+
 ### Round 540 — macOS proof E-011 (T-628)
 
 - **Docs:** `GOVERNANCE_SUMMARY`, `AUDIO_PLAYER_CLIENT`, roadmap — **`e0391d82`** green.
@@ -1216,7 +1221,7 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Docs:** `GOVERNANCE_SUMMARY` latest green **`064c0070`** (**T-622**–**T-624**); **T-625** `AGENTS` + CI evidence → **T-622**.
 - **Enforce:** `audit_registry_catalog.sh`.
 - **Verify:** `make audit-architecture` (**44/44**); macOS [46548047354](https://github.com/zmian/xcore/actions/runs/46548047354).
-- **Next:** **T-627** E-011 code spike.
+- **Next:** closed **T-627** / **T-628**.
 
 ### Round 537 — Agent routing for E-011 gate (T-625)
 

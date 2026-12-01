@@ -1400,8 +1400,8 @@ if ! rg -q 'T-589' "$ADR0009"; then
   exit 1
 fi
 
-if ! rg -q 'T-622' "$ADR0009" || ! rg -q 'AUDIO_PLAYER_CLIENT' "$ADR0009"; then
-  echo "ADR 0009 must cite E-011 exploration gate T-622 (T-624)"
+if ! rg -q 'T-627' "$ADR0009" || ! rg -q 'AUDIO_PLAYER_CLIENT' "$ADR0009"; then
+  echo "ADR 0009 must cite E-011 closed T-627 (T-629)"
   exit 1
 fi
 
