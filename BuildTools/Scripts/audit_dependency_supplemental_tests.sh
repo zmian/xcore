@@ -92,6 +92,12 @@ if ! rg -q 'fromCompletionDisplayStringsPreservesOrderAndFields' "$address_resul
   exit 1
 fi
 
+live_address_tests="$ROOT/Tests/XcoreTests/Clients/LiveAddressSearchClientTests.swift"
+if [[ ! -f "$live_address_tests" ]] || ! rg -q 'suggestionResultsEmptyForBlankQuery' "$live_address_tests"; then
+  echo "LiveAddressSearchClientTests must cover suggestionResults blank query (T-733)"
+  exit 1
+fi
+
 if ! rg -q 'AddressSearchResultTests' "$DOC" || ! rg 'AddressSearchResultTests' "$DOC" | rg -q 'T-705'; then
   echo "DEPENDENCY_SUPPLEMENTAL_TESTS.md must index AddressSearchResultTests (T-706)"
   exit 1

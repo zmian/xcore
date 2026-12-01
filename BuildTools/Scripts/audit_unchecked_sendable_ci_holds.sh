@@ -293,6 +293,12 @@ if [[ ! -f "$ADDRESS_RESULT" ]] || ! rg -qF 'fromCompletionDisplayStrings' "$ADD
   fail=1
 fi
 
+ADDRESS_LIVE="$SOURCES/Swift/Dependencies/AddressSearch/Client/AddressSearchClient+Live.swift"
+if [[ ! -f "$ADDRESS_LIVE" ]] || ! rg -qF 'suggestionResults(matching query:' "$ADDRESS_LIVE" || ! rg -qF 'searchResponse(for request:' "$ADDRESS_LIVE"; then
+  echo "LiveAddressSearchClient must expose P-005 suggestionResults/searchResponse prep (T-733)"
+  fail=1
+fi
+
 if rg -q 'class Delegate: NSObject' "$ADDRESS_CLIENT_DIR" --glob '*.swift'; then
   echo "Address search must not use nested Delegate type (T-285)"
   fail=1

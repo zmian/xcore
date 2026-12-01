@@ -3410,3 +3410,9 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 
 - **Docs:** `DEPENDENCY_UNCHECKED_SENDABLE` + `AUDIT_INDEX` cite **T-728** / **T-731** `ci_holds` mesh.
 - **Audit:** `audit_audit_index` / inventory hub guards (**T-732**).
+
+### Round 625 — P-005 MKLocalSearch prep (T-733)
+
+- **Code:** shared `searchResponse`; `suggestionResults(matching:)` (completer `observe` unchanged).
+- **Tests:** blank-query supplemental test; MapKit query test **`#if !CI`**.
+- **Docs/audit:** observe migration SSOT; `ci_holds` / product-gates / supplemental (**T-733**).

@@ -115,17 +115,10 @@ public final class LiveAddressSearchClient: Sendable {
         }
     }
 
-    /// Performs a request to the maps API to obtain a map item.
-    private func perform(request: MKLocalSearch.Request) async throws -> MKMapItem {
+    /// Starts a `MKLocalSearch` (shared by `query`, `resolve`, and **P-005** suggestion path).
+    private func searchResponse(for request: MKLocalSearch.Request) async throws -> MKLocalSearch.Response {
         do {
-            let search = MKLocalSearch(request: request)
-            let response = try await search.start()
-
-            if let mapItem = response.mapItems.first {
-                return mapItem
-            } else {
-                throw AppError.decodingFailedInvalidData()
-            }
+            return try await MKLocalSearch(request: request).start()
         } catch {
             let decodingErrorCodes = [
                 MKError.decodingFailed,
@@ -139,6 +132,41 @@ public final class LiveAddressSearchClient: Sendable {
 
             throw error.asAppError(or: .decodingFailedInvalidData())
         }
+    }
+
+    /// Performs a request to the maps API to obtain a map item.
+    private func perform(request: MKLocalSearch.Request) async throws -> MKMapItem {
+        let response = try await searchResponse(for: request)
+
+        if let mapItem = response.mapItems.first {
+            return mapItem
+        }
+
+        throw AppError.decodingFailedInvalidData()
+    }
+
+    /// **P-005** migration target — `MKLocalSearch` suggestion rows (completer-backed `observe` remains until gate closes).
+    func suggestionResults(matching query: String) async -> [AddressSearchResult] {
+        let trimmed = query.trimmed()
+        guard !trimmed.isEmpty else { return [] }
+
+        let request = MKLocalSearch.Request().apply {
+            $0.naturalLanguageQuery = trimmed
+            $0.resultTypes = .address
+        }
+
+        guard let response = try? await searchResponse(for: request) else {
+            return []
+        }
+
+        return response.mapItems.map(mapSearchResultRow(from:))
+    }
+
+    private func mapSearchResultRow(from item: MKMapItem) -> AddressSearchResult {
+        AddressSearchResult(
+            title: item.name ?? item.placemark.title ?? "",
+            subtitle: item.placemark.subtitle ?? ""
+        )
     }
 
     private func supportedRegionValidation(_ countryCode: String?) throws {

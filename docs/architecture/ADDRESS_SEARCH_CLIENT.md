@@ -21,7 +21,7 @@ Call sites use unlabeled closure invocation (e.g. `observe(sessionID)`, `updateQ
 
 | Type | Role |
 | --- | --- |
-| `LiveAddressSearchClient` | `Sendable` MapKit/Contacts engine wired by `AddressSearchClient.live` (public for `supportedRegions` tests) |
+| `LiveAddressSearchClient` | `Sendable` MapKit/Contacts engine wired by `AddressSearchClient.live` (public for `supportedRegions` tests); `suggestionResults(matching:)` (**T-733** **P-005** prep; `observe` still completer-backed) |
 | `LiveAddressSearchCompleterDelegate` | `@unchecked` `NSObject` + `MKLocalSearchCompleterDelegate` for `observe` sessions |
 
 Wiring: [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md) (async direct capture, **E-012**).

@@ -48,7 +48,7 @@ public func updateQuery(_ query: String, id: UUID) {
 }
 ```
 
-`scheduleSearch` should call existing `perform(request:)` / result mapping used by `query`, with debounce aligned to Example UX (product picks interval during **P-005**). Map suggestion rows through `AddressSearchResult.fromCompletionDisplayStrings` when title/subtitle pairs are known (**T-728**).
+`scheduleSearch` should call `LiveAddressSearchClient.searchResponse(for:)` / `suggestionResults(matching:)` (**T-733**; shared error mapping with `query` / `resolve`), with debounce aligned to Example UX (product picks interval during **P-005**). Row mapping uses `mapSearchResultRow` / `fromCompletionDisplayStrings` (**T-728**).
 
 ## Closure checklist (**P-005**)
 

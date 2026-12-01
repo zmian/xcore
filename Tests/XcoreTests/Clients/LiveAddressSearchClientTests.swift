@@ -275,5 +275,18 @@ extension LiveAddressSearchClientTests {
             Issue.record(error, sourceLocation: sourceLocation)
         }
     }
+
+    @Test(.disabled(if: TestEnvironment.isCI, "Depends on live MapKit search."))
+    func suggestionResultsReturnsRowsForQuery() async {
+        let client = LiveAddressSearchClient()
+        let results = await client.suggestionResults(matching: "1 Infinite Loop")
+        #expect(!results.isEmpty)
+    }
+
+    @Test
+    func suggestionResultsEmptyForBlankQuery() async {
+        let client = LiveAddressSearchClient()
+        #expect(await client.suggestionResults(matching: "   ").isEmpty)
+    }
 }
 #endif
