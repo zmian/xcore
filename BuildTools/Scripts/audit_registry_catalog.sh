@@ -733,6 +733,11 @@ if ! rg -q 'T-737' "$MESH_HUB" || ! rg -q 'addressSearchRequest' "$MESH_HUB"; th
   exit 1
 fi
 
+if ! rg -q 'T-748' "$MESH_HUB" || ! rg -q 'T-752' "$MESH_HUB" || ! rg -q 'T-757' "$MESH_HUB"; then
+  echo "GOVERNANCE_SSOT_MESHES must cite macOS proof chain T-748/T-752/T-757 (T-758)"
+  exit 1
+fi
+
 if ! rg -q 'COMPOSITE_REGISTRATION' "$AGENTS"; then
   echo "AGENTS.md must reference COMPOSITE_REGISTRATION.md (T-354)"
   exit 1

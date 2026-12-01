@@ -80,4 +80,9 @@ if ! rg -q 'LiveDelegate' "$INDEX" || ! rg -q 'T-603' "$INDEX"; then
   exit 1
 fi
 
+if ! rg -q 'T-748' "$INDEX" || ! rg -q 'T-752' "$INDEX"; then
+  echo "AUDIT_INDEX must document macOS proof T-748/T-752 (T-758)"
+  exit 1
+fi
+
 echo "Audit index catalog passed (${#makefile_scripts[@]} scripts)."

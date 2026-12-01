@@ -3515,3 +3515,8 @@ See [TASK_POOL.md](./TASK_POOL.md). **`@unchecked` budget **7**** (**T-439** **1
 
 - **Docs:** `REGISTRY_CATALOG` cites **T-748**/**T-752** on summary + CI evidence rows.
 - **Audit:** `audit_registry_catalog` (**T-757**). **PROGRESS** stale **T-748** bullets cleared.
+
+### Round 644 — audit index macOS proof mesh (T-758)
+
+- **Docs:** `AUDIT_INDEX`, `GOVERNANCE_SSOT_MESHES` — **T-748**/**T-752**/**T-757** router.
+- **Audit:** `audit_audit_index`, `audit_registry_catalog` (**T-758**).

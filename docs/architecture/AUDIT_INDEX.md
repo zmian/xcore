@@ -3,7 +3,7 @@
 Run from repo root: **`make audit-architecture`** (no Xcode). Wired in `.github/workflows/ci.yml`.  
 Agent start: [GOVERNANCE_SUMMARY.md](./GOVERNANCE_SUMMARY.md) · [REGISTRY_CATALOG.md](./REGISTRY_CATALOG.md) · placement [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md).
 
-**macOS CI:** requires Homebrew `ripgrep`; scripts target **Bash 3.2** (no `mapfile`, no associative arrays). Linux agents may use newer Bash — keep scripts portable.
+**macOS CI:** requires Homebrew `ripgrep`; scripts target **Bash 3.2** (no `mapfile`, no associative arrays). Linux agents may use newer Bash — keep scripts portable. Record latest-green only when `gh` shows check-run **`conclusion: success`** (**T-752**); head proof **`9c90a8ef`** (**T-748**) — [GOVERNANCE_SUMMARY.md](./GOVERNANCE_SUMMARY.md) · [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md).
 
 **Sendable site buckets (**T-439**):** **1+5+1** — `audit_dependency_unchecked_sendable_sites.sh` (**1**; push removed **T-717**; per-key § **T-578** via `audit_dependency_per_key_live_ssot.sh`), `audit_sendable_primitives_sites.sh` (**5**), component call-site audits **T-400–T-415** (**1**); delegate doc mesh **closed T-578–T-584**; total parity via `audit_unchecked_sendable_inventory.sh`.
 
@@ -32,7 +32,7 @@ Agent start: [GOVERNANCE_SUMMARY.md](./GOVERNANCE_SUMMARY.md) · [REGISTRY_CATAL
 | `BuildTools/Scripts/audit_sendable_primitives_sites.sh` | `SENDABLE_PRIMITIVES.md` — **5** conditional `@unchecked` sites in **4** primitive files (**T-425**). |
 | `BuildTools/Scripts/audit_concurrency_inventory.sh` | `nonisolated(unsafe)` count matches `CONCURRENCY_INVENTORY.md`. |
 | `BuildTools/Scripts/audit_unchecked_sendable_inventory.sh` | `@unchecked Sendable` count matches `UNCHECKED_SENDABLE_INVENTORY.md` (ADR 0007). |
-| `BuildTools/Scripts/audit_unchecked_sendable_ci_holds.sh` | CI holds E-001–E-014; macOS proof rows (**T-722**, **T-730**); `fromCompletionDisplayStrings` hold (**T-731**); platform delegates (ADR 0010); ADR **0012** payload SSOT (**T-550**, **T-555**). Hub: [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md). |
+| `BuildTools/Scripts/audit_unchecked_sendable_ci_holds.sh` | CI holds E-001–E-014; macOS proof rows (**T-722**, **T-730**–**T-748**); `fromCompletionDisplayStrings` hold (**T-731**); verify `gh` **success** (**T-752**); platform delegates (ADR 0010); ADR **0012** payload SSOT (**T-550**, **T-555**). Hub: [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md). |
 | `BuildTools/Scripts/audit_associated_object_keys.sh` | No `nonisolated(unsafe)`; `AssociatedKey` uses `UInt8` tokens (ADR 0006). |
 | `BuildTools/Scripts/audit_module_placement.sh` | `DependencyKey` under `Swift/Dependencies/` (Pond excepted); no `IssueReporting`; canonical `Unimplemented:` strings (ADR 0003). |
 | `BuildTools/Scripts/audit_layer_imports.sh` | Cross-layer imports match `LAYER_IMPORTS.md` (Cocoa→SwiftUI, Swift/Components→UIKit; ADR 0003). |
@@ -49,7 +49,7 @@ Agent start: [GOVERNANCE_SUMMARY.md](./GOVERNANCE_SUMMARY.md) · [REGISTRY_CATAL
 | `BuildTools/Scripts/audit_pond_userdefaults_call_sites.sh` | `POND_STORAGE.md` — `UserDefaultsPond(` sites (E-002 spike **T-415**). |
 | `BuildTools/Scripts/audit_coding_defaults.sh` | `CodingFormatStyleDefaults` SSOT; `JSONEncoder()` / `JSONDecoder()` instantiation allowlist (T-348). |
 | `BuildTools/Scripts/audit_composite_registration.sh` | FeatureFlag / ImageFetcher / Analytics composites dedupe by `id` (ADR 0004 only; not `EventsClient` — [COMPOSITE_REGISTRATION.md](./COMPOSITE_REGISTRATION.md) § Event bus, **T-385**; ImageTransform exempt). |
-| `BuildTools/Scripts/audit_registry_catalog.sh` | Pond variants: InMemory `applyWrite`; UserDefaults/Keychain `applyWriteTrappingSaveErrors`; `readValue` only on `get`; no JSON in variants — T-334–T-346. |
+| `BuildTools/Scripts/audit_registry_catalog.sh` | Pond variants: InMemory `applyWrite`; UserDefaults/Keychain `applyWriteTrappingSaveErrors`; `readValue` only on `get`; no JSON in variants — T-334–T-346; `GOVERNANCE_SUMMARY` latest green **T-748**; catalog macOS router **T-757**. |
 | `BuildTools/Scripts/audit_governance_metrics.sh` | `GOVERNANCE_METRICS.md` matches live inventory totals + `TEST_CI_POLICY.md` CI test budgets. |
 | `BuildTools/Scripts/audit_product_gates.sh` | `PRODUCT_GATES.md` matches P-001–P-003 SSOT docs; Sendable **T-439** routing (**T-446**); pending gate mesh **T-587–T-589**. |
 | `BuildTools/Scripts/audit_audit_index.sh` | `AUDIT_INDEX.md` matches `Makefile` `audit-architecture` script list. |
