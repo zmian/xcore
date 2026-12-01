@@ -714,3 +714,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-690 | **Done:** `deliverOpenedAppFromNotification` live API (**P-004** prep) |
 | T-691 | **Done:** supplemental test index + ADR **0013** deliver mesh |
 | T-692 | **Done:** fix `Task` return type on deliver test (macOS **4d2d094f**) |
+| T-693 | **Done:** fix closure call site (no `snapshot:` label; macOS **e067ce9f**) |

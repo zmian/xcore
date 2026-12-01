@@ -56,7 +56,7 @@ struct PushNotificationsClientTests {
                 return nil
             }
 
-            pushNotifications.deliverOpenedAppFromNotification(snapshot: snapshot)
+            pushNotifications.deliverOpenedAppFromNotification(snapshot)
 
             let received = await receive.value
             #expect(received == snapshot)

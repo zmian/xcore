@@ -46,7 +46,7 @@ final class AppNotificationCenterDelegate: NSObject, UNUserNotificationCenterDel
     ) {
         pendingDidReceiveCompletion = completionHandler
         let snapshot = PushNotificationCenterRouting.openedAppSnapshot(from: response)
-        pushNotifications.deliverOpenedAppFromNotification(snapshot: snapshot)
+        pushNotifications.deliverOpenedAppFromNotification(snapshot)
     }
 
     func userNotificationCenter(

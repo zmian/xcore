@@ -3272,3 +3272,7 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 ### Round 597 — Deliver test compile fix (T-692)
 
 - **Test:** explicit `Task<PushNotificationResponseSnapshot?, Never>` (macOS **4d2d094f** test failure).
+
+### Round 598 — Deliver closure call site (T-693)
+
+- **Test/docs:** `deliverOpenedAppFromNotification(snapshot)` — struct closure field (macOS **e067ce9f** extraneous label).
