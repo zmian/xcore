@@ -12,6 +12,14 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for removing `LiveAddress
 
 Example (`AddressFormReducer`) calls `observe(state.id)` on appear, `updateQuery` on search binding changes, and cancels on disappear.
 
+## Package live contract (today)
+
+| API | Behavior |
+| --- | --- |
+| `observe(id:)` | Registers `LiveAddressSearchCompleterDelegate` in per-id `delegates` map; yields completer results |
+| `updateQuery(_:id:)` | Updates completer query for that session id |
+| Termination | Clears delegate entry for id |
+
 ## Target shape (post **P-005**)
 
 Replace completer sessions with debounced async `MKLocalSearch` (same engine as `query` / `resolve`):

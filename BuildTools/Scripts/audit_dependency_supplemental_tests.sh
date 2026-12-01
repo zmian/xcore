@@ -51,6 +51,11 @@ if ! rg -q 'PushNotificationCenterRoutingTests' "$DOC" || \
   exit 1
 fi
 
+if ! rg -q 'PUSH_NOTIFICATION_CENTER_HOST_INTEGRATION' "$DOC"; then
+  echo "DEPENDENCY_SUPPLEMENTAL_TESTS.md must link host integration SSOT on routing tests row (T-689)"
+  exit 1
+fi
+
 errors=0
 while IFS='|' read -r _ path _; do
   path="$(echo "$path" | tr -d '`' | sed 's/^ *//;s/ *$//')"

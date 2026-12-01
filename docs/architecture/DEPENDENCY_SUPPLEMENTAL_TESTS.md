@@ -12,7 +12,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Tests that exercise dependency
 | `Tests/XcoreTests/Clients/SessionCounterPondStorageTests.swift` | `SESSION_COUNTER_POND_STORAGE` Pond count + review ([SESSION_COUNTER_CLIENT.md](./SESSION_COUNTER_CLIENT.md)); `@Suite(.serialized)` (**T-523**); `FeatureFlag.setValue` (**T-521**, **T-517**) |
 | `Tests/XcoreTests/Clients/AppPhaseRemoteNotificationPayloadTests.swift` | ADR 0012 remote-notification JSON snapshot (**T-546**, [APP_PHASE_CLIENT.md](./APP_PHASE_CLIENT.md)) |
 | `Tests/XcoreTests/Clients/PushNotificationResponseSnapshotTests.swift` | ADR 0012 push open snapshot (**T-555**, [PUSH_NOTIFICATIONS_CLIENT.md](./PUSH_NOTIFICATIONS_CLIENT.md)) |
-| `Tests/XcoreTests/Clients/PushNotificationCenterRoutingTests.swift` | P-004 routing SSOT (**T-673**, [PUSH_NOTIFICATIONS_CLIENT.md](./PUSH_NOTIFICATIONS_CLIENT.md)) |
+| `Tests/XcoreTests/Clients/PushNotificationCenterRoutingTests.swift` | P-004 routing SSOT (**T-673**); host migration sketch [PUSH_NOTIFICATION_CENTER_HOST_INTEGRATION.md](./PUSH_NOTIFICATION_CENTER_HOST_INTEGRATION.md) (**T-689**) |
 
 ## Enforcement
 

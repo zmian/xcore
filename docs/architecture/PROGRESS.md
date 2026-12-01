@@ -3251,3 +3251,9 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 
 - **Docs:** `PRODUCT_GATES` **P-004** / **P-005** rows; `DEPENDENCY_UNCHECKED_SENDABLE` hub table.
 - **Enforce:** `audit_product_gates.sh` on gate index migration links.
+
+### Round 594 — Live contract on migration SSOT (T-689)
+
+- **Docs:** package today vs **P-004** / **P-005** delta on host/observe migration docs.
+- **Enforce:** `audit_dependency_supplemental_tests.sh` — routing tests row links host integration SSOT.
+- **CI:** prior tip green **`69befd23`** ([run 46607136806](https://github.com/zmian/xcore/actions/runs/46607136806)) — **T-687** / **T-688**.
