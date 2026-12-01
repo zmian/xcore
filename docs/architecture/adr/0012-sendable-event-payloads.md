@@ -40,7 +40,7 @@ Annotation deletion and `LockIsolated` wrappers were already ruled out for live 
 | Field | Implementation |
 | --- | --- |
 | `center`, `response` | ``PushNotificationResponseSnapshot`` on ``Event/openedAppFromNotification(snapshot:)`` |
-| `completion` | ``LivePushNotificationsCenterDelegate``; ``finishOpenedAppFromNotificationResponse()`` |
+| `completion` | Host `LockIsolated` via ``registerOpenedNotificationResponseCompletion`` (**T-695**); ``finishOpenedAppFromNotificationResponse()`` — no package delegate (**T-717**) |
 
 ## Consequences
 

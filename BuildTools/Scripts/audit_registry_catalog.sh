@@ -120,6 +120,11 @@ if ! rg -q 'T-555' "$ADR_0012"; then
   exit 1
 fi
 
+if ! rg -q 'T-717' "$ADR_0012"; then
+  echo "adr/0012-sendable-event-payloads.md must cite T-717 host completion routing (T-720)"
+  exit 1
+fi
+
 if rg -q 'Payload redesign options (not implemented)' "$ADR_0012"; then
   echo "ADR 0012 must not claim payload redesign not implemented (T-563)"
   exit 1
