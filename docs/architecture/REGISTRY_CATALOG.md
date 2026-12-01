@@ -30,7 +30,7 @@ Single entry point for architecture artifacts on [PR #153](https://github.com/zm
 | [EVENTS_CLIENT.md](./EVENTS_CLIENT.md) | `EventsClient` template (ADR 0002); `AppPhaseClient`; not ADR 0004 composite (**T-379**) |
 | [ADDRESS_SEARCH_CLIENT.md](./ADDRESS_SEARCH_CLIENT.md) | Address search struct client |
 | [PUSH_NOTIFICATIONS_CLIENT.md](./PUSH_NOTIFICATIONS_CLIENT.md) | Push live engine + center delegate (T-276) |
-| [AUDIO_PLAYER_CLIENT.md](./AUDIO_PLAYER_CLIENT.md) | Audio sync holder + `+LiveEngine` (**T-611**); E-011 design queue (**T-608**) |
+| [AUDIO_PLAYER_CLIENT.md](./AUDIO_PLAYER_CLIENT.md) | Audio sync holder + `+LiveEngine` (**T-611**); E-011 queue (**T-608**); exploration gate **T-622** |
 | [SESSION_COUNTER_CLIENT.md](./SESSION_COUNTER_CLIENT.md) | Session counter E-007 + `+LiveEngine` (**T-612**); Sendable struct (T-281) |
 | [STATELESS_LIVE_DEPENDENCY_CLIENTS.md](./STATELESS_LIVE_DEPENDENCY_CLIENTS.md) | Stateless `+Live` pattern hub E-013 (T-282) |
 | [HAPTIC_FEEDBACK_CLIENT.md](./HAPTIC_FEEDBACK_CLIENT.md) | Haptic engines + impact `FeedbackStyle` wiring (T-511) |

@@ -1400,6 +1400,16 @@ if ! rg -q 'T-589' "$ADR0009"; then
   exit 1
 fi
 
+if ! rg -q 'T-622' "$ADR0009" || ! rg -q 'AUDIO_PLAYER_CLIENT' "$ADR0009"; then
+  echo "ADR 0009 must cite E-011 exploration gate T-622 (T-624)"
+  exit 1
+fi
+
+if ! rg -q 'T-622' "$CATALOG" || ! echo "$(rg 'AUDIO_PLAYER_CLIENT' "$CATALOG" | head -1)" | rg -q 'T-622'; then
+  echo "REGISTRY_CATALOG AUDIO_PLAYER row must cite exploration gate T-622 (T-624)"
+  exit 1
+fi
+
 if ! rg -q 'PRODUCT_GATES' "$LIVE_WIRING" || ! rg -q 'T-446' "$LIVE_WIRING"; then
   echo "DEPENDENCY_LIVE_WIRING must cite product gates T-446 (T-488)"
   exit 1

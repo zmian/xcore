@@ -1199,6 +1199,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 536 — ADR 0009 E-011 gate routing (T-624)
+
+- **Docs:** `adr/0009`, `REGISTRY_CATALOG` AUDIO_PLAYER row.
+- **Enforce:** `audit_registry_catalog.sh`.
+- **Verify:** `make audit-architecture`.
+
 ### Round 535 — Dependency Sendable hub E-011 routing (T-623)
 
 - **Docs:** `DEPENDENCY_UNCHECKED_SENDABLE` active track **T-619** / **T-622**.

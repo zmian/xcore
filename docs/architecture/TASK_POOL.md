@@ -643,3 +643,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-621 | **Done:** `DEPENDENCY_REGISTRY` live wiring table rows; `audit_dependency_registry.sh` |
 | T-622 | **Done:** E-011 agent exploration gate on `AUDIO_PLAYER_CLIENT`; Sendable mesh |
 | T-623 | **Done:** `DEPENDENCY_UNCHECKED_SENDABLE` active track → **T-619** / **T-622** |
+| T-624 | **Done:** ADR **0009** + `REGISTRY_CATALOG` cite E-011 gate **T-622** |

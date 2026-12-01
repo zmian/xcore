@@ -12,7 +12,7 @@ ADR 0007 allows removing `@unchecked` when types can be made properly `Sendable`
 
 1. **Evidence SSOT:** `UNCHECKED_SENDABLE_CI_EVIDENCE.md` records each failed or forbidden pattern (E-001–E-013) with task IDs and failing type messages.
 2. **Enforcement:** `audit_unchecked_sendable_ci_holds.sh` asserts canonical code for E-003–E-013 (holders, banned `LockIsolated` bridges, required sync `.live` holders, stateless lives), platform delegate layout (ADR 0010), and ADR **0012** payload SSOT (`AppPhase` plain `Sendable` **T-550**; `PushNotificationResponseSnapshot` + no `NotificationReceivedHandler` **T-555**). Dependency `.live` patterns: [DEPENDENCY_LIVE_WIRING.md](../DEPENDENCY_LIVE_WIRING.md).
-3. **Agent rule:** Do not delete `RegexValidationPattern`, `DoneSubscriberCancellables`, or downgrade listed `@unchecked` sites; do not re-apply E-009–E-011 `LockIsolated` bridges, E-012 async holders, or E-013 stateless holders without a **new** lever and green macOS CI proof (new evidence row).
+3. **Agent rule:** Do not delete `RegexValidationPattern`, `DoneSubscriberCancellables`, or downgrade listed `@unchecked` sites; do not re-apply E-009–E-011 `LockIsolated` bridges, E-012 async holders, or E-013 stateless holders without a **new** lever and green macOS CI proof (new evidence row). **E-011:** complete [AUDIO_PLAYER_CLIENT.md](../AUDIO_PLAYER_CLIENT.md) § agent exploration gate (**T-622**) before code.
 
 ## Consequences
 
