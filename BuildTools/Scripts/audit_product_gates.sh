@@ -192,6 +192,10 @@ for entry in "${required_pending[@]}"; do
       echo "PUSH_NOTIFICATIONS_CLIENT.md must document registerOpenedNotificationResponseCompletion (T-695)"
       exit 1
     fi
+    if ! rg -q 'LiveConfiguration' "$ARCH/$doc" || ! rg -q 'T-700' "$ARCH/$doc"; then
+      echo "PUSH_NOTIFICATIONS_CLIENT.md must document LiveConfiguration (T-701)"
+      exit 1
+    fi
   fi
   if [[ "$id" == "P-005" ]]; then
     if ! rg -q '0014-address-search-without-completer' "$ARCH/$doc"; then
@@ -216,6 +220,12 @@ for entry in "${required_pending[@]}"; do
     fi
   fi
 done
+
+HOST_INTEGRATION="$ARCH/PUSH_NOTIFICATION_CENTER_HOST_INTEGRATION.md"
+if [[ ! -f "$HOST_INTEGRATION" ]] || ! rg -q 'LiveConfiguration' "$HOST_INTEGRATION" || ! rg -q 'T-700' "$HOST_INTEGRATION"; then
+  echo "PUSH_NOTIFICATION_CENTER_HOST_INTEGRATION.md must document LiveConfiguration (T-701)"
+  exit 1
+fi
 
 for entry in "${required_resolved[@]}"; do
   id="${entry%%:*}"

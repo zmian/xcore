@@ -92,6 +92,16 @@ if ! rg -q 'PUSH_NOTIFICATION_CENTER_HOST_INTEGRATION' "$DOC"; then
   exit 1
 fi
 
+PUSH_DOC="$ARCH/PUSH_NOTIFICATIONS_CLIENT.md"
+if ! rg -q 'LiveConfiguration' "$DOC" || ! rg -q 'T-700' "$DOC"; then
+  echo "DEPENDENCY_PER_KEY_LIVE_SSOT.md must cite push LiveConfiguration T-700 (T-701)"
+  exit 1
+fi
+if ! rg -q 'LiveConfiguration' "$PUSH_DOC" || ! rg -q 'T-700' "$PUSH_DOC"; then
+  echo "PUSH_NOTIFICATIONS_CLIENT.md must document LiveConfiguration T-700 (T-701)"
+  exit 1
+fi
+
 if ! rg -q 'ADDRESS_SEARCH_OBSERVE_MIGRATION' "$DOC"; then
   echo "DEPENDENCY_PER_KEY_LIVE_SSOT.md must link address observe migration SSOT (T-687)"
   exit 1

@@ -3305,3 +3305,8 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 
 - **Code:** `LiveConfiguration` + `live(configuration:)`; `hostDelegate` skips package `center.delegate`.
 - **Docs/audits:** host integration checklist item **1** landed; ADR **0013** decision **1**.
+
+### Round 605 — T-700 governance mesh (T-701)
+
+- **Docs:** `DEPENDENCY_LIVE_WIRING`, per-key SSOT, Sendable inventory/roadmap, `PRODUCT_GATES`.
+- **Audits:** `audit_product_gates.sh`, `audit_dependency_per_key_live_ssot.sh`.
