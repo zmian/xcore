@@ -39,13 +39,18 @@ final class ExampleAppDelegate: PhaseForwarderAppDelegate {
 final class ExampleNotificationCenterDelegate: NSObject, UNUserNotificationCenterDelegate {
     @Dependency(\.pushNotifications) private var pushNotifications
     @Dependency(\.appPhase) private var appPhase
+    private var pendingDidReceiveCompletion: (() -> Void)?
 
     func userNotificationCenter(
         _ center: UNUserNotificationCenter,
         didReceive response: UNNotificationResponse,
         withCompletionHandler completionHandler: @escaping () -> Void
     ) {
-        pushNotifications.registerOpenedNotificationResponseCompletion(completionHandler)
+        pendingDidReceiveCompletion = completionHandler
+        pushNotifications.registerOpenedNotificationResponseCompletion { [weak self] in
+            self?.pendingDidReceiveCompletion?()
+            self?.pendingDidReceiveCompletion = nil
+        }
         let snapshot = PushNotificationCenterRouting.openedAppSnapshot(from: response)
         pushNotifications.deliverOpenedAppFromNotification(snapshot)
     }
