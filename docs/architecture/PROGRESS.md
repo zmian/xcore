@@ -3052,3 +3052,7 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 - **Migrate:** `KeychainAuthenticationPolicy` wraps policy `rawValue`; `Storage` plain `Sendable`.
 - **Breaking:** `keychain(policy: KeychainAuthenticationPolicy)`; `Storage.keychain(authenticationPolicy:)`.
 - **Budget:** **10→9** (**2+5+2**); macOS CI proof → **T-644**.
+
+### Round 555 — E-002b macOS proof (T-644)
+
+- **Verify:** macOS green **`a23354bd`** [46566820618](https://github.com/zmian/xcore/actions/runs/46566820618); canonical green in `GOVERNANCE_SUMMARY.md`.

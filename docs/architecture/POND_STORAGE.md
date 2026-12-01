@@ -24,7 +24,7 @@ Do not add `extension Pond` on `*+Live.swift`. Use a folder-local storage helper
 
 **E-002 (closed T-641):** `UserDefaultsPond` stores optional `suiteName: String?` and resolves `UserDefaults` per call — plain `Sendable`. **Breaking:** use `init(suiteName:)` / `.userDefaults(suiteName:)` instead of `init(_: UserDefaults)`. macOS green **`fd6a24b3`** ([run 46564451156](https://github.com/zmian/xcore/actions/runs/46564451156)) — **T-642**.
 
-**E-002b (closed T-643):** `PondKey.Storage` is plain `Sendable`. `KeychainAuthenticationPolicy` stores KeychainAccess policy `rawValue` — **breaking** `keychain(policy: KeychainAuthenticationPolicy)`; use `Storage.keychain(authenticationPolicy:)` for `AuthenticationPolicy` values. macOS proof → **T-644**.
+**E-002b (closed T-643):** `PondKey.Storage` is plain `Sendable`. `KeychainAuthenticationPolicy` stores KeychainAccess policy `rawValue` — **breaking** `keychain(policy: KeychainAuthenticationPolicy)`; use `Storage.keychain(authenticationPolicy:)` for `AuthenticationPolicy` values. macOS green **`a23354bd`** ([run 46566820618](https://github.com/zmian/xcore/actions/runs/46566820618)) — **T-644**.
 
 Do not store `UserDefaults` on `UserDefaultsPond` or `AuthenticationPolicy` on `Storage` (`audit_unchecked_sendable_ci_holds.sh`).
 

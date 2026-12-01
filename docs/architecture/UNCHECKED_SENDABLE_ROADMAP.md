@@ -115,7 +115,7 @@ Ordered work for parallel agents lowering the **2** remaining component `@unchec
 
 - **Code:** `KeychainAuthenticationPolicy` token; plain `Sendable` `Storage`; **breaking** `keychain(policy: KeychainAuthenticationPolicy)` + `Storage.keychain(authenticationPolicy:)` ([POND_STORAGE.md](./POND_STORAGE.md)).
 - **Enforce:** `audit_unchecked_sendable_ci_holds.sh`.
-- macOS proof → **T-644** (pending).
+- macOS green **`a23354bd`** ([run 46566820618](https://github.com/zmian/xcore/actions/runs/46566820618)); budget **10→9** (**T-644**).
 
 ## E-011 `LiveAudioClient` (closed **T-627**)
 
