@@ -166,6 +166,10 @@ for entry in "${required_pending[@]}"; do
       echo "PUSH_NOTIFICATIONS_CLIENT.md must document PushNotificationCenterRouting SSOT (T-673)"
       exit 1
     fi
+    if ! rg -q 'foregroundAppPhase\(userInfo:' "$ARCH/$doc" || ! rg -q 'T-682' "$ARCH/$doc"; then
+      echo "PUSH_NOTIFICATIONS_CLIENT.md must document foregroundAppPhase(userInfo:) (T-682)"
+      exit 1
+    fi
   fi
   if [[ "$id" == "P-005" ]]; then
     if ! rg -q '0014-address-search-without-completer' "$ARCH/$doc"; then

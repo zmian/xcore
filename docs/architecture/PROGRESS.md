@@ -3225,3 +3225,8 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 
 - **Code:** `PushNotificationCenterRouting.foregroundAppPhase(userInfo:)` for **P-004** host delegates.
 - **Test:** `PushNotificationCenterRoutingTests.foregroundAppPhaseRoundTripsUserInfo`.
+- **CI:** green **`1c0d682b`** ([run 46600055671](https://github.com/zmian/xcore/actions/runs/46600055671)).
+
+### Round 589 — Routing API enforcement (T-683 / T-684)
+
+- **Enforce:** `ci_holds` + `audit_product_gates` for **T-682** routing surface; ADR **0013** host note.

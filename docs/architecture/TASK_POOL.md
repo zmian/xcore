@@ -704,3 +704,5 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-680 | **Done:** latest-green **`c75cb1cb`** |
 | T-681 | **Done:** ADR **0008** / CI evidence gate mesh; green **`2a2486ea`** |
 | T-682 | **Done:** `foregroundAppPhase(userInfo:)` + routing test |
+| T-683 | **Done:** `ci_holds` / P-004 audit for routing APIs |
+| T-684 | **Done:** latest-green **`1c0d682b`** |

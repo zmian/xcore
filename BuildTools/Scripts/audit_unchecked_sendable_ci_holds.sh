@@ -229,6 +229,12 @@ if ! rg -q 'PushNotificationCenterRouting' "$PUSH_DELEGATE"; then
   fail=1
 fi
 
+if ! rg -qF 'foregroundAppPhase(userInfo:' "$PUSH_ROUTING" || \
+   ! rg -qF 'foregroundAppPhase(for notification:' "$PUSH_ROUTING"; then
+  echo "PushNotificationCenterRouting must expose foregroundAppPhase userInfo + notification APIs (T-682)"
+  fail=1
+fi
+
 if ! rg -q 'pendingDidReceiveCompletion' "$PUSH_DELEGATE" || ! rg -q 'finishOpenedNotificationResponse' "$PUSH_DELEGATE"; then
   echo "Push didReceive completion must live on LivePushNotificationsCenterDelegate (T-555; E-012; T-598)"
   fail=1

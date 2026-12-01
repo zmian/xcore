@@ -21,7 +21,7 @@ ADR **0010** accepts in-package `+LiveDelegate.swift` until a reduction lands; t
 1. **Stop implicit delegate capture** — `.live` must not set `UNUserNotificationCenter.current().delegate` unless the host opts into package-owned wiring (default during migration: keep current behavior until Example migrates).
 2. **Host SSOT** — Example (or app target) owns a single `UNUserNotificationCenterDelegate` that forwards via `PushNotificationCenterRouting` (**T-673**):
    - `userNotificationCenter(_:didReceive:withCompletionHandler:)` → `PushNotificationsClient` open-event surface (snapshot + `finishOpenedAppFromNotificationResponse()` contract unchanged).
-   - `userNotificationCenter(_:willPresent:withCompletionHandler:)` → `AppPhase` remote-notification payload path (existing `appPhase` integration).
+   - `userNotificationCenter(_:willPresent:withCompletionHandler:)` → `PushNotificationCenterRouting.foregroundAppPhase(userInfo:)` / `foregroundAppPhase(for:)` (**T-682**).
 3. **Delete package delegate** — remove `PushNotificationsClient+LiveDelegate.swift` and `LivePushNotificationsCenterDelegate`; update [DEPENDENCY_UNCHECKED_SENDABLE.md](../DEPENDENCY_UNCHECKED_SENDABLE.md) site inventory (**2→1** dependency sites; package budget **8→7**).
 4. **Enforcement** — extend `audit_dependency_unchecked_sendable_sites.sh`, `audit_dependency_layout.sh` (delegate file removal), and `audit_unchecked_sendable_ci_holds.sh` after macOS CI proof; forbids reintroducing in-package `UNUserNotificationCenterDelegate` without ADR amendment.
 
