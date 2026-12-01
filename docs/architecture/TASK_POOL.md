@@ -649,4 +649,5 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-627 | **Done:** E-011 — plain `Sendable` `LiveAudioClient` + `@MainActor` session; budget **16→15** (**2+5+8**); audits + mesh |
 | T-628 | **Done:** macOS proof **`e0391d82`** [run 46550837226](https://github.com/zmian/xcore/actions/runs/46550837226) — **T-627**; `GOVERNANCE_SUMMARY` |
 | T-629 | **Done:** `LAYOUT_INDEXES` + ADR **0009** pivot post **T-628** (budget **15**, E-011 closed) |
-| T-630 | **Open:** next `@unchecked` lever (component spike or **P-002** gate) per roadmap |
+| T-630 | **Done:** per-key router + audits post E-011 (**T-627**); next lever **T-631** (component or **P-002**) |
+| T-631 | **Open:** next `@unchecked` component spike per [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md) (8 sites) or entropy batch |

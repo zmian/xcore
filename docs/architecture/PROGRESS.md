@@ -1211,6 +1211,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Docs:** `LAYOUT_INDEXES`, `adr/0009` — budget **15**; E-011 closed **T-627**/**T-628**.
 - **Verify:** `make audit-architecture`.
 
+### Round 542 — Per-key router post E-011 (T-630)
+
+- **Docs:** `DEPENDENCY_PER_KEY_LIVE_SSOT` audioPlayer plain `Sendable` **T-627**; `adr/README` **0010**; `PROGRESS` footer budget **15**.
+- **Enforce:** `audit_dependency_per_key_live_ssot.sh` (**T-630** guards).
+- **Verify:** `make audit-architecture`.
+
 ### Round 540 — macOS proof E-011 (T-628)
 
 - **Docs:** `GOVERNANCE_SUMMARY`, `AUDIO_PLAYER_CLIENT`, roadmap — **`e0391d82`** green.
@@ -2974,4 +2980,4 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 ## Next scheduled work (task pool excerpt)
 
-See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–T-555**) and hygiene (**T-556–T-558**) are on this branch; next levers: **P-002** / **P-003** (defaults), `@unchecked Sendable` budget **16** — [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md).
+See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–T-555**) and hygiene (**T-556–T-558**) are on this branch; next levers: **P-002** / **P-003** (defaults), `@unchecked Sendable` budget **15** — [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md).

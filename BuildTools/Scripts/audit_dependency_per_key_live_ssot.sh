@@ -72,6 +72,16 @@ if ! rg -q 'T-422' "$DOC"; then
   exit 1
 fi
 
+if ! rg -q 'T-627' "$DOC" || ! rg -q 'plain .Sendable. engine' "$DOC"; then
+  echo "DEPENDENCY_PER_KEY_LIVE_SSOT.md must document audioPlayer plain Sendable T-627 (T-630)"
+  exit 1
+fi
+
+if rg -q 'audioPlayer.*@unchecked' "$DOC"; then
+  echo "audioPlayer row must not cite @unchecked after T-627 (T-630)"
+  exit 1
+fi
+
 if ! rg -q 'LiveDelegate' "$DOC" || ! rg -q 'T-597' "$DOC"; then
   echo "DEPENDENCY_PER_KEY_LIVE_SSOT.md must document +LiveDelegate T-597 (T-602)"
   exit 1

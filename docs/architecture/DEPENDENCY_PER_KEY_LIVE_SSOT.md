@@ -7,7 +7,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Before editing a subfolder `+L
 | Key | Per-key SSOT | Notes |
 | --- | --- | --- |
 | `addressSearch` | [ADDRESS_SEARCH_CLIENT.md](./ADDRESS_SEARCH_CLIENT.md) | Nested `Client/`; `+LiveDelegate` **T-597**; `@unchecked` row **T-422** |
-| `audioPlayer` | [AUDIO_PLAYER_CLIENT.md](./AUDIO_PLAYER_CLIENT.md) | E-007 + E-011; `+LiveEngine` **T-611**; `@unchecked` row **T-422** |
+| `audioPlayer` | [AUDIO_PLAYER_CLIENT.md](./AUDIO_PLAYER_CLIENT.md) | E-007 + E-011 **closed T-627**; `+LiveEngine` **T-611**; plain `Sendable` engine |
 | `hapticFeedback` | [HAPTIC_FEEDBACK_CLIENT.md](./HAPTIC_FEEDBACK_CLIENT.md) | E-013; impact styles **T-498** |
 | `pushNotifications` | [PUSH_NOTIFICATIONS_CLIENT.md](./PUSH_NOTIFICATIONS_CLIENT.md) | `+LiveDelegate` **T-598**; T-276 engine; variant split; `@unchecked` row **T-422** |
 | `requestReview` | [REQUEST_REVIEW_CLIENT.md](./REQUEST_REVIEW_CLIENT.md) | Enable gate on `+Live`; visit gate on [SESSION_COUNTER_POND_STORAGE.md](./SESSION_COUNTER_POND_STORAGE.md) |
@@ -21,6 +21,6 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Before editing a subfolder `+L
 | Root inline `live` (4 keys) | [ROOT_DEPENDENCY_CLIENTS.md](./ROOT_DEPENDENCY_CLIENTS.md) |
 | Host-wired | [HOST_WIRED_DEPENDENCY_CLIENTS.md](./HOST_WIRED_DEPENDENCY_CLIENTS.md) |
 | Stateless pattern | [STATELESS_LIVE_DEPENDENCY_CLIENTS.md](./STATELESS_LIVE_DEPENDENCY_CLIENTS.md) |
-| `@unchecked` sites | [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) |
+| `@unchecked` sites (delegates **2**; **T-422**) | [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) |
 
 Registry: [DEPENDENCY_REGISTRY.md](./DEPENDENCY_REGISTRY.md). Enforced by `audit_dependency_per_key_live_ssot.sh` (**T-513**).
