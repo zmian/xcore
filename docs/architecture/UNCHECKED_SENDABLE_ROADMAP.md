@@ -173,7 +173,7 @@ Index: [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md).
 
 | File | Site | Next lever |
 | --- | --- | --- |
-| `AddressSearchClient+LiveDelegate.swift` | `LiveAddressSearchCompleterDelegate` | Rank **1** — [ADDRESS_SEARCH_OBSERVE_MIGRATION.md](./ADDRESS_SEARCH_OBSERVE_MIGRATION.md) (**T-686**); [adr/0014](./adr/0014-address-search-without-completer.md) **P-005** (**T-676**); **E-014** |
+| `AddressSearchClient+LiveDelegate.swift` | `LiveAddressSearchCompleterDelegate` | Rank **1** — [ADDRESS_SEARCH_OBSERVE_MIGRATION.md](./ADDRESS_SEARCH_OBSERVE_MIGRATION.md) (**T-686**); code prep **T-733**/**T-737** (not wired); [adr/0014](./adr/0014-address-search-without-completer.md) **P-005** (**T-676**); **E-014** |
 | *(removed T-717)* | `LivePushNotificationsCenterDelegate` | **P-004** closed — host `PushNotificationCenterRouting`; [PUSH_NOTIFICATIONS_CLIENT.md](./PUSH_NOTIFICATIONS_CLIENT.md) |
 
 ## Components

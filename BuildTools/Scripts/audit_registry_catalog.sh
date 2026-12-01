@@ -350,6 +350,11 @@ if ! rg -q 'LiveAddressSearchCompleterDelegate' "$LIVE_WIRING"; then
   exit 1
 fi
 
+if ! rg -q 'ADDRESS_SEARCH_OBSERVE_MIGRATION' "$LIVE_WIRING" || ! rg -q 'T-737' "$LIVE_WIRING" || ! rg -q 'T-733' "$LIVE_WIRING"; then
+  echo "DEPENDENCY_LIVE_WIRING must cite P-005 prep T-733/T-737 observe migration (T-742)"
+  exit 1
+fi
+
 if ! rg -q '1\+5\+1' "$LIVE_WIRING" || ! rg -q 'T-439' "$LIVE_WIRING"; then
   echo "DEPENDENCY_LIVE_WIRING must cite package buckets T-439 1\+5\+1 (T-660)"
   exit 1
@@ -2210,6 +2215,11 @@ fi
 
 if ! rg -q 'P-005.*rank \*\*1\*\*' "$SENDABLE_ROADMAP"; then
   echo "UNCHECKED_SENDABLE_ROADMAP must route P-005 as delegate rank 1 (T-724)"
+  exit 1
+fi
+
+if ! rg -q 'T-737' "$SENDABLE_ROADMAP" || ! rg -q 'T-733' "$SENDABLE_ROADMAP"; then
+  echo "UNCHECKED_SENDABLE_ROADMAP must cite P-005 code prep T-733/T-737 (T-742)"
   exit 1
 fi
 

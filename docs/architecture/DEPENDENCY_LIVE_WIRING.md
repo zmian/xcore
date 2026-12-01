@@ -51,6 +51,8 @@ When UIKit/MapKit requires an `NSObject` delegate, use a **named** `Live…Deleg
 | `pushNotifications` | *(none — host-only live T-717)* | `PushNotificationCenterRouting.swift` |
 | `addressSearch` | `LiveAddressSearchCompleterDelegate` | `AddressSearchClient+LiveDelegate.swift` |
 
+**P-005 prep (T-733 / T-737):** `LiveAddressSearchClient` shares `addressSearchRequest` and `searchResponse` / `suggestionResults(matching:)` for post-migration `observe`; completer sessions unchanged until the gate closes — [ADDRESS_SEARCH_OBSERVE_MIGRATION.md](./ADDRESS_SEARCH_OBSERVE_MIGRATION.md).
+
 **Resolved:** `LivePushNotificationsCenterDelegate` deleted **T-717**; historical context in [PUSH_NOTIFICATIONS_CLIENT.md](./PUSH_NOTIFICATIONS_CLIENT.md).
 
 **Host routing (T-673):** `PushNotificationCenterRouting.swift` — canonical snapshot + foreground `AppPhase` mapping for host-owned center delegates.

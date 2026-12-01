@@ -46,6 +46,11 @@ if ! rg -q 'ADDRESS_SEARCH_OBSERVE_MIGRATION' "$GATES"; then
   exit 1
 fi
 
+if ! rg -q 'T-737' "$GATES" || ! rg -q 'T-733' "$GATES" || ! rg -q 'addressSearchRequest' "$GATES"; then
+  echo "PRODUCT_GATES.md P-005 row must cite code prep T-733/T-737 (T-742)"
+  exit 1
+fi
+
 if ! rg -q 'T-652' "$GATES" || ! rg -q 'T-654' "$GATES"; then
   echo "PRODUCT_GATES.md P-002 must cite T-652/T-654 Cache call-site decouple (T-654)"
   exit 1

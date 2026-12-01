@@ -10,7 +10,7 @@ Pending gate **documentation** meshes **closed T-587–T-588** (**T-589** umbrel
 | --- | --- | --- | --- |
 | P-002 | Remove `Date.LegacyFormatStyle` | [DATE_LEGACY_FORMAT.md](./DATE_LEGACY_FORMAT.md) | Pending — **legacy API removal** only; **E-009** class **E-009e** (**T-658**); production `Cache<…>` **0** (**T-652** / **T-654**); budget **7** SSOT **T-585** … **T-660**; doc mesh **T-587** (**T-439** **1+5+1**) |
 | P-003 | `AppPhaseClient` `testValue` / `previewValue` `.live` | [APP_PHASE_CLIENT.md](./APP_PHASE_CLIENT.md) | Pending — dependency defaults only (`AppPhase` plain `Sendable`, **T-550**); doc mesh **T-588** |
-| P-005 | Address search without `MKLocalSearchCompleter` | [ADDRESS_SEARCH_CLIENT.md](./ADDRESS_SEARCH_CLIENT.md) | Pending — drop `LiveAddressSearchCompleterDelegate` per [adr/0014](./adr/0014-address-search-without-completer.md) (**T-676**); migration [ADDRESS_SEARCH_OBSERVE_MIGRATION.md](./ADDRESS_SEARCH_OBSERVE_MIGRATION.md) (**T-686**; mapper **T-702**); **7→6** rank **1**; **E-014** |
+| P-005 | Address search without `MKLocalSearchCompleter` | [ADDRESS_SEARCH_CLIENT.md](./ADDRESS_SEARCH_CLIENT.md) | Pending — drop `LiveAddressSearchCompleterDelegate` per [adr/0014](./adr/0014-address-search-without-completer.md) (**T-676**); migration [ADDRESS_SEARCH_OBSERVE_MIGRATION.md](./ADDRESS_SEARCH_OBSERVE_MIGRATION.md) (**T-686**; mapper **T-702**; code prep **T-733**/`suggestionResults`, **T-734**, **T-737** `addressSearchRequest` — not wired to `observe`); **7→6** rank **1**; **E-014** |
 
 ## Resolved gates
 

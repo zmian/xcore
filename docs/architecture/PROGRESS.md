@@ -3451,3 +3451,8 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 
 - **Docs:** `GOVERNANCE_SSOT_MESHES`, `DEPENDENCY_REGISTRY`, `GOVERNANCE_SUMMARY` observe migration link; supplemental tests index **T-737**.
 - **Audit:** `audit_registry_catalog`, `audit_dependency_supplemental_tests` (**T-740**).
+
+### Round 633 — P-005 index + live wiring prep (T-742)
+
+- **Docs:** `PRODUCT_GATES`, `UNCHECKED_SENDABLE_ROADMAP`, `DEPENDENCY_LIVE_WIRING` cite **T-733**/**T-737** (prep not wired).
+- **Audit:** `audit_product_gates`, `audit_registry_catalog` (**T-742**).
