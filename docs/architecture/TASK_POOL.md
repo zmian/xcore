@@ -722,7 +722,7 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-698 | **Done:** serialized push tests; injected finish contract (CI flake) |
 | T-711 | **Done:** push test host completion via `LockIsolated` (Swift 6; run 46628645468) |
 | T-710 | **Done:** `LivePushNotificationsClient` init assigns `centerDelegate` before `self`-capturing closure (macOS build on `0b9b65ba`) |
-| T-699 | **In-progress:** await macOS CI green after **T-710**; update `GOVERNANCE_SUMMARY` latest-green |
+| T-699 | **Done:** latest-green `3ed56a61` / [run 46630616790](https://github.com/zmian/xcore/actions/runs/46630616790) |
 | T-706 | **Done:** supplemental audit for `AddressSearchResultTests` |
 | T-700 | **Done:** `LiveConfiguration` + `live(configuration:)` host delegate opt-in (**P-004** prep) |
 | T-701 | **Done:** mesh T-700 through gates, live wiring, per-key SSOT, product gate audits |
