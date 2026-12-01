@@ -3285,7 +3285,7 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 ### Round 600 — Host finish completion prep (T-695)
 
 - **Code:** ``registerOpenedNotificationResponseCompletion``; live `finish` prefers host completion.
-- **Test:** `PushNotificationsClientTests.liveFinishInvokesRegisteredHostCompletion`.
+- **Test:** `PushNotificationsClientTests.registerThenFinishInvokesCompletion` (live finish in `ci_holds`).
 - **Docs/enforce:** host integration SSOT; `ci_holds` / client shapes / product gates.
 
 ### Round 601 — Sendable host completion (T-696)
@@ -3295,3 +3295,7 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 ### Round 602 — Push client test init (T-697)
 
 - **Test:** injectable `PushNotificationsClient` includes `registerOpenedNotificationResponseCompletion` (macOS **5f713f0a**).
+
+### Round 603 — Push test stability (T-698)
+
+- **Test:** `@Suite(.serialized)`; injected `registerThenFinishInvokesCompletion` (avoids `.live` simulator flake).

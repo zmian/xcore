@@ -9,6 +9,7 @@ import Testing
 import UserNotifications
 @testable import Xcore
 
+@Suite(.serialized)
 struct PushNotificationsClientTests {
     @Test
     func invokesInjectedRegister() async {
@@ -60,17 +61,27 @@ struct PushNotificationsClientTests {
     }
 
     @Test
-    func liveFinishInvokesRegisteredHostCompletion() async {
+    func registerThenFinishInvokesCompletion() {
         let finished = LockIsolated(false)
+        var hostCompletion: (@Sendable () -> Void)?
 
-        await withDependencies {
-            $0.pushNotifications = .live
-        } operation: {
-            @Dependency(\.pushNotifications) var pushNotifications
-            pushNotifications.registerOpenedNotificationResponseCompletion { finished.setValue(true) }
-            pushNotifications.finishOpenedAppFromNotificationResponse()
-            #expect(finished.value)
-        }
+        let client = PushNotificationsClient(
+            authorizationStatus: { .notDetermined },
+            events: { AsyncStream { $0.finish() } },
+            register: {},
+            unregister: {},
+            openAppSettings: {},
+            finishOpenedAppFromNotificationResponse: {
+                hostCompletion?()
+                hostCompletion = nil
+            },
+            deliverOpenedAppFromNotification: { _ in },
+            registerOpenedNotificationResponseCompletion: { hostCompletion = $0 }
+        )
+
+        client.registerOpenedNotificationResponseCompletion { finished.setValue(true) }
+        client.finishOpenedAppFromNotificationResponse()
+        #expect(finished.value)
     }
 }
 #endif

@@ -67,8 +67,13 @@ if [[ ! -f "$push_client_tests" ]] || ! rg -q 'deliverOpenedAppFromNotificationF
   exit 1
 fi
 
-if ! rg -q 'liveFinishInvokesRegisteredHostCompletion' "$push_client_tests"; then
-  echo "PushNotificationsClientTests must include liveFinishInvokesRegisteredHostCompletion (T-695)"
+if ! rg -q 'registerThenFinishInvokesCompletion' "$push_client_tests"; then
+  echo "PushNotificationsClientTests must include registerThenFinishInvokesCompletion (T-698)"
+  exit 1
+fi
+
+if ! rg -qF '@Suite(.serialized)' "$push_client_tests"; then
+  echo "PushNotificationsClientTests must use @Suite(.serialized) (T-698)"
   exit 1
 fi
 
