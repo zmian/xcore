@@ -92,7 +92,7 @@ if ! rg -q 'PUSH_NOTIFICATION_CENTER_HOST_INTEGRATION' "$DOC"; then
   exit 1
 fi
 
-PUSH_DOC="$ARCH/PUSH_NOTIFICATIONS_CLIENT.md"
+PUSH_DOC="$ROOT/docs/architecture/PUSH_NOTIFICATIONS_CLIENT.md"
 if ! rg -q 'LiveConfiguration' "$DOC" || ! rg -q 'T-700' "$DOC"; then
   echo "DEPENDENCY_PER_KEY_LIVE_SSOT.md must cite push LiveConfiguration T-700 (T-701)"
   exit 1
