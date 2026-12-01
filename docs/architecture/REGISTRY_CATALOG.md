@@ -14,7 +14,7 @@ Single entry point for architecture artifacts on [PR #153](https://github.com/zm
 | [DEPENDENCY_REGISTRY.md](./DEPENDENCY_REGISTRY.md) | 14 production keys + live wiring; § composite vs DI boundary (**T-366**); not ADR 0004 lists |
 | [DEPENDENCY_LAYOUT.md](./DEPENDENCY_LAYOUT.md) | Folder layout; `+Live` / `+LiveEngine` / `+LiveDelegate` / root inline / host-wired (`audit_dependency_layout.sh`, **T-603**, **T-611**–**T-612**) |
 | [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md) | Sync holders + `+LiveEngine` (**T-611**–**T-612**); async capture; platform `+LiveDelegate` (**T-597**–**T-603**; E-007 / E-012) |
-| [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) | `@unchecked` map for registry keys; **1** site inventory (**T-664**; `audit_dependency_unchecked_sendable_sites.sh`, **T-422**); per-key mesh **T-578**–**T-581** |
+| [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) | `@unchecked` map for registry keys; **2** site inventory (**T-627**; `audit_dependency_unchecked_sendable_sites.sh`, **T-422**); per-key mesh **T-578**–**T-581** |
 | [ROOT_DEPENDENCY_CLIENTS.md](./ROOT_DEPENDENCY_CLIENTS.md) | Four root inline `live` clients; `OpenURLClient.live` naming (T-176) |
 | [HOST_WIRED_DEPENDENCY_CLIENTS.md](./HOST_WIRED_DEPENDENCY_CLIENTS.md) | `appMonitoring` / `appStatus`; package `liveValue: .unimplemented` (T-177) |
 | [VARIANT_SPLIT_CLIENTS.md](./VARIANT_SPLIT_CLIENTS.md) | `PushNotificationsClient` `+Noop` / `+Unimplemented` split (T-185) |
@@ -110,7 +110,7 @@ Single entry point for architecture artifacts on [PR #153](https://github.com/zm
 | --- | --- |
 | [ENTROPY_INVENTORY.md](./ENTROPY_INVENTORY.md) | 0 `#warning`s in `Sources/Xcore` |
 | [CONCURRENCY_INVENTORY.md](./CONCURRENCY_INVENTORY.md) | 2 `nonisolated(unsafe)` (colocated cache statics **T-658** / **T-662**) |
-| [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) | 7 `@unchecked Sendable`; **T-439** **1+5+1** (**T-422** / **T-425**; **T-658** E-009e; **T-660**; **T-664**; **T-643** E-002b) |
+| [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) | 8 `@unchecked Sendable`; **T-439** **2+5+1** (**T-422** / **T-425**; **T-658** E-009e; **T-660**; **T-643** E-002b) |
 | [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md) | Reduction queue (ADR 0007) |
 | [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) | macOS CI failed patterns (ADR 0009) |
 | [UNCHECKED_SENDABLE_SSOT_MESH.md](./UNCHECKED_SENDABLE_SSOT_MESH.md) | 16 sites → SSOT docs (T-307) |

@@ -3156,9 +3156,3 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 
 - **CI:** green **`ed49fe31`** ([run 46579688221](https://github.com/zmian/xcore/actions/runs/46579688221)).
 - **Docs:** `GOVERNANCE_SUMMARY.md` latest-green row.
-
-### Round 575 — MainActor address completer delegate (T-664)
-
-- **Code:** `LiveAddressSearchCompleterDelegate` `@MainActor`; `AddressSearchCompleterSessions` holder (no dependency `@unchecked`).
-- **Docs/mesh:** budget **8→7** (**1+5+1**); inventories, metrics, ADR **0007**, spike docs; optional **E-014** evidence row.
-- **Enforce:** audit scripts + `make audit-architecture` **44/44**.

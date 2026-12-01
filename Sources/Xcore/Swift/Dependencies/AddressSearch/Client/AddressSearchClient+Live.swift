@@ -41,6 +41,7 @@ extension LiveAddressSearchClient {
 
 public final class LiveAddressSearchClient: Sendable {
     private typealias L = Localized.PostalAddress
+    private let delegates = LockIsolated([UUID: LiveAddressSearchCompleterDelegate]())
 
     public func query(_ query: String) async throws -> PostalAddress {
         let request = MKLocalSearch.Request().apply {
@@ -53,7 +54,9 @@ public final class LiveAddressSearchClient: Sendable {
     }
 
     public func updateQuery(_ query: String, id: UUID) {
-        AddressSearchCompleterSessions.updateQueryFromIsolation(query, id: id)
+        delegates.withValue {
+            $0[id]?.query = query
+        }
     }
 
     public func resolve(_ result: AddressSearchResult) async throws -> PostalAddress {
@@ -97,13 +100,17 @@ public final class LiveAddressSearchClient: Sendable {
     }
 
     public func observe(id: UUID) -> AsyncStream<[AddressSearchResult]> {
-        AsyncStream { continuation in
-            AddressSearchCompleterSessions.installFromIsolation(id: id) { results in
-                continuation.yield(results)
+        AsyncStream { [weak self] continuation in
+            self?.delegates.withValue {
+                $0[id] = LiveAddressSearchCompleterDelegate { results in
+                    continuation.yield(results)
+                }
             }
 
-            continuation.onTermination = { _ in
-                AddressSearchCompleterSessions.removeFromIsolation(id: id)
+            continuation.onTermination = { [weak self] _ in
+                self?.delegates.withValue {
+                    $0[id] = nil
+                }
             }
         }
     }

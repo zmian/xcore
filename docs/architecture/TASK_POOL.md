@@ -683,4 +683,3 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-661 | **Done:** macOS **`63d8b60c`** green; `GOVERNANCE_SUMMARY` latest-green |
 | T-662 | **Done:** Single `Date._cache` `FormatterCache` (drop duplicate `LegacyFormatStyle.cache`); ENTROPY date row budget **8** |
 | T-663 | **Done:** macOS **`ed49fe31`** green; `GOVERNANCE_SUMMARY` latest-green |
-| T-664 | **Done:** `@MainActor` `LiveAddressSearchCompleterDelegate` + `AddressSearchCompleterSessions`; budget **8→7** (**1+5+1**); mesh + audits |

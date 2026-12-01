@@ -30,7 +30,7 @@ Removal is allowed only when:
 
 ## Sendable coupling (P-002)
 
-While `.legacy` remains, **P-002** blocks deleting this API only. Production `Cache<…>` call sites are **0** (**T-652** `FormatterCache`, **T-654** `ImageMemoryCache`). Package `@unchecked` budget stays **7** (**T-439** **1+5+1**); **Cache** class **`Value: Sendable`** **T-655**; **`@unchecked`** class **T-658** (E-009e); **P-002** is legacy API removal only. Index: [PRODUCT_GATES.md](./PRODUCT_GATES.md) (**T-446**; doc mesh **T-589**); [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md); [CACHE_COMPONENT.md](./CACHE_COMPONENT.md) (E-009).
+While `.legacy` remains, **P-002** blocks deleting this API only. Production `Cache<…>` call sites are **0** (**T-652** `FormatterCache`, **T-654** `ImageMemoryCache`). Package `@unchecked` budget stays **8** (**T-439** **2+5+1**); **Cache** class **`Value: Sendable`** **T-655**; **`@unchecked`** class **T-658** (E-009e); **P-002** is legacy API removal only. Index: [PRODUCT_GATES.md](./PRODUCT_GATES.md) (**T-446**; doc mesh **T-589**); [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md); [CACHE_COMPONENT.md](./CACHE_COMPONENT.md) (E-009).
 
 ## Related
 
