@@ -82,6 +82,17 @@ if ! rg -q 'liveConfigurationHostDelegateDoesNotAssignPackageCenterDelegate' "$p
   exit 1
 fi
 
+address_result_tests="$ROOT/Tests/XcoreTests/Clients/AddressSearchResultTests.swift"
+if [[ ! -f "$address_result_tests" ]] || ! rg -q 'equalityUsesTitleAndSubtitle' "$address_result_tests"; then
+  echo "AddressSearchResultTests must include equalityUsesTitleAndSubtitle (T-706)"
+  exit 1
+fi
+
+if ! rg -q 'AddressSearchResultTests' "$DOC" || ! rg 'AddressSearchResultTests' "$DOC" | rg -q 'T-705'; then
+  echo "DEPENDENCY_SUPPLEMENTAL_TESTS.md must index AddressSearchResultTests (T-706)"
+  exit 1
+fi
+
 errors=0
 while IFS='|' read -r _ path _; do
   path="$(echo "$path" | tr -d '`' | sed 's/^ *//;s/ *$//')"
