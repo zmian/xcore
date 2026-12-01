@@ -668,3 +668,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-646 | **Done:** ADR **0007** + `CONCURRENCY_INVENTORY` budget **9**; anti-regression **T-646** audits |
 | T-647 | **Done:** P-002 / dependency hub budget **9** SSOT; forbid stale **14** in audits |
 | T-648 | **Done:** `CACHE_COMPONENT` rank **1** reduction **9→8** + audit; forbid stale **18→17** |
+| T-649 | **Done:** closed spike docs + popup/formatter/pond audits cite **9→8** → **Cache** / **P-002** |
