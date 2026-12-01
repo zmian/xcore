@@ -52,12 +52,13 @@ Do not add dependency `@unchecked` sites without updating this table, per-key SS
 
 ## Active track (post T-415, T-419)
 
-Component `@unchecked` call-site audits are closed (**T-400–T-415**). `+LiveDelegate` file split **closed T-597–T-606**; E-007 **`+LiveEngine`** **closed T-611**–**T-614** (**T-607** pivot). Remaining **16** package annotations include **3** dependency `@unchecked` sites. **Next code lever:** **`LiveAudioClient`** / **E-011** — [AUDIO_PLAYER_CLIENT.md](./AUDIO_PLAYER_CLIENT.md) § E-011 design queue (**T-608**). Agents:
+Component `@unchecked` call-site audits are closed (**T-400–T-415**). `+LiveDelegate` file split **closed T-597–T-606**; E-007 **`+LiveEngine`** **closed T-611**–**T-619** (**T-607** pivot). Remaining **16** package annotations include **3** dependency `@unchecked` sites. **Next code lever:** **`LiveAudioClient`** / **E-011** — [AUDIO_PLAYER_CLIENT.md](./AUDIO_PLAYER_CLIENT.md) § E-011 design queue (**T-608**); exploration gate **T-622**. Agents:
 
 1. Read per-key SSOT before editing `+Live`, `+LiveEngine`, `+LiveDelegate`, or handler types ([DEPENDENCY_PER_KEY_LIVE_SSOT.md](./DEPENDENCY_PER_KEY_LIVE_SSOT.md), **T-513**); delegate rows mesh with this hub (**T-422**, **T-578**).
-2. Do not re-apply E-007/E-011–E-013 patterns from [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md).
-3. Budget **16** requires macOS CI + inventory updates; **P-002** / **P-003** may block some levers — [PRODUCT_GATES.md](./PRODUCT_GATES.md) (**T-446**; doc mesh **T-587–T-589**). Session/review Pond mesh **closed** (**T-517**–**T-534**); no Pond doc work without a new ADR.
-4. Product payload redesign queue: [adr/0012-sendable-event-payloads.md](./adr/0012-sendable-event-payloads.md) (**T-544**); prefer over re-trying E-rows.
+2. For **E-011**, complete [AUDIO_PLAYER_CLIENT.md](./AUDIO_PLAYER_CLIENT.md) § agent exploration gate (**T-622**) before coding.
+3. Do not re-apply E-007/E-011–E-013 patterns from [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md).
+4. Budget **16** requires macOS CI + inventory updates; **P-002** / **P-003** may block some levers — [PRODUCT_GATES.md](./PRODUCT_GATES.md) (**T-446**; doc mesh **T-587–T-589**). Session/review Pond mesh **closed** (**T-517**–**T-534**); no Pond doc work without a new ADR.
+5. Product payload redesign queue: [adr/0012-sendable-event-payloads.md](./adr/0012-sendable-event-payloads.md) (**T-544**); prefer over re-trying E-rows.
 
 ## Related
 

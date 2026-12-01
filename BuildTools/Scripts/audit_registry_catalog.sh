@@ -1149,8 +1149,13 @@ if ! rg -q 'T-611' "$LIVE_WIRING" || ! rg -q 'Sync engines' "$LIVE_WIRING" || ! 
 fi
 
 DEP_UNCHECKED="$ROOT/docs/architecture/DEPENDENCY_UNCHECKED_SENDABLE.md"
-if ! rg -q 'T-614' "$DEP_UNCHECKED" || ! rg -q 'LiveEngine' "$DEP_UNCHECKED"; then
-  echo "DEPENDENCY_UNCHECKED_SENDABLE active track must cite closed +LiveEngine T-614 (T-615)"
+if ! rg -q 'T-619' "$DEP_UNCHECKED" || ! rg -q 'LiveEngine' "$DEP_UNCHECKED"; then
+  echo "DEPENDENCY_UNCHECKED_SENDABLE active track must cite closed +LiveEngine T-619 (T-623)"
+  exit 1
+fi
+
+if ! rg -q 'T-622' "$DEP_UNCHECKED" || ! rg -q 'exploration gate' "$DEP_UNCHECKED"; then
+  echo "DEPENDENCY_UNCHECKED_SENDABLE must cite E-011 exploration gate T-622 (T-623)"
   exit 1
 fi
 
