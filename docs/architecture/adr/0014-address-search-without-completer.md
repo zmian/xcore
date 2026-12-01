@@ -31,6 +31,6 @@ Constraints:
 
 ## Related
 
-- [DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md](../DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md) rank **2**
+- [DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md](../DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md) rank **1**
 - [UNCHECKED_SENDABLE_CI_EVIDENCE.md](../UNCHECKED_SENDABLE_CI_EVIDENCE.md) **E-014**
 - [adr/0010-platform-live-delegates.md](./0010-platform-live-delegates.md)

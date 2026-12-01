@@ -151,6 +151,11 @@ if ! rg -q 'P-004' "$ADR_0013" || ! rg -q 'T-672' "$ADR_0013"; then
   exit 1
 fi
 
+if ! rg -q 'T-717' "$ADR_0013" || ! rg -q 'implemented' "$ADR_0013"; then
+  echo "ADR 0013 must document T-717 implemented closure (T-723)"
+  exit 1
+fi
+
 if ! rg -q '0013-host-notification-center-delegate' "$ROOT/docs/architecture/DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md"; then
   echo "DEPENDENCY_PLATFORM_DELEGATE_SPIKE must link ADR 0013 (T-672)"
   exit 1

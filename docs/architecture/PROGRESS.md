@@ -3369,3 +3369,8 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 
 - **CI:** [run 46658350768](https://github.com/zmian/xcore/actions/runs/46658350768) on **`53e963db`** — **green** (**T-717**–**T-721** stack).
 - **Docs:** `GOVERNANCE_SUMMARY` latest-green updated.
+
+### Round 617 — P-005 rank mesh (T-723)
+
+- **Docs:** ADR **0013** implemented; address rank **1** / **7→6** in client + migration SSOT.
+- **Push:** batched after **T-722** doc CI (**`c39f8ac1`**).

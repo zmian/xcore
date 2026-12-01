@@ -16,14 +16,12 @@ Problems:
 
 ADR **0010** accepts in-package `+LiveDelegate.swift` until a reduction lands; this ADR describes that reduction.
 
-## Decision (on **P-004** closure)
+## Decision (implemented **T-717**)
 
-1. **Stop implicit delegate capture** — **T-700:** ``live(configuration: .hostDelegate)`` skips `center.delegate` assignment; default ``.live`` keeps package-owned wiring until Example migrates, then switches to host configuration and deletes the package delegate.
-2. **Host SSOT** — [PUSH_NOTIFICATION_CENTER_HOST_INTEGRATION.md](../PUSH_NOTIFICATION_CENTER_HOST_INTEGRATION.md) (**T-685**); Example (or app target) owns a single `UNUserNotificationCenterDelegate` that forwards via `PushNotificationCenterRouting` (**T-673**):
-   - `userNotificationCenter(_:didReceive:withCompletionHandler:)` → ``registerOpenedNotificationResponseCompletion`` (**T-695**) + ``deliverOpenedAppFromNotification`` (**T-690**) + ``finishOpenedAppFromNotificationResponse``.
-   - `userNotificationCenter(_:willPresent:withCompletionHandler:)` → `PushNotificationCenterRouting.foregroundAppPhase(userInfo:)` / `foregroundAppPhase(for:)` (**T-682**).
-3. **Delete package delegate** — remove `PushNotificationsClient+LiveDelegate.swift` and `LivePushNotificationsCenterDelegate`; update [DEPENDENCY_UNCHECKED_SENDABLE.md](../DEPENDENCY_UNCHECKED_SENDABLE.md) site inventory (**2→1** dependency sites; package budget **8→7**).
-4. **Enforcement** — extend `audit_dependency_unchecked_sendable_sites.sh`, `audit_dependency_layout.sh` (delegate file removal), and `audit_unchecked_sendable_ci_holds.sh` after macOS CI proof; forbids reintroducing in-package `UNUserNotificationCenterDelegate` without ADR amendment.
+1. **Host-only package live** — `PushNotificationsClient.live` does not set `UNUserNotificationCenter.current().delegate`; host owns the center delegate.
+2. **Host SSOT** — [PUSH_NOTIFICATION_CENTER_HOST_INTEGRATION.md](../PUSH_NOTIFICATION_CENTER_HOST_INTEGRATION.md) (**T-685**); Example `ExampleNotificationCenterDelegate` forwards via `PushNotificationCenterRouting` (**T-673**).
+3. **Deleted package delegate** — `PushNotificationsClient+LiveDelegate.swift` removed; dependency `@unchecked` **1** site; budget **8→7**.
+4. **Enforcement** — `audit_dependency_layout.sh`, `audit_dependency_unchecked_sendable_sites.sh`, `audit_unchecked_sendable_ci_holds.sh`, `audit_product_gates.sh` (Example routing).
 
 ## Consequences
 
@@ -33,7 +31,7 @@ ADR **0010** accepts in-package `+LiveDelegate.swift` until a reduction lands; t
 
 ## Related
 
-- [DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md](../DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md) rank **1**
+- [DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md](../DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md) — rank **1** done; address rank **1** (**P-005**) remains
 - [PUSH_NOTIFICATIONS_CLIENT.md](../PUSH_NOTIFICATIONS_CLIENT.md) § Product gate (**P-004**)
 - [PRODUCT_GATES.md](../PRODUCT_GATES.md)
 - [adr/0010-platform-live-delegates.md](./0010-platform-live-delegates.md)
