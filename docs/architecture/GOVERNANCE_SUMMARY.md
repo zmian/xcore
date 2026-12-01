@@ -60,4 +60,4 @@ Layout hubs: [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md) · [EXTENSION_INDEXE
 
 ## macOS verification
 
-`make build` · `make test` · `make lint` · `make audit-architecture` (Xcode required). Latest **green** macOS CI: **`53e963db`** ([run 46658350768](https://github.com/zmian/xcore/actions/runs/46658350768)) — **T-717** / **P-004** host push live; budget **7**. Prior **`39a42e3c`** ([run 46648994200](https://github.com/zmian/xcore/actions/runs/46648994200)) — **T-715**. Next **7→6**: [PRODUCT_GATES.md](./PRODUCT_GATES.md) **P-005** — [DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md](./DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md).
+`make build` · `make test` · `make lint` · `make audit-architecture` (Xcode required). Latest **green** macOS CI: **`7f9e2ac2`** ([run 46660427559](https://github.com/zmian/xcore/actions/runs/46660427559)) — **T-723** doc mesh atop **T-717** code (**`53e963db`** / [46658350768](https://github.com/zmian/xcore/actions/runs/46658350768)). Next **7→6**: [PRODUCT_GATES.md](./PRODUCT_GATES.md) **P-005** rank **1** — [DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md](./DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md).

@@ -3379,3 +3379,4 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 
 - **Docs:** roadmap + component SSOT routers cite **P-005** rank **1** (not stale rank **2** / **Cache** for **7→6**).
 - **Audit:** `audit_product_gates` / `audit_unchecked_sendable_inventory` / `audit_registry_catalog` enforce rank mesh (**T-724**).
+- **CI:** **`7f9e2ac2`** green [46660427559](https://github.com/zmian/xcore/actions/runs/46660427559) (**T-723** doc stack on **T-717** code).
