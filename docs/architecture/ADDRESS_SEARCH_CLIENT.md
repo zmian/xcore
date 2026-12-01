@@ -45,7 +45,22 @@ Budgeted by `audit_dependency_unchecked_sendable_sites.sh` (**2** dependency `@u
 - `audit_product_gates.sh` — resolved **P-001** row in `PRODUCT_GATES.md` links this doc.
 - `TEST_CI_POLICY.md` + `audit_ci_test_policy.sh` — `LiveAddressSearchClientTests` compile-excluded on CI.
 
+## Product gate (P-005)
+
+Dropping `LiveAddressSearchCompleterDelegate` requires removing or replacing completer-backed `observe` sessions. Proposed migration: [adr/0014-address-search-without-completer.md](./adr/0014-address-search-without-completer.md); ranked lever: [DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md](./DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md) rank **2**. **Do not** apply **E-014** `@MainActor` on the delegate class.
+
+Closure requires product confirmation that async `MKLocalSearch` (or revised `observe` contract) is acceptable for autocomplete UX in Example / downstream apps.
+
+## Sendable coupling (P-005)
+
+While **P-005** is open, `LiveAddressSearchCompleterDelegate` stays in the **2** dependency `@unchecked` budget (**T-422**). Index: [PRODUCT_GATES.md](./PRODUCT_GATES.md) (**T-676**).
+
+## Enforcement (P-005)
+
+`audit_product_gates.sh` — **P-005** row links this doc. Until closure: `audit_dependency_unchecked_sendable_sites.sh`, `audit_unchecked_sendable_ci_holds.sh`, `audit_dependency_layout.sh` (delegate file required).
+
 ## Related
 
 - [ADR 0002](./adr/0002-dependency-client-template.md)
+- [adr/0014-address-search-without-completer.md](./adr/0014-address-search-without-completer.md) (**P-005**)
 - [TEST_CI_POLICY.md](./TEST_CI_POLICY.md) — live geocoder tests excluded on CI

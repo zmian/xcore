@@ -10,6 +10,7 @@ required_pending=(
   "P-002:DATE_LEGACY_FORMAT.md"
   "P-003:APP_PHASE_CLIENT.md"
   "P-004:PUSH_NOTIFICATIONS_CLIENT.md"
+  "P-005:ADDRESS_SEARCH_CLIENT.md"
 )
 required_resolved=(
   "P-001:ADDRESS_SEARCH_CLIENT.md"
@@ -65,7 +66,7 @@ if ! rg -q 'T-550' "$GATES" || ! rg -q 'defaults only' "$GATES"; then
   exit 1
 fi
 
-for gate_doc in DATE_LEGACY_FORMAT.md APP_PHASE_CLIENT.md PUSH_NOTIFICATIONS_CLIENT.md; do
+for gate_doc in DATE_LEGACY_FORMAT.md APP_PHASE_CLIENT.md PUSH_NOTIFICATIONS_CLIENT.md ADDRESS_SEARCH_CLIENT.md; do
   path="$ARCH/$gate_doc"
   if ! rg -q 'LAYOUT_INDEXES' "$path"; then
     echo "$gate_doc must link LAYOUT_INDEXES.md (T-239)"
@@ -163,6 +164,24 @@ for entry in "${required_pending[@]}"; do
     fi
     if ! rg -q 'PushNotificationCenterRouting' "$ARCH/$doc"; then
       echo "PUSH_NOTIFICATIONS_CLIENT.md must document PushNotificationCenterRouting SSOT (T-673)"
+      exit 1
+    fi
+  fi
+  if [[ "$id" == "P-005" ]]; then
+    if ! rg -q '0014-address-search-without-completer' "$ARCH/$doc"; then
+      echo "ADDRESS_SEARCH_CLIENT.md must link ADR 0014 (T-676)"
+      exit 1
+    fi
+    if ! rg -q 'DEPENDENCY_PLATFORM_DELEGATE_SPIKE' "$ARCH/$doc"; then
+      echo "ADDRESS_SEARCH_CLIENT.md must link platform delegate spike (T-676)"
+      exit 1
+    fi
+    if ! rg -q 'audit_product_gates' "$ARCH/$doc"; then
+      echo "ADDRESS_SEARCH_CLIENT.md must reference audit_product_gates.sh (P-005)"
+      exit 1
+    fi
+    if ! rg -q 'E-014' "$ARCH/$doc" || ! rg -q 'LiveAddressSearchCompleterDelegate' "$ARCH/$doc"; then
+      echo "ADDRESS_SEARCH_CLIENT.md P-005 must document delegate removal + E-014 (T-676)"
       exit 1
     fi
   fi

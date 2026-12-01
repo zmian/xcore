@@ -3196,3 +3196,8 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 ### Round 582 — Routing test mesh (T-674)
 
 - **Test:** `PushNotificationCenterRoutingTests`; supplemental index + `DEPENDENCY_LIVE_WIRING` **P-004** row.
+
+### Round 583 — ADR 0014 + P-005 (T-675 / T-676)
+
+- **ADR:** address search without completer delegate (rank **2** **8→7**).
+- **Enforce:** supplemental routing test audit; **P-005** product gate.

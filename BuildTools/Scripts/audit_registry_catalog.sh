@@ -151,6 +151,27 @@ if ! rg -q '0013-host-notification-center-delegate' "$ROOT/docs/architecture/DEP
   exit 1
 fi
 
+ADR_0014="$ROOT/docs/architecture/adr/0014-address-search-without-completer.md"
+if [[ ! -f "$ADR_0014" ]]; then
+  echo "Missing adr/0014-address-search-without-completer.md (T-676)"
+  exit 1
+fi
+
+if ! rg -q '0014-address-search-without-completer' "$ADR_INDEX"; then
+  echo "adr/README.md must list ADR 0014 (T-676)"
+  exit 1
+fi
+
+if ! rg -q 'P-005' "$ADR_0014" || ! rg -q 'T-676' "$ADR_0014"; then
+  echo "ADR 0014 must document P-005 product gate (T-676)"
+  exit 1
+fi
+
+if ! rg -q '0014-address-search-without-completer' "$ROOT/docs/architecture/DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md"; then
+  echo "DEPENDENCY_PLATFORM_DELEGATE_SPIKE must link ADR 0014 (T-676)"
+  exit 1
+fi
+
 if ! rg -q 'T-366–T-391' "$ADR_INDEX" || ! rg -q '0002 vs 0004' "$ADR_INDEX"; then
   echo "adr/README.md must document ADR 0002 vs 0004 routing (T-395)"
   exit 1
@@ -407,6 +428,11 @@ fi
 
 if ! rg -q 'UNCHECKED_SENDABLE_SSOT_MESH' "$CATALOG"; then
   echo "REGISTRY_CATALOG.md must document UNCHECKED_SENDABLE_SSOT_MESH.md (T-307)"
+  exit 1
+fi
+
+if ! rg -q 'PushNotificationCenterRouting' "$LIVE_WIRING" || ! rg -q 'T-673' "$LIVE_WIRING"; then
+  echo "DEPENDENCY_LIVE_WIRING must document PushNotificationCenterRouting (T-673)"
   exit 1
 fi
 

@@ -39,4 +39,4 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md) § Inventories and budgets. Hea
 
 Sources: `AUDIT_INDEX.md`, `DEPENDENCY_REGISTRY.md`, `CONCURRENCY_INVENTORY.md`, `UNCHECKED_SENDABLE_INVENTORY.md`, `ENTROPY_INVENTORY.md`, `PRODUCT_GATES.md` (**T-446**), `TEST_CI_POLICY.md`, component indexes, `LAYER_IMPORTS.md`.
 
-Product gates (not counted above): pending **P-002**, **P-003**, **P-004** — [PRODUCT_GATES.md](./PRODUCT_GATES.md) (**T-446**; gate mesh **T-589**; **P-004** **T-672**).
+Product gates (not counted above): pending **P-002**–**P-005** — [PRODUCT_GATES.md](./PRODUCT_GATES.md) (**T-446**; gate mesh **T-589**; **P-004** **T-672**; **P-005** **T-676**).

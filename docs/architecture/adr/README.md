@@ -15,6 +15,7 @@
 | [0011](./0011-pond-codable-storage.md) | Pond Codable SSOT (`applyWrite` / `readValue` / trap wrapper / variant contract) (T-334–T-346) |
 | [0012](./0012-sendable-event-payloads.md) | Sendable event payloads — dependency track closed **T-550** / **T-555** (T-544) |
 | [0013](./0013-host-notification-center-delegate.md) | Host-owned notification center delegate — **P-004** proposed (**T-672**); **8→7** rank **1** |
+| [0014](./0014-address-search-without-completer.md) | Drop `MKLocalSearchCompleter` delegate — **P-005** proposed (**T-676**); **8→7** rank **2** |
 
 Add a new ADR when introducing cross-cutting rules agents must not rediscover.
 

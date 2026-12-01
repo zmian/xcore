@@ -24,6 +24,7 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | P-002 | Remove `Date.LegacyFormatStyle` per in-file note | Any apps still depend on legacy phrasing? See [DATE_LEGACY_FORMAT.md](./DATE_LEGACY_FORMAT.md). |
 | P-003 | `AppPhaseClient` testValue uses `.live` | Keep for integration tests or switch to `.unimplemented`? See [APP_PHASE_CLIENT.md](./APP_PHASE_CLIENT.md). |
 | P-004 | Host-owned `UNUserNotificationCenter` delegate | OK to drop package `+LiveDelegate` after Example forwards tap/present? See [adr/0013](./adr/0013-host-notification-center-delegate.md) (**T-672**). |
+| P-005 | Address search without `MKLocalSearchCompleter` | Accept async search UX replacing `observe` completer? See [adr/0014](./adr/0014-address-search-without-completer.md) (**T-676**). |
 
 ## Done
 
@@ -695,3 +696,5 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-672 | **Done:** ADR **0013** + **P-004** host notification delegate gate |
 | T-673 | **Done:** `PushNotificationCenterRouting` SSOT; live delegate uses it |
 | T-674 | **Done:** supplemental routing test + live wiring mesh |
+| T-675 | **Done:** supplemental audit + live wiring catalog enforce |
+| T-676 | **Done:** ADR **0014** + **P-005** address completer gate |
