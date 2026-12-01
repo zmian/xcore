@@ -3075,3 +3075,8 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 
 - **Docs:** `CACHE_COMPONENT.md` cites **9→8** + **P-002** / E-009 blockers (not stale **18→17**).
 - **Enforce:** `audit_cache_call_sites.sh`, `audit_governance_metrics.sh` stale budget guards.
+
+### Round 560 — Spike doc next-reduction routing (T-649)
+
+- **Docs:** `POPUP_COMPONENT`, `FORMATTER_CODING_FORMAT_STYLE`, `POND_STORAGE` → **9→8** / **Cache** / **P-002**.
+- **Enforce:** `audit_popup_transition_call_sites.sh`, `audit_formatter_coding_call_sites.sh`, `audit_pond_userdefaults_call_sites.sh`.
