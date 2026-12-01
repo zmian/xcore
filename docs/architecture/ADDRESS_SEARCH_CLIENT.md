@@ -46,6 +46,7 @@ Budgeted by `audit_dependency_unchecked_sendable_sites.sh` (**1** dependency `@u
 - `audit_dependency_layout.sh` — only `AddressSearch/Client/` may nest client sources; `live` in `AddressSearchClient+Live.swift`; delegate in `AddressSearchClient+LiveDelegate.swift` (**T-597**).
 - `audit_product_gates.sh` — resolved **P-001** row in `PRODUCT_GATES.md` links this doc.
 - `TEST_CI_POLICY.md` + `audit_ci_test_policy.sh` — `LiveAddressSearchClientTests` compile-excluded on CI.
+- `DEPENDENCY_SUPPLEMENTAL_TESTS.md` + `audit_dependency_supplemental_tests.sh` — `AddressSearchResultTests` `request()` SSOT (**T-763**).
 
 ## Product gate (P-005)
 

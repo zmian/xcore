@@ -3472,7 +3472,7 @@ See [TASK_POOL.md](./TASK_POOL.md). **`@unchecked` budget **7**** (**T-439** **1
 - **Budget:** **7** (**1+5+1**); sole dependency `@unchecked` site until **P-005** closes.
 - **Blocked:** **P-005** — do not remove `AddressSearchClient+LiveDelegate.swift` or rewire completer `observe`.
 - **Ready post-gate:** [ADDRESS_SEARCH_OBSERVE_MIGRATION.md](./ADDRESS_SEARCH_OBSERVE_MIGRATION.md) (debounced `MKLocalSearch` `observe`).
-- **macOS proof:** latest green **`9c90a8ef`** ([46717150183](https://github.com/zmian/xcore/actions/runs/46717150183)) (**T-748**); prior **`56e3a891`** (**T-741**); code green **`d32758c1`** (**T-738** / **T-737**). Verify with `gh`, not branch CI subscriptions alone.
+- **macOS proof:** latest green **`15954855`** ([46735301629](https://github.com/zmian/xcore/actions/runs/46735301629)) (**T-764**); prior **`9c90a8ef`** (**T-748**); **`56e3a891`** (**T-741**); code **`d32758c1`** (**T-738** / **T-737**). Verify with `gh`, not branch CI subscriptions alone.
 
 ### Round 636 — macOS proof P-005 mesh (T-741)
 
@@ -3536,3 +3536,9 @@ See [TASK_POOL.md](./TASK_POOL.md). **`@unchecked` budget **7**** (**T-439** **1
 - **Docs:** `ENTROPY_INVENTORY` macOS proof enforcement (**T-762**).
 - **Tests:** `AddressSearchResultTests.requestUsesCommaJoinedTitleAndSubtitle` (**T-763**).
 - **Audit:** `audit_registry_catalog`, `audit_dependency_supplemental_tests` (**T-762** / **T-763**).
+
+### Round 648 — macOS proof T-764 (T-763 test)
+
+- **CI:** [46735301629](https://github.com/zmian/xcore/actions/runs/46735301629) on **`15954855`** — `gh` **success**.
+- **Docs:** latest-green + evidence (**T-764**).
+- **Audit:** `ci_holds`, `audit_registry_catalog` (**T-764**).

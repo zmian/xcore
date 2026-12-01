@@ -94,4 +94,4 @@ Hub: [EXTENSION_SSOT_MESHES.md](./EXTENSION_SSOT_MESHES.md). Component roots: [C
 | `make test` | Full test suite |
 | `make lint` | SwiftLint |
 | `make audit-architecture` | Governance audits — [AUDIT_INDEX.md](./AUDIT_INDEX.md), [GOVERNANCE_METRICS.md](./GOVERNANCE_METRICS.md), [ENTROPY_INVENTORY.md](./ENTROPY_INVENTORY.md) (no Xcode) |
-| macOS CI proof (after code change) | Latest green **`9c90a8ef`** (**T-748**); record only when `gh` shows **`conclusion: success`** (**T-752**) | [GOVERNANCE_SUMMARY.md](./GOVERNANCE_SUMMARY.md) · [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) · [REGISTRY_CATALOG.md](./REGISTRY_CATALOG.md) (**T-757**) |
+| macOS CI proof (after code change) | Latest green **`15954855`** (**T-764**); record only when `gh` shows **`conclusion: success`** (**T-752**) | [GOVERNANCE_SUMMARY.md](./GOVERNANCE_SUMMARY.md) · [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) · [REGISTRY_CATALOG.md](./REGISTRY_CATALOG.md) (**T-757**) |

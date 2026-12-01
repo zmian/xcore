@@ -71,8 +71,8 @@ if ! rg -q 'ADDRESS_SEARCH_OBSERVE_MIGRATION' "$CATALOG" || ! rg -q 'T-737' "$CA
   exit 1
 fi
 
-if ! rg -q 'T-748' "$CATALOG" || ! rg -q '9c90a8ef' "$CATALOG" || ! rg -q 'T-752' "$CATALOG"; then
-  echo "REGISTRY_CATALOG must cite macOS proof T-748 and gh verification T-752 (T-757)"
+if ! rg -q 'T-748' "$CATALOG" || ! rg -q 'T-764' "$CATALOG" || ! rg -q '15954855' "$CATALOG" || ! rg -q 'T-752' "$CATALOG"; then
+  echo "REGISTRY_CATALOG must cite macOS proof T-764 and gh verification T-752 (T-757)"
   exit 1
 fi
 
@@ -733,8 +733,8 @@ if ! rg -q 'T-737' "$MESH_HUB" || ! rg -q 'addressSearchRequest' "$MESH_HUB"; th
   exit 1
 fi
 
-if ! rg -q 'T-748' "$MESH_HUB" || ! rg -q 'T-752' "$MESH_HUB" || ! rg -q 'T-757' "$MESH_HUB"; then
-  echo "GOVERNANCE_SSOT_MESHES must cite macOS proof chain T-748/T-752/T-757 (T-758)"
+if ! rg -q 'T-764' "$MESH_HUB" || ! rg -q 'T-752' "$MESH_HUB" || ! rg -q 'T-757' "$MESH_HUB" || ! rg -q '15954855' "$MESH_HUB"; then
+  echo "GOVERNANCE_SSOT_MESHES must cite macOS proof chain T-764/T-752/T-757 (T-758)"
   exit 1
 fi
 
@@ -859,8 +859,8 @@ if ! rg -q 'ADDRESS_SEARCH_OBSERVE_MIGRATION' "$ARCH_MAP" || ! rg -q 'T-737' "$A
   exit 1
 fi
 
-if ! rg -q 'T-748' "$ARCH_MAP" || ! rg -q 'T-752' "$ARCH_MAP"; then
-  echo "ARCHITECTURE_MAP must cite macOS proof T-748/T-752 (T-759)"
+if ! rg -q 'T-764' "$ARCH_MAP" || ! rg -q 'T-752' "$ARCH_MAP"; then
+  echo "ARCHITECTURE_MAP must cite macOS proof T-764/T-752 (T-759)"
   exit 1
 fi
 
@@ -1135,8 +1135,8 @@ if ! rg -q 'ADDRESS_SEARCH_OBSERVE_MIGRATION' "$LAYOUT_ROUTER"; then
   exit 1
 fi
 
-if ! rg -q 'T-748' "$LAYOUT_ROUTER" || ! rg -q 'T-752' "$LAYOUT_ROUTER"; then
-  echo "LAYOUT_INDEXES must cite macOS proof T-748/T-752 (T-759)"
+if ! rg -q 'T-764' "$LAYOUT_ROUTER" || ! rg -q 'T-752' "$LAYOUT_ROUTER"; then
+  echo "LAYOUT_INDEXES must cite macOS proof T-764/T-752 (T-759)"
   exit 1
 fi
 
@@ -1245,8 +1245,8 @@ if ! rg 'P-005' "$ENTROPY" | rg -q 'T-737' || ! rg 'P-005' "$ENTROPY" | rg -q 'T
   exit 1
 fi
 
-if ! rg -q 'T-748' "$ENTROPY" || ! rg -q 'T-752' "$ENTROPY"; then
-  echo "ENTROPY_INVENTORY must cite macOS proof T-748/T-752 (T-762)"
+if ! rg -q 'T-764' "$ENTROPY" || ! rg -q 'T-752' "$ENTROPY"; then
+  echo "ENTROPY_INVENTORY must cite macOS proof T-764/T-752 (T-762)"
   exit 1
 fi
 
@@ -1929,8 +1929,8 @@ if ! rg -q 'budget \(7\)' "$SUMMARY"; then
   exit 1
 fi
 
-if ! rg -q '9c90a8ef' "$SUMMARY" || ! rg -q '46717150183' "$SUMMARY"; then
-  echo "GOVERNANCE_SUMMARY macOS section must cite latest green 9c90a8ef (T-748)"
+if ! rg -q '15954855' "$SUMMARY" || ! rg -q '46735301629' "$SUMMARY"; then
+  echo "GOVERNANCE_SUMMARY macOS section must cite latest green 15954855 (T-764)"
   exit 1
 fi
 
@@ -2035,8 +2035,8 @@ if ! rg -q 'ADDRESS_SEARCH_OBSERVE_MIGRATION' "$AGENTS" || ! rg -q 'T-737' "$AGE
   exit 1
 fi
 
-if ! rg -q 'T-752' "$AGENTS" || ! rg -q 'T-748' "$AGENTS"; then
-  echo "AGENTS.md must cite macOS proof T-748/T-752 (T-760)"
+if ! rg -q 'T-752' "$AGENTS" || ! rg -q 'T-764' "$AGENTS"; then
+  echo "AGENTS.md must cite macOS proof T-764/T-752 (T-760)"
   exit 1
 fi
 

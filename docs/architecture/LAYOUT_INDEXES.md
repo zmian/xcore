@@ -21,7 +21,7 @@ Use this router before adding files under `Sources/Xcore/`. Layer map: [ARCHITEC
 | Shared formatting / random bounds | [FORMATTING_DEFAULTS.md](./FORMATTING_DEFAULTS.md) | `audit_formatting_defaults.sh` |
 | JSON `encodeAsString` default | [CODING_DEFAULTS.md](./CODING_DEFAULTS.md) | `audit_coding_defaults.sh` |
 | CI test policy (skips, serialization) | [TEST_CI_POLICY.md](./TEST_CI_POLICY.md) | `audit_ci_test_policy.sh` |
-| macOS proof after behavioral push | [GOVERNANCE_SUMMARY.md](./GOVERNANCE_SUMMARY.md) · [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) | verify `gh` **success** (**T-752**); latest green **`9c90a8ef`** (**T-748**) |
+| macOS proof after behavioral push | [GOVERNANCE_SUMMARY.md](./GOVERNANCE_SUMMARY.md) · [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) | verify `gh` **success** (**T-752**); latest green **`15954855`** (**T-764**) |
 
 **Dependencies** otherwise live only under `Swift/Dependencies/` (see ADR 0003).  
 Gate index: [PRODUCT_GATES.md](./PRODUCT_GATES.md).

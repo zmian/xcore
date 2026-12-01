@@ -764,6 +764,7 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-761 | **Note:** run **46725489163** on **`611499c7`** **cancelled** — `gh` failure; ignore subscription **success** (**T-752**) |
 | T-762 | **Done:** `ENTROPY_INVENTORY` macOS proof enforcement row |
 | T-763 | **Done:** `AddressSearchResult.request()` supplemental test + audit hold |
+| T-764 | **Done:** macOS green **`15954855`** / [46735301629](https://github.com/zmian/xcore/actions/runs/46735301629) (**T-763**) |
 | T-750 | **Done:** retrigger push **`b01e8bdf`** after cancelled **46700706672** |
 | T-751 | **Done:** PROGRESS cites CI concurrency + cancelled runs; await **T-748** |
 | T-752 | **Done:** macOS proof verification SSOT (queue capacity vs compile); `ci_holds` |

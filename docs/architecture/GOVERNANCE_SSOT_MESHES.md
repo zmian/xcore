@@ -14,7 +14,7 @@ Router: [GOVERNANCE_SUMMARY.md](./GOVERNANCE_SUMMARY.md). Entry point for **mult
 | [DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md](./DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md) | Ranked **7→6** levers (**T-717** closed rank **1**); **E-014** guardrails (**T-669**) | platform delegate redesign |
 | [PUSH_NOTIFICATION_CENTER_HOST_INTEGRATION.md](./PUSH_NOTIFICATION_CENTER_HOST_INTEGRATION.md) | **P-004** closed (**T-717**); Example `ExampleNotificationCenterDelegate` | host push routing |
 | [ADDRESS_SEARCH_OBSERVE_MIGRATION.md](./ADDRESS_SEARCH_OBSERVE_MIGRATION.md) | **P-005** `observe` migration (**T-686**; code prep **T-733**/**T-734**; `addressSearchRequest` **T-737**) | address completer delegate removal |
-| [GOVERNANCE_SUMMARY.md](./GOVERNANCE_SUMMARY.md) · [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) | macOS proof chain — latest green **`9c90a8ef`** (**T-748**); authoritative `gh` **success** (**T-752**); [REGISTRY_CATALOG.md](./REGISTRY_CATALOG.md) router (**T-757**) | push batch / recording latest-green |
+| [GOVERNANCE_SUMMARY.md](./GOVERNANCE_SUMMARY.md) · [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) | macOS proof chain — latest green **`15954855`** (**T-764**); authoritative `gh` **success** (**T-752**); [REGISTRY_CATALOG.md](./REGISTRY_CATALOG.md) router (**T-757**) | push batch / recording latest-green |
 | [EXTENSION_SSOT_MESHES.md](./EXTENSION_SSOT_MESHES.md) | Swift / SwiftUI / Cocoa extension routing | `View+` or `UI*+` edit |
 | [POND_STORAGE.md](./POND_STORAGE.md) | Pond Codable + variant contract (ADR 0011) | `Pond+*.swift` or persistence variant edit |
 

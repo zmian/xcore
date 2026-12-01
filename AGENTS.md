@@ -68,7 +68,7 @@ Verification without Xcode: `make audit-architecture` (**44** checks; see
 `docs/architecture/AUDIT_INDEX.md`). macOS CI needs Homebrew `ripgrep`; audit shell scripts
 target Bash 3.2 (no `mapfile` / `declare -A`). After behavioral pushes, record latest-green only when
 `gh` shows check-run **`conclusion: success`** (**T-752**) — not branch CI subscriptions alone; update
-`docs/architecture/UNCHECKED_SENDABLE_CI_EVIDENCE.md` and `GOVERNANCE_SUMMARY.md` (mesh proof **`9c90a8ef`**, **T-748**).
+`docs/architecture/UNCHECKED_SENDABLE_CI_EVIDENCE.md` and `GOVERNANCE_SUMMARY.md` (latest green **`15954855`**, **T-764**).
 
 ## Fixed Decisions
 

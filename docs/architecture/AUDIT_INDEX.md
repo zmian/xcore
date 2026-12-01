@@ -3,7 +3,7 @@
 Run from repo root: **`make audit-architecture`** (no Xcode). Wired in `.github/workflows/ci.yml`.  
 Agent start: [GOVERNANCE_SUMMARY.md](./GOVERNANCE_SUMMARY.md) · [REGISTRY_CATALOG.md](./REGISTRY_CATALOG.md) · placement [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md).
 
-**macOS CI:** requires Homebrew `ripgrep`; scripts target **Bash 3.2** (no `mapfile`, no associative arrays). Linux agents may use newer Bash — keep scripts portable. Record latest-green only when `gh` shows check-run **`conclusion: success`** (**T-752**); head proof **`9c90a8ef`** (**T-748**) — [GOVERNANCE_SUMMARY.md](./GOVERNANCE_SUMMARY.md) · [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md).
+**macOS CI:** requires Homebrew `ripgrep`; scripts target **Bash 3.2** (no `mapfile`, no associative arrays). Linux agents may use newer Bash — keep scripts portable. Record latest-green only when `gh` shows check-run **`conclusion: success`** (**T-752**); head proof **`15954855`** (**T-764**) — [GOVERNANCE_SUMMARY.md](./GOVERNANCE_SUMMARY.md) · [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md).
 
 **Sendable site buckets (**T-439**):** **1+5+1** — `audit_dependency_unchecked_sendable_sites.sh` (**1**; push removed **T-717**; per-key § **T-578** via `audit_dependency_per_key_live_ssot.sh`), `audit_sendable_primitives_sites.sh` (**5**), component call-site audits **T-400–T-415** (**1**); delegate doc mesh **closed T-578–T-584**; total parity via `audit_unchecked_sendable_inventory.sh`.
 
