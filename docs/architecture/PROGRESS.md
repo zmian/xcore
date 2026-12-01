@@ -3261,7 +3261,7 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 ### Round 595 — Push open-delivery API (T-690)
 
 - **Code:** ``PushNotificationsClient/deliverOpenedAppFromNotification(snapshot:)``; live delegate routes through canonical delivery.
-- **Test:** `PushNotificationsClientTests.deliverOpenedAppFromNotificationEmitsOnEvents`.
+- **Test:** `PushNotificationsClientTests.deliverOpenedAppFromNotificationForwardsSnapshot`.
 - **Enforce:** `audit_dependency_client_shapes.sh`, `audit_product_gates.sh` (**P-004**).
 
 ### Round 596 — T-690 test mesh (T-691)
@@ -3276,3 +3276,7 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 ### Round 598 — Deliver closure call site (T-693)
 
 - **Test/docs:** `deliverOpenedAppFromNotification(snapshot)` — struct closure field (macOS **e067ce9f** extraneous label).
+
+### Round 599 — Deliver test concurrency (T-694)
+
+- **Test:** injected-client `deliverOpenedAppFromNotificationForwardsSnapshot` (Swift 6 sending); live path enforced in `ci_holds`.

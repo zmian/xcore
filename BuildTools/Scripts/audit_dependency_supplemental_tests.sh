@@ -62,8 +62,8 @@ if ! rg -q 'PushNotificationsClientTests' "$DOC" || ! rg 'PushNotificationsClien
 fi
 
 push_client_tests="$ROOT/Tests/XcoreTests/Clients/PushNotificationsClientTests.swift"
-if [[ ! -f "$push_client_tests" ]] || ! rg -q 'deliverOpenedAppFromNotificationEmitsOnEvents' "$push_client_tests"; then
-  echo "PushNotificationsClientTests must include deliverOpenedAppFromNotificationEmitsOnEvents (T-691)"
+if [[ ! -f "$push_client_tests" ]] || ! rg -q 'deliverOpenedAppFromNotificationForwardsSnapshot' "$push_client_tests"; then
+  echo "PushNotificationsClientTests must include deliverOpenedAppFromNotificationForwardsSnapshot (T-694)"
   exit 1
 fi
 

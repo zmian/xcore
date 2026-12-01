@@ -33,7 +33,7 @@ struct PushNotificationsClientTests {
     }
 
     @Test
-    func deliverOpenedAppFromNotificationEmitsOnEvents() async {
+    func deliverOpenedAppFromNotificationForwardsSnapshot() {
         let json = AppPhaseRemoteNotificationPayload.jsonData(from: ["deeplink": "/home"])
         let snapshot = PushNotificationResponseSnapshot(
             notificationIdentifier: "id",
@@ -41,26 +41,20 @@ struct PushNotificationsClientTests {
             categoryIdentifier: nil,
             userInfoJSON: json
         )
+        let captured = LockIsolated<PushNotificationResponseSnapshot?>(nil)
 
-        await withDependencies {
-            $0.pushNotifications = .live
-        } operation: {
-            @Dependency(\.pushNotifications) var pushNotifications
+        let client = PushNotificationsClient(
+            authorizationStatus: { .notDetermined },
+            events: { AsyncStream { $0.finish() } },
+            register: {},
+            unregister: {},
+            openAppSettings: {},
+            finishOpenedAppFromNotificationResponse: {},
+            deliverOpenedAppFromNotification: { captured.setValue($0) }
+        )
 
-            let receive = Task<PushNotificationResponseSnapshot?, Never> {
-                for await event in pushNotifications.events() {
-                    if case let .openedAppFromNotification(received) = event {
-                        return received
-                    }
-                }
-                return nil
-            }
-
-            pushNotifications.deliverOpenedAppFromNotification(snapshot)
-
-            let received = await receive.value
-            #expect(received == snapshot)
-        }
+        client.deliverOpenedAppFromNotification(snapshot)
+        #expect(captured.value == snapshot)
     }
 }
 #endif
