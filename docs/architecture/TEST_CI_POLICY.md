@@ -8,9 +8,9 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Hosted macOS CI (`make test` w
 | --- | ---: | --- |
 | `#if !CI` compile exclusion | 1 suite | `LiveAddressSearchClientTests` (5 methods) |
 | `@Test(.disabled(if: TestEnvironment.isCI))` | 5 | See table below |
-| `@Suite(.serialized)` | 6 | Global/shared state under parallel `make test` |
+| `@Suite(.serialized)` | 7 | Global/shared state under parallel `make test` |
 
-**Compile-excluded suites: 1** (`audit_ci_test_policy.sh`). **Runtime CI skips: 5** (same audit). **Serialized suites: 6** (same audit).
+**Compile-excluded suites: 1** (`audit_ci_test_policy.sh`). **Runtime CI skips: 5** (same audit). **Serialized suites: 7** (same audit).
 
 ## Compile exclusion (`#if !CI`)
 
@@ -40,6 +40,7 @@ Parallel `make test` can interleave mutations of process-wide state. Suites that
 | `Tests/XcoreTests/PondTests.swift` | Shared `Pond` / Keychain fixtures |
 | `Tests/XcoreTests/Clients/SessionCounterPondStorageTests.swift` | `FeatureFlag.setValue` for `reviewPromptVisitMultipleOf` (**T-523**) |
 | `Tests/XcoreTests/MainActorTests.swift` | `MainActor.runImmediately` + `UIScreen` from mixed queues under parallel Swift Testing (**T-551**) |
+| `Tests/XcoreTests/Clients/PushNotificationsClientTests.swift` | `.live` / `UNUserNotificationCenter`; host path flake under parallel clones (**T-698**) |
 
 ## Runtime skips
 
