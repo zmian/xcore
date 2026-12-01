@@ -3241,3 +3241,8 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 
 - **Docs:** [ADDRESS_SEARCH_OBSERVE_MIGRATION.md](./ADDRESS_SEARCH_OBSERVE_MIGRATION.md); ADR **0014** + `ADDRESS_SEARCH_CLIENT` mesh; SSOT meshes.
 - **Enforce:** `audit_product_gates` — **P-005** links observe migration doc.
+
+### Round 592 — Migration SSOT mesh (T-687)
+
+- **Docs:** `DEPENDENCY_PLATFORM_DELEGATE_SPIKE`, `DEPENDENCY_PER_KEY_LIVE_SSOT`, `UNCHECKED_SENDABLE_ROADMAP` link rank **1** / **2** migration SSOTs.
+- **Enforce:** `audit_registry_catalog.sh`, `audit_dependency_per_key_live_ssot.sh`.

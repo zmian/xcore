@@ -87,6 +87,16 @@ if ! rg -q 'LiveDelegate' "$DOC" || ! rg -q 'T-597' "$DOC"; then
   exit 1
 fi
 
+if ! rg -q 'PUSH_NOTIFICATION_CENTER_HOST_INTEGRATION' "$DOC"; then
+  echo "DEPENDENCY_PER_KEY_LIVE_SSOT.md must link push host integration SSOT (T-687)"
+  exit 1
+fi
+
+if ! rg -q 'ADDRESS_SEARCH_OBSERVE_MIGRATION' "$DOC"; then
+  echo "DEPENDENCY_PER_KEY_LIVE_SSOT.md must link address observe migration SSOT (T-687)"
+  exit 1
+fi
+
 if ! rg -qF '@Suite(.serialized)' "$POND_SESSION_DOC"; then
   echo "SESSION_COUNTER_POND_STORAGE.md must document @Suite(.serialized) (T-523)"
   exit 1

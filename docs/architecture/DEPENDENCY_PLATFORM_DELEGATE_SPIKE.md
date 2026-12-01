@@ -8,8 +8,8 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Ranked levers for dropping one
 
 | Rank | Site | Lever | Budget | Risk |
 | --- | --- | --- | --- | --- |
-| 1 | `LivePushNotificationsCenterDelegate` | Host-owned `UNUserNotificationCenter` delegate — [adr/0013](./adr/0013-host-notification-center-delegate.md); product gate **P-004** ([PUSH_NOTIFICATIONS_CLIENT.md](./PUSH_NOTIFICATIONS_CLIENT.md)) | **8→7** if delegate deleted | Breaking host integration; **T-672** proposed |
-| 2 | `LiveAddressSearchCompleterDelegate` | [adr/0014](./adr/0014-address-search-without-completer.md); product gate **P-005** ([ADDRESS_SEARCH_CLIENT.md](./ADDRESS_SEARCH_CLIENT.md)) | **8→7** if delegate deleted | UX/latency; **E-014**; **T-676** |
+| 1 | `LivePushNotificationsCenterDelegate` | Host-owned `UNUserNotificationCenter` delegate — [adr/0013](./adr/0013-host-notification-center-delegate.md); [PUSH_NOTIFICATION_CENTER_HOST_INTEGRATION.md](./PUSH_NOTIFICATION_CENTER_HOST_INTEGRATION.md) (**T-685**); product gate **P-004** ([PUSH_NOTIFICATIONS_CLIENT.md](./PUSH_NOTIFICATIONS_CLIENT.md)) | **8→7** if delegate deleted | Breaking host integration; **T-672** proposed |
+| 2 | `LiveAddressSearchCompleterDelegate` | [adr/0014](./adr/0014-address-search-without-completer.md); [ADDRESS_SEARCH_OBSERVE_MIGRATION.md](./ADDRESS_SEARCH_OBSERVE_MIGRATION.md) (**T-686**); product gate **P-005** ([ADDRESS_SEARCH_CLIENT.md](./ADDRESS_SEARCH_CLIENT.md)) | **8→7** if delegate deleted | UX/latency; **E-014**; **T-676** |
 | 3 | Sendable primitives | Conditional `@unchecked` on `ReferenceBox` / `Weak` / `ValuePublisher` / `AssociatedObjectKey` | varies | **E-003** / **E-004** block plain `Sendable` |
 | 4 | `Cache` class | Remove stored `NSCache` (redesign storage) | component only | **E-009e**; colocated caches **T-652** / **T-654** |
 

@@ -172,6 +172,16 @@ if ! rg -q '0014-address-search-without-completer' "$ROOT/docs/architecture/DEPE
   exit 1
 fi
 
+if ! rg -q 'PUSH_NOTIFICATION_CENTER_HOST_INTEGRATION' "$ROOT/docs/architecture/DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md"; then
+  echo "DEPENDENCY_PLATFORM_DELEGATE_SPIKE must link host integration SSOT (T-687)"
+  exit 1
+fi
+
+if ! rg -q 'ADDRESS_SEARCH_OBSERVE_MIGRATION' "$ROOT/docs/architecture/DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md"; then
+  echo "DEPENDENCY_PLATFORM_DELEGATE_SPIKE must link observe migration SSOT (T-687)"
+  exit 1
+fi
+
 if ! rg -q 'T-366–T-391' "$ADR_INDEX" || ! rg -q '0002 vs 0004' "$ADR_INDEX"; then
   echo "adr/README.md must document ADR 0002 vs 0004 routing (T-395)"
   exit 1
