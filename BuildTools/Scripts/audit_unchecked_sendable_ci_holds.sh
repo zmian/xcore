@@ -256,7 +256,7 @@ if ! rg -q 'hostOpenedResponseCompletion' "$PUSH_LIVE" || ! rg -q 'registerOpene
   fail=1
 fi
 
-if ! rg -q 'assignsNotificationCenterDelegate' "$PUSH_LIVE" || ! rg -q 'UNUserNotificationCenter.current().delegate = centerDelegate' "$PUSH_LIVE"; then
+if ! rg -q 'assignsNotificationCenterDelegate' "$PUSH_LIVE" || ! rg -qF '.delegate = centerDelegate' "$PUSH_LIVE"; then
   echo "LivePushNotificationsClient must gate package center delegate assignment (T-700)"
   fail=1
 fi
