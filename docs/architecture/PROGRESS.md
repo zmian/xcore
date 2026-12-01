@@ -3005,7 +3005,7 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 ## Next scheduled work (task pool excerpt)
 
-See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–T-555**) and hygiene (**T-556–T-558**) are on this branch; next levers: **P-002** / **P-003** (defaults), `@unchecked Sendable` budget **12** — [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md).
+See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–T-555**) and hygiene (**T-556–T-558**) are on this branch; next levers: **P-002** / **P-003** (defaults), `@unchecked Sendable` budget **11** — [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md).
 
 ### Round 546 — E-010 formatter removal (T-635)
 
@@ -3025,3 +3025,9 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 ### Round 549 — E-005 macOS proof (T-638)
 
 - **Verify:** macOS green **`69a6bf72`** [46559423941](https://github.com/zmian/xcore/actions/runs/46559423941); canonical green in `GOVERNANCE_SUMMARY.md`.
+
+### Round 550 — E-001 Popup transition token (T-639)
+
+- **Migrate:** `Popup.Transition` (`scaleOpacity`, `moveOpacity`); `View+Popup` uses `anyTransition`; remove `TransitionStorage`.
+- **Breaking:** `Popup.Style.init` takes `Popup.Transition` instead of `AnyTransition`.
+- **Budget:** **12→11** (**2+5+4**); macOS CI proof → **T-640**.

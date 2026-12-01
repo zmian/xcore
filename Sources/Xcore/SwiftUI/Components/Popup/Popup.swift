@@ -31,17 +31,34 @@ extension Popup {
     }
 }
 
+// MARK: - Transition
+
+extension Popup {
+    /// A `Sendable` description of the popup content transition.
+    public enum Transition: Hashable, Sendable {
+        /// Scale and fade the popup.
+        case scaleOpacity(scale: CGFloat)
+
+        /// Slide the popup in from an edge and fade.
+        case moveOpacity(edge: Edge)
+
+        /// The SwiftUI transition applied at presentation time.
+        public var anyTransition: AnyTransition {
+            switch self {
+            case let .scaleOpacity(scale):
+                .scale(scale: scale)
+                    .combined(with: .opacity)
+            case let .moveOpacity(edge):
+                .move(edge: edge)
+                    .combined(with: .opacity)
+            }
+        }
+    }
+}
+
 // MARK: - Style
 
 extension Popup {
-    private struct TransitionStorage: @unchecked Sendable {
-        let transition: AnyTransition
-
-        init(_ transition: AnyTransition) {
-            self.transition = transition
-        }
-    }
-
     /// A structure representing the style of a popup.
     public struct Style: Hashable, Sendable {
         /// The alignment of the popup inside the resulting view. Alignment applies if
@@ -51,10 +68,8 @@ extension Popup {
         /// The animation applied to all animatable values to the popup content.
         public let animation: Animation
 
-        private let transitionStorage: TransitionStorage
-
         /// The transition to associates with the popup.
-        public var transition: AnyTransition { transitionStorage.transition }
+        public let transition: Transition
 
         /// The style of the presenting window.
         public let windowStyle: WindowStyle
@@ -89,7 +104,7 @@ extension Popup {
         public init(
             alignment: Alignment,
             animation: Animation,
-            transition: AnyTransition,
+            transition: Transition,
             windowStyle: WindowStyle = .init(label: "Popup Window"),
             ignoresSafeAreaEdges: Edge.Set = [],
             allowDimming: Bool = true,
@@ -97,7 +112,7 @@ extension Popup {
         ) {
             self.alignment = alignment
             self.animation = animation
-            self.transitionStorage = TransitionStorage(transition)
+            self.transition = transition
             self.windowStyle = windowStyle
             self.ignoresSafeAreaEdges = ignoresSafeAreaEdges
             self.allowDimming = allowDimming
@@ -115,8 +130,8 @@ extension Popup.Style {
         lhs.windowStyle == rhs.windowStyle &&
         lhs.ignoresSafeAreaEdges == rhs.ignoresSafeAreaEdges &&
         lhs.allowDimming == rhs.allowDimming &&
-        lhs.dismissAfter == rhs.dismissAfter &&
-        String(reflecting: lhs.transition) == String(reflecting: rhs.transition)
+        lhs.transition == rhs.transition &&
+        lhs.dismissAfter == rhs.dismissAfter
     }
 }
 
@@ -124,11 +139,11 @@ extension Popup.Style {
 
 extension Popup.Style {
     public func hash(into hasher: inout Hasher) {
-        hasher.combine(String(reflecting: alignment))
-        hasher.combine(String(reflecting: animation))
-        hasher.combine(String(reflecting: transition))
+        hasher.combine(alignment)
+        hasher.combine(animation)
+        hasher.combine(transition)
         hasher.combine(windowStyle)
-        hasher.combine(String(reflecting: ignoresSafeAreaEdges))
+        hasher.combine(ignoresSafeAreaEdges)
         hasher.combine(allowDimming)
         hasher.combine(dismissAfter)
     }
@@ -141,8 +156,7 @@ extension Popup.Style {
     public static let alert = Self(
         alignment: .center,
         animation: .spring,
-        transition: .scale(scale: 1.1)
-            .combined(with: .opacity)
+        transition: .scaleOpacity(scale: 1.1)
     )
 
     /// A style that moves the popup in from the top edge of the screen.
@@ -155,8 +169,7 @@ extension Popup.Style {
         .init(
             alignment: edge == .top ? .top : .bottom,
             animation: .spring(response: 0.6),
-            transition: .move(edge: edge)
-                .combined(with: .opacity),
+            transition: .moveOpacity(edge: edge),
             windowStyle: .init(label: "Toast Window", isKey: false),
             allowDimming: false,
             dismissAfter: duration

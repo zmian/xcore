@@ -28,7 +28,7 @@ Root primitives: [SWIFT_COMPONENT_ROOT_PRIMITIVES.md](./SWIFT_COMPONENT_ROOT_PRI
 | Folder | SSOT | Notes |
 | --- | --- | --- |
 | `Pond` | [POND_STORAGE.md](./POND_STORAGE.md) | Dependency placement + E-002 |
-| `Popup` | [POPUP_COMPONENT.md](./POPUP_COMPONENT.md) | E-001 |
+| `Popup` | [POPUP_COMPONENT.md](./POPUP_COMPONENT.md) | E-001 **closed T-639** |
 | `Theme` | [THEME_COMPONENT.md](./THEME_COMPONENT.md) | [SPACING_SCALE.md](./SPACING_SCALE.md) |
 | `DataStatusView` | [DATA_STATUS_COMPONENT.md](./DATA_STATUS_COMPONENT.md) | Presentation half of T-314 |
 | `Environment` | [ENVIRONMENT_COMPONENT.md](./ENVIRONMENT_COMPONENT.md) | Package `@Entry` keys (T-320) |
@@ -66,7 +66,7 @@ Root primitives: [COCOA_COMPONENT_ROOT_PRIMITIVES.md](./COCOA_COMPONENT_ROOT_PRI
 
 | Concern | Mesh |
 | --- | --- |
-| `@unchecked Sendable` (12) | [UNCHECKED_SENDABLE_SSOT_MESH.md](./UNCHECKED_SENDABLE_SSOT_MESH.md) |
+| `@unchecked Sendable` (11) | [UNCHECKED_SENDABLE_SSOT_MESH.md](./UNCHECKED_SENDABLE_SSOT_MESH.md) |
 | Id dedupe composites | [COMPOSITE_SSOT_MESH.md](./COMPOSITE_SSOT_MESH.md) |
 | `@Dependency` live / Sendable | [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) |
 

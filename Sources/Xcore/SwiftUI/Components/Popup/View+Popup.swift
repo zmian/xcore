@@ -225,7 +225,7 @@ private struct PopupViewModifier<PopupContent: View>: ViewModifier {
                         dismiss()
                     }
                     .zIndex(2)
-                    .transition(style.transition)
+                    .transition(style.transition.anyTransition)
             }
         }
         .animation(style.animation, value: isPresented)

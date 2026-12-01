@@ -1,6 +1,6 @@
 # Validation component
 
-Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for `Swift/Components/Validation/` — `ValidationRule` builders and operators (T-298). Package `@unchecked` budget **12** (**T-439** **2+5+5**); **E-005 closed T-637** (no component `@unchecked` in this folder).
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for `Swift/Components/Validation/` — `ValidationRule` builders and operators (T-298). Package `@unchecked` budget **11** (**T-439** **2+5+4**); **E-005 closed T-637** (no component `@unchecked` in this folder).
 
 | Artifact | Role |
 | --- | --- |
@@ -15,7 +15,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for `Swift/Components/Val
 
 Do **not** reintroduce `RegexValidationPattern` or typed-regex overload — `audit_unchecked_sendable_ci_holds.sh`, `audit_validation_regex_call_sites.sh`.
 
-macOS green **`69a6bf72`** ([run 46559423941](https://github.com/zmian/xcore/actions/runs/46559423941)) — **T-638**. Package-wide further reductions cite budget **12→11** (other component spikes).
+macOS green **`69a6bf72`** ([run 46559423941](https://github.com/zmian/xcore/actions/runs/46559423941)) — **T-638**. Package-wide further reductions cite budget **11→10** (other component spikes).
 
 ## Call-site inventory (T-402)
 

@@ -1,6 +1,6 @@
 # Formatter coding format style (removed)
 
-Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). **T-635** removed `FormatterCodingFormatStyle` and `DecodingFormatStyle.formatter` / `EncodingFormatStyle.formatter` — budget **14→13** (**T-439** **2+5+5**). **E-010 closed**; do not reintroduce `LockIsolated<Formatter>` or a new `@unchecked` `Formatter` holder ([UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md)).
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). **T-635** removed `FormatterCodingFormatStyle` and `DecodingFormatStyle.formatter` / `EncodingFormatStyle.formatter` — budget **14→13** (**T-439** **2+5+4**). **E-010 closed**; do not reintroduce `LockIsolated<Formatter>` or a new `@unchecked` `Formatter` holder ([UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md)).
 
 | Artifact | Role |
 | --- | --- |

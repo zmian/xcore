@@ -92,7 +92,7 @@ Single entry point for architecture artifacts on [PR #153](https://github.com/zm
 | [CACHE_COMPONENT.md](./CACHE_COMPONENT.md) | `Cache` + `CacheNSCacheDelegate`; E-009 (T-297) |
 | [VALIDATION_COMPONENT.md](./VALIDATION_COMPONENT.md) | `RegexValidationPattern`; E-005 (T-298) |
 | [COMBINE_COMPONENT.md](./COMBINE_COMPONENT.md) | `DoneSubscriberCancellables`; E-006 (T-299) |
-| [POPUP_COMPONENT.md](./POPUP_COMPONENT.md) | `TransitionStorage`; E-001 (T-300) |
+| [POPUP_COMPONENT.md](./POPUP_COMPONENT.md) | `Popup.Transition`; E-001 **closed T-639** |
 | [FORMATTER_CODING_FORMAT_STYLE.md](./FORMATTER_CODING_FORMAT_STYLE.md) | `FormatterCodingFormatStyle`; E-010 (T-301) |
 | [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md) | Conditional `@unchecked` wrappers; **5** site inventory (`audit_sendable_primitives_sites.sh`, **T-425**); E-003–E-004 (T-303) |
 | [THEME_COMPONENT.md](./THEME_COMPONENT.md) | SwiftUI `Theme` domain (T-308) |
@@ -110,7 +110,7 @@ Single entry point for architecture artifacts on [PR #153](https://github.com/zm
 | --- | --- |
 | [ENTROPY_INVENTORY.md](./ENTROPY_INVENTORY.md) | 0 `#warning`s in `Sources/Xcore` |
 | [CONCURRENCY_INVENTORY.md](./CONCURRENCY_INVENTORY.md) | 0 `nonisolated(unsafe)` |
-| [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) | 12 `@unchecked Sendable`; **T-439** **2+5+5** (**T-422** / **T-425**; **T-633** E-006; **T-635** E-010; **T-637** E-005) |
+| [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) | 11 `@unchecked Sendable`; **T-439** **2+5+4** (**T-422** / **T-425**; **T-633** E-006; **T-635** E-010; **T-637** E-005; **T-639** E-001) |
 | [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md) | Reduction queue (ADR 0007) |
 | [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) | macOS CI failed patterns (ADR 0009) |
 | [UNCHECKED_SENDABLE_SSOT_MESH.md](./UNCHECKED_SENDABLE_SSOT_MESH.md) | 16 sites → SSOT docs (T-307) |

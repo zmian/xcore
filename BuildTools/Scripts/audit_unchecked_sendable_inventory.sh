@@ -86,13 +86,13 @@ if ! rg -q 'T-422' "$ROADMAP" || ! rg -q 'T-425' "$ROADMAP"; then
   exit 1
 fi
 
-if ! rg -q 'T-439' "$ROADMAP" || ! rg -q '2\+5\+5' "$ROADMAP"; then
-  echo "UNCHECKED_SENDABLE_ROADMAP must cite site budget buckets T-439 2+5+5 (T-637)"
+if ! rg -q 'T-439' "$ROADMAP" || ! rg -q '2\+5\+4' "$ROADMAP"; then
+  echo "UNCHECKED_SENDABLE_ROADMAP must cite site budget buckets T-439 2+5+4 (T-639)"
   exit 1
 fi
 
-if ! rg -q '2\+5\+5' "$INVENTORY" || ! rg -q 'T-439' "$INVENTORY"; then
-  echo "UNCHECKED_SENDABLE_INVENTORY must cite T-439 site buckets 2+5+5 (T-637)"
+if ! rg -q '2\+5\+4' "$INVENTORY" || ! rg -q 'T-439' "$INVENTORY"; then
+  echo "UNCHECKED_SENDABLE_INVENTORY must cite T-439 site buckets 2+5+4 (T-639)"
   exit 1
 fi
 
@@ -171,6 +171,11 @@ if ! rg -q 'E-005 \*\*T-637\*\*' "$ROADMAP" || ! rg -q 'RegexValidationPattern \
   exit 1
 fi
 
+if ! rg -q 'E-001 \*\*T-639\*\*' "$ROADMAP" || ! rg -q 'TransitionStorage.*\(removed\)' "$ROADMAP"; then
+  echo "UNCHECKED_SENDABLE_ROADMAP must document E-001 closed T-639 in spike queue (T-639)"
+  exit 1
+fi
+
 bucket_lines="$(rg 'Site buckets \(T-439\)' "$INVENTORY" "$ROADMAP" 2>/dev/null || true)"
 if echo "$bucket_lines" | rg -q '2\+5\+7'; then
   echo "Sendable Site buckets (T-439) must not cite stale sum 2+5+7 (T-635)"
@@ -179,6 +184,11 @@ fi
 
 if echo "$bucket_lines" | rg -q '2\+5\+6'; then
   echo "Sendable Site buckets (T-439) must not cite stale sum 2+5+6 (T-637)"
+  exit 1
+fi
+
+if echo "$bucket_lines" | rg -q '2\+5\+5'; then
+  echo "Sendable Site buckets (T-439) must not cite stale sum 2+5+5 (T-639)"
   exit 1
 fi
 

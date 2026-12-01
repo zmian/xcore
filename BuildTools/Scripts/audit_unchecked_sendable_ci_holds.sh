@@ -26,8 +26,8 @@ if ! rg -q 'T-589' "$EVIDENCE"; then
   exit 1
 fi
 
-if ! rg -q '2\+5\+5' "$EVIDENCE" || ! rg -q 'T-439' "$EVIDENCE"; then
-  echo "UNCHECKED_SENDABLE_CI_EVIDENCE.md must cite package buckets T-439 2+5+5 (T-637)"
+if ! rg -q '2\+5\+4' "$EVIDENCE" || ! rg -q 'T-439' "$EVIDENCE"; then
+  echo "UNCHECKED_SENDABLE_CI_EVIDENCE.md must cite package buckets T-439 2+5+4 (T-639)"
   exit 1
 fi
 
@@ -64,8 +64,13 @@ if rg -q 'LockIsolated\(Set<AnyCancellable>\)' "$SOURCES/Swift/Components/Combin
 fi
 
 POPUP="$SOURCES/SwiftUI/Components/Popup/Popup.swift"
-if [[ ! -f "$POPUP" ]] || ! rg -q 'struct TransitionStorage: @unchecked Sendable' "$POPUP"; then
-  echo "Popup.TransitionStorage must remain @unchecked Sendable (CI E-001; POPUP_COMPONENT.md)"
+if [[ ! -f "$POPUP" ]] || rg -q 'TransitionStorage' "$POPUP"; then
+  echo "Must not reintroduce Popup.TransitionStorage (E-001 closed T-639; POPUP_COMPONENT.md)"
+  fail=1
+fi
+
+if [[ ! -f "$POPUP" ]] || ! rg -q 'enum Transition: Hashable, Sendable' "$POPUP"; then
+  echo "Popup must use Sendable Popup.Transition (T-639)"
   fail=1
 fi
 
