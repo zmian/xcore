@@ -1199,6 +1199,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 528 — ADR 0010 + AGENTS `+LiveEngine` cross-ref (T-616)
+
+- **Docs:** `adr/0010` distinguishes delegates vs E-007 `+LiveEngine`; `AGENTS.md` placement rules.
+- **Enforce:** `audit_registry_catalog.sh`.
+- **Verify:** `make audit-architecture`.
+
 ### Round 527 — `+LiveEngine` live-wiring SSOT table (T-615)
 
 - **Docs:** `DEPENDENCY_LIVE_WIRING` § Sync engines; `DEPENDENCY_UNCHECKED_SENDABLE` active track; `GOVERNANCE_SSOT_MESHES`.

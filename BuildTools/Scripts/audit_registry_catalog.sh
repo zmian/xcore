@@ -1400,6 +1400,11 @@ if ! rg -q 'audit_dependency_layout' "$ADR_0010" || ! rg -q 'T-603' "$ADR_0010";
   exit 1
 fi
 
+if ! rg -q 'LiveEngine' "$ADR_0010" || ! rg -q 'T-611' "$ADR_0010"; then
+  echo "ADR 0010 must cross-reference E-007 +LiveEngine T-611 (T-616)"
+  exit 1
+fi
+
 if ! rg -q 'serialized suites' "$CATALOG"; then
   echo "REGISTRY_CATALOG.md must document serialized suites on TEST_CI_POLICY row"
   exit 1
@@ -1740,6 +1745,11 @@ fi
 
 if ! rg -q 'DEPENDENCY_PER_KEY_LIVE_SSOT' "$AGENTS" || ! rg -q 'T-578' "$AGENTS"; then
   echo "AGENTS.md must route per-key delegate Sendable mesh T-578 (T-581)"
+  exit 1
+fi
+
+if ! rg -q 'LiveEngine' "$AGENTS" || ! rg -q 'T-611' "$AGENTS"; then
+  echo "AGENTS.md must document +LiveEngine file split T-611 (T-616)"
   exit 1
 fi
 
