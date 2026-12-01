@@ -1199,6 +1199,11 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
+### Round 526 — macOS proof T-611–T-613 (T-614)
+
+- **CI:** macOS green **`57e7ae81`** [run 46541650184](https://github.com/zmian/xcore/actions/runs/46541650184) for `+LiveEngine` code + mesh.
+- **Docs:** `GOVERNANCE_SUMMARY`, `ARCHITECTURE_MAP`, roadmap, layout router.
+
 ### Round 525 — `+LiveEngine` catalog mesh (T-613)
 
 - **Docs:** `ENTROPY_INVENTORY`, `REGISTRY_CATALOG`, `UNCHECKED_SENDABLE_ROADMAP` cite **T-611**–**T-612**.

@@ -633,3 +633,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-611 | **Done:** `AudioPlayerClient+LiveEngine.swift` — split E-011 engine from E-007 `+Live` wiring |
 | T-612 | **Done:** `SessionCounterClient+LiveEngine.swift` — E-007 engine split; layout audit generalized |
 | T-613 | **Done:** `+LiveEngine` mesh on ENTROPY / catalog / roadmap; `audit_registry_catalog.sh` guards |
+| T-614 | **Done:** macOS proof **`57e7ae81`** [run 46541650184](https://github.com/zmian/xcore/actions/runs/46541650184) for **T-611**–**T-613** |

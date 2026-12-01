@@ -1274,6 +1274,11 @@ if ! rg -q 'T-607' "$ARCH_MAP" || ! rg -q 'E-011' "$ARCH_MAP"; then
   exit 1
 fi
 
+if ! rg -q 'T-611' "$ARCH_MAP" || ! rg -q 'LiveEngine' "$ARCH_MAP"; then
+  echo "ARCHITECTURE_MAP must cite +LiveEngine T-611 (T-614)"
+  exit 1
+fi
+
 AUDIO_PLAYER_DOC="$ROOT/docs/architecture/AUDIO_PLAYER_CLIENT.md"
 if ! rg -q 'E-011' "$AUDIO_PLAYER_DOC" || ! rg -q 'T-608' "$AUDIO_PLAYER_DOC"; then
   echo "AUDIO_PLAYER_CLIENT must document E-011 design queue T-608"
