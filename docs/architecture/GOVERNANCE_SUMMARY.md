@@ -38,7 +38,7 @@ Layout hubs: [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md) · [EXTENSION_INDEXE
 | CI test budgets (runtime skips + serialized suites) | `TEST_CI_POLICY.md` + `audit_ci_test_policy.sh` + `audit_governance_metrics.sh` |
 | Layer import allowlists | 0003 + `audit_layer_imports.sh` |
 | Headline metrics match inventories | `audit_governance_metrics.sh` |
-| **3** colocated-cache `nonisolated(unsafe)` only (**T-658**); `AssociatedObjectKey` tokens | 0006 + `audit_concurrency_inventory.sh`, `audit_associated_object_keys.sh` |
+| **2** colocated-cache `nonisolated(unsafe)` only (**T-662**); `AssociatedObjectKey` tokens | 0006 + `audit_concurrency_inventory.sh`, `audit_associated_object_keys.sh` |
 | `@unchecked Sendable` inventory parity | 0007 + `audit_unchecked_sendable_inventory.sh` |
 | Product gates ↔ Sendable budget (**T-439**); P-002 / P-003 SSOT parity | ADR 0008 + [PRODUCT_GATES.md](./PRODUCT_GATES.md) + `audit_product_gates.sh` (**T-446**) |
 | macOS CI `@unchecked` holds | 0009 + `audit_unchecked_sendable_ci_holds.sh` |
@@ -51,7 +51,7 @@ Layout hubs: [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md) · [EXTENSION_INDEXE
 
 - [GOVERNANCE_METRICS.md](./GOVERNANCE_METRICS.md) — enforced snapshot of headline budgets (inventories + CI test counts)
 - [ENTROPY_INVENTORY.md](./ENTROPY_INVENTORY.md) — parallel implementations, `#warning` budget (0)
-- [CONCURRENCY_INVENTORY.md](./CONCURRENCY_INVENTORY.md) — `nonisolated(unsafe)` budget (3; **T-658** cache statics)
+- [CONCURRENCY_INVENTORY.md](./CONCURRENCY_INVENTORY.md) — `nonisolated(unsafe)` budget (**2**; **T-662** `Date._cache` SSOT)
 - [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) — `@unchecked Sendable` budget (8)
 - [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) — macOS CI failed reduction patterns
 - [SPACING_SCALE.md](./SPACING_SCALE.md) · [FORMATTING_DEFAULTS.md](./FORMATTING_DEFAULTS.md) · [CODING_DEFAULTS.md](./CODING_DEFAULTS.md)
@@ -60,4 +60,4 @@ Layout hubs: [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md) · [EXTENSION_INDEXE
 
 ## macOS verification
 
-`make build` · `make test` · `make lint` · `make audit-architecture` (Xcode required). Latest **green** macOS CI: **`c46522b7`** ([run 46583453765](https://github.com/zmian/xcore/actions/runs/46583453765)) — **T-665** (E-014 revert; budget **8**). Prior **`ed49fe31`** (**T-662**). Prior **`63d8b60c`** (**T-660**). Prior **`7065ed1b`** (**T-655**–**T-658**). Prior **`a23354bd`** (**T-643**/**T-644** E-002b). Prior **`fd6a24b3`** (**T-641**/**T-642** E-002). Prior **`ab22bd76`** (**T-639**/**T-640** E-001). Prior **`69a6bf72`** (**T-637**/**T-638** E-005). Prior **`eeb86b22`** (**T-635**/**T-636** E-010). Prior **`bb5579c5`** (**T-633** E-006). Next code spike: [DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md](./DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md) rank **1** / **2** (**8→7**); primitives only after **E-014** guardrails (**T-669**).
+`make build` · `make test` · `make lint` · `make audit-architecture` (Xcode required). Latest **green** macOS CI: **`ab4bdf3a`** ([run 46587386878](https://github.com/zmian/xcore/actions/runs/46587386878)) — **T-669** (platform delegate spike + **E-014** enforce; budget **8**). Prior **`c46522b7`** (**T-665**). Prior **`ed49fe31`** (**T-662**). Prior **`63d8b60c`** (**T-660**). Prior **`7065ed1b`** (**T-655**–**T-658**). Prior **`a23354bd`** (**T-643**/**T-644** E-002b). Prior **`fd6a24b3`** (**T-641**/**T-642** E-002). Prior **`ab22bd76`** (**T-639**/**T-640** E-001). Prior **`69a6bf72`** (**T-637**/**T-638** E-005). Prior **`eeb86b22`** (**T-635**/**T-636** E-010). Prior **`bb5579c5`** (**T-633** E-006). Next code spike: [DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md](./DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md) rank **1** / **2** (**8→7**); primitives only after **E-014** guardrails (**T-669**).

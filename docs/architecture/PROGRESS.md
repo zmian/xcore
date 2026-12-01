@@ -3177,3 +3177,8 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 
 - **Docs:** `DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md` ranked **8→7** levers; roadmap + hub links.
 - **Enforce:** `ci_holds` forbids `@MainActor` on address delegate; inventory audits.
+- **CI:** green **`ab4bdf3a`** ([run 46587386878](https://github.com/zmian/xcore/actions/runs/46587386878)).
+
+### Round 579 — latest-green + concurrency mesh (T-670 / T-671)
+
+- **Docs:** `GOVERNANCE_SUMMARY` / `CONCURRENCY_INVENTORY` — **2** `nonisolated(unsafe)` colocated statics; SSOT mesh row for spike.
