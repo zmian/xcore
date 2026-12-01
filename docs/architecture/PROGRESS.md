@@ -3525,3 +3525,8 @@ See [TASK_POOL.md](./TASK_POOL.md). **`@unchecked` budget **7**** (**T-439** **1
 
 - **Docs:** `ARCHITECTURE_MAP`, `LAYOUT_INDEXES` verification rows (**T-748**/**T-752**).
 - **Audit:** `audit_registry_catalog` (**T-759**).
+
+### Round 646 — AGENTS macOS proof (T-760)
+
+- **Docs:** `AGENTS.md` — verify `gh` **success** (**T-752**); mesh **`9c90a8ef`** (**T-748**).
+- **Audit:** `audit_registry_catalog` (**T-760**).

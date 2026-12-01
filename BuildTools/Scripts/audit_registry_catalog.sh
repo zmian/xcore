@@ -2030,6 +2030,11 @@ if ! rg -q 'ADDRESS_SEARCH_OBSERVE_MIGRATION' "$AGENTS" || ! rg -q 'T-737' "$AGE
   exit 1
 fi
 
+if ! rg -q 'T-752' "$AGENTS" || ! rg -q 'T-748' "$AGENTS"; then
+  echo "AGENTS.md must cite macOS proof T-748/T-752 (T-760)"
+  exit 1
+fi
+
 if ! rg -q 'PUSH_NOTIFICATIONS_CLIENT' "$AGENTS"; then
   echo "AGENTS.md must reference PUSH_NOTIFICATIONS_CLIENT.md (T-279)"
   exit 1

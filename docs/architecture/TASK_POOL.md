@@ -760,6 +760,8 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-757 | **Done:** `REGISTRY_CATALOG` macOS proof router (**T-748**/**T-752**) |
 | T-758 | **Done:** `AUDIT_INDEX` + `GOVERNANCE_SSOT_MESHES` macOS proof chain |
 | T-759 | **Done:** `ARCHITECTURE_MAP` + `LAYOUT_INDEXES` macOS proof rows |
+| T-760 | **Done:** `AGENTS.md` macOS proof verification (**T-748**/**T-752**) |
+| T-761 | **Note:** run **46725489163** on **`611499c7`** **cancelled** — `gh` failure; ignore subscription **success** (**T-752**) |
 | T-750 | **Done:** retrigger push **`b01e8bdf`** after cancelled **46700706672** |
 | T-751 | **Done:** PROGRESS cites CI concurrency + cancelled runs; await **T-748** |
 | T-752 | **Done:** macOS proof verification SSOT (queue capacity vs compile); `ci_holds` |
