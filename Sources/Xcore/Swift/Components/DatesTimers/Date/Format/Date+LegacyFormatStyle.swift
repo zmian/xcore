@@ -33,7 +33,7 @@ extension Date {
     /// of date and time styles, leniency, relative date formatting, and calendar
     /// configurations.
     struct LegacyFormatStyle: Foundation.FormatStyle {
-        private static let cache = FormatterCache()
+        nonisolated(unsafe) private static let cache = FormatterCache()
 
         /// The date style of the format style.
         var date: Date.FormatStyle.DateStyle
@@ -198,7 +198,7 @@ extension Date {
 // MARK: - FormatterCache
 
 extension Date {
-    static let _cache = FormatterCache()
+    nonisolated(unsafe) static let _cache = FormatterCache()
 
     final class FormatterCache {
         private let lock = DispatchQueue(label: #function, attributes: .concurrent)

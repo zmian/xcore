@@ -1,6 +1,6 @@
 # `@unchecked Sendable` — macOS CI evidence
 
-Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for reduction attempts that **failed** `build-test-lint` on GitHub Actions (strict concurrency). Package budget **8** (**T-439** **2+5+1**). Agents must not re-apply these patterns without a new lever (API redesign, not `LockIsolated` alone). E-011 closed T-627 (`LiveAudioClient` plain `Sendable`) — see [AUDIO_PLAYER_CLIENT.md](./AUDIO_PLAYER_CLIENT.md).
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for reduction attempts that **failed** `build-test-lint` on GitHub Actions (strict concurrency). Package budget **9** (**T-439** **2+5+2**). Agents must not re-apply these patterns without a new lever (API redesign, not `LockIsolated` alone). E-011 closed T-627 (`LiveAudioClient` plain `Sendable`) — see [AUDIO_PLAYER_CLIENT.md](./AUDIO_PLAYER_CLIENT.md).
 
 | ID | Site | Attempt | CI failure | Tasks |
 | --- | --- | --- | --- | --- |
@@ -15,7 +15,8 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for reduction attempts th
 | E-006c | `Publisher.done` nested holder | `final class` inside generic `done` | `cannot be nested in generic function`; use file-private class (**T-634**) |
 | E-007 | `SessionCounterClient.live` | capture `var` live struct in `@Sendable` closures | reference to captured var in concurrently-executing code | T-248, T-249 |
 | E-008 | `SessionAwareCache.init` | `Task` captures `self` storage in `init` | mutable capture of `inout` parameter `self` | T-251, T-252 |
-| E-009 | `Cache` | `LockIsolated<NSCache<…>>` + plain `Sendable` | `NSCache` not `Sendable`; `Value?` in `@Sendable` `withValue` | T-257; class plain `Sendable` + `Value: Sendable` **T-655** (delegate `@unchecked` remains) |
+| E-009 | `Cache` | `LockIsolated<NSCache<…>>` + plain `Sendable` | `NSCache` not `Sendable`; `Value?` in `@Sendable` `withValue` | T-257; `Value: Sendable` retained; class stays `@unchecked` (**E-009e**) |
+| E-009e | `Cache` | plain `Sendable` + stored `NSCache` | stored `NSCache` not `Sendable` | **T-658** — revert **T-655**; `Value: Sendable` + `@unchecked` class; budget **8→9** |
 | E-009c | `ImageMemoryCache` | `Sendable` + stored `NSCache` | `NSCache` not `Sendable` in `Sendable`-conforming class | **T-656** — file-private class without `Sendable` (colocated **T-654**) |
 | E-009d | `FormatterCache` | `Sendable` + stored `NSCache` | `NSCache` not `Sendable` in `Sendable`-conforming class | **T-657** — nested class without `Sendable` (colocated **T-652**) |
 | E-010 | `FormatterCodingFormatStyle` | `LockIsolated<Formatter>` | `Formatter` not `Sendable`; `Output` in `@Sendable` `withValue` | T-255; **removed** type **T-635** (use `.string` / `.date` — [FORMATTER_CODING_FORMAT_STYLE.md](./FORMATTER_CODING_FORMAT_STYLE.md)) |

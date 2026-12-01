@@ -8,7 +8,6 @@
 import UIKit
 
 final class DefaultImageFetcher: ImageFetcher {
-    private let memoryCache = ImageMemoryCache()
 
     func canHandle(_ image: ImageRepresentable) -> Bool {
         image.imageSource.isValid
@@ -25,7 +24,7 @@ final class DefaultImageFetcher: ImageFetcher {
                 }
 
                 // If cached then return it from the cache.
-                if let cacheKey = image.cacheKey, let image = memoryCache[cacheKey] {
+                if let cacheKey = image.cacheKey, let image = ImageMemoryCache.shared[cacheKey] {
                     return (image, .memory)
                 }
 
@@ -42,7 +41,7 @@ final class DefaultImageFetcher: ImageFetcher {
                     }
 
                     if let cacheKey = image.cacheKey {
-                        memoryCache[cacheKey] = image
+                        ImageMemoryCache.shared[cacheKey] = image
                     }
 
                     return (image, .disk)
@@ -57,7 +56,7 @@ final class DefaultImageFetcher: ImageFetcher {
 
     func removeCache() {
         ImageDownloader.removeCache()
-        memoryCache.removeAll()
+        ImageMemoryCache.shared.removeAll()
     }
 }
 
@@ -65,6 +64,8 @@ final class DefaultImageFetcher: ImageFetcher {
 
 /// Colocated `NSCache` for bundle/file `UIImage` hits (not the shared `Cache` component — **T-654**).
 private final class ImageMemoryCache {
+    nonisolated(unsafe) static let shared = ImageMemoryCache()
+
     private let storage = NSCache<ReferenceBox<String>, ReferenceBox<UIImage>>()
 
     subscript(key: String) -> UIImage? {

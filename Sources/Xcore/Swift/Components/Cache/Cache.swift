@@ -25,7 +25,7 @@ import Foundation
 ///
 /// `Value` must be `Sendable`. For non-`Sendable` reference types (e.g. `UIImage`), use a colocated
 /// `NSCache` holder in the owning module (**T-652** / **T-654**).
-public final class Cache<Key: Sendable & Hashable, Value: Sendable>: Sendable {
+public final class Cache<Key: Sendable & Hashable, Value: Sendable>: @unchecked Sendable {
     /// The underlying NSCache instance (`NSCache` is [thread safe]).
     ///
     /// [thread safe]: https://developer.apple.com/documentation/foundation/nscache

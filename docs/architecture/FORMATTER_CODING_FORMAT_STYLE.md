@@ -1,6 +1,6 @@
 # Formatter coding format style (removed)
 
-Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). **T-635** removed `FormatterCodingFormatStyle` and `DecodingFormatStyle.formatter` / `EncodingFormatStyle.formatter` — budget **14→13** (**T-439** **2+5+1**). **E-010 closed**; do not reintroduce `LockIsolated<Formatter>` or a new `@unchecked` `Formatter` holder ([UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md)).
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). **T-635** removed `FormatterCodingFormatStyle` and `DecodingFormatStyle.formatter` / `EncodingFormatStyle.formatter` — budget **14→13** (**T-439** **2+5+2**). **E-010 closed**; do not reintroduce `LockIsolated<Formatter>` or a new `@unchecked` `Formatter` holder ([UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md)).
 
 | Artifact | Role |
 | --- | --- |
@@ -22,7 +22,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). **T-635** removed `FormatterCo
 
 macOS green **`eeb86b22`** ([run 46557974088](https://github.com/zmian/xcore/actions/runs/46557974088)).
 
-Package-wide further reductions cite budget **8→7** — rank **1** [CACHE_COMPONENT.md](./CACHE_COMPONENT.md) (**P-002**).
+Package-wide further reductions cite budget **9→8** — rank **1** [CACHE_COMPONENT.md](./CACHE_COMPONENT.md) (**P-002**).
 
 ## Related
 

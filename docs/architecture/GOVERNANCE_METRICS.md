@@ -10,9 +10,9 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md) § Inventories and budgets. Hea
 | Runtime CI test skips (`TestEnvironment.isCI`) | 5 |
 | Serialized Swift Testing suites (`@Suite(.serialized)`) | 6 |
 | Production dependency keys | 14 |
-| nonisolated(unsafe) in Sources/Xcore | 0 |
-| @unchecked Sendable in Sources/Xcore | 8 |
-| @unchecked Sendable site buckets (**T-439**) | 2+5+1 |
+| nonisolated(unsafe) in Sources/Xcore | 3 |
+| @unchecked Sendable in Sources/Xcore | 9 |
+| @unchecked Sendable site buckets (**T-439**) | 2+5+2 |
 | #warning in Sources/Xcore | 0 |
 | Swift/Components domains | 14 |
 | Swift/Components root primitives | 18 |

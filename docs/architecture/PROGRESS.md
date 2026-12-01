@@ -3123,3 +3123,9 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 
 - **Code:** `FormatterCache` — remove erroneous `Sendable` on colocated `NSCache` holder (**E-009d**).
 - **Docs:** `UNCHECKED_SENDABLE_CI_EVIDENCE.md` E-009d; `audit_unchecked_sendable_ci_holds.sh`.
+
+### Round 569 — Cache plain Sendable revert (T-658)
+
+- **Code:** `Cache.swift` — restore `@unchecked Sendable` class; keep `Value: Sendable` (**T-655**).
+- **Docs/mesh:** budget **8→9** (**2+5+2**); inventories, metrics, ADR **0007**, spike docs, **E-009e**.
+- **Enforce:** audit scripts + `make audit-architecture` **44/44**.

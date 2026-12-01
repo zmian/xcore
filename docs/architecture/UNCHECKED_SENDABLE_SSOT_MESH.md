@@ -1,6 +1,6 @@
 # `@unchecked Sendable` documentation mesh
 
-Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Single map from **live annotations (8)** to SSOT docs and audits (T-307). **Site buckets (T-439):** **2+5+1** — dependency (**T-422**) / primitives (**T-425**) / components (**T-400–T-415**). Count parity: [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) + `audit_unchecked_sendable_inventory.sh`. Dependency keys: [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md).
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Single map from **live annotations (9)** to SSOT docs and audits (T-307). **Site buckets (T-439):** **2+5+2** — dependency (**T-422**) / primitives (**T-425**) / components (**T-400–T-415**). Count parity: [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) + `audit_unchecked_sendable_inventory.sh`. Dependency keys: [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md).
 
 ## By SSOT doc
 
@@ -8,11 +8,11 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Single map from **live annotat
 | --- | --- | --- |
 | [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) | Push delegate (`+LiveDelegate`), address delegate (`+LiveDelegate`) (**2**); **+LiveEngine** arc **closed T-619**; E-011 **closed T-627** | `audit_dependency_unchecked_sendable_sites.sh` (**T-422**); **T-578** per-key §; **T-597**–**T-603** / **T-611** layout; `ci_holds`; **P-003** **T-446** (**T-451**) |
 | [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md) | `AssociatedObjectKey`, `ReferenceBox`, `MutableReferenceBox`, `Weak`, `ValuePublisher` (5) | `audit_sendable_primitives_sites.sh` (**T-425**); E-003, E-004 in `ci_holds` |
-| [CACHE_COMPONENT.md](./CACHE_COMPONENT.md) | `CacheNSCacheDelegate` (**1**); `Cache` plain `Sendable` **T-655** | E-009; `audit_cache_call_sites.sh` (**T-400**; **T-654**); **P-002** **T-446** (**T-459**); `ci_holds` |
+| [CACHE_COMPONENT.md](./CACHE_COMPONENT.md) | `Cache` class + `CacheNSCacheDelegate` (**2**); `Value: Sendable` **T-655**; class `@unchecked` **T-658** / E-009e | E-009 / E-009e; `audit_cache_call_sites.sh` (**T-400**; **T-654**); **P-002** **T-446** (**T-459**); `ci_holds` |
 | [POND_STORAGE.md](./POND_STORAGE.md) | — (**0**; E-002 **T-641**; E-002b **T-643**) | `audit_pond_userdefaults_call_sites.sh` (**T-415**); `ci_holds` |
 | [POPUP_COMPONENT.md](./POPUP_COMPONENT.md) | — (**0**; E-001 **closed T-639**) | `audit_popup_transition_call_sites.sh` (**T-412**); forbid `TransitionStorage` |
 
-**Total: 8** — every live `@unchecked` site must appear in exactly one budget row above.
+**Total: 9** — every live `@unchecked` site must appear in exactly one budget row above.
 
 ## Resolved ADR 0012 (no `@unchecked` mesh row)
 
@@ -26,11 +26,10 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Single map from **live annotat
 | `Popup.TransitionStorage` | [POPUP_COMPONENT.md](./POPUP_COMPONENT.md) | removed **T-639**; `Popup.Transition` token (**E-001**) |
 | `UserDefaultsPond` `@unchecked` | [POND_STORAGE.md](./POND_STORAGE.md) | removed **T-641**; `suiteName` backend (**E-002**) |
 | `PondKey.Storage` `@unchecked` | [POND_STORAGE.md](./POND_STORAGE.md) | removed **T-643**; `KeychainAuthenticationPolicy` token (**E-002b**) |
-| `Cache<…>` class | [CACHE_COMPONENT.md](./CACHE_COMPONENT.md) | `Value: Sendable` plain `Sendable` **T-655**; colocated caches **T-652** / **T-654** |
 
 ## Design spikes (call-site audits, T-400–T-415)
 
-Component / SwiftUI budget holders have enforced call-site inventories (**T-400–T-415**). **Component spike queue (T-632):** [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md) — **E-006** **closed T-633**; **Cache** class **closed T-655**; **E-002b** **closed T-643**; etc. Dependency delegates (**2** sites); product gates — [PRODUCT_GATES.md](./PRODUCT_GATES.md) (**T-446**; **T-589**).
+Component / SwiftUI budget holders have enforced call-site inventories (**T-400–T-415**). **Component spike queue (T-632):** [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md) — **E-006** **closed T-633**; **Cache** plain `Sendable` reverted **T-658** (E-009e; **`Value: Sendable`** **T-655** retained); **E-002b** **closed T-643**; etc. Dependency delegates (**2** sites); product gates — [PRODUCT_GATES.md](./PRODUCT_GATES.md) (**T-446**; **T-589**).
 
 ## Agent workflow
 

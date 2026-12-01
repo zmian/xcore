@@ -26,8 +26,8 @@ if ! rg -q 'T-589' "$EVIDENCE"; then
   exit 1
 fi
 
-if ! rg -q '2\+5\+1' "$EVIDENCE" || ! rg -q 'T-439' "$EVIDENCE"; then
-  echo "UNCHECKED_SENDABLE_CI_EVIDENCE.md must cite package buckets T-439 2\+5\+1 (T-643)"
+if ! rg -q '2\+5\+2' "$EVIDENCE" || ! rg -q 'T-439' "$EVIDENCE"; then
+  echo "UNCHECKED_SENDABLE_CI_EVIDENCE.md must cite package buckets T-439 2\+5\+2 (T-658)"
   exit 1
 fi
 
@@ -113,14 +113,14 @@ if rg -q 'LockIsolated<NSCache' "$SOURCES/Swift/Components/Cache/Cache.swift"; t
   fail=1
 fi
 
-if rg -q 'class Cache<.*: @unchecked Sendable' "$SOURCES/Swift/Components/Cache/Cache.swift"; then
-  echo "Cache must not use @unchecked Sendable (T-655; Value: Sendable)"
+if ! rg -q 'class Cache<.*Value: Sendable>: @unchecked Sendable' "$SOURCES/Swift/Components/Cache/Cache.swift"; then
+  echo "Cache must be @unchecked Sendable with Value: Sendable (E-009e T-658)"
   fail=1
 fi
 
-if ! rg -q 'class Cache<.*Value: Sendable>: Sendable' "$SOURCES/Swift/Components/Cache/Cache.swift"; then
-  echo "Cache must be plain Sendable with Value: Sendable (T-655)"
-  fail=1
+if ! rg -q 'E-009e' "$EVIDENCE"; then
+  echo "UNCHECKED_SENDABLE_CI_EVIDENCE.md must document E-009e Cache plain Sendable revert (T-658)"
+  exit 1
 fi
 
 image_fetcher="$SOURCES/Cocoa/Components/UIImage/ImageFetcher/ImageFetcher+Default.swift"

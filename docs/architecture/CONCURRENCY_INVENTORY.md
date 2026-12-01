@@ -1,6 +1,15 @@
 # Concurrency inventory (`nonisolated(unsafe)`)
 
-Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Snapshot for reducing concurrency entropy. **Total: 0 annotations** (regenerate with `make audit-architecture`).
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Snapshot for reducing concurrency entropy. **Total: 3 annotations** (regenerate with `make audit-architecture`).
+
+## Colocated cache statics (**T-658**)
+
+| Location | Role |
+| --- | --- |
+| `Date+LegacyFormatStyle.swift` | `LegacyFormatStyle.cache` + `Date._cache` — `FormatterCache` holder (**T-652**) |
+| `ImageFetcher+Default.swift` | `ImageMemoryCache.shared` — bundle/file `UIImage` memory (**T-654**) |
+
+**Intent:** `nonisolated(unsafe)` on file-private / nested cache singletons only; do not add new `nonisolated(unsafe)` elsewhere (ADR 0006).
 
 ## Global / configurable state (high locality impact)
 
@@ -48,6 +57,6 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Snapshot for reducing concurre
 
 ## `@unchecked Sendable` (separate budget)
 
-`nonisolated(unsafe)` is **0**; remaining concurrency entropy is mostly **`@unchecked Sendable`** (**8** = **2+5+1**, **T-439**). Product gates **P-002** / **P-003** can block reductions — [PRODUCT_GATES.md](./PRODUCT_GATES.md) (**T-446**; doc mesh **T-587–T-589**). Index: [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md).
+Aside from **3** colocated cache statics (**T-658**), remaining concurrency entropy is mostly **`@unchecked Sendable`** (**9** = **2+5+2**, **T-439**). Product gates **P-002** / **P-003** can block reductions — [PRODUCT_GATES.md](./PRODUCT_GATES.md) (**T-446**; doc mesh **T-587–T-589**). Index: [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md).
 
 Regressions: `BuildTools/Scripts/audit_concurrency_inventory.sh` compares live count to the total in this file's first paragraph.
