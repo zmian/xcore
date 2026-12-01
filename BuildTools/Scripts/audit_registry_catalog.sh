@@ -1519,6 +1519,11 @@ if ! rg -q '0010-platform-live-delegates' "$ADR0002"; then
   exit 1
 fi
 
+if ! rg -q 'LiveEngine' "$ADR0002" || ! rg -q 'T-611' "$ADR0002"; then
+  echo "ADR 0002 must document E-007 +LiveEngine T-611 (T-620)"
+  exit 1
+fi
+
 if ! rg -q 'LiveDelegate' "$ADR0002" || ! rg -q 'T-597' "$ADR0002"; then
   echo "ADR 0002 must document +LiveDelegate file split T-597 (T-602)"
   exit 1

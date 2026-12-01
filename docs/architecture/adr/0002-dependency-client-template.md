@@ -76,9 +76,13 @@ extension DependencyValues {
 
 When `live` reads or writes through `Pond` (or similar), use a small dedicated file in the client folder (e.g. `SessionCounterPondStorage.swift`, T-170). Do **not** add `extension Pond` on `*+Live.swift`; enforced by `audit_module_placement.sh`.
 
+### E-007 sync live engines (`+LiveEngine`)
+
+When `live` uses a sync **E-007** `LockIsolated` holder, put the live engine in `ClientName+LiveEngine.swift` and wiring in `ClientName+Live.swift` (**T-611**–**T-618**; [DEPENDENCY_LAYOUT.md](../DEPENDENCY_LAYOUT.md)). Wiring: [DEPENDENCY_LIVE_WIRING.md](../DEPENDENCY_LIVE_WIRING.md) § Sync engines; enforced by `audit_dependency_layout.sh`.
+
 ### Platform live delegates
 
-When `live` needs UIKit/MapKit `NSObject` delegates, keep a `Sendable` engine in `ClientName+Live.swift` and put the `Live…Delegate` type in `ClientName+LiveDelegate.swift` (ADR [0010](./0010-platform-live-delegates.md); **T-597**–**T-601**). Wiring patterns: [DEPENDENCY_LIVE_WIRING.md](../DEPENDENCY_LIVE_WIRING.md); enforced by `audit_unchecked_sendable_ci_holds.sh` and `audit_dependency_layout.sh`.
+When `live` needs UIKit/MapKit `NSObject` delegates, keep an E-012 `Sendable` engine in `ClientName+Live.swift` and put the `Live…Delegate` type in `ClientName+LiveDelegate.swift` (ADR [0010](./0010-platform-live-delegates.md); **T-597**–**T-601**). Wiring patterns: [DEPENDENCY_LIVE_WIRING.md](../DEPENDENCY_LIVE_WIRING.md); enforced by `audit_unchecked_sendable_ci_holds.sh` and `audit_dependency_layout.sh`.
 
 ### `EventsClient` (pub/sub template)
 
@@ -101,7 +105,7 @@ Protocol-based dependency clients are not used in Xcore production keys (`Addres
 ## Consequences
 
 - Audits in `audit_dependency_keys.sh` enforce `testValue` and, when `noop`/`empty` exists nearby, `previewValue`.
-- Live placement is enforced by `audit_dependency_layout.sh` against [DEPENDENCY_LAYOUT.md](../DEPENDENCY_LAYOUT.md): subfolder `*+Live.swift`, four root inline-`live` clients (`ROOT_INLINE_LIVE`), and host-wired `AppMonitoring` / `AppStatus` (`HOST_WIRED`, T-174–T-177).
+- Live placement is enforced by `audit_dependency_layout.sh` against [DEPENDENCY_LAYOUT.md](../DEPENDENCY_LAYOUT.md): subfolder `*+Live.swift` / E-007 `*+LiveEngine.swift` (**T-611**–**T-612**), four root inline-`live` clients (`ROOT_INLINE_LIVE`), and host-wired `AppMonitoring` / `AppStatus` (`HOST_WIRED`, T-174–T-177).
 - Per-key live categories: [DEPENDENCY_REGISTRY.md](../DEPENDENCY_REGISTRY.md) § Live wiring (`audit_dependency_registry.sh`, T-179).
 - Client shape / host-wired count: `audit_dependency_client_shapes.sh` + [ENTROPY_INVENTORY.md](../ENTROPY_INVENTORY.md) (T-178).
 - Event hub + per-key tests: [EVENTS_CLIENT.md](../EVENTS_CLIENT.md), [DEPENDENCY_CLIENT_TESTS.md](../DEPENDENCY_CLIENT_TESTS.md) (`audit_dependency_client_tests.sh`, T-198+).

@@ -1199,7 +1199,13 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Audit:** `audit_registry_catalog.sh` enforces range on both.
 - **Verify:** `make audit-architecture`.
 
-### Round 531 — Roadway closed `+LiveEngine` arc (T-619)
+### Round 532 — ADR 0002 `+LiveEngine` template (T-620)
+
+- **Docs:** `adr/0002` E-007 engine section; E-012 vs delegate split; `LAYOUT_INDEXES` T-619 closure.
+- **Enforce:** `audit_registry_catalog.sh`.
+- **Verify:** `make audit-architecture`.
+
+### Round 531 — Roadmap closed `+LiveEngine` arc (T-619)
 
 - **Docs:** `UNCHECKED_SENDABLE_ROADMAP` § T-611–T-618; dependency active row → **E-011** only.
 - **Enforce:** `audit_registry_catalog.sh`.
