@@ -3436,3 +3436,8 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 
 - **Code:** `addressSearchRequest(naturalLanguageQuery:)` — shared by `query`, `validate`, **T-733** suggestions.
 - **Audit:** `ci_holds` (**T-737**); behavior unchanged (delegate `observe` intact).
+
+### Round 630 — macOS proof T-737 (T-738)
+
+- **CI:** [run 46685295434](https://github.com/zmian/xcore/actions/runs/46685295434) on **`d32758c1`** — **green** (prior run **46681940589** cancelled).
+- **Docs:** latest-green + evidence (**T-738**); observe migration **T-737** audit.

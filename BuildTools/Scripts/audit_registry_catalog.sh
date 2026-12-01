@@ -1851,12 +1851,12 @@ if ! rg -q 'budget \(7\)' "$SUMMARY"; then
   exit 1
 fi
 
-if ! rg -q '2b1fb560' "$SUMMARY" || ! rg -q '46676706630' "$SUMMARY"; then
-  echo "GOVERNANCE_SUMMARY macOS section must cite latest green 2b1fb560 (T-735)"
+if ! rg -q 'd32758c1' "$SUMMARY" || ! rg -q '46685295434' "$SUMMARY"; then
+  echo "GOVERNANCE_SUMMARY macOS section must cite latest green d32758c1 (T-738)"
   exit 1
 fi
-if ! rg -q 'T-733' "$SUMMARY" || ! rg -q 'T-734' "$SUMMARY"; then
-  echo "GOVERNANCE_SUMMARY must cite P-005 prep T-733/T-734 latest green (T-735)"
+if ! rg -q 'T-737' "$SUMMARY" || ! rg -q 'T-733' "$SUMMARY"; then
+  echo "GOVERNANCE_SUMMARY must cite P-005 prep T-737 latest green (T-738)"
   exit 1
 fi
 

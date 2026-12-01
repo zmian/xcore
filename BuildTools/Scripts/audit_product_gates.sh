@@ -250,6 +250,10 @@ if ! rg -q 'fromMapItems' "$OBSERVE_MIGRATION" || ! rg -q 'T-734' "$OBSERVE_MIGR
   echo "ADDRESS_SEARCH_OBSERVE_MIGRATION.md must cite AddressSearchResult.fromMapItems T-734"
   exit 1
 fi
+if ! rg -q 'addressSearchRequest' "$OBSERVE_MIGRATION" || ! rg -q 'T-737' "$OBSERVE_MIGRATION"; then
+  echo "ADDRESS_SEARCH_OBSERVE_MIGRATION.md must cite addressSearchRequest T-737"
+  exit 1
+fi
 
 DELEGATE_SPIKE="$ARCH/DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md"
 if [[ ! -f "$DELEGATE_SPIKE" ]] || ! rg -q 'rank \*\*1\*\*' "$DELEGATE_SPIKE" || ! rg -q 'P-005' "$DELEGATE_SPIKE"; then

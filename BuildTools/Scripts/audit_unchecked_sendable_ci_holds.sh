@@ -46,6 +46,11 @@ if ! rg -q 'T-735' "$EVIDENCE" || ! rg -q '2b1fb560' "$EVIDENCE" || ! rg -q '466
   exit 1
 fi
 
+if ! rg -q 'T-738' "$EVIDENCE" || ! rg -q 'd32758c1' "$EVIDENCE" || ! rg -q '46685295434' "$EVIDENCE"; then
+  echo "UNCHECKED_SENDABLE_CI_EVIDENCE.md must document T-738 macOS proof (T-738)"
+  exit 1
+fi
+
 fail=0
 
 if rg -q 'RegexValidationPattern' "$SOURCES" --glob '*.swift' 2>/dev/null; then
