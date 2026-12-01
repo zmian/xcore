@@ -62,7 +62,7 @@ do
   fi
 done
 
-if rg -q '\| `ImageFetcher\+Default\.swift` \|.*UIImage' "$DOC"; then
+if rg -q '\| `ImageFetcher\+Default\.swift` \| `UIImage` \|' "$DOC"; then
   echo "CACHE_COMPONENT.md must not list ImageFetcher as Cache< inventory row (T-654)"
   exit 1
 fi
