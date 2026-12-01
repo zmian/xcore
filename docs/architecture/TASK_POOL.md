@@ -727,6 +727,7 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-718 | **Done:** post-T-717 doc mesh — ADR **0013** Accepted, `DEPENDENCY_LIVE_WIRING` / layout / delegate spike |
 | T-719 | **Done:** P-005 / ADR **0014** budget mesh **7→6**; inventory push resolution note |
 | T-720 | **Done:** ADR **0012** push completion row post-T-717; catalog audit |
+| T-721 | **Done (local):** SSOT mesh / roadmap rank **1**; awaiting macOS CI before push |
 | T-715 | **Done:** `audit_product_gates.sh` enforces Example **P-004** wiring; [run 46648994200](https://github.com/zmian/xcore/actions/runs/46648994200) |
 | T-714 | **Done:** `GOVERNANCE_SUMMARY` macOS line fix; tip `58537655` |
 | T-713 | **Done:** Example host notification delegate (**P-004**); [run 46640816073](https://github.com/zmian/xcore/actions/runs/46640816073) / `72cdbae7` |
