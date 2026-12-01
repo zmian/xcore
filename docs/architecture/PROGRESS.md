@@ -3334,4 +3334,5 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 ### Round 610 — Push live init order (T-710)
 
 - **Code:** assign `self.centerDelegate` before `openedFromNotification` closure (Swift definite initialization on `0b9b65ba`).
-- **CI:** single push for **T-699** green confirmation.
+- **CI:** [run 46628645468](https://github.com/zmian/xcore/actions/runs/46628645468) on `ce1212ab` — build **green**, tests failed Swift 6 `hostCompletion` capture (**T-711**).
+- **Test:** `registerThenFinishInvokesCompletion` uses `LockIsolated` for host completion storage.

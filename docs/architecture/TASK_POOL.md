@@ -720,6 +720,7 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-696 | **Done:** `@Sendable` host completion storage (**0dfb06bf** CI) |
 | T-697 | **Done:** test client init includes register completion field |
 | T-698 | **Done:** serialized push tests; injected finish contract (CI flake) |
+| T-711 | **Done:** push test host completion via `LockIsolated` (Swift 6; run 46628645468) |
 | T-710 | **Done:** `LivePushNotificationsClient` init assigns `centerDelegate` before `self`-capturing closure (macOS build on `0b9b65ba`) |
 | T-699 | **In-progress:** await macOS CI green after **T-710**; update `GOVERNANCE_SUMMARY` latest-green |
 | T-706 | **Done:** supplemental audit for `AddressSearchResultTests` |

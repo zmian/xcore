@@ -63,7 +63,7 @@ struct PushNotificationsClientTests {
     @Test
     func registerThenFinishInvokesCompletion() {
         let finished = LockIsolated(false)
-        var hostCompletion: (@Sendable () -> Void)?
+        let hostCompletion = LockIsolated<(@Sendable () -> Void)?>(nil)
 
         let client = PushNotificationsClient(
             authorizationStatus: { .notDetermined },
@@ -72,11 +72,16 @@ struct PushNotificationsClientTests {
             unregister: {},
             openAppSettings: {},
             finishOpenedAppFromNotificationResponse: {
-                hostCompletion?()
-                hostCompletion = nil
+                if let completion = hostCompletion.withValue({
+                    let stored = $0
+                    $0 = nil
+                    return stored
+                }) {
+                    completion()
+                }
             },
             deliverOpenedAppFromNotification: { _ in },
-            registerOpenedNotificationResponseCompletion: { hostCompletion = $0 }
+            registerOpenedNotificationResponseCompletion: { hostCompletion.setValue($0) }
         )
 
         client.registerOpenedNotificationResponseCompletion { finished.setValue(true) }
