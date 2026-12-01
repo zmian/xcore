@@ -11,7 +11,7 @@ Events/composites doc mesh **T-366–T-391** is closed ([TASK_POOL.md](./TASK_PO
 
 | Priority | Site | Requirement |
 | --- | --- | --- |
-| Dependency | Live clients + delegates (**3** sites) | **`LiveAudioClient`** / **E-011** only — [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) (**T-419**, **T-422**) |
+| Dependency | Live clients + delegates (**3** sites) | **+LiveDelegate** **closed T-597–T-606**; next code **`LiveAudioClient`** / **E-011** — [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) (**T-419**, **T-422**) |
 | Product | **P-002** / **P-003** | Doc mesh **closed T-587–T-594** (**T-595**); removals still blocked — [PRODUCT_GATES.md](./PRODUCT_GATES.md) |
 | Keep | Primitives E-003–E-004 | Conditional `@unchecked` — [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md) |
 | Done | Component call-site spikes | **T-400–T-415** — [§ below](#component-call-site-spikes-closed-t-400t-415) |
