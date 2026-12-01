@@ -3162,3 +3162,8 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 - **Attempt:** `@MainActor` `LiveAddressSearchCompleterDelegate` without `@unchecked` (budget **8→7**).
 - **CI:** failed **`55220b77`** ([run 46581845786](https://github.com/zmian/xcore/actions/runs/46581845786)) — E-014 MapKit delegate isolation.
 - **Revert:** restore `@unchecked` NSObject bridge; `UNCHECKED_SENDABLE_CI_EVIDENCE.md` E-014.
+
+### Round 576 — macOS green T-665 (T-666)
+
+- **CI:** green **`c46522b7`** ([run 46583453765](https://github.com/zmian/xcore/actions/runs/46583453765)).
+- **Docs:** `GOVERNANCE_SUMMARY.md` latest-green row.
