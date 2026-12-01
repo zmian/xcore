@@ -8,7 +8,7 @@
 import UIKit
 
 final class DefaultImageFetcher: ImageFetcher {
-    private let cache = Cache<String, UIImage>()
+    private let memoryCache = ImageMemoryCache()
 
     func canHandle(_ image: ImageRepresentable) -> Bool {
         image.imageSource.isValid
@@ -25,7 +25,7 @@ final class DefaultImageFetcher: ImageFetcher {
                 }
 
                 // If cached then return it from the cache.
-                if let cacheKey = image.cacheKey, let image = cache[cacheKey] {
+                if let cacheKey = image.cacheKey, let image = memoryCache[cacheKey] {
                     return (image, .memory)
                 }
 
@@ -42,7 +42,7 @@ final class DefaultImageFetcher: ImageFetcher {
                     }
 
                     if let cacheKey = image.cacheKey {
-                        cache[cacheKey] = image
+                        memoryCache[cacheKey] = image
                     }
 
                     return (image, .disk)
@@ -57,7 +57,30 @@ final class DefaultImageFetcher: ImageFetcher {
 
     func removeCache() {
         ImageDownloader.removeCache()
-        cache.removeAll()
+        memoryCache.removeAll()
+    }
+}
+
+// MARK: - ImageMemoryCache
+
+/// Colocated `NSCache` for bundle/file `UIImage` hits (not the shared `Cache` component — **T-654**).
+private final class ImageMemoryCache: Sendable {
+    private let storage = NSCache<ReferenceBox<String>, ReferenceBox<UIImage>>()
+
+    subscript(key: String) -> UIImage? {
+        get { storage.object(forKey: ReferenceBox(key))?.value }
+        set {
+            let keyBox = ReferenceBox(key)
+            if let newValue {
+                storage.setObject(ReferenceBox(newValue), forKey: keyBox)
+            } else {
+                storage.removeObject(forKey: keyBox)
+            }
+        }
+    }
+
+    func removeAll() {
+        storage.removeAllObjects()
     }
 }
 #endif

@@ -673,3 +673,4 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-651 | **Done:** `GOVERNANCE_SUMMARY` + `LAYOUT_INDEXES` Sendable budget/mesh **9** (not stale **12** / **14**) |
 | T-652 | **Done:** `FormatterCache` colocated `NSCache` — decouple **P-002** path from `Cache<…>`; audit **1** site |
 | T-653 | **Done:** P-002 / entropy / roadmap mesh **T-652**; product + registry audits |
+| T-654 | **Done:** `ImageMemoryCache` in `ImageFetcher+Default`; **0** production `Cache<…>`; P-002 scope narrowed |

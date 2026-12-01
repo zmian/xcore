@@ -3101,3 +3101,9 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 
 - **Docs:** `PRODUCT_GATES.md`, `ENTROPY_INVENTORY.md`, `UNCHECKED_SENDABLE_ROADMAP.md` — **T-652**; **P-002** blocks via **ImageFetcher** only.
 - **Enforce:** `audit_product_gates.sh`, `audit_registry_catalog.sh`.
+
+### Round 565 — Image fetcher cache decouple (T-654)
+
+- **Code:** `ImageFetcher+Default.swift` — `ImageMemoryCache` colocated `NSCache` (not `Cache<UIImage, …>`).
+- **Docs:** `CACHE_COMPONENT.md`, gates/roadmap/entropy — **0** production `Cache<…>`; rank **1** → **`Value: Sendable`** (**T-655**).
+- **Enforce:** `audit_cache_call_sites.sh`, `audit_registry_catalog.sh`, `audit_product_gates.sh`.

@@ -30,7 +30,7 @@ Removal is allowed only when:
 
 ## Sendable coupling (P-002)
 
-While `.legacy` remains, **Cache** `Value: Sendable` cannot land on the shared `Cache` type (**ImageFetcher** still holds `UIImage`) — package `@unchecked` budget stays **9** (**T-439** **2+5+2**; rank **1** **Cache** **9→8** blocked) until product sign-off (**P-002**) and/or fetcher migration. **T-652:** legacy formatters no longer use `Cache<…>` (colocated `FormatterCache` + `NSCache`). Index: [PRODUCT_GATES.md](./PRODUCT_GATES.md) (**T-446**; doc mesh **T-587–T-589**); [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md); [CACHE_COMPONENT.md](./CACHE_COMPONENT.md) (E-009).
+While `.legacy` remains, **P-002** blocks deleting this API only. Production `Cache<…>` call sites are **0** (**T-652** `FormatterCache`, **T-654** `ImageMemoryCache`). Package `@unchecked` budget **9** (**T-439** **2+5+2**); rank **1** **Cache** **9→8** is **`Value: Sendable`** on `Cache` (**T-655**), not **P-002** sign-off. Index: [PRODUCT_GATES.md](./PRODUCT_GATES.md) (**T-446**; doc mesh **T-589**); [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md); [CACHE_COMPONENT.md](./CACHE_COMPONENT.md) (E-009).
 
 ## Related
 

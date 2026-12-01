@@ -26,31 +26,35 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for `Swift/Components/Cac
 | `Cache<…>` | `Value` not constrained to `Sendable` | Inventory count |
 | `CacheNSCacheDelegate` | `NSObject` + `NSCacheDelegate` | `audit_unchecked_sendable_ci_holds.sh` (T-295) |
 
-Package-wide reduction **9→8** requires dropping both component `@unchecked` sites here (class + delegate) via `Value: Sendable` and/or caller migration — **blocked by P-002** on `Date+LegacyFormatStyle.swift` until product sign-off. Do not retry E-009 `LockIsolated` alone.
+Package-wide reduction **9→8** requires dropping both component `@unchecked` sites here (class + delegate) via **`Value: Sendable`** on `Cache` — production call sites **0** post **T-652** / **T-654** (tests only). Do not retry E-009 `LockIsolated` alone.
 
 ## Call-site inventory (T-400 / E-009 spike)
 
-`audit_cache_call_sites.sh` budgets **1** production `Cache<…>` instantiation under `Sources/Xcore`. New uses must update this table and the audit expected count before merge.
+`audit_cache_call_sites.sh` budgets **0** production `Cache<…>` instantiations under `Sources/Xcore`. New production uses must update this doc and the audit expected count before merge.
 
 | File | `Value` | `Sendable`? | Notes |
 | --- | --- | --- | --- |
-| `ImageFetcher+Default.swift` | `UIImage` | No | Cocoa/UIKit reference cache |
 | `CacheTests.swift` | `Int` | Yes | Tests only (not counted by audit) |
 
-**P-002 / legacy formatters:** `Date+LegacyFormatStyle.swift` uses file-private `NSCache` inside `FormatterCache` (not `Cache<…>`) — **T-652** decouple; removal still **P-002** — [DATE_LEGACY_FORMAT.md](./DATE_LEGACY_FORMAT.md).
+**Colocated `NSCache` (not `Cache<…>`):**
+
+| File | Holder | Notes |
+| --- | --- | --- |
+| `Date+LegacyFormatStyle.swift` | `FormatterCache` | **T-652**; **P-002** legacy removal — [DATE_LEGACY_FORMAT.md](./DATE_LEGACY_FORMAT.md) |
+| `ImageFetcher+Default.swift` | `ImageMemoryCache` | **T-654**; bundle/file `UIImage` memory |
 
 ### Reduction options (do not retry E-009 `LockIsolated`)
 
-1. **`Value: Sendable` on `Cache`** — could drop the class-level `@unchecked` after migrating the remaining production site (e.g. image bytes/`Sendable` wrapper at fetcher; formatters already colocated **T-652**).
-2. **Split API** — add `SendableCache<Key, Value: Sendable>` as plain `Sendable`; keep `Cache` for non-Sendable values until callers migrate (budget unchanged until callers move).
-3. **Alternate storage** — only with a new design and green macOS CI; [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) E-009 blocks `LockIsolated<NSCache>`.
+1. **`Value: Sendable` on `Cache`** — rank **1** spike; production sites cleared **T-654**; needs green macOS CI (**T-655**).
+2. **Split API** — `SendableCache<Key, Value: Sendable>` only if `Value: Sendable` on `Cache` fails CI.
+3. **Alternate storage** — [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) E-009 blocks `LockIsolated<NSCache>`.
 
-Agent order: enforce call-site budget → prefer split or **P-002** before a breaking `Value: Sendable` constraint on the existing type.
+Agent order: enforce **0** production call-site budget → `Value: Sendable` constraint with macOS proof.
 
 ## Related
 
 - [COMPONENT_INDEX.md](./COMPONENT_INDEX.md) — `Cache` domain row
-- [PRODUCT_GATES.md](./PRODUCT_GATES.md) — **P-002** blocks `Value: Sendable` here (**T-446**; mesh **T-587–T-589**)
+- [PRODUCT_GATES.md](./PRODUCT_GATES.md) — **P-002** legacy removal only (**T-446**; mesh **T-587–T-589**); no longer blocks `Cache` call sites (**T-654**)
 - [DATE_LEGACY_FORMAT.md](./DATE_LEGACY_FORMAT.md) — **P-002** SSOT
 - [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) — E-009
 - [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md)

@@ -6,7 +6,7 @@ ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 DOC="$ROOT/docs/architecture/CACHE_COMPONENT.md"
 SOURCES="$ROOT/Sources/Xcore"
 
-expected_production=1
+expected_production=0
 
 if [[ ! -f "$DOC" ]]; then
   echo "CACHE_COMPONENT.md missing"
@@ -50,15 +50,22 @@ done < <(rg -l '= Cache<' "$SOURCES" --glob '*.swift' 2>/dev/null || true)
 }
 
 for required in \
-  'ImageFetcher+Default.swift' \
   'T-652' \
-  'FormatterCache'
+  'T-654' \
+  'ImageMemoryCache' \
+  'FormatterCache' \
+  'budgets **0**'
 do
   if ! rg -q -F "$required" "$DOC"; then
-    echo "CACHE_COMPONENT.md must list $required (T-652 decouple)"
+    echo "CACHE_COMPONENT.md must list $required (T-654 zero production sites)"
     exit 1
   fi
 done
+
+if rg -q '\| `ImageFetcher\+Default\.swift` \|.*UIImage' "$DOC"; then
+  echo "CACHE_COMPONENT.md must not list ImageFetcher as Cache< inventory row (T-654)"
+  exit 1
+fi
 
 if rg -q '\| `Date+LegacyFormatStyle\.swift` \|' "$DOC"; then
   echo "CACHE_COMPONENT.md must not list Date+LegacyFormatStyle in Cache< inventory table (T-652)"

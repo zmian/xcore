@@ -34,8 +34,8 @@ if ! rg -q 'T-585' "$GATES" || ! rg -q 'budget \*\*9\*\*' "$GATES"; then
   exit 1
 fi
 
-if ! rg -q 'T-652' "$GATES" || ! rg -q 'ImageFetcher' "$GATES"; then
-  echo "PRODUCT_GATES.md P-002 must cite T-652 legacy/Cache decouple + ImageFetcher blocker (T-653)"
+if ! rg -q 'T-652' "$GATES" || ! rg -q 'T-654' "$GATES"; then
+  echo "PRODUCT_GATES.md P-002 must cite T-652/T-654 Cache call-site decouple (T-654)"
   exit 1
 fi
 
