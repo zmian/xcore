@@ -3192,3 +3192,7 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 
 - **Code:** `PushNotificationCenterRouting` — canonical snapshot + foreground `AppPhase` mapping.
 - **Enforce:** `ci_holds` requires live delegate routing through SSOT.
+
+### Round 582 — Routing test mesh (T-674)
+
+- **Test:** `PushNotificationCenterRoutingTests`; supplemental index + `DEPENDENCY_LIVE_WIRING` **P-004** row.

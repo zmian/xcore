@@ -23,7 +23,8 @@ Closure fields: `authorizationStatus`, `events`, `register`, `unregister`, `open
 | Type | Role |
 | --- | --- |
 | `LivePushNotificationsClient` | `Sendable` engine — auth, stream, foreground observer, registration |
-| `LivePushNotificationsCenterDelegate` | `@unchecked` `NSObject` + `UNUserNotificationCenterDelegate` — forwards tap/foreground payloads; holds pending `didReceive` completion |
+| `LivePushNotificationsCenterDelegate` | `@unchecked` `NSObject` + `UNUserNotificationCenterDelegate` — forwards via `PushNotificationCenterRouting` (**T-673**); holds pending `didReceive` completion |
+| `PushNotificationCenterRouting` | Sendable routing SSOT (**P-004** / **T-673**) — `PushNotificationCenterRouting.swift` |
 
 Wiring: [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md) (async direct capture, **E-012** — no `LockIsolated` holder).
 
