@@ -307,6 +307,10 @@ if [[ ! -f "$ADDRESS_LIVE" ]] || ! rg -qF 'suggestionResults(matching query:' "$
   echo "LiveAddressSearchClient must expose P-005 suggestionResults/searchResponse prep (T-733)"
   fail=1
 fi
+if ! rg -qF 'addressSearchRequest(naturalLanguageQuery:' "$ADDRESS_LIVE"; then
+  echo "LiveAddressSearchClient must use addressSearchRequest SSOT (T-737)"
+  fail=1
+fi
 
 if rg -q 'class Delegate: NSObject' "$ADDRESS_CLIENT_DIR" --glob '*.swift'; then
   echo "Address search must not use nested Delegate type (T-285)"

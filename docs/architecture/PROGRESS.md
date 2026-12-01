@@ -3431,3 +3431,8 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 
 - **Docs:** ADR **0014**, `GOVERNANCE_SSOT_MESHES`, per-key live SSOT cite **T-733**/**T-734**.
 - **Audit:** `audit_registry_catalog`, `audit_dependency_per_key_live_ssot` (**T-736**).
+
+### Round 629 — address search request SSOT (T-737)
+
+- **Code:** `addressSearchRequest(naturalLanguageQuery:)` — shared by `query`, `validate`, **T-733** suggestions.
+- **Audit:** `ci_holds` (**T-737**); behavior unchanged (delegate `observe` intact).

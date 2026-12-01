@@ -44,12 +44,7 @@ public final class LiveAddressSearchClient: Sendable {
     private let delegates = LockIsolated([UUID: LiveAddressSearchCompleterDelegate]())
 
     public func query(_ query: String) async throws -> PostalAddress {
-        let request = MKLocalSearch.Request().apply {
-            $0.naturalLanguageQuery = query
-            $0.resultTypes = .address
-        }
-
-        let mapItem = try await perform(request: request)
+        let mapItem = try await perform(request: addressSearchRequest(naturalLanguageQuery: query))
         return PostalAddress(mapItem)
     }
 
@@ -86,12 +81,7 @@ public final class LiveAddressSearchClient: Sendable {
             return
         }
 
-        let request = MKLocalSearch.Request().apply {
-            $0.naturalLanguageQuery = address.description
-            $0.resultTypes = .address
-        }
-
-        let mapItem = try await perform(request: request)
+        let mapItem = try await perform(request: addressSearchRequest(naturalLanguageQuery: address.description))
 
         // Check the result address corresponds to US. We check this here to avoid users
         // from selecting US as country but entering details of an address from a
@@ -112,6 +102,13 @@ public final class LiveAddressSearchClient: Sendable {
                     $0[id] = nil
                 }
             }
+        }
+    }
+
+    private func addressSearchRequest(naturalLanguageQuery: String) -> MKLocalSearch.Request {
+        MKLocalSearch.Request().apply {
+            $0.naturalLanguageQuery = naturalLanguageQuery
+            $0.resultTypes = .address
         }
     }
 
@@ -150,12 +147,7 @@ public final class LiveAddressSearchClient: Sendable {
         let trimmed = query.trimmed()
         guard !trimmed.isEmpty else { return [] }
 
-        let request = MKLocalSearch.Request().apply {
-            $0.naturalLanguageQuery = trimmed
-            $0.resultTypes = .address
-        }
-
-        guard let response = try? await searchResponse(for: request) else {
+        guard let response = try? await searchResponse(for: addressSearchRequest(naturalLanguageQuery: trimmed)) else {
             return []
         }
 
