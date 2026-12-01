@@ -26,7 +26,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Single map from **live annotat
 
 ## Design spikes (call-site audits, T-400–T-415)
 
-Component / SwiftUI budget holders through **Pond** and **Popup** have enforced production call-site inventories. Next levers: [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) and product gates (**P-002**, **P-003**) — [PRODUCT_GATES.md](./PRODUCT_GATES.md) (**T-446**; mesh **T-587–T-589**) · [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md).
+Component / SwiftUI budget holders have enforced call-site inventories (**T-400–T-415**). Code queue: [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md) **§ Component spike queue (T-632)** (rank **1** **E-006**). Dependency delegates (**2** sites); product gates (**P-002**, **P-003**) — [PRODUCT_GATES.md](./PRODUCT_GATES.md) (**T-446**; doc mesh **T-589**).
 
 ## Agent workflow
 

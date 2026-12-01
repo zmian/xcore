@@ -10,6 +10,8 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for `Swift/Components/Com
 
 ## `DoneSubscriberCancellables` (E-006)
 
+**Roadmap rank 1** — [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md) § Component spike queue (**T-632**). Requires new design; macOS CI before budget drop.
+
 `Publisher.done(_:)` keeps the sink’s `AnyCancellable` alive until the first value, then removes it from a process-wide set so one-shot subscriptions do not leak.
 
 - Implemented as a private `final class` with `NSRecursiveLock` + `Set<AnyCancellable>`, marked `@unchecked Sendable`.

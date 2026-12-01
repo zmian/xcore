@@ -156,6 +156,11 @@ if rg -q 'handlers \(6 sites\)' "$ROADMAP"; then
   exit 1
 fi
 
+if ! rg -q 'Component spike queue \(T-632\)' "$ROADMAP" || ! rg -q 'DoneSubscriberCancellables' "$ROADMAP" || ! rg -qF '| 1 |' "$ROADMAP"; then
+  echo "UNCHECKED_SENDABLE_ROADMAP must document component spike queue T-632 (T-632)"
+  exit 1
+fi
+
 roadmap_dependency_section="$(awk '/^## Dependency \/ live clients$/,/^## Components$/' "$ROADMAP")"
 if echo "$roadmap_dependency_section" | rg -q 'CodingFormatStyle\+Formatter'; then
   echo "FormatterCodingFormatStyle belongs in Components table, not Dependency (T-577)"

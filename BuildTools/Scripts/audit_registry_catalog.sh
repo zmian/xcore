@@ -1629,6 +1629,11 @@ if ! rg -q 'UNCHECKED_SENDABLE_ROADMAP' "$SUMMARY"; then
   exit 1
 fi
 
+if ! rg -q 'T-632' "$SUMMARY" || ! rg -q 'Component spike queue' "$SUMMARY" || ! rg -q 'E-006' "$SUMMARY"; then
+  echo "GOVERNANCE_SUMMARY must cite component spike queue T-632 rank E-006 (T-632)"
+  exit 1
+fi
+
 if ! rg -q 'T-400–T-415' "$SUMMARY"; then
   echo "GOVERNANCE_SUMMARY.md must cite Sendable call-site spikes T-400–T-415 (T-417)"
   exit 1
@@ -1943,6 +1948,11 @@ fi
 
 if ! rg -q 'LiveDelegate' "$SENDABLE_MESH" || ! rg -q 'T-597' "$SENDABLE_MESH"; then
   echo "UNCHECKED_SENDABLE_SSOT_MESH must document +LiveDelegate T-597 (T-607)"
+  exit 1
+fi
+
+if ! rg -q 'Component spike queue \(T-632\)' "$SENDABLE_MESH" || ! rg -q 'E-006' "$SENDABLE_MESH"; then
+  echo "UNCHECKED_SENDABLE_SSOT_MESH must cite component spike queue T-632 (T-632)"
   exit 1
 fi
 

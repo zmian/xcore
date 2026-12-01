@@ -1223,6 +1223,12 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Enforce:** `audit_registry_catalog.sh`, `audit_dependency_unchecked_sendable_sites.sh` (**T-631** guards).
 - **Verify:** `make audit-architecture`.
 
+### Round 544 — Component spike queue (T-632)
+
+- **Docs:** `UNCHECKED_SENDABLE_ROADMAP` ranked **8** sites; `GOVERNANCE_SUMMARY` / `LAYOUT_INDEXES` / mesh; **E-006** rank **1** in `COMBINE_COMPONENT`.
+- **Enforce:** `audit_unchecked_sendable_inventory.sh`, `audit_registry_catalog.sh` (**T-632** guards).
+- **Verify:** `make audit-architecture`.
+
 ### Round 540 — macOS proof E-011 (T-628)
 
 - **Docs:** `GOVERNANCE_SUMMARY`, `AUDIO_PLAYER_CLIENT`, roadmap — **`e0391d82`** green.

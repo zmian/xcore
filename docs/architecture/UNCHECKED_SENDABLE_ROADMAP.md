@@ -23,6 +23,22 @@ Events/composites doc mesh **T-366–T-391** is closed ([TASK_POOL.md](./TASK_PO
 
 Budget changes require green macOS CI plus [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) and [GOVERNANCE_METRICS.md](./GOVERNANCE_METRICS.md).
 
+## Component spike queue (T-632)
+
+Ordered work for parallel agents lowering the **8** component `@unchecked` annotations (**T-439** bucket). Each item needs a **new** API design — not a repeat of [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) (`audit_unchecked_sendable_ci_holds.sh`). Budget drops require green **macOS** CI plus inventory/metrics updates.
+
+| Rank | Row | E-row | Call-site audit | SSOT |
+| --- | --- | --- | --- | --- |
+| 1 | `Publisher+Extensions` / `DoneSubscriberCancellables` | E-006 | `audit_combine_done_call_sites.sh` (**T-408**) | [COMBINE_COMPONENT.md](./COMBINE_COMPONENT.md) |
+| 2 | `CodingFormatStyle+Formatter` / `FormatterCodingFormatStyle` | E-010 | `audit_formatter_coding_call_sites.sh` (**T-404**) | [FORMATTER_CODING_FORMAT_STYLE.md](./FORMATTER_CODING_FORMAT_STYLE.md) |
+| 3 | `ValidationRule+Rules` / `RegexValidationPattern` | E-005 | `audit_validation_regex_call_sites.sh` (**T-402**) | [VALIDATION_COMPONENT.md](./VALIDATION_COMPONENT.md) |
+| 4 | `Popup` / `TransitionStorage` | E-001 | `audit_popup_transition_call_sites.sh` (**T-412**) | [POPUP_COMPONENT.md](./POPUP_COMPONENT.md) |
+| 5 | `Pond+UserDefaults` / `UserDefaultsPond` | E-002 | `audit_pond_userdefaults_call_sites.sh` (**T-415**) | [POND_STORAGE.md](./POND_STORAGE.md) |
+| 6 | `PondKey` / `Storage` | — | inventory | [POND_STORAGE.md](./POND_STORAGE.md) |
+| 7 | `Cache` / `Cache`, `CacheNSCacheDelegate` | E-009 | `audit_cache_call_sites.sh` (**T-400**) | [CACHE_COMPONENT.md](./CACHE_COMPONENT.md); **P-002** |
+
+**Out of scope here:** dependency delegates (**2** sites — [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md)); sendable primitives (**5** — [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md)).
+
 ## ADR 0012 dependency payloads (closed **T-546–T-563**)
 
 - **Code:** plain `Sendable` `AppPhase` + `PushNotificationResponseSnapshot` (**T-546–T-555**); budget **16** (pre **T-627**).
@@ -117,6 +133,8 @@ Index: [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md).
 | `PushNotificationsClient+LiveDelegate.swift` | `LivePushNotificationsCenterDelegate` | `UNUserNotificationCenterDelegate` (engine `Sendable`, T-276) |
 
 ## Components
+
+Spike order: [§ Component spike queue (T-632)](#component-spike-queue-t-632).
 
 | File | Site | Next lever |
 | --- | --- | --- |
