@@ -6,7 +6,7 @@ ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 DOC="$ROOT/docs/architecture/DEPENDENCY_UNCHECKED_SENDABLE.md"
 DEPS="$ROOT/Sources/Xcore/Swift/Dependencies"
 
-expected_sites=2
+expected_sites=1
 
 if [[ ! -f "$DOC" || ! -d "$DEPS" ]]; then
   echo "DEPENDENCY_UNCHECKED_SENDABLE.md or Swift/Dependencies missing"
@@ -22,7 +22,6 @@ done
 
 required=(
   LivePushNotificationsCenterDelegate
-  LiveAddressSearchCompleterDelegate
 )
 
 if ! rg -q 'final class LiveAudioClient: Sendable' "$DEPS" --glob '*AudioPlayerClient+LiveEngine.swift'; then
@@ -57,14 +56,13 @@ fi
   exit 1
 }
 
-if ! rg -q '2\+5\+1' "$DOC" || ! rg -q 'T-439' "$DOC"; then
-  echo "DEPENDENCY_UNCHECKED_SENDABLE.md must cite package buckets T-439 2\+5\+1 (T-660)"
+if ! rg -q '1\+5\+1' "$DOC" || ! rg -q 'T-439' "$DOC"; then
+  echo "DEPENDENCY_UNCHECKED_SENDABLE.md must cite package buckets T-439 1\+5\+1 (T-664)"
   exit 1
 fi
 
 ARCH_ROOT="$ROOT/docs/architecture"
 per_key_site_docs=(
-  "ADDRESS_SEARCH_CLIENT.md:LiveAddressSearchCompleterDelegate"
   "AUDIO_PLAYER_CLIENT.md:LiveAudioClient"
   "PUSH_NOTIFICATIONS_CLIENT.md:LivePushNotificationsCenterDelegate"
 )
@@ -88,5 +86,21 @@ for entry in "${per_key_site_docs[@]}"; do
     exit 1
   fi
 done
+
+address_ssot="$ARCH_ROOT/ADDRESS_SEARCH_CLIENT.md"
+if [[ ! -f "$address_ssot" ]]; then
+  echo "Missing ADDRESS_SEARCH_CLIENT.md for T-664 delegate mesh"
+  exit 1
+fi
+for token in T-664 AddressSearchCompleterSessions LiveAddressSearchCompleterDelegate; do
+  if ! rg -q "$token" "$address_ssot"; then
+    echo "ADDRESS_SEARCH_CLIENT.md must document $token (T-664)"
+    exit 1
+  fi
+done
+if rg -q '§ `@unchecked` site' "$address_ssot"; then
+  echo "ADDRESS_SEARCH_CLIENT.md must not cite stale @unchecked site after T-664"
+  exit 1
+fi
 
 echo "Dependency @unchecked Sendable site audit passed ($live_sites site(s); T-422)."

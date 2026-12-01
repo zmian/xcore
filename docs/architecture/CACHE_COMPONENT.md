@@ -1,6 +1,6 @@
 # Cache component
 
-Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for `Swift/Components/Cache/` — thread-safe in-memory storage over `NSCache` (T-297). Package `@unchecked` budget **8** (**T-439** **2+5+1**); this doc covers the sole remaining component site (`Cache` class; **T-658** / E-009e; delegate removed **T-660**).
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for `Swift/Components/Cache/` — thread-safe in-memory storage over `NSCache` (T-297). Package `@unchecked` budget **7** (**T-439** **1+5+1**); this doc covers the sole remaining component site (`Cache` class; **T-658** / E-009e; delegate removed **T-660**).
 
 | Artifact | Role |
 | --- | --- |
@@ -27,7 +27,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for `Swift/Components/Cac
 | --- | --- | --- |
 | `Cache` class | stored `NSCache` when `Value: Sendable` | `audit_unchecked_sendable_ci_holds.sh` (E-009e **T-658**; forbid `CacheNSCacheDelegate` **T-660**) |
 
-Package-wide reduction **8→7** is on dependency platform delegates ([DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md)) or sendable primitives — not a repeat of E-009 `LockIsolated` alone.
+Package-wide reduction **7→6** is on the push platform delegate ([DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md)) or sendable primitives — not a repeat of E-009 `LockIsolated` alone.
 
 ## Call-site inventory (T-400 / E-009 spike)
 

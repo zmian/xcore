@@ -20,26 +20,25 @@ Call sites use unlabeled closure invocation (e.g. `observe(sessionID)`, `updateQ
 | Type | Role |
 | --- | --- |
 | `LiveAddressSearchClient` | `Sendable` MapKit/Contacts engine wired by `AddressSearchClient.live` (public for `supportedRegions` tests) |
-| `LiveAddressSearchCompleterDelegate` | `@unchecked` `NSObject` + `MKLocalSearchCompleterDelegate` for `observe` sessions |
+| `AddressSearchCompleterSessions` | `@MainActor` session table for `observe` completers (**T-664**) |
+| `LiveAddressSearchCompleterDelegate` | `@MainActor` `NSObject` + `MKLocalSearchCompleterDelegate` (no package `@unchecked`) |
 
-Wiring: [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md) (async direct capture, **E-012**).
+Wiring: [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md) (async direct capture, **E-012**; MainActor delegate **T-664**).
 
 ## Breaking change (P-001, resolved)
 
 The public `protocol AddressSearchClient` and `NoopAddressSearchClient` / `UnimplementedAddressSearchClient` types were removed. Host apps that conformed to the protocol must switch to `AddressSearchClient` struct variants or dependency overrides.
 
-## `@unchecked` site (**T-422**)
+## MainActor completer delegate (**T-664**)
 
-| Symbol | File | Inventory |
-| --- | --- | --- |
-| `LiveAddressSearchCompleterDelegate` | `AddressSearchClient+LiveDelegate.swift` | [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) § Site inventory |
+`LiveAddressSearchCompleterDelegate` and `AddressSearchCompleterSessions` live in `AddressSearchClient+LiveDelegate.swift`. Isolated installs/removals cross into MainActor via `installFromIsolation` / `removeFromIsolation` / `updateQueryFromIsolation`.
 
-Budgeted by `audit_dependency_unchecked_sendable_sites.sh` (**2** dependency `@unchecked` sites — delegates only; **T-627**). Do not add `@unchecked` here without updating that hub.
+Dependency `@unchecked` hub: [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) (push delegate only post **T-664**). Prior `@unchecked` attempt: [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) **E-014**.
 
 ## Enforcement
 
-- `audit_dependency_unchecked_sendable_sites.sh` — `LiveAddressSearchCompleterDelegate` listed (**T-422**).
-- `audit_unchecked_sendable_ci_holds.sh` — `LiveAddressSearchClient: Sendable`; `LiveAddressSearchCompleterDelegate` (T-284); no nested `Delegate` (T-285).
+- `audit_dependency_unchecked_sendable_sites.sh` — no address `@unchecked` site (**T-664**).
+- `audit_unchecked_sendable_ci_holds.sh` — `LiveAddressSearchClient: Sendable`; `@MainActor` `LiveAddressSearchCompleterDelegate` (**T-664**); `AddressSearchCompleterSessions`; no nested `Delegate` (T-285).
 - `audit_dependency_client_shapes.sh` — zero protocol clients; struct `AddressSearchClient` (engine/delegate: `ci_holds`).
 - `audit_dependency_layout.sh` — only `AddressSearch/Client/` may nest client sources; `live` in `AddressSearchClient+Live.swift`; delegate in `AddressSearchClient+LiveDelegate.swift` (**T-597**).
 - `audit_product_gates.sh` — resolved **P-001** row in `PRODUCT_GATES.md` links this doc.

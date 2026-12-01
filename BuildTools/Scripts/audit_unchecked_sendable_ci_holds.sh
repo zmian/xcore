@@ -26,8 +26,13 @@ if ! rg -q 'T-589' "$EVIDENCE"; then
   exit 1
 fi
 
-if ! rg -q '2\+5\+1' "$EVIDENCE" || ! rg -q 'T-439' "$EVIDENCE"; then
-  echo "UNCHECKED_SENDABLE_CI_EVIDENCE.md must cite package buckets T-439 2\+5\+1 (T-660)"
+if ! rg -q '1\+5\+1' "$EVIDENCE" || ! rg -q 'T-439' "$EVIDENCE"; then
+  echo "UNCHECKED_SENDABLE_CI_EVIDENCE.md must cite package buckets T-439 1\+5\+1 (T-664)"
+  exit 1
+fi
+
+if rg -q '2\+5\+1' "$EVIDENCE"; then
+  echo "UNCHECKED_SENDABLE_CI_EVIDENCE.md must not cite stale bucket sum 2+5+1 (T-664)"
   exit 1
 fi
 
@@ -237,8 +242,18 @@ if ! rg -q 'class LiveAddressSearchClient: Sendable' "$ADDRESS_LIVE"; then
   fail=1
 fi
 
-if [[ ! -f "$ADDRESS_DELEGATE" ]] || ! rg -q 'class LiveAddressSearchCompleterDelegate: NSObject, MKLocalSearchCompleterDelegate, @unchecked Sendable' "$ADDRESS_DELEGATE"; then
-  echo "LiveAddressSearchCompleterDelegate must be @unchecked NSObject in AddressSearchClient+LiveDelegate.swift (T-284; T-597)"
+if [[ ! -f "$ADDRESS_DELEGATE" ]] || ! rg -q '@MainActor' "$ADDRESS_DELEGATE" || ! rg -q 'class LiveAddressSearchCompleterDelegate: NSObject, MKLocalSearchCompleterDelegate' "$ADDRESS_DELEGATE"; then
+  echo "LiveAddressSearchCompleterDelegate must be @MainActor NSObject without @unchecked (T-664)"
+  fail=1
+fi
+
+if rg -q 'LiveAddressSearchCompleterDelegate.*@unchecked Sendable' "$ADDRESS_DELEGATE"; then
+  echo "LiveAddressSearchCompleterDelegate must not use @unchecked Sendable (T-664)"
+  fail=1
+fi
+
+if ! rg -q 'AddressSearchCompleterSessions' "$ADDRESS_DELEGATE"; then
+  echo "AddressSearchCompleterSessions required for MainActor delegate table (T-664)"
   fail=1
 fi
 

@@ -1,7 +1,7 @@
 # `@unchecked Sendable` reduction roadmap
 
-Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Agent queue for lowering the budget in [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) (ADR 0007; site buckets **T-439**: **2+5+1**).  
-**Open annotations: 8** (must match `make audit-architecture`).  
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Agent queue for lowering the budget in [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) (ADR 0007; site buckets **T-439**: **1+5+1**).  
+**Open annotations: 7** (must match `make audit-architecture`).  
 **CI holds:** do not re-attempt patterns in [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) (`audit_unchecked_sendable_ci_holds.sh`, incl. E-009 `Cache`).  
 **Product gates:** [PRODUCT_GATES.md](./PRODUCT_GATES.md) (**T-446**; **P-002**, **P-003**).
 
@@ -12,7 +12,8 @@ Events/composites doc mesh **T-366–T-391** is closed ([TASK_POOL.md](./TASK_PO
 | Priority | Site | Requirement |
 | --- | --- | --- |
 | Done | **E-011** `LiveAudioClient` | **T-627** — [AUDIO_PLAYER_CLIENT.md](./AUDIO_PLAYER_CLIENT.md); budget **16→15** |
-| Dependency | Platform delegates (**2** sites) | **+LiveDelegate** **closed T-597–T-606** — [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) (**T-419**, **T-422**) |
+| Done | Address completer delegate (**T-664**) | `@MainActor` `LiveAddressSearchCompleterDelegate` — [ADDRESS_SEARCH_CLIENT.md](./ADDRESS_SEARCH_CLIENT.md); budget **8→7** |
+| Dependency | Push platform delegate (**1** site) | **+LiveDelegate** **closed T-597–T-606** — [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) (**T-419**, **T-422**) |
 | Product | **P-002** / **P-003** | Doc mesh **closed T-587–T-594** (**T-595**); removals still blocked — [PRODUCT_GATES.md](./PRODUCT_GATES.md) |
 | Keep | Primitives E-003–E-004 | Conditional `@unchecked` — [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md) |
 | Done | Component call-site spikes | **T-400–T-415** — [§ below](#component-call-site-spikes-closed-t-400t-415) |
@@ -43,7 +44,7 @@ Ordered work for parallel agents lowering component `@unchecked` annotations (**
 | Done | `PondKey` / `Storage` | **T-643** | inventory | [POND_STORAGE.md](./POND_STORAGE.md) |
 | Done | `Cache` / `CacheNSCacheDelegate` (removed) | **T-660**; E-009e **T-658** | `audit_cache_call_sites.sh` (**T-400**; **T-654**) | [CACHE_COMPONENT.md](./CACHE_COMPONENT.md); **`Value: Sendable`** **T-655**; class `@unchecked` **T-658** |
 
-**Out of scope here:** dependency delegates (**2** sites — [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md)); sendable primitives (**5** — [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md)).
+**Out of scope here:** dependency delegate (**1** site — [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md)); sendable primitives (**5** — [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md)).
 
 ## ADR 0012 dependency payloads (closed **T-546–T-563**)
 
@@ -171,7 +172,6 @@ Index: [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md).
 
 | File | Site | Next lever |
 | --- | --- | --- |
-| `AddressSearchClient+LiveDelegate.swift` | `LiveAddressSearchCompleterDelegate` | `NSObject` + `MKLocalSearchCompleter` (T-284) |
 | `PushNotificationsClient+LiveDelegate.swift` | `LivePushNotificationsCenterDelegate` | `UNUserNotificationCenterDelegate` (engine `Sendable`, T-276) |
 
 ## Components
@@ -193,6 +193,7 @@ Spike order: [§ Component spike queue (T-632)](#component-spike-queue-t-632).
 - `AddressSearchResult.swift` (T-113) — struct `Sendable`
 - `SessionAwareCache.swift` (T-251) — `Sendable` struct
 - `AddressSearchClient+Live.swift` (T-256) — `LiveAddressSearchClient` plain `Sendable`
+- `LiveAddressSearchCompleterDelegate` (T-664) — `@MainActor` only; budget **8→7**
 - `PushNotificationsClient+Live.swift` (T-276) — `LivePushNotificationsClient` plain `Sendable`; delegate split (budget unchanged)
 
 ## Budget holds (enforced, not E-rows)

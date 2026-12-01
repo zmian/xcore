@@ -1,6 +1,6 @@
 # Pond storage (`@Dependency(\.pond)`)
 
-Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for the **Pond** dependency and its deliberate placement outside `Swift/Dependencies/` (ADR 0003). Codable paths: [adr/0011-pond-codable-storage.md](./adr/0011-pond-codable-storage.md). Package `@unchecked` budget **8** (**T-439** **2+5+1**); **0** of **3** component `@unchecked` sites in this folder (**E-002** / **E-002b** closed).
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for the **Pond** dependency and its deliberate placement outside `Swift/Dependencies/` (ADR 0003). Codable paths: [adr/0011-pond-codable-storage.md](./adr/0011-pond-codable-storage.md). Package `@unchecked` budget **7** (**T-439** **1+5+1**); **0** of **3** component `@unchecked` sites in this folder (**E-002** / **E-002b** closed).
 
 ## Placement
 
@@ -38,7 +38,7 @@ Do not store `UserDefaults` on `UserDefaultsPond` or `AuthenticationPolicy` on `
 
 ### Further reductions
 
-Package-wide further reductions cite budget **8→7** — rank **1** [CACHE_COMPONENT.md](./CACHE_COMPONENT.md) (**P-002**); Pond folder has **0** remaining `@unchecked` sites.
+Package-wide further reductions cite budget **7→6** — rank **1** [CACHE_COMPONENT.md](./CACHE_COMPONENT.md) (**P-002**); Pond folder has **0** remaining `@unchecked` sites.
 
 **Pond → Shared migration** — product debt; not agent-initiated ([ENTROPY_INVENTORY.md](./ENTROPY_INVENTORY.md)).
 

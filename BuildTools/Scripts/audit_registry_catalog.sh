@@ -268,8 +268,8 @@ if ! rg -q 'LiveAddressSearchCompleterDelegate' "$LIVE_WIRING"; then
   exit 1
 fi
 
-if ! rg -q '2\+5\+1' "$LIVE_WIRING" || ! rg -q 'T-439' "$LIVE_WIRING"; then
-  echo "DEPENDENCY_LIVE_WIRING must cite package buckets T-439 2\+5\+1 (T-660)"
+if ! rg -q '1\+5\+1' "$LIVE_WIRING" || ! rg -q 'T-439' "$LIVE_WIRING"; then
+  echo "DEPENDENCY_LIVE_WIRING must cite package buckets T-439 1\+5\+1 (T-664)"
   exit 1
 fi
 
@@ -299,13 +299,13 @@ if ! rg -q 'audit_dependency_unchecked_sendable_sites' "$DEP_UNCHECKED" || ! rg 
   exit 1
 fi
 
-if ! rg -q 'Budget \*\*8\*\*' "$DEP_UNCHECKED" || ! rg -q 'T-534' "$DEP_UNCHECKED"; then
-  echo "DEPENDENCY_UNCHECKED_SENDABLE must cite budget 8 and closed Pond track (T-660)"
+if ! rg -q 'Budget \*\*7\*\*' "$DEP_UNCHECKED" || ! rg -q 'T-534' "$DEP_UNCHECKED"; then
+  echo "DEPENDENCY_UNCHECKED_SENDABLE must cite budget 7 and closed Pond track (T-664)"
   exit 1
 fi
 
-if ! rg -q 'Remaining \*\*8\*\*' "$DEP_UNCHECKED" || ! rg -q 'T-660' "$DEP_UNCHECKED"; then
-  echo "DEPENDENCY_UNCHECKED_SENDABLE must cite Remaining 8 package annotations (T-660)"
+if ! rg -q 'Remaining \*\*7\*\*' "$DEP_UNCHECKED" || ! rg -q 'T-664' "$DEP_UNCHECKED"; then
+  echo "DEPENDENCY_UNCHECKED_SENDABLE must cite Remaining 7 package annotations (T-664)"
   exit 1
 fi
 
@@ -353,6 +353,10 @@ for doc in "$CATALOG" "$DEP_REG" "$INDEX"; do
   fi
   if rg -q 'DEPENDENCY_UNCHECKED_SENDABLE.*\*\*3\*\*' "$doc" 2>/dev/null; then
     echo "Registry docs must cite 2 dependency @unchecked sites post T-627 (T-631)"
+    exit 1
+  fi
+  if rg -q 'DEPENDENCY_UNCHECKED_SENDABLE.*\*\*2\*\* sites' "$doc" 2>/dev/null; then
+    echo "Registry docs must cite 1 dependency @unchecked site post T-664 (T-664)"
     exit 1
   fi
 done
@@ -411,8 +415,8 @@ for spike_doc in \
     echo "Missing $spike_doc (T-572)"
     exit 1
   fi
-  if ! rg -q '2\+5\+1' "$spike_path" || ! rg -q 'T-439' "$spike_path"; then
-    echo "$spike_doc must cite package buckets T-439 2\+5\+1 (T-660)"
+  if ! rg -q '1\+5\+1' "$spike_path" || ! rg -q 'T-439' "$spike_path"; then
+    echo "$spike_doc must cite package buckets T-439 1\+5\+1 (T-664)"
     exit 1
   fi
 done
@@ -539,8 +543,8 @@ if ! rg -q 'T-422' "$MESH_HUB" || ! rg -q 'T-425' "$MESH_HUB"; then
   exit 1
 fi
 
-if rg -q '\*\*5\*\* dependency `@unchecked`' "$MESH_HUB"; then
-  echo "GOVERNANCE_SSOT_MESHES must cite 2 dependency @unchecked sites (T-627)"
+if rg -q '\*\*2\*\* dependency `@unchecked`' "$MESH_HUB" || rg -q '\*\*5\*\* dependency `@unchecked`' "$MESH_HUB"; then
+  echo "GOVERNANCE_SSOT_MESHES must cite 1 dependency @unchecked site post T-664 (T-664)"
   exit 1
 fi
 
@@ -1087,8 +1091,8 @@ if [[ -z "$date_row" ]] || echo "$date_row" | rg -q 'budget \*\*9\*\*'; then
   exit 1
 fi
 
-if [[ -z "$date_row" ]] || ! echo "$date_row" | rg -q 'T-660'; then
-  echo "ENTROPY date row must cite package budget SSOT T-660 (T-662)"
+if [[ -z "$date_row" ]] || ! echo "$date_row" | rg -q 'T-664'; then
+  echo "ENTROPY date row must cite package budget SSOT T-664 (T-664)"
   exit 1
 fi
 
@@ -1188,8 +1192,8 @@ if ! rg -q 'LAYOUT_INDEXES' "$INDEX"; then
   exit 1
 fi
 
-if ! rg -q '2\+5\+1' "$INDEX" || ! rg -q 'T-439' "$INDEX"; then
-  echo "AUDIT_INDEX.md must cite Sendable site buckets T-439 2\+5\+1 (T-660)"
+if ! rg -q '1\+5\+1' "$INDEX" || ! rg -q 'T-439' "$INDEX"; then
+  echo "AUDIT_INDEX.md must cite Sendable site buckets T-439 1\+5\+1 (T-664)"
   exit 1
 fi
 
@@ -1410,8 +1414,8 @@ if ! rg -q 'site budget' "$ENTROPY" || ! rg -q 'T-439' "$ENTROPY"; then
 fi
 
 sendable_budget_row=$(rg '^\| `@unchecked Sendable` site budget \|' "$ENTROPY" || true)
-if [[ -z "$sendable_budget_row" ]] || ! echo "$sendable_budget_row" | rg -q '2\+5\+1'; then
-  echo "ENTROPY Sendable site budget row must cite T-439 buckets 2\+5\+1 (T-660)"
+if [[ -z "$sendable_budget_row" ]] || ! echo "$sendable_budget_row" | rg -q '1\+5\+1'; then
+  echo "ENTROPY Sendable site budget row must cite T-439 buckets 1\+5\+1 (T-664)"
   exit 1
 fi
 if [[ -z "$sendable_budget_row" ]] || ! echo "$sendable_budget_row" | rg -q 'T-566–T-572'; then
@@ -1449,13 +1453,23 @@ if rg -q '\*\*3\*\* `Swift/Dependencies/' "$ADR0007"; then
   exit 1
 fi
 
-if ! rg -q '\*\*2\*\* `Swift/Dependencies/' "$ADR0007" || ! rg -q 'T-627' "$ADR0007"; then
-  echo "ADR 0007 must cite 2 dependency @unchecked sites and T-627 (T-631)"
+if rg -q '\*\*2\*\* `Swift/Dependencies/' "$ADR0007"; then
+  echo "ADR 0007 must cite 1 Swift/Dependencies Sendable bucket post T-664 (T-664)"
   exit 1
 fi
 
-if ! rg -q 'Package total \*\*8\*\*' "$ADR0007" || ! rg -q '2\+5\+1' "$ADR0007"; then
-  echo "ADR 0007 must cite package total 8 and T-439 buckets 2+5+1 (T-660)"
+if ! rg -q '\*\*1\*\* `Swift/Dependencies/' "$ADR0007" || ! rg -q 'T-664' "$ADR0007"; then
+  echo "ADR 0007 must cite 1 dependency @unchecked site and T-664 (T-664)"
+  exit 1
+fi
+
+if ! rg -q 'Package total \*\*7\*\*' "$ADR0007" || ! rg -q '1\+5\+1' "$ADR0007"; then
+  echo "ADR 0007 must cite package total 7 and T-439 buckets 1+5+1 (T-664)"
+  exit 1
+fi
+
+if rg -q 'Package total \*\*8\*\*' "$ADR0007"; then
+  echo "ADR 0007 must not cite stale package total 8 (T-664)"
   exit 1
 fi
 
@@ -1679,14 +1693,14 @@ if rg -q '18 sites' "$LAYOUT_ROUTER"; then
   exit 1
 fi
 
-if ! rg -q '2\+5\+1' "$LAYOUT_ROUTER" || ! rg -q 'T-439' "$LAYOUT_ROUTER"; then
-  echo "LAYOUT_INDEXES.md must cite Sendable buckets T-439 2\+5\+1 (T-660)"
+if ! rg -q '1\+5\+1' "$LAYOUT_ROUTER" || ! rg -q 'T-439' "$LAYOUT_ROUTER"; then
+  echo "LAYOUT_INDEXES.md must cite Sendable buckets T-439 1\+5\+1 (T-664)"
   exit 1
 fi
 
 unchecked_catalog_row=$(rg 'UNCHECKED_SENDABLE_INVENTORY' "$CATALOG" || true)
-if [[ -z "$unchecked_catalog_row" ]] || ! echo "$unchecked_catalog_row" | rg -q '2\+5\+1'; then
-  echo "REGISTRY_CATALOG unchecked inventory row must cite T-439 buckets 2\+5\+1 (T-660)"
+if [[ -z "$unchecked_catalog_row" ]] || ! echo "$unchecked_catalog_row" | rg -q '1\+5\+1'; then
+  echo "REGISTRY_CATALOG unchecked inventory row must cite T-439 buckets 1\+5\+1 (T-664)"
   exit 1
 fi
 
@@ -1730,18 +1744,18 @@ if ! rg -q 'T-594' "$SUMMARY" || ! rg -q 'T-595' "$SUMMARY"; then
   exit 1
 fi
 
-if ! rg -q 'T-439' "$SUMMARY" || ! rg -q '2\+5\+1' "$SUMMARY"; then
+if ! rg -q 'T-439' "$SUMMARY" || ! rg -q '1\+5\+1' "$SUMMARY"; then
   echo "GOVERNANCE_SUMMARY.md must cite Sendable site budget T-439 (T-442)"
   exit 1
 fi
 
-if ! rg -q 'budget \(8\)' "$SUMMARY"; then
-  echo "GOVERNANCE_SUMMARY.md Inventories must cite @unchecked Sendable budget (8) (T-660)"
+if ! rg -q 'budget \(7\)' "$SUMMARY"; then
+  echo "GOVERNANCE_SUMMARY.md Inventories must cite @unchecked Sendable budget (7) (T-664)"
   exit 1
 fi
 
-if rg -q 'budget \(12\)' "$SUMMARY" || rg -q 'budget \(9\)' "$SUMMARY"; then
-  echo "GOVERNANCE_SUMMARY.md must not cite stale @unchecked Sendable budget 9/12 (T-660)"
+if rg -q 'budget \(12\)' "$SUMMARY" || rg -q 'budget \(9\)' "$SUMMARY" || rg -q 'budget \(8\)' "$SUMMARY"; then
+  echo "GOVERNANCE_SUMMARY.md must not cite stale @unchecked Sendable budget 8/9/12 (T-664)"
   exit 1
 fi
 
@@ -1750,8 +1764,13 @@ if rg -q 'doc mesh \(14 sites\)' "$LAYOUT_ROUTER"; then
   exit 1
 fi
 
-if ! rg -q 'doc mesh \(\*\*8\*\* sites\)' "$LAYOUT_ROUTER"; then
-  echo "LAYOUT_INDEXES.md must cite 8-site Sendable doc mesh (T-660)"
+if ! rg -q 'doc mesh \(\*\*7\*\* sites\)' "$LAYOUT_ROUTER"; then
+  echo "LAYOUT_INDEXES.md must cite 7-site Sendable doc mesh (T-664)"
+  exit 1
+fi
+
+if rg -q 'doc mesh \(\*\*8\*\* sites\)' "$LAYOUT_ROUTER"; then
+  echo "LAYOUT_INDEXES.md must not cite stale 8-site Sendable doc mesh (T-664)"
   exit 1
 fi
 
@@ -1883,8 +1902,8 @@ if ! rg -q 'audit_dependency_unchecked_sendable_sites' "$AGENTS" || ! rg -q 'aud
   exit 1
 fi
 
-if ! rg -q '2\+5\+1' "$AGENTS" || ! rg -q 'T-439' "$AGENTS"; then
-  echo "AGENTS.md must cite Sendable site buckets T-439 2\+5\+1 (T-660)"
+if ! rg -q '1\+5\+1' "$AGENTS" || ! rg -q 'T-439' "$AGENTS"; then
+  echo "AGENTS.md must cite Sendable site buckets T-439 1\+5\+1 (T-664)"
   exit 1
 fi
 
@@ -1985,8 +2004,8 @@ if ! rg -q 'T-422' "$ARCH_MAP"; then
   exit 1
 fi
 
-if ! rg -q '2\+5\+1' "$ARCH_MAP" || ! rg -q 'T-439' "$ARCH_MAP"; then
-  echo "ARCHITECTURE_MAP.md must cite Sendable site buckets T-439 2\+5\+1 (T-660)"
+if ! rg -q '1\+5\+1' "$ARCH_MAP" || ! rg -q 'T-439' "$ARCH_MAP"; then
+  echo "ARCHITECTURE_MAP.md must cite Sendable site buckets T-439 1\+5\+1 (T-664)"
   exit 1
 fi
 
@@ -2021,14 +2040,14 @@ if ! rg -qF "${doc_unchecked} \`@unchecked\`" "$MESH_HUB"; then
   exit 1
 fi
 
-if ! rg -q '2\+5\+1' "$MESH_HUB" || ! rg -q 'T-439' "$MESH_HUB"; then
-  echo "GOVERNANCE_SSOT_MESHES must cite Sendable buckets T-439 2\+5\+1 (T-660)"
+if ! rg -q '1\+5\+1' "$MESH_HUB" || ! rg -q 'T-439' "$MESH_HUB"; then
+  echo "GOVERNANCE_SSOT_MESHES must cite Sendable buckets T-439 1\+5\+1 (T-664)"
   exit 1
 fi
 
 SENDABLE_MESH="$ROOT/docs/architecture/UNCHECKED_SENDABLE_SSOT_MESH.md"
-if ! rg -q '2\+5\+1' "$SENDABLE_MESH" || ! rg -q 'T-439' "$SENDABLE_MESH"; then
-  echo "UNCHECKED_SENDABLE_SSOT_MESH must cite T-439 buckets 2\+5\+1 (T-660)"
+if ! rg -q '1\+5\+1' "$SENDABLE_MESH" || ! rg -q 'T-439' "$SENDABLE_MESH"; then
+  echo "UNCHECKED_SENDABLE_SSOT_MESH must cite T-439 buckets 1\+5\+1 (T-664)"
   exit 1
 fi
 

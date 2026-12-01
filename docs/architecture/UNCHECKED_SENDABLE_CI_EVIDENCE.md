@@ -1,6 +1,6 @@
 # `@unchecked Sendable` — macOS CI evidence
 
-Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for reduction attempts that **failed** `build-test-lint` on GitHub Actions (strict concurrency). Package budget **8** (**T-439** **2+5+1**). Agents must not re-apply these patterns without a new lever (API redesign, not `LockIsolated` alone). E-011 closed T-627 (`LiveAudioClient` plain `Sendable`) — see [AUDIO_PLAYER_CLIENT.md](./AUDIO_PLAYER_CLIENT.md).
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for reduction attempts that **failed** `build-test-lint` on GitHub Actions (strict concurrency). Package budget **7** (**T-439** **1+5+1**). Agents must not re-apply these patterns without a new lever (API redesign, not `LockIsolated` alone). E-011 closed T-627 (`LiveAudioClient` plain `Sendable`) — see [AUDIO_PLAYER_CLIENT.md](./AUDIO_PLAYER_CLIENT.md).
 
 | ID | Site | Attempt | CI failure | Tasks |
 | --- | --- | --- | --- | --- |
@@ -23,5 +23,6 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for reduction attempts th
 | E-011 | `LiveAudioClient` | `Sendable` struct + `LockIsolated<AVAudioPlayer?>` | `AVAudioPlayer` capture in `@Sendable` `withValue` | T-254 |
 | E-012 | `PushNotificationsClient.live` | `LockIsolated` holder on async live client | async body in sync `withValue`; `events` type erasure | T-262 |
 | E-013 | `HapticFeedbackClient.live`, `RequestReviewClient.live` | `LockIsolated` holder on stateless `@MainActor` live | Preventive (no engine; mirrors E-012 misuse) | T-275 |
+| E-014 | `LiveAddressSearchCompleterDelegate` | `@unchecked Sendable` `NSObject` delegate | Superseded — `@MainActor` `AddressSearchCompleterSessions` (**T-664** closed) | T-284; [ADDRESS_SEARCH_CLIENT.md](./ADDRESS_SEARCH_CLIENT.md) |
 
 **Enforced:** `audit_unchecked_sendable_ci_holds.sh` (ADR 0009; E-003–E-013). E-007: require `LockIsolated` holders on sync `SessionCounter` / `AudioPlayer` `.live`. E-008 / E-013: doc-only (`LockIsolated` in `init` `Task`s; stateless lives). **Budget holds (ADR 0012):** `PushNotificationResponseSnapshot` required (**T-555**); `NotificationReceivedHandler` removed. **`AppPhase`** plain `Sendable` (**T-550**). (**P-003** for `AppPhase` defaults only). See [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md). **Product gates:** **P-002** legacy removal only post **T-654** — [PRODUCT_GATES.md](./PRODUCT_GATES.md) (**T-446**; mesh **T-589**).
