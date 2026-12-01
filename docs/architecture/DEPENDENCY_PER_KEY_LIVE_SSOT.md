@@ -6,7 +6,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Before editing a subfolder `+L
 
 | Key | Per-key SSOT | Notes |
 | --- | --- | --- |
-| `addressSearch` | [ADDRESS_SEARCH_CLIENT.md](./ADDRESS_SEARCH_CLIENT.md) | Nested `Client/`; `+LiveDelegate` **T-597**; **P-005** + [ADDRESS_SEARCH_OBSERVE_MIGRATION.md](./ADDRESS_SEARCH_OBSERVE_MIGRATION.md) (**T-686**); `from(completions:)` **T-702**; mappers **T-728** / **T-734**; prep **T-733**; `@unchecked` **T-422** |
+| `addressSearch` | [ADDRESS_SEARCH_CLIENT.md](./ADDRESS_SEARCH_CLIENT.md) | Nested `Client/`; `+LiveDelegate` **T-597**; **P-005** + [ADDRESS_SEARCH_OBSERVE_MIGRATION.md](./ADDRESS_SEARCH_OBSERVE_MIGRATION.md) (**T-686**); `from(completions:)` **T-702**; mappers **T-728** / **T-734**; prep **T-733** / `addressSearchRequest` **T-737**; `@unchecked` **T-422** |
 | `audioPlayer` | [AUDIO_PLAYER_CLIENT.md](./AUDIO_PLAYER_CLIENT.md) | E-007 + E-011 **closed T-627**; `+LiveEngine` **T-611**; plain `Sendable` engine |
 | `hapticFeedback` | [HAPTIC_FEEDBACK_CLIENT.md](./HAPTIC_FEEDBACK_CLIENT.md) | E-013; impact styles **T-498** |
 | `pushNotifications` | [PUSH_NOTIFICATIONS_CLIENT.md](./PUSH_NOTIFICATIONS_CLIENT.md) | Host-only **T-717** / **P-004**; `PushNotificationCenterRouting` **T-673**; [PUSH_NOTIFICATION_CENTER_HOST_INTEGRATION.md](./PUSH_NOTIFICATION_CENTER_HOST_INTEGRATION.md) (**T-685**); T-276 engine; **0** `@unchecked` |

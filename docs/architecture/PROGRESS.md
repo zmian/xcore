@@ -3441,3 +3441,8 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 
 - **CI:** [run 46685295434](https://github.com/zmian/xcore/actions/runs/46685295434) on **`d32758c1`** — **green** (prior run **46681940589** cancelled).
 - **Docs:** latest-green + evidence (**T-738**); observe migration **T-737** audit.
+
+### Round 631 — P-005 request prep mesh (T-739)
+
+- **Docs:** ADR **0014**, `DEPENDENCY_UNCHECKED_SENDABLE`, `DEPENDENCY_PER_KEY_LIVE_SSOT` cite **T-737** `addressSearchRequest`.
+- **Audit:** `audit_registry_catalog`, `audit_dependency_per_key_live_ssot` (**T-739**).

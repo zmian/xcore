@@ -192,6 +192,10 @@ if ! rg -q 'T-733' "$ADR_0014" || ! rg -q 'suggestionResults' "$ADR_0014"; then
   echo "ADR 0014 must document P-005 code prep T-733 (T-736)"
   exit 1
 fi
+if ! rg -q 'T-737' "$ADR_0014" || ! rg -q 'addressSearchRequest' "$ADR_0014"; then
+  echo "ADR 0014 must document P-005 code prep T-737 addressSearchRequest (T-739)"
+  exit 1
+fi
 
 if ! rg -q '0014-address-search-without-completer' "$ROOT/docs/architecture/DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md"; then
   echo "DEPENDENCY_PLATFORM_DELEGATE_SPIKE must link ADR 0014 (T-676)"

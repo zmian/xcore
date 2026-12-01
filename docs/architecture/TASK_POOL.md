@@ -745,6 +745,7 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-736 | **Done:** ADR **0014** + mesh routers cite P-005 code prep **T-733**/**T-734** |
 | T-737 | **Done:** `addressSearchRequest` SSOT in live client (**P-005** prep) |
 | T-738 | **Done:** macOS green **`d32758c1`** / [46685295434](https://github.com/zmian/xcore/actions/runs/46685295434) (**T-737**) |
+| T-739 | **Done:** P-005 **T-737** mesh — ADR **0014**, dependency hubs, audits |
 | T-715 | **Done:** `audit_product_gates.sh` enforces Example **P-004** wiring; [run 46648994200](https://github.com/zmian/xcore/actions/runs/46648994200) |
 | T-714 | **Done:** `GOVERNANCE_SUMMARY` macOS line fix; tip `58537655` |
 | T-713 | **Done:** Example host notification delegate (**P-004**); [run 46640816073](https://github.com/zmian/xcore/actions/runs/46640816073) / `72cdbae7` |
