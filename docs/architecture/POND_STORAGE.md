@@ -38,7 +38,7 @@ Do not store `UserDefaults` on `UserDefaultsPond` or `AuthenticationPolicy` on `
 
 ### Further reductions
 
-Package-wide further reductions cite budget **7→6** — rank **1** [CACHE_COMPONENT.md](./CACHE_COMPONENT.md) (**P-002**); Pond folder has **0** remaining `@unchecked` sites.
+Package-wide reduction budget **7→6** — [DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md](./DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md) rank **1** (**P-005**); Pond folder has **0** remaining `@unchecked` sites.
 
 **Pond → Shared migration** — product debt; not agent-initiated ([ENTROPY_INVENTORY.md](./ENTROPY_INVENTORY.md)).
 

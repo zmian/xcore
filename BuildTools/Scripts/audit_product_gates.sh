@@ -234,6 +234,20 @@ if [[ ! -f "$OBSERVE_MIGRATION" ]] || ! rg -qF 'from(completions:' "$OBSERVE_MIG
   echo "ADDRESS_SEARCH_OBSERVE_MIGRATION.md must cite AddressSearchResult.from(completions:) (T-702)"
   exit 1
 fi
+if ! rg -q 'rank \*\*1\*\*' "$OBSERVE_MIGRATION" || ! rg -q '7→6' "$OBSERVE_MIGRATION"; then
+  echo "ADDRESS_SEARCH_OBSERVE_MIGRATION.md must document P-005 rank 1 / 7→6 (T-724)"
+  exit 1
+fi
+
+DELEGATE_SPIKE="$ARCH/DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md"
+if [[ ! -f "$DELEGATE_SPIKE" ]] || ! rg -q 'rank \*\*1\*\*' "$DELEGATE_SPIKE" || ! rg -q 'P-005' "$DELEGATE_SPIKE"; then
+  echo "DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md must document P-005 rank 1 lever (T-724)"
+  exit 1
+fi
+if ! rg -q 'T-717' "$DELEGATE_SPIKE"; then
+  echo "DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md must cite T-717 push closure (T-724)"
+  exit 1
+fi
 
 HOST_INTEGRATION="$ARCH/PUSH_NOTIFICATION_CENTER_HOST_INTEGRATION.md"
 if [[ ! -f "$HOST_INTEGRATION" ]] || ! rg -q 'T-717' "$HOST_INTEGRATION" || ! rg -q 'ExampleNotificationCenterDelegate' "$HOST_INTEGRATION"; then

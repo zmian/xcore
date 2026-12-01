@@ -3374,3 +3374,8 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 
 - **Docs:** ADR **0013** implemented; address rank **1** / **7→6** in client + migration SSOT.
 - **Push:** batched after **T-722** doc CI (**`c39f8ac1`**).
+
+### Round 618 — P-005 rank-1 mesh parity (T-724)
+
+- **Docs:** roadmap + component SSOT routers cite **P-005** rank **1** (not stale rank **2** / **Cache** for **7→6**).
+- **Audit:** `audit_product_gates` / `audit_unchecked_sendable_inventory` / `audit_registry_catalog` enforce rank mesh (**T-724**).

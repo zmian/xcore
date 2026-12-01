@@ -27,7 +27,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for `Swift/Components/Cac
 | --- | --- | --- |
 | `Cache` class | stored `NSCache` when `Value: Sendable` | `audit_unchecked_sendable_ci_holds.sh` (E-009e **T-658**; forbid `CacheNSCacheDelegate` **T-660**) |
 
-Package-wide reduction **7→6** is on dependency platform delegates (rank **2** / **P-005**) or sendable primitives ([DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md)) or sendable primitives — not a repeat of E-009 `LockIsolated` alone.
+Package-wide reduction budget **7→6** is on dependency platform delegates — [DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md](./DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md) rank **1** (**P-005**) — or sendable primitives ([SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md)); not a repeat of E-009 `LockIsolated` alone.
 
 ## Call-site inventory (T-400 / E-009 spike)
 

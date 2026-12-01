@@ -26,7 +26,7 @@ ADR **0010** accepts in-package `+LiveDelegate.swift` until a reduction lands; t
 ## Consequences
 
 - **Breaking** — apps depending on implicit delegate installation must add host forwarding (documented in Example).
-- **Non-goals** — does not change ADR **0012** snapshot payloads or ADR **0010** MapKit delegate (rank **2** / **E-014** remain separate).
+- **Non-goals** — does not change ADR **0012** snapshot payloads or ADR **0010** MapKit delegate (**P-005** rank **1** / **E-014** remain separate).
 - **Closed T-717** — `LivePushNotificationsCenterDelegate` removed; do not add `@MainActor` on remaining platform delegate classes (**E-014**).
 
 ## Related

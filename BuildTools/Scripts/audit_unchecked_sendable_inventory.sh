@@ -107,6 +107,11 @@ if ! rg -q 'DEPENDENCY_PLATFORM_DELEGATE_SPIKE' "$ROADMAP"; then
   exit 1
 fi
 
+if ! rg -q 'P-005.*rank \*\*1\*\*' "$ROADMAP" || rg -q 'P-005.*rank \*\*2\*\*' "$ROADMAP"; then
+  echo "UNCHECKED_SENDABLE_ROADMAP must route P-005 as rank 1 not rank 2 (T-724)"
+  exit 1
+fi
+
 if ! rg -q 'DEPENDENCY_UNCHECKED_SENDABLE' "$ROADMAP" || ! rg -q 'T-419' "$ROADMAP"; then
   echo "UNCHECKED_SENDABLE_ROADMAP active table must route dependency work (T-419)"
   exit 1

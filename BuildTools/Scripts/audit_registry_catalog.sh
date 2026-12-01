@@ -2158,6 +2158,17 @@ if ! rg -q 'closed T-597–T-606' "$SENDABLE_ROADMAP"; then
   exit 1
 fi
 
+if ! rg -q 'P-005.*rank \*\*1\*\*' "$SENDABLE_ROADMAP"; then
+  echo "UNCHECKED_SENDABLE_ROADMAP must route P-005 as delegate rank 1 (T-724)"
+  exit 1
+fi
+
+CACHE_COMPONENT="$ROOT/docs/architecture/CACHE_COMPONENT.md"
+if rg -q 'rank \*\*2\*\*.*P-005' "$CACHE_COMPONENT"; then
+  echo "CACHE_COMPONENT.md must not cite stale P-005 rank 2 (T-724)"
+  exit 1
+fi
+
 if ! rg -q 'closed T-597–T-606' "$SUMMARY"; then
   echo "GOVERNANCE_SUMMARY must declare +LiveDelegate arc closed T-597–T-606 (T-607)"
   exit 1

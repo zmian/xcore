@@ -22,7 +22,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for removed formatter bri
 
 macOS green **`eeb86b22`** ([run 46557974088](https://github.com/zmian/xcore/actions/runs/46557974088)).
 
-Package-wide further reductions cite budget **7→6** — rank **1** [CACHE_COMPONENT.md](./CACHE_COMPONENT.md) (**P-002**).
+Package-wide reduction budget **7→6** — [DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md](./DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md) rank **1** (**P-005**).
 
 ## Related
 

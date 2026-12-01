@@ -1,6 +1,6 @@
 # Combine component
 
-Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for `Swift/Components/Combine/` — publisher utilities behind `#if canImport(Combine)` (T-299). Package `@unchecked` budget **7** (**T-439** **1+5+1**). Further reductions document budget **7→6** targets (`Cache` spike rank **1**).
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for `Swift/Components/Combine/` — publisher utilities behind `#if canImport(Combine)` (T-299). Package `@unchecked` budget **7** (**T-439** **1+5+1**). Package-wide reduction budget **7→6** routes [DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md](./DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md) rank **1** (**P-005**); component spike queue is closed.
 
 | Artifact | Role |
 | --- | --- |
