@@ -86,18 +86,18 @@ if ! rg -q 'T-422' "$ROADMAP" || ! rg -q 'T-425' "$ROADMAP"; then
   exit 1
 fi
 
-if ! rg -q 'T-439' "$ROADMAP" || ! rg -q '2\+5\+7' "$ROADMAP"; then
-  echo "UNCHECKED_SENDABLE_ROADMAP must cite site budget buckets T-439 2+5+7 (T-627)"
+if ! rg -q 'T-439' "$ROADMAP" || ! rg -q '2\+5\+6' "$ROADMAP"; then
+  echo "UNCHECKED_SENDABLE_ROADMAP must cite site budget buckets T-439 2+5+6 (T-635)"
   exit 1
 fi
 
-if ! rg -q '2\+5\+7' "$INVENTORY" || ! rg -q 'T-439' "$INVENTORY"; then
-  echo "UNCHECKED_SENDABLE_INVENTORY must cite T-439 site buckets 2+5+7 (T-627)"
+if ! rg -q '2\+5\+6' "$INVENTORY" || ! rg -q 'T-439' "$INVENTORY"; then
+  echo "UNCHECKED_SENDABLE_INVENTORY must cite T-439 site buckets 2+5+6 (T-635)"
   exit 1
 fi
 
 if rg -q '3\+5\+8' "$INVENTORY" || rg -q '3\+5\+8' "$ROADMAP"; then
-  echo "Sendable inventory docs must not cite stale bucket sum 2+5+7 (T-627)"
+  echo "Sendable inventory docs must not cite stale bucket sum 3+5+8 (T-627)"
   exit 1
 fi
 
@@ -161,8 +161,19 @@ if ! rg -q 'Component spike queue \(T-632\)' "$ROADMAP" || ! rg -q 'DoneSubscrip
   exit 1
 fi
 
-if rg -q '2\+5\+8' "$INVENTORY" || rg -q '2\+5\+8' "$ROADMAP"; then
-  echo "Sendable docs must not cite stale bucket sum 2+5+7 (T-633)"
+if ! rg -q 'E-010 \*\*T-635\*\*' "$ROADMAP" || ! rg -q 'FormatterCodingFormatStyle \(removed\)' "$ROADMAP"; then
+  echo "UNCHECKED_SENDABLE_ROADMAP must document E-010 closed T-635 in spike queue (T-635)"
+  exit 1
+fi
+
+bucket_lines="$(rg 'Site buckets \(T-439\)' "$INVENTORY" "$ROADMAP" 2>/dev/null || true)"
+if echo "$bucket_lines" | rg -q '2\+5\+7'; then
+  echo "Sendable Site buckets (T-439) must not cite stale sum 2+5+7 (T-635)"
+  exit 1
+fi
+
+if echo "$bucket_lines" | rg -q '2\+5\+8'; then
+  echo "Sendable Site buckets (T-439) must not cite stale sum 2+5+8 (T-633)"
   exit 1
 fi
 

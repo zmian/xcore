@@ -187,8 +187,13 @@ if ! rg -q 'T-589' "$METRICS"; then
   exit 1
 fi
 
-if ! rg -q '2\+5\+7' "$METRICS" || ! rg -q 'T-439' "$METRICS"; then
-  echo "GOVERNANCE_METRICS.md must document Sendable site buckets 2+5+7 (T-568)"
+if ! rg -q '2\+5\+6' "$METRICS" || ! rg -q 'T-439' "$METRICS"; then
+  echo "GOVERNANCE_METRICS.md must document Sendable site buckets 2+5+6 (T-635)"
+  exit 1
+fi
+
+if rg -q '2\+5\+7' "$METRICS"; then
+  echo "GOVERNANCE_METRICS.md must not cite stale Sendable bucket sum 2+5+7 (T-635)"
   exit 1
 fi
 

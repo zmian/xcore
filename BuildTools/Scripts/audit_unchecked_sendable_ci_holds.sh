@@ -26,8 +26,8 @@ if ! rg -q 'T-589' "$EVIDENCE"; then
   exit 1
 fi
 
-if ! rg -q '2\+5\+7' "$EVIDENCE" || ! rg -q 'T-439' "$EVIDENCE"; then
-  echo "UNCHECKED_SENDABLE_CI_EVIDENCE.md must cite package buckets T-439 2+5+7 (T-572)"
+if ! rg -q '2\+5\+6' "$EVIDENCE" || ! rg -q 'T-439' "$EVIDENCE"; then
+  echo "UNCHECKED_SENDABLE_CI_EVIDENCE.md must cite package buckets T-439 2+5+6 (T-635)"
   exit 1
 fi
 
@@ -106,13 +106,14 @@ if rg -q 'DelegateWrapper' "$CACHE"; then
   fail=1
 fi
 
-if rg -q 'LockIsolated<Formatter>' "$SOURCES/Swift/Extensions/Codable/FormatStyle/CodingFormatStyle+Formatter.swift"; then
-  echo "FormatterCodingFormatStyle must not use LockIsolated<Formatter> (CI E-010)"
+FORMATTER_BRIDGE="$SOURCES/Swift/Extensions/Codable/FormatStyle/CodingFormatStyle+Formatter.swift"
+if [[ -f "$FORMATTER_BRIDGE" ]]; then
+  echo "FormatterCodingFormatStyle bridge removed T-635; delete CodingFormatStyle+Formatter.swift"
   fail=1
 fi
 
-if ! rg -q 'FormatterCodingFormatStyle<Output>: CodingFormatStyle, @unchecked Sendable' "$SOURCES/Swift/Extensions/Codable/FormatStyle/CodingFormatStyle+Formatter.swift"; then
-  echo "FormatterCodingFormatStyle must remain @unchecked Sendable (CI E-010)"
+if rg -q 'FormatterCodingFormatStyle' "$SOURCES" --glob '*.swift' 2>/dev/null; then
+  echo "Must not reintroduce FormatterCodingFormatStyle (E-010 closed T-635)"
   fail=1
 fi
 

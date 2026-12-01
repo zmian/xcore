@@ -519,9 +519,18 @@ struct CodingFormatStyleTests {
     @Test
     func formatter() throws {
         struct Example: Codable, Equatable {
-            static let dateFormatter = DateFormatter().apply {
-                $0.dateFormat = "dd-MM-yyyy"
-                $0.timeZone = Calendar.default.timeZone
+            private static let decodeEuropeanDate: @Sendable (String) throws -> Date? = { string in
+                let formatter = DateFormatter()
+                formatter.dateFormat = "dd-MM-yyyy"
+                formatter.timeZone = Calendar.default.timeZone
+                return formatter.date(from: string)
+            }
+
+            private static let encodeEuropeanDate: @Sendable (Date) throws -> String? = { date in
+                let formatter = DateFormatter()
+                formatter.dateFormat = "dd-MM-yyyy"
+                formatter.timeZone = Calendar.default.timeZone
+                return formatter.string(for: date)
             }
 
             enum CodingKeys: CodingKey {
@@ -536,12 +545,12 @@ struct CodingFormatStyleTests {
 
             init(from decoder: Decoder) throws {
                 let container = try decoder.container(keyedBy: CodingKeys.self)
-                value = try container.decode(.value, format: .formatter(Self.dateFormatter))
+                value = try container.decode(.value, format: .string(Self.decodeEuropeanDate))
             }
 
             func encode(to encoder: Encoder) throws {
                 var container = encoder.container(keyedBy: CodingKeys.self)
-                try container.encode(value, forKey: .value, format: .formatter(Self.dateFormatter))
+                try container.encode(value, forKey: .value, format: .string(Self.encodeEuropeanDate))
             }
         }
 

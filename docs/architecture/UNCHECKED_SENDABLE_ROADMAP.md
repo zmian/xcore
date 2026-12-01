@@ -1,7 +1,7 @@
 # `@unchecked Sendable` reduction roadmap
 
-Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Agent queue for lowering the budget in [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) (ADR 0007; site buckets **T-439**: **2+5+7**).  
-**Open annotations: 14** (must match `make audit-architecture`).  
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Agent queue for lowering the budget in [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) (ADR 0007; site buckets **T-439**: **2+5+6**).  
+**Open annotations: 13** (must match `make audit-architecture`).  
 **CI holds:** do not re-attempt patterns in [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) (`audit_unchecked_sendable_ci_holds.sh`, incl. E-009 `Cache`).  
 **Product gates:** [PRODUCT_GATES.md](./PRODUCT_GATES.md) (**T-446**; **P-002**, **P-003**).
 
@@ -21,18 +21,19 @@ Events/composites doc mesh **T-366–T-391** is closed ([TASK_POOL.md](./TASK_PO
 | Done | Product gate doc mesh | **T-587–T-594** — [§ below](#pending-product-gates-doc-mesh-closed-t-587t-588) |
 | Done | E-007 `+LiveEngine` file split | **T-611**–**T-618** — [§ below](#e-007-liveengine-file-split-closed-t-611t-618) |
 | Done | **E-006** `Publisher.done(_:)` | **T-633** — [COMBINE_COMPONENT.md](./COMBINE_COMPONENT.md); budget **15→14** |
+| Done | **E-010** `FormatterCodingFormatStyle` | **T-635** — [FORMATTER_CODING_FORMAT_STYLE.md](./FORMATTER_CODING_FORMAT_STYLE.md); budget **14→13** |
 
 Budget changes require green macOS CI plus [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) and [GOVERNANCE_METRICS.md](./GOVERNANCE_METRICS.md).
 
 ## Component spike queue (T-632)
 
-Ordered work for parallel agents lowering the **7** remaining component `@unchecked` annotations (**T-439** bucket; **E-006** **closed T-633**). Each item needs a **new** API design — not a repeat of [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) (`audit_unchecked_sendable_ci_holds.sh`). Budget drops require green **macOS** CI plus inventory/metrics updates.
+Ordered work for parallel agents lowering the **6** remaining component `@unchecked` annotations (**T-439** bucket; **E-006** **closed T-633**; **E-010** **closed T-635**). Each item needs a **new** API design — not a repeat of [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) (`audit_unchecked_sendable_ci_holds.sh`). Budget drops require green **macOS** CI plus inventory/metrics updates.
 
 | Rank | Row | E-row | Call-site audit | SSOT |
 | --- | --- | --- | --- | --- |
 | Done | `Publisher+Extensions` / `DoneSubscriptionLifetime` | E-006 **T-633** | `audit_combine_done_call_sites.sh` (**T-408**) | [COMBINE_COMPONENT.md](./COMBINE_COMPONENT.md) |
-| 1 | `CodingFormatStyle+Formatter` / `FormatterCodingFormatStyle` | E-010 | `audit_formatter_coding_call_sites.sh` (**T-404**) | [FORMATTER_CODING_FORMAT_STYLE.md](./FORMATTER_CODING_FORMAT_STYLE.md) |
-| 2 | `ValidationRule+Rules` / `RegexValidationPattern` | E-005 | `audit_validation_regex_call_sites.sh` (**T-402**) | [VALIDATION_COMPONENT.md](./VALIDATION_COMPONENT.md) |
+| Done | FormatterCodingFormatStyle (removed) | E-010 **T-635** | `audit_formatter_coding_call_sites.sh` (**T-404**) | [FORMATTER_CODING_FORMAT_STYLE.md](./FORMATTER_CODING_FORMAT_STYLE.md) |
+| 1 | `ValidationRule+Rules` / `RegexValidationPattern` | E-005 | `audit_validation_regex_call_sites.sh` (**T-402**) | [VALIDATION_COMPONENT.md](./VALIDATION_COMPONENT.md) |
 | 3 | `Popup` / `TransitionStorage` | E-001 | `audit_popup_transition_call_sites.sh` (**T-412**) | [POPUP_COMPONENT.md](./POPUP_COMPONENT.md) |
 | 4 | `Pond+UserDefaults` / `UserDefaultsPond` | E-002 | `audit_pond_userdefaults_call_sites.sh` (**T-415**) | [POND_STORAGE.md](./POND_STORAGE.md) |
 | 5 | `PondKey` / `Storage` | — | inventory | [POND_STORAGE.md](./POND_STORAGE.md) |
@@ -81,6 +82,12 @@ Ordered work for parallel agents lowering the **7** remaining component `@unchec
 - **Code:** file-private `DoneSubscriptionLifetime` per call (not global `@unchecked` holder; not nested in generic `done`).
 - **Enforce:** `audit_combine_done_call_sites.sh`, `audit_unchecked_sendable_ci_holds.sh`.
 - macOS green **`bb5579c5`** ([run 46555042458](https://github.com/zmian/xcore/actions/runs/46555042458)); budget **15→14**.
+
+## E-010 `FormatterCodingFormatStyle` (closed **T-635**)
+
+- **Code:** removed `CodingFormatStyle+Formatter.swift`; tests use `.string` `@Sendable` closures (no stored `Formatter`).
+- **Enforce:** `audit_formatter_coding_call_sites.sh`, `audit_unchecked_sendable_ci_holds.sh`.
+- **macOS CI:** pending proof on this branch (no `@unchecked` regression expected).
 
 ## E-011 `LiveAudioClient` (closed **T-627**)
 
@@ -145,9 +152,7 @@ Spike order: [§ Component spike queue (T-632)](#component-spike-queue-t-632).
 
 | File | Site | Next lever |
 | --- | --- | --- |
-| `CodingFormatStyle+Formatter.swift` | `FormatterCodingFormatStyle` | `Formatter` bridge (E-010) — [FORMATTER_CODING_FORMAT_STYLE.md](./FORMATTER_CODING_FORMAT_STYLE.md) |
 | `Cache.swift` | `Cache`, `CacheNSCacheDelegate` | `NSCache` not `Sendable` (E-009); need `Value: Sendable` or redesign |
-| `Publisher+Extensions.swift` | `DoneSubscriberCancellables` | `AnyCancellable` set (`LockIsolated` reverted T-122) |
 | `ValidationRule+Rules.swift` | `RegexValidationPattern` | `Regex` holder (direct capture reverted T-121) |
 | `Popup.swift` | `TransitionStorage` | `AnyTransition` (plain `Sendable` reverted T-088) |
 | `PondKey.swift` | `Storage` | `AuthenticationPolicy` — [POND_STORAGE.md](./POND_STORAGE.md) |
@@ -155,6 +160,8 @@ Spike order: [§ Component spike queue (T-632)](#component-spike-queue-t-632).
 
 ## Resolved in this PR
 
+- `FormatterCodingFormatStyle` (T-635, E-010) — removed; tests use `.string` closures — [FORMATTER_CODING_FORMAT_STYLE.md](./FORMATTER_CODING_FORMAT_STYLE.md); budget **14→13**
+- `Publisher.done(_:)` (T-633, E-006) — `DoneSubscriptionLifetime`; budget **15→14**
 - `AppPhase` / `AppPhaseClient` (T-550, ADR 0012) — plain `Sendable`; not a dependency `@unchecked` site
 - `AddressSearchResult.swift` (T-113) — struct `Sendable`
 - `SessionAwareCache.swift` (T-251) — `Sendable` struct

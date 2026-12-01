@@ -3005,4 +3005,10 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 ## Next scheduled work (task pool excerpt)
 
-See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–T-555**) and hygiene (**T-556–T-558**) are on this branch; next levers: **P-002** / **P-003** (defaults), `@unchecked Sendable` budget **14** — [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md).
+See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–T-555**) and hygiene (**T-556–T-558**) are on this branch; next levers: **P-002** / **P-003** (defaults), `@unchecked Sendable` budget **13** — [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md).
+
+### Round 546 — E-010 formatter removal (T-635)
+
+- **Delete:** `CodingFormatStyle+Formatter.swift` / `FormatterCodingFormatStyle`.
+- **Test:** `CodingFormatStyleTests.formatter` → `.string` European date closures.
+- **Budget:** **14→13** (**2+5+6**); macOS CI proof → **T-636**.

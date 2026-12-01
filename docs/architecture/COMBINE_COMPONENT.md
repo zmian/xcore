@@ -1,6 +1,6 @@
 # Combine component
 
-Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for `Swift/Components/Combine/` — publisher utilities behind `#if canImport(Combine)` (T-299). Package `@unchecked` budget **14** (**T-439** **2+5+7**).
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for `Swift/Components/Combine/` — publisher utilities behind `#if canImport(Combine)` (T-299). Package `@unchecked` budget **13** (**T-439** **2+5+6**). Further reductions document budget **13→12** targets (E-005 spike rank **1**).
 
 | Artifact | Role |
 | --- | --- |
@@ -13,7 +13,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for `Swift/Components/Com
 One-shot subscription: file-private `DoneSubscriptionLifetime` per `done(_:)` call retains the sink’s `AnyCancellable` until the first value (no process-wide set, no `@unchecked Sendable`). Holder must live at file scope — nested types inside generic `done` fail macOS CI (**T-634**, [run 46554210139](https://github.com/zmian/xcore/actions/runs/46554210139)).
 
 - **Do not** restore `DoneSubscriberCancellables` or `LockIsolated<Set<AnyCancellable>>` — [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) (E-006).
-- macOS green **`bb5579c5`** ([run 46555042458](https://github.com/zmian/xcore/actions/runs/46555042458)) — **T-634**; budget **15→14** (**T-633**). Further API removal could reach budget **14→13** only if `done` is deleted with macOS proof.
+- macOS green **`bb5579c5`** ([run 46555042458](https://github.com/zmian/xcore/actions/runs/46555042458)) — **T-634**; budget **15→14** (**T-633**). Package budget is **13** post **T-635**; further API removal could reach **13→12** only if `done` is deleted with macOS proof.
 
 ## Call-site inventory (T-408)
 

@@ -10,7 +10,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md).
 
 Enforced by `audit_coding_defaults.sh`.
 
-`Formatter`-backed encode/decode (`FormatterCodingFormatStyle`, E-010) is documented in [FORMATTER_CODING_FORMAT_STYLE.md](./FORMATTER_CODING_FORMAT_STYLE.md).
+Custom string/date formats: prefer `.string` / `.date` (`CodingFormatStyle+StringMap.swift`, `CodingFormatStyle+Date.swift`). Removed `FormatterCodingFormatStyle` (**T-635**) — [FORMATTER_CODING_FORMAT_STYLE.md](./FORMATTER_CODING_FORMAT_STYLE.md).
 
 ## JSON instantiation allowlist (T-348)
 

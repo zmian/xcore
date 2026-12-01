@@ -22,4 +22,4 @@ Domain logic: [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md). Shared primitives:
 
 | Concern | Location | Doc |
 | --- | --- | --- |
-| Formatter `CodingFormatStyle` bridge | `Codable/FormatStyle/CodingFormatStyle+Formatter.swift` | [FORMATTER_CODING_FORMAT_STYLE.md](./FORMATTER_CODING_FORMAT_STYLE.md) (T-301) |
+| Formatter bridge (removed **T-635**) | — | [FORMATTER_CODING_FORMAT_STYLE.md](./FORMATTER_CODING_FORMAT_STYLE.md); use `CodingFormatStyle+StringMap.swift` / `CodingFormatStyle+Date.swift` |

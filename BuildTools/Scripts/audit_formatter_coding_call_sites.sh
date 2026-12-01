@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Budgets FormatterCodingFormatStyle factory usage for E-010 design spike (T-404).
+# Guards removed FormatterCodingFormatStyle (E-010 closed T-635).
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
@@ -9,16 +9,21 @@ TESTS="$ROOT/Tests/XcoreTests"
 implementation="$SOURCES/Swift/Extensions/Codable/FormatStyle/CodingFormatStyle+Formatter.swift"
 
 expected_production=0
-expected_tests=2
+expected_tests=0
 
-if [[ ! -f "$DOC" || ! -f "$implementation" ]]; then
-  echo "FORMATTER_CODING_FORMAT_STYLE.md or CodingFormatStyle+Formatter.swift missing"
+if [[ ! -f "$DOC" ]]; then
+  echo "FORMATTER_CODING_FORMAT_STYLE.md missing"
   exit 1
 fi
 
-for token in 'Call-site inventory' T-404; do
+if [[ -f "$implementation" ]]; then
+  echo "CodingFormatStyle+Formatter.swift must stay deleted after T-635"
+  exit 1
+fi
+
+for token in T-635 'String map' E-010; do
   if ! rg -q "$token" "$DOC"; then
-    echo "FORMATTER_CODING_FORMAT_STYLE.md must document $token (T-404)"
+    echo "FORMATTER_CODING_FORMAT_STYLE.md must document $token (T-635)"
     exit 1
   fi
 done
@@ -28,8 +33,8 @@ if ! rg -q 'audit_formatter_coding_call_sites' "$DOC"; then
   exit 1
 fi
 
-if ! rg -q 'FormatterCodingFormatStyle<Output>: CodingFormatStyle, @unchecked Sendable' "$implementation"; then
-  echo "FormatterCodingFormatStyle must remain @unchecked Sendable (E-010)"
+if rg -q 'FormatterCodingFormatStyle' "$SOURCES" --glob '*.swift' 2>/dev/null; then
+  echo "Sources must not define FormatterCodingFormatStyle (T-635)"
   exit 1
 fi
 
@@ -56,8 +61,8 @@ done < <(rg -l 'format: \.formatter\(' "$TESTS" --glob '*.swift' 2>/dev/null || 
 }
 
 if ! rg -q -F 'CodingFormatStyleTests.swift' "$DOC"; then
-  echo "FORMATTER_CODING_FORMAT_STYLE.md must list CodingFormatStyleTests.swift"
+  echo "FORMATTER_CODING_FORMAT_STYLE.md must reference CodingFormatStyleTests.swift"
   exit 1
 fi
 
-echo "Formatter coding call-site audit passed ($live_production production, $live_tests test; E-010 spike)."
+echo "Formatter coding call-site audit passed ($live_production production, $live_tests test; E-010 removed T-635)."

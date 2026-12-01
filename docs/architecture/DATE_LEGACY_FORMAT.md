@@ -30,7 +30,7 @@ Removal is allowed only when:
 
 ## Sendable coupling (P-002)
 
-While `.legacy` remains, **Cache** `Value: Sendable` cannot land — package `@unchecked` budget stays **14** (**T-439** **2+5+7**) until product sign-off (**P-002**). Index: [PRODUCT_GATES.md](./PRODUCT_GATES.md) (**T-446**; doc mesh **T-587–T-589**); [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md); [CACHE_COMPONENT.md](./CACHE_COMPONENT.md) (E-009).
+While `.legacy` remains, **Cache** `Value: Sendable` cannot land — package `@unchecked` budget stays **14** (**T-439** **2+5+6**) until product sign-off (**P-002**). Index: [PRODUCT_GATES.md](./PRODUCT_GATES.md) (**T-446**; doc mesh **T-587–T-589**); [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md); [CACHE_COMPONENT.md](./CACHE_COMPONENT.md) (E-009).
 
 ## Related
 
