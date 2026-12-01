@@ -3472,7 +3472,7 @@ See [TASK_POOL.md](./TASK_POOL.md). **`@unchecked` budget **7**** (**T-439** **1
 - **Budget:** **7** (**1+5+1**); sole dependency `@unchecked` site until **P-005** closes.
 - **Blocked:** **P-005** — do not remove `AddressSearchClient+LiveDelegate.swift` or rewire completer `observe`.
 - **Ready post-gate:** [ADDRESS_SEARCH_OBSERVE_MIGRATION.md](./ADDRESS_SEARCH_OBSERVE_MIGRATION.md) (debounced `MKLocalSearch` `observe`).
-- **macOS proof:** latest green **`56e3a891`** ([46690107891](https://github.com/zmian/xcore/actions/runs/46690107891)) (**T-741**); code green **`d32758c1`** (**T-738** / **T-737**). **T-748** blocked until tip green — PR CI uses `concurrency: cancel-in-progress` (batch pushes; runs **46700706672** / **46704295673** **cancelled**).
+- **macOS proof:** latest green **`56e3a891`** ([46690107891](https://github.com/zmian/xcore/actions/runs/46690107891)) (**T-741**); code green **`d32758c1`** (**T-738** / **T-737**). **T-748** blocked until tip **`d8af202b`** has check-run **success** — recent runs **cancelled** (concurrency + hosted macOS queue; run **46708160399** runner-not-acquired).
 
 ### Round 636 — macOS proof P-005 mesh (T-741)
 
@@ -3489,3 +3489,8 @@ See [TASK_POOL.md](./TASK_POOL.md). **`@unchecked` budget **7**** (**T-439** **1
 - **Docs:** `ARCHITECTURE_MAP`, `adr/README` cite **P-005** prep **T-733**/**T-737**.
 - **Audit:** `audit_registry_catalog` (**T-749**).
 - **CI:** **T-748** pending green on **`f1bba81d`** (**T-749**); run **46700706672** **cancelled** — retrigger **T-750**.
+
+### Round 639 — macOS proof verification SSOT (T-752)
+
+- **Docs:** `UNCHECKED_SENDABLE_CI_EVIDENCE`, `GOVERNANCE_SUMMARY` — verify `gh` success; runner queue vs compile.
+- **Audit:** `ci_holds`, `audit_registry_catalog` (**T-752**). **T-748** still open until tip green.

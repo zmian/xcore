@@ -758,6 +758,7 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-748 | **Pending macOS CI:** tip green on **`f1bba81d`** → latest-green bump (**T-747**–**T-749**) |
 | T-750 | **Done:** retrigger push **`b01e8bdf`** after cancelled **46700706672** |
 | T-751 | **Done:** PROGRESS cites CI concurrency + cancelled runs; await **T-748** |
+| T-752 | **Done:** macOS proof verification SSOT (queue capacity vs compile); `ci_holds` |
 | T-715 | **Done:** `audit_product_gates.sh` enforces Example **P-004** wiring; [run 46648994200](https://github.com/zmian/xcore/actions/runs/46648994200) |
 | T-714 | **Done:** `GOVERNANCE_SUMMARY` macOS line fix; tip `58537655` |
 | T-713 | **Done:** Example host notification delegate (**P-004**); [run 46640816073](https://github.com/zmian/xcore/actions/runs/46640816073) / `72cdbae7` |

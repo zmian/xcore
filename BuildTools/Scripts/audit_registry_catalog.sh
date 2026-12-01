@@ -1908,6 +1908,11 @@ if ! rg -q '56e3a891' "$SUMMARY" || ! rg -q '46690107891' "$SUMMARY"; then
   echo "GOVERNANCE_SUMMARY macOS section must cite latest green 56e3a891 (T-741)"
   exit 1
 fi
+
+if ! rg -q 'cancel-in-progress' "$SUMMARY"; then
+  echo "GOVERNANCE_SUMMARY must cite PR CI concurrency batching (T-751)"
+  exit 1
+fi
 if ! rg -q 'T-737' "$SUMMARY" || ! rg -q 'T-733' "$SUMMARY"; then
   echo "GOVERNANCE_SUMMARY must cite P-005 prep T-737 latest green (T-738)"
   exit 1

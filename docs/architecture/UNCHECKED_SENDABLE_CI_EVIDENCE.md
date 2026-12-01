@@ -25,6 +25,12 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for reduction attempts th
 | E-013 | `HapticFeedbackClient.live`, `RequestReviewClient.live` | `LockIsolated` holder on stateless `@MainActor` live | Preventive (no engine; mirrors E-012 misuse) | T-275 |
 | E-014 | `LiveAddressSearchCompleterDelegate` | `@MainActor` on delegate class (with or without `@unchecked`) | `MKLocalSearchCompleterDelegate` conformance crosses into main actor-isolated code | **T-664** / **T-667** reverted; keep `LockIsolated(MKLocalSearchCompleter)` (**T-284**) |
 
+## Recording macOS proof (agents)
+
+1. Treat **`gh run` / check-run `conclusion: success`** as authoritative — not subscription callbacks alone.
+2. **Cancelled** jobs with annotation *"job was not acquired by Runner"* are **hosted macOS queue capacity**, not compile failures (see run **46708160399** on **`d8af202b`**).
+3. PR CI **`concurrency: cancel-in-progress`** — batch commits; avoid rapid pushes on governance branches.
+
 **Proven (T-722):** **P-004** / **T-717** — delete `LivePushNotificationsCenterDelegate`; host-only live; macOS green **`53e963db`** ([run 46658350768](https://github.com/zmian/xcore/actions/runs/46658350768)); budget **8→7**.
 
 **Proven (T-730):** **T-728** mapper refactor + supplemental tests; macOS green **`92640c54`** ([run 46663694328](https://github.com/zmian/xcore/actions/runs/46663694328)); budget **7** unchanged (**P-005** gate).
