@@ -3478,3 +3478,8 @@ See [TASK_POOL.md](./TASK_POOL.md). **`@unchecked` budget **7**** (**T-439** **1
 
 - **CI:** [run 46690107891](https://github.com/zmian/xcore/actions/runs/46690107891) on **`56e3a891`** — **green** (**T-739**–**T-745** doc-only batch).
 - **Docs:** latest-green + evidence (**T-741**).
+
+### Round 637 — placement + ADR 0008 router (T-747)
+
+- **Docs:** `LAYOUT_INDEXES`, ADR **0008** link observe migration + **T-733**/**T-737**.
+- **Audit:** `audit_registry_catalog` (**T-747**).

@@ -1105,6 +1105,11 @@ if ! rg -q 'LiveDelegate' "$CATALOG" || ! rg -q 'T-603' "$CATALOG"; then
   exit 1
 fi
 
+if ! rg -q 'ADDRESS_SEARCH_OBSERVE_MIGRATION' "$LAYOUT_ROUTER"; then
+  echo "LAYOUT_INDEXES must link ADDRESS_SEARCH_OBSERVE_MIGRATION (P-005 T-747)"
+  exit 1
+fi
+
 if ! rg -q 'SPACING_SCALE' "$LAYOUT_ROUTER"; then
   echo "LAYOUT_INDEXES.md must reference SPACING_SCALE.md (T-237)"
   exit 1
@@ -2299,6 +2304,11 @@ fi
 
 if ! rg -q 'T-589' "$ADR0008"; then
   echo "ADR 0008 must cite product-gate doc mesh T-589 (T-592)"
+  exit 1
+fi
+
+if ! rg -q 'T-733' "$ADR0008" || ! rg -q 'T-737' "$ADR0008" || ! rg -q 'ADDRESS_SEARCH_OBSERVE_MIGRATION' "$ADR0008"; then
+  echo "ADR 0008 must cite P-005 prep T-733/T-737 observe migration (T-747)"
   exit 1
 fi
 
