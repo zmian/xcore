@@ -3167,3 +3167,8 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 
 - **CI:** green **`c46522b7`** ([run 46583453765](https://github.com/zmian/xcore/actions/runs/46583453765)).
 - **Docs:** `GOVERNANCE_SUMMARY.md` latest-green row.
+
+### Round 577 — AddressSearch @MainActor + @unchecked retry (T-667 / T-668)
+
+- **CI:** failed **`1d733842`** ([run 46585870155](https://github.com/zmian/xcore/actions/runs/46585870155)) — E-014 unchanged.
+- **Revert:** **`1d8a8be2`**; E-014 documents `@MainActor` on class forbidden.
