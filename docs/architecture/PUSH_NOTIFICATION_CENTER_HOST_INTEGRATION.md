@@ -24,7 +24,7 @@ Live client today still assigns `center.delegate` in `LivePushNotificationsClien
 
 ## Required package delta (**P-004**, before delegate deletion)
 
-1. **Opt-in wiring** — `.live` must not assign `center.delegate` when the host owns the center (default may stay package-owned until Example migrates; see ADR **0013**).
+1. **Opt-in wiring** — **landed T-700:** ``PushNotificationsClient/live(configuration:)`` with ``LiveConfiguration/hostDelegate`` skips package `center.delegate` assignment; dependency ``liveValue`` stays ``.live`` (package delegate) until Example migrates.
 2. **Open delivery** — **landed T-690:** ``PushNotificationsClient/deliverOpenedAppFromNotification(snapshot:)`` (live client) emits the same ``Event/openedAppFromNotification(snapshot:)`` event as the package delegate.
 3. **Finish** — **landed T-695:** ``registerOpenedNotificationResponseCompletion(_:)`` + ``finishOpenedAppFromNotificationResponse()`` invoke the host `didReceive` completion when registered; otherwise package delegate pending completion (today).
 
@@ -63,7 +63,7 @@ final class AppNotificationCenterDelegate: NSObject, UNUserNotificationCenterDel
 // `.openedAppFromNotification` (invokes registered host completion when using this sketch).
 ```
 
-Install at launch: `UNUserNotificationCenter.current().delegate = appDelegate.notificationCenterDelegate`. Combine with ``PhaseForwarderAppDelegate`` (see [APP_PHASE_CLIENT.md](./APP_PHASE_CLIENT.md)) when Example adds `@UIApplicationDelegateAdaptor` — today `Example/App.swift` is SwiftUI-only without a forwarder.
+Install at launch: `UNUserNotificationCenter.current().delegate = appDelegate.notificationCenterDelegate`. Register live push with host wiring, e.g. `$0.pushNotifications = .live(configuration: .hostDelegate)` in app launch / dependency preparation. Combine with ``PhaseForwarderAppDelegate`` (see [APP_PHASE_CLIENT.md](./APP_PHASE_CLIENT.md)) when Example adds `@UIApplicationDelegateAdaptor` — today `Example/App.swift` is SwiftUI-only without a forwarder.
 
 ## Closure checklist (**P-004**)
 

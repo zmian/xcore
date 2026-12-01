@@ -11,7 +11,12 @@ import UserNotifications
 extension PushNotificationsClient {
     /// Returns the live variant of `PushNotificationsClient`.
     public static var live: Self {
-        let client = LivePushNotificationsClient()
+        live(configuration: .packageDelegate)
+    }
+
+    /// Returns a live client with optional center-delegate wiring (**P-004**).
+    public static func live(configuration: LiveConfiguration) -> Self {
+        let client = LivePushNotificationsClient(configuration: configuration)
 
         return .init(
             authorizationStatus: client.authorizationStatus,
@@ -34,17 +39,22 @@ private final class LivePushNotificationsClient: Sendable {
 
     private var center: UNUserNotificationCenter { .current() }
     fileprivate let stream = AsyncPassthroughStream<Event>()
-    private let centerDelegate: LivePushNotificationsCenterDelegate
+    private let centerDelegate: LivePushNotificationsCenterDelegate?
     private let hostOpenedResponseCompletion = LockIsolated<(@Sendable () -> Void)?>(nil)
     private let notificationTask = LockIsolated<Task<Void, Never>?>(nil)
     private let currentAuthorizationStatus = LockIsolated(AuthorizationStatus.notDetermined)
 
-    init() {
-        centerDelegate = LivePushNotificationsCenterDelegate(stream: stream)
-        centerDelegate.openedFromNotification = { [weak self] snapshot in
-            self?.deliverOpenedAppFromNotification(snapshot: snapshot)
+    init(configuration: PushNotificationsClient.LiveConfiguration = .packageDelegate) {
+        if configuration.assignsNotificationCenterDelegate {
+            let centerDelegate = LivePushNotificationsCenterDelegate(stream: stream)
+            centerDelegate.openedFromNotification = { [weak self] snapshot in
+                self?.deliverOpenedAppFromNotification(snapshot: snapshot)
+            }
+            self.centerDelegate = centerDelegate
+            UNUserNotificationCenter.current().delegate = centerDelegate
+        } else {
+            centerDelegate = nil
         }
-        UNUserNotificationCenter.current().delegate = centerDelegate
         addObserver()
     }
 
@@ -156,7 +166,7 @@ private final class LivePushNotificationsClient: Sendable {
         }) {
             completion()
         } else {
-            centerDelegate.finishOpenedNotificationResponse()
+            centerDelegate?.finishOpenedNotificationResponse()
         }
     }
 

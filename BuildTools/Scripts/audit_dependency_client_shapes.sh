@@ -258,6 +258,11 @@ if ! rg -q 'registerOpenedNotificationResponseCompletion' "$PUSH_NOTIFICATIONS_D
   exit 1
 fi
 
+if ! rg -q 'LiveConfiguration' "$PUSH_NOTIFICATIONS_DOC" || ! rg -qF 'live(configuration:' "$PUSH_NOTIFICATIONS_DOC"; then
+  echo "PUSH_NOTIFICATIONS_CLIENT.md must document LiveConfiguration (T-700)"
+  exit 1
+fi
+
 PUSH_CLIENT="$DEPS/PushNotificationsClient/PushNotificationsClient.swift"
 if ! rg -q 'deliverOpenedAppFromNotification' "$PUSH_CLIENT"; then
   echo "PushNotificationsClient must expose deliverOpenedAppFromNotification (T-690)"
@@ -266,6 +271,12 @@ fi
 
 if ! rg -q 'registerOpenedNotificationResponseCompletion' "$PUSH_CLIENT"; then
   echo "PushNotificationsClient must expose registerOpenedNotificationResponseCompletion (T-695)"
+  exit 1
+fi
+
+PUSH_LIVE="$DEPS/PushNotificationsClient/PushNotificationsClient+Live.swift"
+if ! rg -q 'struct LiveConfiguration' "$PUSH_CLIENT" || ! rg -qF 'live(configuration:' "$PUSH_LIVE"; then
+  echo "PushNotificationsClient must expose LiveConfiguration + live(configuration:) (T-700)"
   exit 1
 fi
 

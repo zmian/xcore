@@ -14,6 +14,8 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Canonical shape and live engin
 
 Closure fields: `authorizationStatus`, `events`, `register`, `unregister`, `openAppSettings`, `finishOpenedAppFromNotificationResponse`, `deliverOpenedAppFromNotification`, `registerOpenedNotificationResponseCompletion` (**T-690** / **T-695**; **P-004** host path).
 
+Live configuration (**T-700**): ``LiveConfiguration/packageDelegate`` (default ``live``) vs ``LiveConfiguration/hostDelegate`` via ``live(configuration:)``.
+
 ### Notification open payload (ADR 0012 **T-555**)
 
 `events` → `.openedAppFromNotification(snapshot:)` carries ``PushNotificationResponseSnapshot`` (identifiers + `userInfoJSON`). Live center delegate and host delegates (after **P-004**) use ``deliverOpenedAppFromNotification(snapshot:)`` to emit the event. The UIKit `withCompletionHandler` closure is stored on ``LivePushNotificationsCenterDelegate`` (`pendingDidReceiveCompletion`); call ``finishOpenedAppFromNotificationResponse()`` after handling the event (live client only). Enforced in `audit_unchecked_sendable_ci_holds.sh`.

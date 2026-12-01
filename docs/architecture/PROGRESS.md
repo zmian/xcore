@@ -3300,3 +3300,8 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 
 - **Test:** `@Suite(.serialized)`; injected `registerThenFinishInvokesCompletion` (avoids `.live` simulator flake).
 - **Policy:** `TEST_CI_POLICY` / `GOVERNANCE_METRICS` serialized count **7**.
+
+### Round 604 — Push host wiring opt-in (T-700)
+
+- **Code:** `LiveConfiguration` + `live(configuration:)`; `hostDelegate` skips package `center.delegate`.
+- **Docs/audits:** host integration checklist item **1** landed; ADR **0013** decision **1**.

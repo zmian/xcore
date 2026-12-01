@@ -18,7 +18,7 @@ ADR **0010** accepts in-package `+LiveDelegate.swift` until a reduction lands; t
 
 ## Decision (on **P-004** closure)
 
-1. **Stop implicit delegate capture** — `.live` must not set `UNUserNotificationCenter.current().delegate` unless the host opts into package-owned wiring (default during migration: keep current behavior until Example migrates).
+1. **Stop implicit delegate capture** — **T-700:** ``live(configuration: .hostDelegate)`` skips `center.delegate` assignment; default ``.live`` keeps package-owned wiring until Example migrates, then switches to host configuration and deletes the package delegate.
 2. **Host SSOT** — [PUSH_NOTIFICATION_CENTER_HOST_INTEGRATION.md](../PUSH_NOTIFICATION_CENTER_HOST_INTEGRATION.md) (**T-685**); Example (or app target) owns a single `UNUserNotificationCenterDelegate` that forwards via `PushNotificationCenterRouting` (**T-673**):
    - `userNotificationCenter(_:didReceive:withCompletionHandler:)` → ``registerOpenedNotificationResponseCompletion`` (**T-695**) + ``deliverOpenedAppFromNotification`` (**T-690**) + ``finishOpenedAppFromNotificationResponse``.
    - `userNotificationCenter(_:willPresent:withCompletionHandler:)` → `PushNotificationCenterRouting.foregroundAppPhase(userInfo:)` / `foregroundAppPhase(for:)` (**T-682**).

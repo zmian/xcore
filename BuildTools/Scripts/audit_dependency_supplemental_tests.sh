@@ -77,6 +77,11 @@ if ! rg -qF '@Suite(.serialized)' "$push_client_tests"; then
   exit 1
 fi
 
+if ! rg -q 'liveConfigurationHostDelegateDoesNotAssignPackageCenterDelegate' "$push_client_tests"; then
+  echo "PushNotificationsClientTests must include liveConfigurationHostDelegateDoesNotAssignPackageCenterDelegate (T-700)"
+  exit 1
+fi
+
 errors=0
 while IFS='|' read -r _ path _; do
   path="$(echo "$path" | tr -d '`' | sed 's/^ *//;s/ *$//')"
