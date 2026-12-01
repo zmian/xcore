@@ -41,7 +41,7 @@ Ordered work for parallel agents lowering the **2** remaining component `@unchec
 | Done | `Popup` / `TransitionStorage` (removed) | E-001 **T-639** | `audit_popup_transition_call_sites.sh` (**T-412**) | [POPUP_COMPONENT.md](./POPUP_COMPONENT.md) |
 | Done | `Pond+UserDefaults` / `UserDefaultsPond` | E-002 **T-641** | `audit_pond_userdefaults_call_sites.sh` (**T-415**) | [POND_STORAGE.md](./POND_STORAGE.md) |
 | Done | `PondKey` / `Storage` | **T-643** | inventory | [POND_STORAGE.md](./POND_STORAGE.md) |
-| 1 | `Cache` / `Cache`, `CacheNSCacheDelegate` | E-009 | `audit_cache_call_sites.sh` (**T-400**) | [CACHE_COMPONENT.md](./CACHE_COMPONENT.md); **P-002** |
+| 1 | `Cache` / `Cache`, `CacheNSCacheDelegate` | E-009 | `audit_cache_call_sites.sh` (**T-400**; **1** site post **T-652**) | [CACHE_COMPONENT.md](./CACHE_COMPONENT.md); **P-002** / **ImageFetcher** |
 
 **Out of scope here:** dependency delegates (**2** sites — [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md)); sendable primitives (**5** — [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md)).
 

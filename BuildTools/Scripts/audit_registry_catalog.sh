@@ -417,6 +417,22 @@ for spike_doc in \
   fi
 done
 
+cache_spike="$ROOT/docs/architecture/CACHE_COMPONENT.md"
+if ! rg -q 'T-652' "$cache_spike" || ! rg -q 'budgets \*\*1\*\*' "$cache_spike"; then
+  echo "CACHE_COMPONENT.md must cite T-652 decouple + 1 production Cache site (T-653)"
+  exit 1
+fi
+
+if ! rg -q 'T-652' "$ENTROPY" || ! rg -q 'FormatterCache' "$ENTROPY"; then
+  echo "ENTROPY_INVENTORY.md must cite FormatterCache T-652 decouple (T-653)"
+  exit 1
+fi
+
+if ! rg -q 'T-652' "$ROOT/docs/architecture/UNCHECKED_SENDABLE_ROADMAP.md"; then
+  echo "UNCHECKED_SENDABLE_ROADMAP.md must cite T-652 in component spike queue (T-653)"
+  exit 1
+fi
+
 if ! rg -q 'VALIDATION_COMPONENT' "$CATALOG"; then
   echo "REGISTRY_CATALOG.md must document VALIDATION_COMPONENT.md (T-298)"
   exit 1

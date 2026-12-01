@@ -3096,3 +3096,8 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 - **Code:** `Date+LegacyFormatStyle.swift` — `FormatterCache` uses colocated `NSCache` (not `Cache<DateFormatter, …>`).
 - **Docs:** `CACHE_COMPONENT.md`, `DATE_LEGACY_FORMAT.md`; `audit_cache_call_sites.sh` budgets **1** production `Cache<…>` site (`ImageFetcher+Default.swift`).
 - **Note:** `@unchecked` budget **9** unchanged until `Cache` `Value: Sendable` and/or **P-002** removal; prepares **E-009** / rank **1** spike.
+
+### Round 564 — P-002 / Cache mesh post T-652 (T-653)
+
+- **Docs:** `PRODUCT_GATES.md`, `ENTROPY_INVENTORY.md`, `UNCHECKED_SENDABLE_ROADMAP.md` — **T-652**; **P-002** blocks via **ImageFetcher** only.
+- **Enforce:** `audit_product_gates.sh`, `audit_registry_catalog.sh`.

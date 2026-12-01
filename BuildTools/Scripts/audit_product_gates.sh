@@ -34,6 +34,11 @@ if ! rg -q 'T-585' "$GATES" || ! rg -q 'budget \*\*9\*\*' "$GATES"; then
   exit 1
 fi
 
+if ! rg -q 'T-652' "$GATES" || ! rg -q 'ImageFetcher' "$GATES"; then
+  echo "PRODUCT_GATES.md P-002 must cite T-652 legacy/Cache decouple + ImageFetcher blocker (T-653)"
+  exit 1
+fi
+
 if ! rg -q 'T-588' "$GATES" || ! rg -q 'T-550' "$GATES"; then
   echo "PRODUCT_GATES.md P-003 must cite T-550 Sendable + T-588 mesh (T-588)"
   exit 1
@@ -131,6 +136,10 @@ for entry in "${required_pending[@]}"; do
     fi
     if rg -q 'budget stays \*\*14\*\*' "$ARCH/$doc"; then
       echo "DATE_LEGACY_FORMAT.md must not cite stale Sendable budget 14 (T-647)"
+      exit 1
+    fi
+    if ! rg -q 'T-652' "$ARCH/$doc"; then
+      echo "DATE_LEGACY_FORMAT.md must document T-652 FormatterCache decouple (T-653)"
       exit 1
     fi
   fi

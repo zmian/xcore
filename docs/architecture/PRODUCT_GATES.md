@@ -8,7 +8,7 @@ Pending gate **documentation** meshes **closed T-587–T-588** (**T-589** umbrel
 
 | ID | Topic | SSOT | Status |
 | --- | --- | --- | --- |
-| P-002 | Remove `Date.LegacyFormatStyle` | [DATE_LEGACY_FORMAT.md](./DATE_LEGACY_FORMAT.md) | Pending — blocks Cache `Value: Sendable`; budget **9** SSOT **T-585** / **T-627** / **T-633** / **T-635** / **T-637** / **T-639** / **T-641** / **T-643**; doc mesh **T-587** (**T-439** **2+5+2**) |
+| P-002 | Remove `Date.LegacyFormatStyle` | [DATE_LEGACY_FORMAT.md](./DATE_LEGACY_FORMAT.md) | Pending — blocks **Cache** `Value: Sendable` via **ImageFetcher** (`UIImage`); legacy formatters decoupled **T-652**; budget **9** SSOT **T-585** / **T-627** / **T-633** / **T-635** / **T-637** / **T-639** / **T-641** / **T-643**; doc mesh **T-587** (**T-439** **2+5+2**) |
 | P-003 | `AppPhaseClient` `testValue` / `previewValue` `.live` | [APP_PHASE_CLIENT.md](./APP_PHASE_CLIENT.md) | Pending — dependency defaults only (`AppPhase` plain `Sendable`, **T-550**); doc mesh **T-588** |
 
 ## Resolved gates
