@@ -27,7 +27,7 @@ Constraints:
 
 - **Breaking** — autocomplete timing and suggestion sources may change; product must accept UX diff.
 - **Non-goals** — does not alter **P-004** push path or sendable primitives (**E-003** / **E-004**).
-- **Until P-005 closes** — keep `LiveAddressSearchCompleterDelegate`; never retry **E-014** MainActor-on-class paths.
+- **Until P-005 closes** — keep `LiveAddressSearchCompleterDelegate`; never retry **E-014** MainActor-on-class paths. Package prep (**T-733**/`suggestionResults`, **T-734** ``fromMapItems(_:)``) is implemented but **not** wired to `observe` until the gate closes.
 
 ## Related
 

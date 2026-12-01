@@ -13,7 +13,7 @@ Router: [GOVERNANCE_SUMMARY.md](./GOVERNANCE_SUMMARY.md). Entry point for **mult
 | [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md) | 14 keys; **1** dependency `@unchecked` site (**T-422**; **T-717**) | `+Live` or handler edit |
 | [DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md](./DEPENDENCY_PLATFORM_DELEGATE_SPIKE.md) | Ranked **7→6** levers (**T-717** closed rank **1**); **E-014** guardrails (**T-669**) | platform delegate redesign |
 | [PUSH_NOTIFICATION_CENTER_HOST_INTEGRATION.md](./PUSH_NOTIFICATION_CENTER_HOST_INTEGRATION.md) | **P-004** closed (**T-717**); Example `ExampleNotificationCenterDelegate` | host push routing |
-| [ADDRESS_SEARCH_OBSERVE_MIGRATION.md](./ADDRESS_SEARCH_OBSERVE_MIGRATION.md) | **P-005** `observe` migration sketch (**T-686**) | address completer delegate removal |
+| [ADDRESS_SEARCH_OBSERVE_MIGRATION.md](./ADDRESS_SEARCH_OBSERVE_MIGRATION.md) | **P-005** `observe` migration (**T-686**; code prep **T-733**/**T-734**) | address completer delegate removal |
 | [EXTENSION_SSOT_MESHES.md](./EXTENSION_SSOT_MESHES.md) | Swift / SwiftUI / Cocoa extension routing | `View+` or `UI*+` edit |
 | [POND_STORAGE.md](./POND_STORAGE.md) | Pond Codable + variant contract (ADR 0011) | `Pond+*.swift` or persistence variant edit |
 

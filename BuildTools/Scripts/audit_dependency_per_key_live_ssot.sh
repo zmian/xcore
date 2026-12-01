@@ -117,6 +117,11 @@ if ! rg -q 'T-702' "$ADDRESS_DOC" || ! rg -qF 'from(completions:' "$ADDRESS_DOC"
   exit 1
 fi
 
+if ! rg -q 'T-733' "$DOC" || ! rg -q 'T-734' "$DOC"; then
+  echo "DEPENDENCY_PER_KEY_LIVE_SSOT must cite P-005 prep T-733/T-734 (T-736)"
+  exit 1
+fi
+
 if ! rg -qF '@Suite(.serialized)' "$POND_SESSION_DOC"; then
   echo "SESSION_COUNTER_POND_STORAGE.md must document @Suite(.serialized) (T-523)"
   exit 1

@@ -3426,3 +3426,8 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 
 - **CI:** [run 46676706630](https://github.com/zmian/xcore/actions/runs/46676706630) on **`2b1fb560`** — **green**.
 - **Docs:** `GOVERNANCE_SUMMARY` / `UNCHECKED_SENDABLE_CI_EVIDENCE`; catalog + `ci_holds` (**T-735**).
+
+### Round 628 — P-005 prep routing mesh (T-736)
+
+- **Docs:** ADR **0014**, `GOVERNANCE_SSOT_MESHES`, per-key live SSOT cite **T-733**/**T-734**.
+- **Audit:** `audit_registry_catalog`, `audit_dependency_per_key_live_ssot` (**T-736**).
