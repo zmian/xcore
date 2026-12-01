@@ -3140,3 +3140,8 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 - **Code:** `Cache.swift` — remove `CacheNSCacheDelegate` + `willEvictValue` (zero call sites).
 - **Docs/mesh:** budget **9→8** (**2+5+1**); inventories, metrics, ADR **0007**, spike docs; ADR **0010** naming note.
 - **Enforce:** audit scripts + `make audit-architecture` **44/44**.
+
+### Round 572 — macOS green T-660 (T-661)
+
+- **CI:** green **`63d8b60c`** ([run 46577590119](https://github.com/zmian/xcore/actions/runs/46577590119)).
+- **Docs:** `GOVERNANCE_SUMMARY.md` latest-green row.
