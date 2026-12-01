@@ -76,11 +76,17 @@ Ordered work for parallel agents lowering the **7** remaining component `@unchec
 - **T-618:** macOS green **`c3bcb5da`** ([run 46544694936](https://github.com/zmian/xcore/actions/runs/46544694936)) mesh; macOS green **`57e7ae81`** ([run 46541650184](https://github.com/zmian/xcore/actions/runs/46541650184)) code splits; budget **16**.
 - **Enforce:** `audit_dependency_layout.sh`, `audit_dependency_client_shapes.sh`, `audit_registry_catalog.sh`, `DEPENDENCY_LAYOUT.md`. **E-011** closed **T-627**.
 
+## E-006 `Publisher.done` (closed **T-633** / **T-634**)
+
+- **Code:** file-private `DoneSubscriptionLifetime` per call (not global `@unchecked` holder; not nested in generic `done`).
+- **Enforce:** `audit_combine_done_call_sites.sh`, `audit_unchecked_sendable_ci_holds.sh`.
+- macOS green **`bb5579c5`** ([run 46555042458](https://github.com/zmian/xcore/actions/runs/46555042458)); budget **15→14**.
+
 ## E-011 `LiveAudioClient` (closed **T-627**)
 
 - **Code:** plain `Sendable` `LiveAudioClient` + `@MainActor` `LiveAudioPlayerSession` (not T-254).
 - **Enforce:** `audit_unchecked_sendable_ci_holds.sh`, `audit_dependency_unchecked_sendable_sites.sh` (**2** dependency `@unchecked` sites).
-- macOS green **`e0391d82`** ([run 46550837226](https://github.com/zmian/xcore/actions/runs/46550837226)); budget **14**.
+- macOS green **`e0391d82`** ([run 46550837226](https://github.com/zmian/xcore/actions/runs/46550837226)); budget **16→15**.
 
 ## Pending product gates (doc mesh closed **T-587–T-588**)
 

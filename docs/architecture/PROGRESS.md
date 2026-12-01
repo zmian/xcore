@@ -1240,7 +1240,7 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 - **Fix:** `DoneSubscriptionLifetime` at file scope (nested-in-generic failed [46554210139](https://github.com/zmian/xcore/actions/runs/46554210139)).
 - **Docs:** `COMBINE_COMPONENT`, CI evidence **E-006c**.
-- **Verify:** `make audit-architecture`; await macOS green on HEAD.
+- **Verify:** macOS green **`bb5579c5`** [46555042458](https://github.com/zmian/xcore/actions/runs/46555042458); `make audit-architecture` (**44/44**).
 
 ### Round 540 — macOS proof E-011 (T-628)
 

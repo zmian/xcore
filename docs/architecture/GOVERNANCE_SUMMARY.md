@@ -60,4 +60,4 @@ Layout hubs: [COMPONENT_INDEXES.md](./COMPONENT_INDEXES.md) · [EXTENSION_INDEXE
 
 ## macOS verification
 
-`make build` · `make test` · `make lint` · `make audit-architecture` (Xcode required). Latest **green** macOS CI: **`e0391d82`** ([run 46550837226](https://github.com/zmian/xcore/actions/runs/46550837226)) — **T-627** E-011 `LiveAudioClient`; budget **14** (**2+5+7**). Prior **`064c0070`** (**T-622**–**T-624** doc). Prior **`c3bcb5da`** (**T-615**–**T-616**). Next code spike: roadmap **§ Component spike queue (T-632)** rank **1** (**E-010**); pending macOS proof for **T-633** (**E-006**).
+`make build` · `make test` · `make lint` · `make audit-architecture` (Xcode required). Latest **green** macOS CI: **`bb5579c5`** ([run 46555042458](https://github.com/zmian/xcore/actions/runs/46555042458)) — **T-633**/**T-634** E-006 `Publisher.done` (**15→14**, **2+5+7**). Prior **`e0391d82`** (**T-627** E-011). Prior **`064c0070`** (**T-622**–**T-624**). Next code spike: roadmap rank **1** **E-010**.
