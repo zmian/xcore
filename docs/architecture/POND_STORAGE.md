@@ -1,6 +1,6 @@
 # Pond storage (`@Dependency(\.pond)`)
 
-Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for the **Pond** dependency and its deliberate placement outside `Swift/Dependencies/` (ADR 0003). Codable paths: [adr/0011-pond-codable-storage.md](./adr/0011-pond-codable-storage.md). Package `@unchecked` budget **15** (**T-439** **2+5+8**); **2** of **8** component sites (**T-415**).
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for the **Pond** dependency and its deliberate placement outside `Swift/Dependencies/` (ADR 0003). Codable paths: [adr/0011-pond-codable-storage.md](./adr/0011-pond-codable-storage.md). Package `@unchecked` budget **14** (**T-439** **2+5+7**); **2** of **7** component sites (**T-415**).
 
 ## Placement
 

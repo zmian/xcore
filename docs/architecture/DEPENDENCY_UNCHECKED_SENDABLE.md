@@ -1,6 +1,6 @@
 # Dependency `@unchecked Sendable` index
 
-Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Hub for **Sendable erasure inside the 14 registry keys** and their `+Live` wiring (T-304). Package-wide budget: [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md). Budget **15** (**T-439** **2+5+8** — **2** sites in this hub, § Site inventory **T-422**). Component call-site spikes **T-400–T-415** are closed on non-dependency sites — [UNCHECKED_SENDABLE_SSOT_MESH.md](./UNCHECKED_SENDABLE_SSOT_MESH.md). Wiring patterns: [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md). Failed reductions: [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md).
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Hub for **Sendable erasure inside the 14 registry keys** and their `+Live` wiring (T-304). Package-wide budget: [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md). Budget **15** (**T-439** **2+5+7** — **2** sites in this hub, § Site inventory **T-422**). Component call-site spikes **T-400–T-415** are closed on non-dependency sites — [UNCHECKED_SENDABLE_SSOT_MESH.md](./UNCHECKED_SENDABLE_SSOT_MESH.md). Wiring patterns: [DEPENDENCY_LIVE_WIRING.md](./DEPENDENCY_LIVE_WIRING.md). Failed reductions: [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md).
 
 ## Keys with `@unchecked` sites (2 sites · 2 registry keys)
 
@@ -51,11 +51,11 @@ Do not add dependency `@unchecked` sites without updating this table, per-key SS
 
 ## Active track (post T-415, T-419)
 
-Component `@unchecked` call-site audits are closed (**T-400–T-415**). `+LiveDelegate` file split **closed T-597–T-606**; E-007 **`+LiveEngine`** **closed T-611**–**T-619** (**T-607** pivot); **E-011** design queue **T-608** **closed T-627** (`LiveAudioClient` plain `Sendable`). Remaining **15** package annotations include **2** dependency `@unchecked` sites (delegates only). **Next levers:** component sites on [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md); **P-002** / **P-003** — [PRODUCT_GATES.md](./PRODUCT_GATES.md). Agents:
+Component `@unchecked` call-site audits are closed (**T-400–T-415**). `+LiveDelegate` file split **closed T-597–T-606**; E-007 **`+LiveEngine`** **closed T-611**–**T-619** (**T-607** pivot); **E-011** design queue **T-608** **closed T-627** (`LiveAudioClient` plain `Sendable`). Remaining **14** package annotations include **2** dependency `@unchecked` sites (delegates only). **Next levers:** component sites on [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md); **P-002** / **P-003** — [PRODUCT_GATES.md](./PRODUCT_GATES.md). Agents:
 
 1. Read per-key SSOT before editing `+Live`, `+LiveEngine`, `+LiveDelegate`, or handler types ([DEPENDENCY_PER_KEY_LIVE_SSOT.md](./DEPENDENCY_PER_KEY_LIVE_SSOT.md), **T-513**); delegate rows mesh with this hub (**T-422**, **T-578**).
 2. Do not re-apply E-007/E-011–E-013 patterns from [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md).
-3. Budget **15** requires macOS CI + inventory updates; **P-002** / **P-003** may block some levers — [PRODUCT_GATES.md](./PRODUCT_GATES.md) (**T-446**; doc mesh **T-587–T-589**).
+3. Budget **14** requires macOS CI + inventory updates; **P-002** / **P-003** may block some levers — [PRODUCT_GATES.md](./PRODUCT_GATES.md) (**T-446**; doc mesh **T-587–T-589**).
 4. Session/review Pond mesh **closed** (**T-517**–**T-534**); no Pond doc work without a new ADR.
 5. Product payload redesign queue: [adr/0012-sendable-event-payloads.md](./adr/0012-sendable-event-payloads.md) (**T-544**); prefer over re-trying E-rows.
 

@@ -86,18 +86,18 @@ if ! rg -q 'T-422' "$ROADMAP" || ! rg -q 'T-425' "$ROADMAP"; then
   exit 1
 fi
 
-if ! rg -q 'T-439' "$ROADMAP" || ! rg -q '2\+5\+8' "$ROADMAP"; then
-  echo "UNCHECKED_SENDABLE_ROADMAP must cite site budget buckets T-439 2+5+8 (T-627)"
+if ! rg -q 'T-439' "$ROADMAP" || ! rg -q '2\+5\+7' "$ROADMAP"; then
+  echo "UNCHECKED_SENDABLE_ROADMAP must cite site budget buckets T-439 2+5+7 (T-627)"
   exit 1
 fi
 
-if ! rg -q '2\+5\+8' "$INVENTORY" || ! rg -q 'T-439' "$INVENTORY"; then
-  echo "UNCHECKED_SENDABLE_INVENTORY must cite T-439 site buckets 2+5+8 (T-627)"
+if ! rg -q '2\+5\+7' "$INVENTORY" || ! rg -q 'T-439' "$INVENTORY"; then
+  echo "UNCHECKED_SENDABLE_INVENTORY must cite T-439 site buckets 2+5+7 (T-627)"
   exit 1
 fi
 
 if rg -q '3\+5\+8' "$INVENTORY" || rg -q '3\+5\+8' "$ROADMAP"; then
-  echo "Sendable inventory docs must not cite stale bucket sum 3+5+8 (T-627)"
+  echo "Sendable inventory docs must not cite stale bucket sum 2+5+7 (T-627)"
   exit 1
 fi
 
@@ -156,8 +156,13 @@ if rg -q 'handlers \(6 sites\)' "$ROADMAP"; then
   exit 1
 fi
 
-if ! rg -q 'Component spike queue \(T-632\)' "$ROADMAP" || ! rg -q 'DoneSubscriberCancellables' "$ROADMAP" || ! rg -qF '| 1 |' "$ROADMAP"; then
-  echo "UNCHECKED_SENDABLE_ROADMAP must document component spike queue T-632 (T-632)"
+if ! rg -q 'Component spike queue \(T-632\)' "$ROADMAP" || ! rg -q 'DoneSubscriptionLifetime' "$ROADMAP" || ! rg -q 'E-006 \*\*T-633\*\*' "$ROADMAP"; then
+  echo "UNCHECKED_SENDABLE_ROADMAP must document component spike queue T-632 / E-006 T-633 (T-633)"
+  exit 1
+fi
+
+if rg -q '2\+5\+8' "$INVENTORY" || rg -q '2\+5\+8' "$ROADMAP"; then
+  echo "Sendable docs must not cite stale bucket sum 2+5+7 (T-633)"
   exit 1
 fi
 

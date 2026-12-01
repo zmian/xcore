@@ -1,6 +1,6 @@
 # Formatter coding format style
 
-Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for `FormatterCodingFormatStyle` in `Swift/Extensions/Codable/FormatStyle/CodingFormatStyle+Formatter.swift` (T-301). Package `@unchecked` budget **15** (**T-439** **2+5+8**); **1** of **8** component sites (**T-404**).
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for `FormatterCodingFormatStyle` in `Swift/Extensions/Codable/FormatStyle/CodingFormatStyle+Formatter.swift` (T-301). Package `@unchecked` budget **14** (**T-439** **2+5+7**); **1** of **8** component sites (**T-404**).
 
 | Artifact | Role |
 | --- | --- |

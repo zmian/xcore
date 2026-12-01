@@ -26,8 +26,18 @@ if ! rg -q 'audit_combine_done_call_sites' "$DOC"; then
   exit 1
 fi
 
-if ! rg -q 'class DoneSubscriberCancellables: @unchecked Sendable' "$publisher_file"; then
-  echo "DoneSubscriberCancellables must remain @unchecked Sendable (E-006)"
+if rg -q 'DoneSubscriberCancellables' "$publisher_file"; then
+  echo "Publisher.done must not use global DoneSubscriberCancellables (T-633)"
+  exit 1
+fi
+
+if ! rg -q 'DoneSubscriptionLifetime' "$publisher_file"; then
+  echo "Publisher.done must use DoneSubscriptionLifetime (T-633)"
+  exit 1
+fi
+
+if rg -q '@unchecked Sendable' "$publisher_file"; then
+  echo "Publisher+Extensions must have no @unchecked Sendable (T-633)"
   exit 1
 fi
 

@@ -1,6 +1,6 @@
 # `@unchecked Sendable` documentation mesh
 
-Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Single map from **live annotations (15)** to SSOT docs and audits (T-307). **Site buckets (T-439):** **2+5+8** — dependency (**T-422**) / primitives (**T-425**) / components (**T-400–T-415**). Count parity: [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) + `audit_unchecked_sendable_inventory.sh`. Dependency keys: [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md).
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Single map from **live annotations (14)** to SSOT docs and audits (T-307). **Site buckets (T-439):** **2+5+7** — dependency (**T-422**) / primitives (**T-425**) / components (**T-400–T-415**). Count parity: [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) + `audit_unchecked_sendable_inventory.sh`. Dependency keys: [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md).
 
 ## By SSOT doc
 
@@ -10,12 +10,11 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Single map from **live annotat
 | [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md) | `AssociatedObjectKey`, `ReferenceBox`, `MutableReferenceBox`, `Weak`, `ValuePublisher` (5) | `audit_sendable_primitives_sites.sh` (**T-425**); E-003, E-004 in `ci_holds` |
 | [CACHE_COMPONENT.md](./CACHE_COMPONENT.md) | `Cache`, `CacheNSCacheDelegate` (2) | E-009; `audit_cache_call_sites.sh` (**T-400**); **P-002** **T-446** (**T-459**) |
 | [POND_STORAGE.md](./POND_STORAGE.md) | `UserDefaultsPond`, `PondKey.Storage` (2) | E-002 `audit_pond_userdefaults_call_sites.sh` (**T-415**); T-305 `ci_holds` |
-| [COMBINE_COMPONENT.md](./COMBINE_COMPONENT.md) | `DoneSubscriberCancellables` (1) | E-006; `audit_combine_done_call_sites.sh` (**T-408**) |
 | [VALIDATION_COMPONENT.md](./VALIDATION_COMPONENT.md) | `RegexValidationPattern` (1) | E-005; `audit_validation_regex_call_sites.sh` (**T-402**) |
 | [POPUP_COMPONENT.md](./POPUP_COMPONENT.md) | `TransitionStorage` (1) | E-001; `audit_popup_transition_call_sites.sh` (**T-412**) |
 | [FORMATTER_CODING_FORMAT_STYLE.md](./FORMATTER_CODING_FORMAT_STYLE.md) | `FormatterCodingFormatStyle` (1) | E-010; `audit_formatter_coding_call_sites.sh` (**T-404**) |
 
-**Total: 15** — every site must appear in exactly one row above.
+**Total: 14** — every site must appear in exactly one row above.
 
 ## Resolved ADR 0012 (no `@unchecked` mesh row)
 
@@ -23,10 +22,11 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Single map from **live annotat
 | --- | --- | --- |
 | `AppPhase` | [APP_PHASE_CLIENT.md](./APP_PHASE_CLIENT.md) | `ci_holds` plain `Sendable` (**T-550**) |
 | Push open payload | [PUSH_NOTIFICATIONS_CLIENT.md](./PUSH_NOTIFICATIONS_CLIENT.md) | `PushNotificationResponseSnapshot`; forbid `NotificationReceivedHandler` (**T-555**) |
+| `Publisher.done(_:)` | [COMBINE_COMPONENT.md](./COMBINE_COMPONENT.md) | per-call `DoneSubscriptionLifetime`; forbid global holder (**T-633**) |
 
 ## Design spikes (call-site audits, T-400–T-415)
 
-Component / SwiftUI budget holders have enforced call-site inventories (**T-400–T-415**). Code queue: [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md) **§ Component spike queue (T-632)** (rank **1** **E-006**). Dependency delegates (**2** sites); product gates (**P-002**, **P-003**) — [PRODUCT_GATES.md](./PRODUCT_GATES.md) (**T-446**; doc mesh **T-589**).
+Component / SwiftUI budget holders have enforced call-site inventories (**T-400–T-415**). Code queue: [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md) **§ Component spike queue (T-632)** (rank **2** **E-010**; **E-006** **closed T-633**). Dependency delegates (**2** sites); product gates (**P-002**, **P-003**) — [PRODUCT_GATES.md](./PRODUCT_GATES.md) (**T-446**; doc mesh **T-589**).
 
 ## Agent workflow
 

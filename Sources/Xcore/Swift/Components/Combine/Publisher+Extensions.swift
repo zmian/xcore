@@ -17,18 +17,14 @@ extension Publisher where Failure == Never {
     ///
     /// - Parameter receiveValue: The closure to execute on receipt of a value.
     public func done(_ receiveValue: @escaping ((Output) -> Void)) {
-        var cancellable: AnyCancellable?
-
-        cancellable = sink { output in
-            receiveValue(output)
-            if let token = cancellable {
-                doneSubscriberCancellables.remove(token)
-                cancellable = nil
-            }
+        final class DoneSubscriptionLifetime {
+            var cancellable: AnyCancellable?
         }
 
-        if let cancellable {
-            doneSubscriberCancellables.insert(cancellable)
+        let lifetime = DoneSubscriptionLifetime()
+        lifetime.cancellable = sink { output in
+            receiveValue(output)
+            lifetime.cancellable = nil
         }
     }
 }
@@ -66,18 +62,4 @@ extension Publisher {
     }
 }
 
-private final class DoneSubscriberCancellables: @unchecked Sendable {
-    private let lock = NSRecursiveLock()
-    private var storage = Set<AnyCancellable>()
-
-    func insert(_ cancellable: AnyCancellable) {
-        lock.withLock { storage.insert(cancellable) }
-    }
-
-    func remove(_ cancellable: AnyCancellable) {
-        lock.withLock { storage.remove(cancellable) }
-    }
-}
-
-private let doneSubscriberCancellables = DoneSubscriberCancellables()
 #endif

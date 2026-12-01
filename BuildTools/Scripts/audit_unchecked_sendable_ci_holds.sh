@@ -26,8 +26,8 @@ if ! rg -q 'T-589' "$EVIDENCE"; then
   exit 1
 fi
 
-if ! rg -q '2\+5\+8' "$EVIDENCE" || ! rg -q 'T-439' "$EVIDENCE"; then
-  echo "UNCHECKED_SENDABLE_CI_EVIDENCE.md must cite package buckets T-439 2+5+8 (T-572)"
+if ! rg -q '2\+5\+7' "$EVIDENCE" || ! rg -q 'T-439' "$EVIDENCE"; then
+  echo "UNCHECKED_SENDABLE_CI_EVIDENCE.md must cite package buckets T-439 2+5+7 (T-572)"
   exit 1
 fi
 
@@ -38,8 +38,18 @@ if ! rg -q 'RegexValidationPattern' "$SOURCES/Swift/Components/Validation/Valida
   fail=1
 fi
 
-if ! rg -q 'class DoneSubscriberCancellables: @unchecked Sendable' "$SOURCES/Swift/Components/Combine/Publisher+Extensions.swift"; then
-  echo "Missing DoneSubscriberCancellables @unchecked (CI E-006)"
+if rg -q 'DoneSubscriberCancellables' "$SOURCES/Swift/Components/Combine/Publisher+Extensions.swift"; then
+  echo "Publisher.done must not use global DoneSubscriberCancellables (T-633)"
+  fail=1
+fi
+
+if ! rg -q 'DoneSubscriptionLifetime' "$SOURCES/Swift/Components/Combine/Publisher+Extensions.swift"; then
+  echo "Publisher.done must use per-call DoneSubscriptionLifetime (T-633)"
+  fail=1
+fi
+
+if rg -q '@unchecked Sendable' "$SOURCES/Swift/Components/Combine/Publisher+Extensions.swift"; then
+  echo "Publisher+Extensions must have no @unchecked Sendable after T-633"
   fail=1
 fi
 

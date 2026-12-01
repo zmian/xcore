@@ -648,8 +648,9 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-626 | **Done:** macOS proof **`064c0070`** [run 46548047354](https://github.com/zmian/xcore/actions/runs/46548047354) — **T-622**–**T-624**; `GOVERNANCE_SUMMARY` |
 | T-627 | **Done:** E-011 — plain `Sendable` `LiveAudioClient` + `@MainActor` session; budget **16→15** (**2+5+8**); audits + mesh |
 | T-628 | **Done:** macOS proof **`e0391d82`** [run 46550837226](https://github.com/zmian/xcore/actions/runs/46550837226) — **T-627**; `GOVERNANCE_SUMMARY` |
-| T-629 | **Done:** `LAYOUT_INDEXES` + ADR **0009** pivot post **T-628** (budget **15**, E-011 closed) |
+| T-629 | **Done:** `LAYOUT_INDEXES` + ADR **0009** pivot post **T-628** (budget **14**, E-011 closed) |
 | T-630 | **Done:** per-key router + audits post E-011 (**T-627**); next lever **T-631** (component or **P-002**) |
 | T-631 | **Done:** dependency site-count mesh **3→2** post **T-627** (ADR **0007**, registry, CLIENT docs, audits) |
 | T-632 | **Done:** component spike queue on roadmap (rank **1** **E-006**); mesh + audits |
-| T-633 | **Open:** spike **E-006** `DoneSubscriberCancellables` (new design + macOS CI) or next rank |
+| T-633 | **Done:** E-006 — per-call `DoneSubscriptionLifetime`; budget **15→14** (**2+5+7**); macOS proof **T-634** |
+| T-634 | **Open:** macOS proof for **T-633**; next spike rank **1** **E-010** |

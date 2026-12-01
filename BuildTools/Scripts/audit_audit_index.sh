@@ -45,8 +45,8 @@ if ((${#extra_in_index[@]} > 0)); then
   exit 1
 fi
 
-if ! rg -q '2\+5\+8' "$INDEX" || ! rg -q 'T-439' "$INDEX"; then
-  echo "AUDIT_INDEX.md must cite Sendable site buckets T-439 2+5+8 (T-571)"
+if ! rg -q '2\+5\+7' "$INDEX" || ! rg -q 'T-439' "$INDEX"; then
+  echo "AUDIT_INDEX.md must cite Sendable site buckets T-439 2+5+7 (T-571)"
   exit 1
 fi
 

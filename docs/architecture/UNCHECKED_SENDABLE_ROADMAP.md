@@ -1,7 +1,7 @@
 # `@unchecked Sendable` reduction roadmap
 
-Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Agent queue for lowering the budget in [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) (ADR 0007; site buckets **T-439**: **2+5+8**).  
-**Open annotations: 15** (must match `make audit-architecture`).  
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Agent queue for lowering the budget in [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) (ADR 0007; site buckets **T-439**: **2+5+7**).  
+**Open annotations: 14** (must match `make audit-architecture`).  
 **CI holds:** do not re-attempt patterns in [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) (`audit_unchecked_sendable_ci_holds.sh`, incl. E-009 `Cache`).  
 **Product gates:** [PRODUCT_GATES.md](./PRODUCT_GATES.md) (**T-446**; **P-002**, **P-003**).
 
@@ -20,22 +20,23 @@ Events/composites doc mesh **T-366–T-391** is closed ([TASK_POOL.md](./TASK_PO
 | Done | Dependency delegate doc mesh | **T-578–T-584** — [§ below](#dependency-delegate-doc-mesh-closed-t-578t-584) |
 | Done | Product gate doc mesh | **T-587–T-594** — [§ below](#pending-product-gates-doc-mesh-closed-t-587t-588) |
 | Done | E-007 `+LiveEngine` file split | **T-611**–**T-618** — [§ below](#e-007-liveengine-file-split-closed-t-611t-618) |
+| Done | **E-006** `Publisher.done(_:)` | **T-633** — [COMBINE_COMPONENT.md](./COMBINE_COMPONENT.md); budget **15→14** |
 
 Budget changes require green macOS CI plus [UNCHECKED_SENDABLE_INVENTORY.md](./UNCHECKED_SENDABLE_INVENTORY.md) and [GOVERNANCE_METRICS.md](./GOVERNANCE_METRICS.md).
 
 ## Component spike queue (T-632)
 
-Ordered work for parallel agents lowering the **8** component `@unchecked` annotations (**T-439** bucket). Each item needs a **new** API design — not a repeat of [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) (`audit_unchecked_sendable_ci_holds.sh`). Budget drops require green **macOS** CI plus inventory/metrics updates.
+Ordered work for parallel agents lowering the **7** remaining component `@unchecked` annotations (**T-439** bucket; **E-006** **closed T-633**). Each item needs a **new** API design — not a repeat of [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) (`audit_unchecked_sendable_ci_holds.sh`). Budget drops require green **macOS** CI plus inventory/metrics updates.
 
 | Rank | Row | E-row | Call-site audit | SSOT |
 | --- | --- | --- | --- | --- |
-| 1 | `Publisher+Extensions` / `DoneSubscriberCancellables` | E-006 | `audit_combine_done_call_sites.sh` (**T-408**) | [COMBINE_COMPONENT.md](./COMBINE_COMPONENT.md) |
-| 2 | `CodingFormatStyle+Formatter` / `FormatterCodingFormatStyle` | E-010 | `audit_formatter_coding_call_sites.sh` (**T-404**) | [FORMATTER_CODING_FORMAT_STYLE.md](./FORMATTER_CODING_FORMAT_STYLE.md) |
-| 3 | `ValidationRule+Rules` / `RegexValidationPattern` | E-005 | `audit_validation_regex_call_sites.sh` (**T-402**) | [VALIDATION_COMPONENT.md](./VALIDATION_COMPONENT.md) |
-| 4 | `Popup` / `TransitionStorage` | E-001 | `audit_popup_transition_call_sites.sh` (**T-412**) | [POPUP_COMPONENT.md](./POPUP_COMPONENT.md) |
-| 5 | `Pond+UserDefaults` / `UserDefaultsPond` | E-002 | `audit_pond_userdefaults_call_sites.sh` (**T-415**) | [POND_STORAGE.md](./POND_STORAGE.md) |
-| 6 | `PondKey` / `Storage` | — | inventory | [POND_STORAGE.md](./POND_STORAGE.md) |
-| 7 | `Cache` / `Cache`, `CacheNSCacheDelegate` | E-009 | `audit_cache_call_sites.sh` (**T-400**) | [CACHE_COMPONENT.md](./CACHE_COMPONENT.md); **P-002** |
+| Done | `Publisher+Extensions` / `DoneSubscriptionLifetime` | E-006 **T-633** | `audit_combine_done_call_sites.sh` (**T-408**) | [COMBINE_COMPONENT.md](./COMBINE_COMPONENT.md) |
+| 1 | `CodingFormatStyle+Formatter` / `FormatterCodingFormatStyle` | E-010 | `audit_formatter_coding_call_sites.sh` (**T-404**) | [FORMATTER_CODING_FORMAT_STYLE.md](./FORMATTER_CODING_FORMAT_STYLE.md) |
+| 2 | `ValidationRule+Rules` / `RegexValidationPattern` | E-005 | `audit_validation_regex_call_sites.sh` (**T-402**) | [VALIDATION_COMPONENT.md](./VALIDATION_COMPONENT.md) |
+| 3 | `Popup` / `TransitionStorage` | E-001 | `audit_popup_transition_call_sites.sh` (**T-412**) | [POPUP_COMPONENT.md](./POPUP_COMPONENT.md) |
+| 4 | `Pond+UserDefaults` / `UserDefaultsPond` | E-002 | `audit_pond_userdefaults_call_sites.sh` (**T-415**) | [POND_STORAGE.md](./POND_STORAGE.md) |
+| 5 | `PondKey` / `Storage` | — | inventory | [POND_STORAGE.md](./POND_STORAGE.md) |
+| 6 | `Cache` / `Cache`, `CacheNSCacheDelegate` | E-009 | `audit_cache_call_sites.sh` (**T-400**) | [CACHE_COMPONENT.md](./CACHE_COMPONENT.md); **P-002** |
 
 **Out of scope here:** dependency delegates (**2** sites — [DEPENDENCY_UNCHECKED_SENDABLE.md](./DEPENDENCY_UNCHECKED_SENDABLE.md)); sendable primitives (**5** — [SENDABLE_PRIMITIVES.md](./SENDABLE_PRIMITIVES.md)).
 
@@ -79,7 +80,7 @@ Ordered work for parallel agents lowering the **8** component `@unchecked` annot
 
 - **Code:** plain `Sendable` `LiveAudioClient` + `@MainActor` `LiveAudioPlayerSession` (not T-254).
 - **Enforce:** `audit_unchecked_sendable_ci_holds.sh`, `audit_dependency_unchecked_sendable_sites.sh` (**2** dependency `@unchecked` sites).
-- macOS green **`e0391d82`** ([run 46550837226](https://github.com/zmian/xcore/actions/runs/46550837226)); budget **15**.
+- macOS green **`e0391d82`** ([run 46550837226](https://github.com/zmian/xcore/actions/runs/46550837226)); budget **14**.
 
 ## Pending product gates (doc mesh closed **T-587–T-588**)
 

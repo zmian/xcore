@@ -1229,6 +1229,13 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 - **Enforce:** `audit_unchecked_sendable_inventory.sh`, `audit_registry_catalog.sh` (**T-632** guards).
 - **Verify:** `make audit-architecture`.
 
+### Round 545 — E-006 per-call lifetime (T-633)
+
+- **Code:** `Publisher.done(_:)` → `DoneSubscriptionLifetime` (no global `@unchecked`).
+- **Docs/mesh:** budget **15→14** (**2+5+7**); component bucket **7**.
+- **Enforce:** `audit_unchecked_sendable_ci_holds.sh` (**T-633**).
+- **Verify:** `make audit-architecture` (**44/44**); macOS proof pending.
+
 ### Round 540 — macOS proof E-011 (T-628)
 
 - **Docs:** `GOVERNANCE_SUMMARY`, `AUDIO_PLAYER_CLIENT`, roadmap — **`e0391d82`** green.
@@ -2992,4 +2999,4 @@ Reduce architectural entropy across Xcore; converge toward single sources of tru
 
 ## Next scheduled work (task pool excerpt)
 
-See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–T-555**) and hygiene (**T-556–T-558**) are on this branch; next levers: **P-002** / **P-003** (defaults), `@unchecked Sendable` budget **15** — [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md).
+See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–T-555**) and hygiene (**T-556–T-558**) are on this branch; next levers: **P-002** / **P-003** (defaults), `@unchecked Sendable` budget **14** — [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md).

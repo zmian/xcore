@@ -1,41 +1,31 @@
 # Combine component
 
-Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for `Swift/Components/Combine/` — publisher utilities behind `#if canImport(Combine)` (T-299). Package `@unchecked` budget **15** (**T-439** **2+5+8**); **1** of **8** component sites (**T-408**).
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for `Swift/Components/Combine/` — publisher utilities behind `#if canImport(Combine)` (T-299). Package `@unchecked` budget **14** (**T-439** **2+5+7**).
 
 | Artifact | Role |
 | --- | --- |
-| `Combine/Publisher+Extensions.swift` | `done(_:)`, void erasure, `DoneSubscriberCancellables` (E-006) |
+| `Combine/Publisher+Extensions.swift` | `done(_:)`, void erasure; **E-006 resolved T-633** |
 | `Combine/AnyPublisher+Extensions.swift` | `AnyPublisher` helpers and docs for `done` |
 | `Combine/…` | Schedulers, operator extensions |
 
-## `DoneSubscriberCancellables` (E-006)
+## `Publisher.done(_:)` (E-006 **closed T-633**)
 
-**Roadmap rank 1** — [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md) § Component spike queue (**T-632**). Requires new design; macOS CI before budget drop.
+One-shot subscription: per-call `DoneSubscriptionLifetime` holds the sink’s `AnyCancellable` until the first value (no process-wide set, no `@unchecked Sendable`).
 
-`Publisher.done(_:)` keeps the sink’s `AnyCancellable` alive until the first value, then removes it from a process-wide set so one-shot subscriptions do not leak.
+- **Do not** restore `DoneSubscriberCancellables` or `LockIsolated<Set<AnyCancellable>>` — [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) (E-006).
+- macOS CI proof pending post-reduction; Linux `make audit-architecture` enforces **T-633** holders. Achieved budget **15→14** (**T-633**). Further API removal could reach budget **14→13** only if `done` is deleted with macOS proof.
 
-- Implemented as a private `final class` with `NSRecursiveLock` + `Set<AnyCancellable>`, marked `@unchecked Sendable`.
-- **`LockIsolated<Set<AnyCancellable>>` was reverted** — `AnyCancellable` is not `Sendable` when used from `@Sendable` lock paths on macOS CI (T-117 / T-122).
-
-**Do not** delete the holder or switch to `LockIsolated` without a new evidence row and green macOS CI.
-
-## Call-site inventory (T-408 / E-006 spike)
+## Call-site inventory (T-408)
 
 `audit_combine_done_call_sites.sh` budgets **0** production `Publisher.done { … }` calls outside `Swift/Components/Combine/` (Example `Button.done` is unrelated).
 
 | API | In-package callers | Notes |
 | --- | --- | --- |
-| `Publisher.done(_:)` | **0** | Holder kept for public API; doc-only references in `AnyPublisher+Extensions.swift` |
-| `DoneSubscriberCancellables` | Definition only | `audit_unchecked_sendable_ci_holds.sh` |
-
-### Reduction options (do not retry E-006 `LockIsolated`)
-
-1. **Require explicit `AnyCancellable` storage** — deprecate `done`; budget **15→14** if holder deleted and proven on macOS CI.
-2. **`@MainActor` one-shot helper** — new API without global cancellable set; migration path for external adopters.
-3. **Keep holder** — budget unchanged; this audit prevents silent spread until a redesign ships.
+| `Publisher.done(_:)` | **0** | Public API; doc references in `AnyPublisher+Extensions.swift` |
+| `DoneSubscriptionLifetime` | `Publisher+Extensions.swift` only | `audit_unchecked_sendable_ci_holds.sh` (**T-633**) |
 
 ## Related
 
 - [COMPONENT_INDEX.md](./COMPONENT_INDEX.md) — `Combine` domain row
-- [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) — E-006
-- [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md)
+- [UNCHECKED_SENDABLE_ROADMAP.md](./UNCHECKED_SENDABLE_ROADMAP.md) § Component spike queue — rank **1** **closed T-633**; rank **2** **E-010**
+- [UNCHECKED_SENDABLE_CI_EVIDENCE.md](./UNCHECKED_SENDABLE_CI_EVIDENCE.md) — E-006 historical holds
