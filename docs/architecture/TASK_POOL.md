@@ -740,6 +740,7 @@ Concurrency inventory is at **0** `nonisolated(unsafe)` (ADR 0006). Placement ro
 | T-731 | **Done:** anti-regression audits for T-730 proof + mapper code hold |
 | T-732 | **Done:** dependency hub + audit index **T-728**/**T-731** mesh |
 | T-733 | **Done:** `searchResponse` + `suggestionResults` **P-005** prep (delegate unchanged) |
+| T-734 | **Done:** `AddressSearchResult.fromMapItems` SSOT for suggestion rows |
 | T-715 | **Done:** `audit_product_gates.sh` enforces Example **P-004** wiring; [run 46648994200](https://github.com/zmian/xcore/actions/runs/46648994200) |
 | T-714 | **Done:** `GOVERNANCE_SUMMARY` macOS line fix; tip `58537655` |
 | T-713 | **Done:** Example host notification delegate (**P-004**); [run 46640816073](https://github.com/zmian/xcore/actions/runs/46640816073) / `72cdbae7` |

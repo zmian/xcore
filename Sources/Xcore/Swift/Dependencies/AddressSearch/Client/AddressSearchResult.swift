@@ -42,6 +42,19 @@ public struct AddressSearchResult: Sendable, Hashable {
         fromCompletionDisplayStrings(completions.map { ($0.title, $0.subtitle) })
     }
 
+    /// Maps a `MKLocalSearch` map item to a sendable result (**T-734** / **P-005** `suggestionResults`).
+    init(mapItem: MKMapItem) {
+        self.init(
+            title: mapItem.name ?? mapItem.placemark.title ?? "",
+            subtitle: mapItem.placemark.subtitle ?? ""
+        )
+    }
+
+    /// Maps `MKLocalSearch` response rows (**T-734**).
+    static func fromMapItems(_ items: [MKMapItem]) -> [Self] {
+        items.map { Self(mapItem: $0) }
+    }
+
     /// Returns search request to search for map locations based on a natural
     /// language string.
     func request() -> MKLocalSearch.Request {

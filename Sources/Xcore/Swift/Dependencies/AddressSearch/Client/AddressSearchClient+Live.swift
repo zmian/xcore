@@ -159,14 +159,7 @@ public final class LiveAddressSearchClient: Sendable {
             return []
         }
 
-        return response.mapItems.map(mapSearchResultRow(from:))
-    }
-
-    private func mapSearchResultRow(from item: MKMapItem) -> AddressSearchResult {
-        AddressSearchResult(
-            title: item.name ?? item.placemark.title ?? "",
-            subtitle: item.placemark.subtitle ?? ""
-        )
+        return AddressSearchResult.fromMapItems(response.mapItems)
     }
 
     private func supportedRegionValidation(_ countryCode: String?) throws {

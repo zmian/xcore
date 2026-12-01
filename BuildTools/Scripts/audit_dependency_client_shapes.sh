@@ -232,6 +232,10 @@ if ! rg -qF 'fromCompletionDisplayStrings' "$ADDRESS_RESULT"; then
   echo "AddressSearchResult.fromCompletionDisplayStrings required for mapper tests (T-728)"
   exit 1
 fi
+if ! rg -qF 'fromMapItems' "$ADDRESS_RESULT"; then
+  echo "AddressSearchResult.fromMapItems required for P-005 search rows (T-734)"
+  exit 1
+fi
 
 if rg -q '(class|struct) \w+: AddressSearchClient' "$ADDRESS_SEARCH_DIR" --glob '*.swift' 2>/dev/null; then
   echo "AddressSearchClient protocol conformers are forbidden (use struct client variants)"

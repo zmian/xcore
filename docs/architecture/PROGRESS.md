@@ -3416,3 +3416,8 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 - **Code:** shared `searchResponse`; `suggestionResults(matching:)` (completer `observe` unchanged).
 - **Tests:** blank-query supplemental test; MapKit query test **`#if !CI`**.
 - **Docs/audit:** observe migration SSOT; `ci_holds` / product-gates / supplemental (**T-733**).
+
+### Round 626 — map item mapper SSOT (T-734)
+
+- **Code:** `AddressSearchResult.fromMapItems` / `init(mapItem:)`; `suggestionResults` delegates to SSOT.
+- **Audit:** `audit_dependency_client_shapes` (**T-734**).

@@ -292,6 +292,10 @@ if [[ ! -f "$ADDRESS_RESULT" ]] || ! rg -qF 'fromCompletionDisplayStrings' "$ADD
   echo "AddressSearchResult.fromCompletionDisplayStrings required (T-728; T-731)"
   fail=1
 fi
+if ! rg -qF 'fromMapItems' "$ADDRESS_RESULT"; then
+  echo "AddressSearchResult.fromMapItems required (T-734)"
+  fail=1
+fi
 
 ADDRESS_LIVE="$SOURCES/Swift/Dependencies/AddressSearch/Client/AddressSearchClient+Live.swift"
 if [[ ! -f "$ADDRESS_LIVE" ]] || ! rg -qF 'suggestionResults(matching query:' "$ADDRESS_LIVE" || ! rg -qF 'searchResponse(for request:' "$ADDRESS_LIVE"; then
