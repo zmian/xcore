@@ -3021,3 +3021,7 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 
 - **Delete:** `RegexValidationPattern` and `ValidationRule.regex(Regex)` (0 call sites; string `regex` retained).
 - **Budget:** **13→12** (**2+5+5**); macOS CI proof → **T-638**.
+
+### Round 549 — E-005 macOS proof (T-638)
+
+- **Verify:** macOS green **`69a6bf72`** [46559423941](https://github.com/zmian/xcore/actions/runs/46559423941); canonical green in `GOVERNANCE_SUMMARY.md`.

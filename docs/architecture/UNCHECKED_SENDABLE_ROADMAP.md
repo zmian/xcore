@@ -94,7 +94,7 @@ Ordered work for parallel agents lowering the **5** remaining component `@unchec
 
 - **Code:** removed `regex(Regex<Output>)` and `RegexValidationPattern`; string `regex(String)` unchanged (**2** call sites).
 - **Enforce:** `audit_validation_regex_call_sites.sh`, `audit_unchecked_sendable_ci_holds.sh`.
-- **macOS CI:** pending proof (**T-638**).
+- macOS green **`69a6bf72`** ([run 46559423941](https://github.com/zmian/xcore/actions/runs/46559423941)); budget **13→12** (**T-638**).
 
 ## E-011 `LiveAudioClient` (closed **T-627**)
 

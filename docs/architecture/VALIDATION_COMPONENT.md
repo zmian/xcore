@@ -15,7 +15,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for `Swift/Components/Val
 
 Do **not** reintroduce `RegexValidationPattern` or typed-regex overload — `audit_unchecked_sendable_ci_holds.sh`, `audit_validation_regex_call_sites.sh`.
 
-macOS CI proof → **T-638** (pending on branch). Package-wide further reductions cite budget **12→11** (other component spikes).
+macOS green **`69a6bf72`** ([run 46559423941](https://github.com/zmian/xcore/actions/runs/46559423941)) — **T-638**. Package-wide further reductions cite budget **12→11** (other component spikes).
 
 ## Call-site inventory (T-402)
 
