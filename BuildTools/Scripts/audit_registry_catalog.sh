@@ -1082,6 +1082,16 @@ if [[ -z "$date_row" ]] || ! echo "$date_row" | rg -q 'T-585'; then
   exit 1
 fi
 
+if [[ -z "$date_row" ]] || echo "$date_row" | rg -q 'budget \*\*9\*\*'; then
+  echo "ENTROPY date row must not cite stale Sendable budget 9 (T-662)"
+  exit 1
+fi
+
+if [[ -z "$date_row" ]] || ! echo "$date_row" | rg -q 'T-660'; then
+  echo "ENTROPY date row must cite package budget SSOT T-660 (T-662)"
+  exit 1
+fi
+
 product_sendable_row=$(rg '^\| Sendable reductions vs product gates \|' "$ENTROPY" || true)
 if [[ -z "$product_sendable_row" ]] || ! echo "$product_sendable_row" | rg -q 'T-585'; then
   echo "ENTROPY product-gates row must cite T-585 (T-587)"

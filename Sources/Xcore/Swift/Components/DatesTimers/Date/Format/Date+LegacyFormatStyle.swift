@@ -33,8 +33,6 @@ extension Date {
     /// of date and time styles, leniency, relative date formatting, and calendar
     /// configurations.
     struct LegacyFormatStyle: Foundation.FormatStyle {
-        nonisolated(unsafe) private static let cache = FormatterCache()
-
         /// The date style of the format style.
         var date: Date.FormatStyle.DateStyle
 
@@ -183,7 +181,7 @@ extension Date {
         }
 
         func format(_ value: Date) -> String {
-            Self.cache.dateFormatter(
+            Date._cache.dateFormatter(
                 dateStyle: date.style,
                 timeStyle: time.style,
                 doesRelativeDateFormatting: doesRelativeDateFormatting,

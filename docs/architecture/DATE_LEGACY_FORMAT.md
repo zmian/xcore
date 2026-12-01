@@ -11,7 +11,7 @@ Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). SSOT for `Date.LegacyFormatSty
 | Location | Role |
 | --- | --- |
 | `Date+Formatted.swift` | Single production call: relative `dateTime` + time component |
-| `Date+LegacyFormatStyle.swift` | Implementation (marked for eventual deletion in-source) |
+| `Date+LegacyFormatStyle.swift` | Implementation (marked for eventual deletion in-source); `FormatterCache` via shared `Date._cache` (**T-662**) |
 
 **Budget:** **1** `.legacy` formatting call site in `Sources/Xcore` outside `Date+LegacyFormatStyle.swift`.
 

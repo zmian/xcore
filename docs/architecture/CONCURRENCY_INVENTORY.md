@@ -1,12 +1,12 @@
 # Concurrency inventory (`nonisolated(unsafe)`)
 
-Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Snapshot for reducing concurrency entropy. **Total: 3 annotations** (regenerate with `make audit-architecture`).
+Router: [LAYOUT_INDEXES.md](./LAYOUT_INDEXES.md). Snapshot for reducing concurrency entropy. **Total: 2 annotations** (regenerate with `make audit-architecture`).
 
 ## Colocated cache statics (**T-658**)
 
 | Location | Role |
 | --- | --- |
-| `Date+LegacyFormatStyle.swift` | `LegacyFormatStyle.cache` + `Date._cache` — `FormatterCache` holder (**T-652**) |
+| `Date+LegacyFormatStyle.swift` | `Date._cache` — single `FormatterCache` holder (**T-652** / **T-662**) |
 | `ImageFetcher+Default.swift` | `ImageMemoryCache.shared` — bundle/file `UIImage` memory (**T-654**) |
 
 **Intent:** `nonisolated(unsafe)` on file-private / nested cache singletons only; do not add new `nonisolated(unsafe)` elsewhere (ADR 0006).

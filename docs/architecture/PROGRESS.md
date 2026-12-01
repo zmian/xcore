@@ -3145,3 +3145,8 @@ See [TASK_POOL.md](./TASK_POOL.md). ADR **0012** dependency payloads (**T-546–
 
 - **CI:** green **`63d8b60c`** ([run 46577590119](https://github.com/zmian/xcore/actions/runs/46577590119)).
 - **Docs:** `GOVERNANCE_SUMMARY.md` latest-green row.
+
+### Round 573 — FormatterCache SSOT (T-662)
+
+- **Code:** `LegacyFormatStyle` uses shared `Date._cache` (one `FormatterCache` / `NSCache`).
+- **Docs:** `ENTROPY_INVENTORY` date row budget **8**; `audit_registry_catalog.sh` anti-regression.
